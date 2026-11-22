@@ -71,7 +71,7 @@ Open Terminal and turn on `#` comments: `setopt interactivecomments`.
 ```bash
 cd ~/Downloads
 git clone https://github.com/ShamsAlani/DuplexNVC.git        # or: cd DuplexNVC && git pull
-cd DuplexNVC && git checkout claude/wizardly-knuth-botxcy     # the branch that holds crosschip/
+cd DuplexNVC && git checkout main                             # crosschip/ is on main
 mkdir -p ~/Downloads/dm1
 find ~/Downloads/DuplexNVC/crosschip/m1_mohammed \( -path '*/scripts/*' -o -path '*/common/*' \) -type f ! -name README.md -exec cp {} ~/Downloads/dm1/ \;
 chmod +x ~/Downloads/dm1/*
