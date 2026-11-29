@@ -1,0 +1,31 @@
+recipe 2 start 11/28/2026 18:59:03
+memtest: 32 frames fit, 1.73 s per step, about 28.8 h for the 3 runs  11/28/2026 7:06:31 PM
+memtest: 24 frames fit, 1.29 s per step, about 21.5 h for the 3 runs  11/28/2026 7:11:25 PM
+recipe 2 start 11/28/2026 19:14:13
+R2 16f control+b1: 16-frame clips, batch 1, 1000 samples per epoch, 20 epochs, lr 5e-6 (epochs 1-10) then 1e-6 (11-20)  11/28/2026 19:15:01
+R2 16f control+b1 at epoch 2  11/28/2026 20:15:17
+R2 16f control+b1 at epoch 4  11/28/2026 21:16:21
+R2 16f control+b1 at epoch 6  11/28/2026 22:17:13
+R2 16f control+b1 at epoch 8  11/28/2026 23:18:16
+R2 16f control+b1 at epoch 10  11/29/2026 00:19:47
+R2 16f control+b1 at epoch 12  11/29/2026 01:20:58
+R2 16f control+b1 at epoch 14  11/29/2026 02:21:51
+R2 16f control+b1 at epoch 16  11/29/2026 03:22:51
+R2 16f control+b1 at epoch 18  11/29/2026 04:24:20
+R2 16f control+b1 at epoch 20  11/29/2026 05:25:23
+R2 16f control_s2: 16-frame clips, batch 1, 1000 samples per epoch, 20 epochs, lr 5e-6 (epochs 1-10) then 1e-6 (11-20)  11/29/2026 05:26:09
+R2 16f control_s2 at epoch 2  11/29/2026 05:56:26
+R2 16f control_s2 at epoch 4  11/29/2026 06:27:28
+R2 16f control_s2 at epoch 6  11/29/2026 06:58:32
+R2 16f control_s2 at epoch 8  11/29/2026 07:29:22
+R2 16f control_s2 at epoch 10  11/29/2026 08:00:19
+R2 16f control_s2 at epoch 12  11/29/2026 08:31:25
+R2 16f control_s2 at epoch 14  11/29/2026 09:02:14
+R2 16f control_s2 at epoch 16  11/29/2026 09:33:11
+R2 16f control_s2 at epoch 18  11/29/2026 10:04:15
+R2 16f control_s2 at epoch 20  11/29/2026 10:35:11
+upload r2_control,r2_b1,r2_control_s2: done: https://github.com/ShamsAlani/DuplexNVC-lab/releases/tag/models-20261129-1036
+R2 32f control+b1: 32-frame clips, batch 1, 1000 samples per epoch, 20 epochs, lr 5e-6 (epochs 1-10) then 1e-6 (11-20)  11/29/2026 10:40:24
+R2 32f control+b1 at epoch 2  11/29/2026 12:42:20
+R2 32f control+b1 at epoch 4  11/29/2026 14:45:11
+R2 32f control+b1 at epoch 6  11/29/2026 16:48:11

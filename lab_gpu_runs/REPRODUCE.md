@@ -5,8 +5,10 @@ Two parts: **training** on a Windows PC with an NVIDIA GPU (any CUDA GPU with 8 
 ## 1. Rebuild the results from the logs (any computer)
 
 ```bash
-cd lab_gpu_runs/scripts
+cd lab_gpu_runs/01_first_finetune_4frame_clips/scripts
 python3 analyze_training.py                 # reads ../raw_data/logs, writes ../results
+cd ../../03_second_finetune_long_clips/scripts
+python3 analyze_recipe2.py                  # 64-frame checks, training tables, cost, figure
 python3 analyze_training.py /path/to/logs   # or another log folder, e.g. the full logs from the release
 ```
 
@@ -18,7 +20,7 @@ No administrator rights are needed. About 150 GB of free disk; the first setup t
 
 ### One-time setup
 
-1. Copy `scripts/lab.ps1` to the PC (e.g. into Downloads) and open PowerShell there:
+1. Copy `01_first_finetune_4frame_clips/scripts/lab.ps1` (or, for the second fine-tune, `03_second_finetune_long_clips/scripts/lab3_recipe2.ps1`, which contains every command of `lab.ps1`) to the PC (e.g. into Downloads) and open PowerShell there:
    ```powershell
    cd $HOME\Downloads
    powershell -ExecutionPolicy Bypass -File .\lab.ps1 setup
@@ -86,6 +88,16 @@ uv run --no-sync train_video.py --config configs/train_video-mlvc.yaml `
 
 For each following chunk, increase `train.n_epoch` by 2 and set `seed` to `base × 100000 + train.n_epoch` (base 0; 2 for `control_s2`), as the pipeline does. A fixed seed would replay the same samples in every chunk.
 
+### Second fine-tune (part 3)
+
+After the one-time setup and the data preparation of the first fine-tune (the `weekend` command does both; the data is reused):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\lab3_recipe2.ps1 recipe2
+```
+
+It trains the 16-, 32- and 24-frame groups with the 64-frame check after every 2 epochs and uploads each group when it finishes; details in [`03_second_finetune_long_clips/scripts/README.md`](03_second_finetune_long_clips/scripts/README.md). Follow it with `lab3_recipe2.ps1 status` or `Get-Content $HOME\mlvc\logs\chain.txt`.
+
 ## 3. Test the models (Mac)
 
-Trained checkpoints are converted and measured on the M4 Pro Mac with the baseline's tools (see [`../baseline/REPRODUCE.md`](../baseline/REPRODUCE.md)): quality on the VCD clips, drift across NE/GPU/CPU, speed and energy. Those steps are added here when the tests are run.
+The Mac tests (parts 2 and 4) and how to rerun them are added with their raw data. They use the baseline's Mac setup ([`../baseline/REPRODUCE.md`](../baseline/REPRODUCE.md)) and the checkpoints of the release [`lab-gpu-models`](https://github.com/ShamsAlani/DuplexNVC/releases/tag/lab-gpu-models).

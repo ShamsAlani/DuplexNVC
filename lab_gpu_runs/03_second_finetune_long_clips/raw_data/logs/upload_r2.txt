@@ -1,0 +1,21 @@
+release models-20261129-1036 created
+uploaded r2_control_epo1.ckpt
+uploaded r2_control_epo3.ckpt
+uploaded r2_control_epo5.ckpt
+uploaded r2_control_epo9.ckpt
+uploaded r2_control_epo13.ckpt
+uploaded r2_control_epo19.ckpt
+uploaded r2_b1_epo1.ckpt
+uploaded r2_b1_epo3.ckpt
+uploaded r2_b1_epo5.ckpt
+uploaded r2_b1_epo9.ckpt
+uploaded r2_b1_epo13.ckpt
+uploaded r2_b1_epo19.ckpt
+uploaded r2_control_s2_epo1.ckpt
+uploaded r2_control_s2_epo3.ckpt
+uploaded r2_control_s2_epo5.ckpt
+uploaded r2_control_s2_epo9.ckpt
+uploaded r2_control_s2_epo13.ckpt
+uploaded r2_control_s2_epo19.ckpt
+uploaded logs_full.zip
+done: https://github.com/ShamsAlani/DuplexNVC-lab/releases/tag/models-20261129-1036

@@ -1,109 +1,67 @@
 # Lab GPU Runs: changing the MLVC network
 
-This folder holds DuplexNVC's **network-level** experiments: small changes to MLVC's neural network, made by fine-tuning MLVC on a GPU in the university lab, then tested on the M4 Pro Mac like everything else in this repository.
+This folder holds DuplexNVC's **network-level** experiments: small changes to MLVC's neural network, made by fine-tuning MLVC on an NVIDIA GPU in the university lab, then tested on the M4 Pro Mac with the baseline's tools. Every other part of this repository uses MLVC as released; this is the only part that retrains it.
+
+**Status (29 Nov 2026, 6 pm):** the first fine-tune (4-frame training clips) is finished; its Mac tests showed that its models break on long videos. The second fine-tune (16-, 32- and 24-frame clips) has finished its 16-frame group and is training the 32-frame group, with the 24-frame group to follow. **This folder holds the two fine-tunes (parts 1 and 3). The Mac tests (parts 2 and 4) are added with their raw data once the Mac outputs are copied in.**
 
 ## Why
 
-The baseline found that MLVC **drifts** when encoder and decoder run on different processors: every pairing decodes correctly, but no two processors decode alike, and the difference grows until the next I-frame (worst frames 21–38 dB). Mixing the GPU and the Neural Engine costs 3–7 % in bitrate, the CPU 7–20 % ([`baseline/11_correctness_drift_experiment`](../baseline/11_correctness_drift_experiment/); first seen in [`04_correctness_experiment`](../baseline/04_correctness_experiment/)). The codec-level mechanisms work around this without touching the network. These runs ask whether **changing the network itself**, in ways the MLVC paper never tested, removes the cause.
+The baseline found that MLVC **drifts** when encoder and decoder run on different processors: every pairing decodes, but no two processors decode alike, and the difference grows until the next I-frame (worst frames 21–38 dB). Mixing the GPU and the Neural Engine costs 3–7 % in bitrate, the CPU 7–20 % ([`baseline/11_correctness_drift_experiment`](../baseline/11_correctness_drift_experiment/); first seen in [`04_correctness_experiment`](../baseline/04_correctness_experiment/)). Our codec-level mechanisms work around this without touching the network ([`algorithm_enhancements/`](../algorithm_enhancements/)). These runs ask whether **changing the network itself** removes the cause.
 
-A changed network has to be retrained, and training needs a CUDA GPU, which the Mac does not have. So the work is split:
+The main change tested is **B1**: MLVC's decoder keeps a memory from frame to frame, updated with tanh and sigmoid functions and **not bounded**. B1 replaces them with `hard_tanh` (memory bounded to ±1) and `hard_sigmoid` (gates), options that already exist in MLVC's code but that the MLVC paper never trained. The idea: piecewise-linear functions are computed the same way on every processor, and a bounded memory cannot carry a growing difference from frame to frame.
 
-- **Lab PC (this folder):** trains the models and records training logs. It produces models, not final results.
-- **M4 Pro Mac:** converts every trained model and measures quality on the VCD test clips, drift across NE/GPU/CPU, speed and energy, with the baseline's tools.
+A changed network has to be retrained, which needs a CUDA GPU; the Mac has none. So the work is split: the **lab PC** (RTX 3060 Ti, 8 GB, Windows) trains, the **Mac** converts the models to Core ML and measures quality, drift, speed and energy.
 
-## The runs
+## The four parts, in order
 
-Every run fine-tunes MLVC from its released PSNR checkpoint (`mlvc-psnr-v1.ckpt`) on the same data with the same settings and changes **one** thing.
+| # | Folder | What it is | When | Runtime | Outcome |
+|---|---|---|---|---|---|
+| 1 | [`01_first_finetune_4frame_clips/`](01_first_finetune_4frame_clips/) | First fine-tune: 8 runs × 200 epochs on **4-frame** training clips at learning rate 1·10⁻⁵ (control, B1, B1 + input gate, I-frame dropout 0.25 / 0.75, a second control), B1 continued to 400 epochs | 19–26 Nov | ≈ 129 GPU-hours (≈ 102 h used, ≈ 27 h set aside), plus 8 h data preparation | All runs finished; training numbers looked fine (B1 −0.06 dB against its control) |
+| 2 | Mac tests of the first fine-tune (to be added) | Conversion to Core ML and the baseline's quality and drift tests on the Mac; a diagnosis; long-chain tests in PyTorch | 27–28 Nov | ≈ 1.5 h on the Mac | **Every model with MLVC's unbounded memory breaks on long videos**; B1 stays stable but is well below released MLVC. Cause: the training recipe, not the Mac or the conversion |
+| 3 | [`03_second_finetune_long_clips/`](03_second_finetune_long_clips/) | Second fine-tune with the recipe fixed as far as 8 GB allows: **16-, 32- and 24-frame** clips, learning rate 5·10⁻⁶ then 1·10⁻⁶, 20 epochs, and a 64-frame check against released MLVC every 2 epochs | From 28 Nov, 7 pm | 16-frame group 15.3 h (done); 32-frame group ≈ 20.5 h (running, done about Mon 30 Nov, 7 am); 24-frame group ≈ 15.5 h (about Mon 30 Nov, 11 pm) | 16 frames: the control **still breaks** within 2,000 steps; 32 frames: much milder (growth 1.2 against released 0.64, −0.9 dB). **B1 is stable at every length and every epoch** |
+| 4 | Mac tests of the second fine-tune, and a backup drift test (to be added) | Quality on VCD and drift of the part-3 models; the epoch-9 checkpoints of part 1 with an I-frame every 32 frames | From 30 Nov | — | — |
 
-| Run | Name | What changes | What we expect, and why |
+## What we have learned so far
+
+1. **Fine-tuning MLVC is cheap to run but easy to get wrong.** One 200-epoch run costs 13 GPU-hours on a consumer GPU; a 20-epoch run with 16-frame clips 5 h. But the training loss on short clips says nothing about how the model behaves over a 64-frame I-frame period, which is what a real call uses.
+2. **MLVC's long-chain stability is fragile.** MLVC's own last training stages use 8- to 64-frame clips and end at a learning rate of 5·10⁻⁷. Our first recipe (4-frame clips, 1·10⁻⁵) broke it: on the Mac, the decoder memory of every control grew without limit on long chains, so the bitrate exploded and the quality collapsed, the later the epoch, the earlier in the chain (part 2, to be added). With 16-frame clips and a 10× lower learning rate it still breaks, within the first 2,000 steps, **while the training loss stays flat** (0.145 → 0.143): the training objective does not protect what it cannot see. With 32-frame clips the damage is much smaller (part 3). The longer the training clips, the more of the released behaviour survives.
+3. **B1's bounded memory makes MLVC robust to this.** Every B1 model, at every epoch, clip length and learning rate we tried, keeps its memory at ±1 and its bitrate flat along 64 frames, like released MLVC. On 64-frame chains after the 16-frame fine-tune, B1 reaches the same PSNR as the control trained the same way with **72 % fewer bits** (96 against 340 kbps). This is a reportable result on its own: a property of MLVC's design (an unbounded recurrent memory) that matters as soon as anyone fine-tunes it.
+4. **B1 has a quality cost against released MLVC that we cannot yet separate from the recipe.** After the 16-frame fine-tune it is 2.3 dB below released MLVC at 22 % fewer bits on the 64-frame check, at one QP (the first fine-tune's B1 was also well below released MLVC on the VCD clips, part 2). Without a stable control trained the same way, we cannot tell how much of this is B1 and how much the fine-tuning.
+5. **Whether B1 reduces drift is still open.** It needs a control that is stable over the I-frame period and trained on the same samples; the 32-frame pair of part 3 is the best candidate, measured on the Mac in part 4.
+
+## Models
+
+All checkpoints are model weights only (a PyTorch state dict of MLVC's P-frame model, 18.3 M parameters, about 73 MB), loadable into MLVC's `DMC-6.1sb` / converter model `dmc61sbr_reglu` (B1: with `memory_activation: hard_tanh`, `gate_activation: hard_sigmoid`; `b1gate` also `input_gate: true` after [`patch_input_gate.py`](01_first_finetune_4frame_clips/scripts/patch_input_gate.py)). `<run>_epo<N>.ckpt` is the model after epoch N, counted from 0 (`epo199` = 200 epochs). They are kept in one release of this repository, **[`lab-gpu-models`](https://github.com/ShamsAlani/DuplexNVC/releases/tag/lab-gpu-models)**; download any file as `https://github.com/ShamsAlani/DuplexNVC/releases/download/lab-gpu-models/<file>`.
+
+| Part | Runs | Epochs on the release | Also |
 |---|---|---|---|
-| 1 | `control` | Nothing | The reference. Fine-tuning alone changes a model slightly, so each change is compared with a control trained the same way, not with the released model |
-| 2 | `b1` | The decoder memory's functions become piecewise-linear: `hard_tanh` for the memory, `hard_sigmoid` for the gates (options already in MLVC's code) | **Less drift.** Smooth functions (tanh, sigmoid) are computed slightly differently on the NE, GPU and CPU, and the memory carries those differences from frame to frame. Straight-line pieces are computed the same way everywhere |
-| 3 | `b1gate` | B1 plus a **separate input gate** (added by [`scripts/patch_input_gate.py`](scripts/)) | MLVC's memory has one knob, `m = f·m + (1 − f)·s`. With an input gate, `m = f·m + i·s` as in a standard LSTM, so keeping the old state and adding new information are controlled separately. This may control drift better than B1 alone |
-| 4 | `b2p25` | I-frame dropout 0.25 instead of 0.5 | How often training runs without an I-frame decides how the P-frame model copes without a key frame: affects recovery after packet loss and long-term references |
-| 5 | `b2p75` | I-frame dropout 0.75 | The other side of the same trade-off |
-| 7 | `control_s2` | Control with other random seeds | **Training noise.** A change counts only if its effect is larger than the difference between two identical controls |
-| 6 | `b1` continued | B1 trained twice as long (epochs 200–399) | Does B1's small quality cost shrink with more training? |
-
-`v1_control` and `v1_b1` are the first runs of 1 and 2. They replayed the same training samples in every 2-epoch chunk (explained below and in [`results/`](results/)), so they are kept for reference only; runs 1 and 2 were trained again (Queue A).
-
-## Setup
-
-| | |
-|---|---|
-| GPU | NVIDIA GeForce RTX 3060 Ti, 8 GB, driver 560.94 (CUDA 12.6) |
-| Computer | University lab PC, Windows, PowerShell 5.1, no administrator rights |
-| Code | [microsoft/mlvc](https://github.com/microsoft/mlvc) `main`, downloaded 19 Nov 2026 (`main` was then commit `f597bf7`) |
-| Python / PyTorch | Python 3.12.16, PyTorch 2.10.0+cu128, installed by `uv` 0.13.9 from MLVC's `pyproject.toml` |
-| ffmpeg | Portable build N-129130 (19 Nov 2026), installed by the script |
-| Starting weights | P-frame model `mlvc-psnr-v1.ckpt`; I-frame model DMCI-6.0 |
-| Training data | OpenVidHD part 10 (10,710 videos) with MLVC's own list of 64-frame training sequences: the **5,411** sequences of that list that are in part 10, all extracted |
-
-### Training settings (all runs)
-
-| Setting | Value | Why |
-|---|---|---|
-| Training patches | 256 × 256 pixels, 4 frames per sequence, batch 2 | Fits the 8 GB GPU (MLVC was trained on 32 GB GPUs) |
-| Resolution | Content rescaled to 360p | Our core setting |
-| Learning rate | 1·10⁻⁵, constant | Fine-tuning an already trained model; close to the end of MLVC's own schedule |
-| Loss | MLVC's rate–distortion loss (`total_rdc_psnr`), cascaded over frames, distortion weights [0.52, 1.33, 0.83] | MLVC's own late-stage settings |
-| I-frame dropout | 0.5 (runs 4–5: 0.25 / 0.75) | MLVC's value |
-| Length | 200 epochs of 1,000 steps (2,000 samples) per run; a checkpoint every epoch | About 13 hours per run on this GPU |
-| Memory and speed | Backprop checkpoints on; `torch.compile` and `flat_parameters` off | Compiling is unreliable on Windows, and MLVC's flat parameters require it |
-| Validation during training | Off | The test clips downloaded too slowly in the lab; every model is tested on the Mac instead |
-| Scheduling | The runs of a queue take turns, 2 epochs each; every 2-epoch chunk is a new process that resumes from the last checkpoint | All runs of a queue are always equally far along, and a crash loses at most one epoch |
-| Random seed | Different for every chunk: `seed = base × 100000 + last epoch of the chunk` | MLVC does not save its random state in checkpoints, so a fixed seed replays the same samples in every chunk (what happened in v1). Runs of a queue share the seed schedule, so they see the same samples in the same order and can be compared pair by pair; `control_s2` uses another base |
-
-### Problems met while setting up, and their fixes
-
-| Problem | Cause | Fix |
-|---|---|---|
-| Downloads at 100–300 kB/s (the VCD test clips would have taken 43 h) | One slow connection to the storage server | Large files downloaded over 32 connections; VCD not downloaded in the lab |
-| Every training start failed within a second | MLVC's `flat_parameters` requires `torch.compile`, which we turn off | `flat_parameters` off |
-| Training failed on a missing frame | Frame extraction had failed, but MLVC builds its dataset list from the CSV, not from the files on disk | Only fully extracted sequences are kept; the pipeline stops if there are none |
-| Extraction failed (`WinError 2`) | ffmpeg not installed on the lab PC | Portable ffmpeg installed by the script |
-| Extraction failed (ffmpeg "option not found") | Current ffmpeg builds removed `-vsync` | MLVC's call changed to `-fps_mode passthrough` |
-| First runs saw only ≈ 4,000 different samples | Fixed seed, a restart every 2 epochs, and MLVC not saving its random state | A seed per chunk; control and B1 trained again |
-
-## Results so far
-
-Full analysis: [`results/README.md`](results/README.md).
-
-| Question | Answer |
-|---|---|
-| What does it cost to fine-tune MLVC? | **0.23 s per step; 4.0 min per epoch; 13.2 h for a 200-epoch run** on one RTX 3060 Ti; data preparation once, about 8 h |
-| Does the fix for replayed samples work? | **Yes.** The fixed even/odd gap of the first runs (0.003 in loss) is gone in Queue A |
-| What does fine-tuning do to the control? | **Very little.** With fresh samples the control's loss is flat after about 20 epochs (30.2–30.3 dB), so it stays close to the released MLVC. The first runs kept "improving" only by memorising their ≈ 4,000 samples, so they are not used |
-| What does B1 cost in quality? | **−0.06 dB PSNR at +0.23 % bitrate** (loss +1.0 %) after 200 epochs, against a control trained on the same samples. B1 starts 3.4 dB worse (new functions under trained weights) and recovers almost all of it; the gap still closes slowly (about 0.03 dB per 100 epochs) |
-| Does B1 reduce drift? | To be measured on the Mac |
-
-## Status, including the runs set aside
-
-Lab PC time (+04), from the pipeline log ([`raw_data/README.md`](raw_data/README.md)):
-
-| Step | When | Time | Status |
-|---|---|---|---|
-| First pipeline start | 19 Nov 2026, 8:32–9:22 pm | 0.8 h | Data downloaded and unpacked (kept). **Every training start then failed:** MLVC's `flat_parameters` needs `torch.compile`, which we turn off. Fixed (`flat_parameters` off); no training happened |
-| Fixing the frame extraction | 20 Nov 2026, 1:09–1:30 pm | 0.35 h | Three short restarts: ffmpeg missing, then an option removed from current ffmpeg. Fixed |
-| Frame extraction, 5,411 training sequences | 20 Nov 2026, 1:30–9:21 pm | 7.9 h | Done, used by every run |
-| First control and B1 runs (`v1_control`, `v1_b1`), 200 epochs each | 20 Nov 2026, 9:21 pm – 21 Nov, 11:40 pm | 26.3 h | **Set aside as models.** A fixed seed with a restart every 2 epochs replayed the same ≈ 4,000 samples in every chunk, so both runs memorised them (see Results). Kept for reference; the seed is now set per chunk and control and B1 were trained again |
-| Restart with the fix | 22 Nov 2026, 6:02–6:04 pm | 2 min | Stopped by a script error, fixed |
-| **Queue A: control and B1 with a seed per chunk** | 22 Nov 2026, 6:08 pm – 23 Nov, 8:47 pm | 26.7 h | **Done, used**; models in release `models-20261123-2054` |
-| Queue B+C: B1 + input gate, I-frame dropout 0.25 and 0.75, control with other seeds | 23 Nov 2026, 8:47 pm – about 26 Nov, 1:00 am | ≈ 53 h | Running |
-| Run 6: B1 to 400 epochs | About 26 Nov, 1:00 am – 2:00 pm | ≈ 13 h | Waiting |
-| Tests on the Mac (quality on VCD, drift across processors, speed, energy) and choice of the best model for the controller | After each queue | — | — |
-
-Up to Queue A, the lab ran about 62 GPU-hours: about 35 h are in the results, about 27 h were set aside (almost all of it the first control and B1 runs). Not counted: the lab visits to set the PC up, when downloads ran at 100–300 kB/s before the pipeline used 32 parallel connections.
-
-The success criterion is fixed before the Mac tests: a change helps only if it reduces drift by more than the difference between `control` and `control_s2`, at a quality cost on the VCD clips below about 0.2 dB. Earlier checkpoints (epochs 50–150) are tested too, in case later ones over-fit.
+| 1, set aside | `v1_control`, `v1_b1` | 9, 24, 49, 99, 149, 199 | `v1_logs_full.zip` |
+| 1 | `control`, `b1` | 9, 24, 49, 99, 149, 199; `b1` also 299, 399 | `logs_full.zip` (all part-1 logs) |
+| 1 | `b1gate`, `b2p75`, `control_s2` | 9, 24, 49, 99, 149, 199 | |
+| 1 | `b2p25` | 9, 24, 49, 99, 199 | |
+| 3 | `r2_control`, `r2_b1`, `r2_control_s2` (16-frame clips) | 1, 3, 5, 9, 13, 19 | first published on the lab repository's release `models-20261129-1036` |
+| 3 | `r2_control_f32`, `r2_b1_f32`, `r2_control_f24`, `r2_b1_f24` | 1, 3, 5, 9, 13, 19 | added when their training finishes |
 
 ## Folder contents
 
-| Folder | What is in it | README |
-|---|---|---|
-| [`scripts/`](scripts/) | The lab pipeline (`lab.ps1`), the input-gate change to MLVC (`patch_input_gate.py`) and the analysis (`analyze_training.py`) | What each script does, why, when and how to run it |
-| [`raw_data/`](raw_data/) | Everything recorded on the lab PC: pipeline, data preparation and training logs | What each log records and how to read it |
-| [`results/`](results/) | Tables and figure built from the logs | Every file explained, with the analysis |
-| [`REPRODUCE.md`](REPRODUCE.md) | How to rerun the training and rebuild the results | — |
+Each part has the same layout as the baseline's experiments, with a README in every folder (parts 2 and 4 follow when their Mac outputs are added):
 
-Model checkpoints (about 73 MB each, 200 per run) are too large for this repository; `lab.ps1 upload` publishes selected epochs and the complete logs as a GitHub release.
+| Folder | Holds |
+|---|---|
+| `scripts/` | Every script that produced the data or the results, with what it does, why, when and how to run it |
+| `raw_data/` | What the lab PC or the Mac recorded, unedited (training logs compressed with gzip) |
+| `results/` | Tables and figures built from the raw data by the scripts, and the analysis |
+
+[`REPRODUCE.md`](REPRODUCE.md) says how to rerun everything and rebuild every table and figure.
+
+## Total runtime
+
+| Part | Machine | Time |
+|---|---|---|
+| Data preparation (once): download 50 GB, extract 5,411 training sequences | Lab PC | 8.3 h |
+| 1: first fine-tune, used (Queue A, Queue B+C, Run 6) | Lab PC | 94.0 h |
+| 1: first fine-tune, set aside (v1 runs, a failed first start, restarts) | Lab PC | 27.5 h |
+| 3: memory test of the clip lengths | Lab PC | 0.2 h |
+| 3: second fine-tune, 16-frame group | Lab PC | 15.3 h |
+| 3: second fine-tune, 32- and 24-frame groups | Lab PC | ≈ 36 h (running) |
+| **Total lab GPU time** | | **≈ 181 h** when part 3 finishes |

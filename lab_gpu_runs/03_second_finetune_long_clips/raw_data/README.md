@@ -1,0 +1,29 @@
+# Raw data
+
+Everything here was recorded on the lab PC by [`../scripts/lab3_recipe2.ps1`](../scripts/) and MLVC's training script, and pushed to the lab repository during the runs. Nothing is edited by hand; training logs are compressed with gzip.
+
+| File | What it records |
+|---|---|
+| [`logs/chain.txt`](logs/chain.txt) | Every 64-frame check: first released MLVC (the reference), then one line per run after every 2 epochs (format in [`../scripts/README.md`](../scripts/README.md)) |
+| [`logs/r2_control.txt.gz`](logs/), `r2_b1`, `r2_control_s2` | Complete training logs of the 16-frame group, epochs 0–19 |
+| `logs/r2_control_f32.txt.gz`, `r2_b1_f32` | Training logs of the 32-frame group so far (epochs 0–5 on 29 Nov, 6 pm) |
+| `logs/memtest_32.txt.gz`, `memtest_24`, `memtest_16` | The 200-step memory tests of 28 Nov |
+| [`logs/pipeline_recipe2.txt`](logs/pipeline_recipe2.txt) | The pipeline log from the start of part 3: memory test, every finished round with its time, uploads |
+| [`logs/upload_r2.txt`](logs/upload_r2.txt) | The upload of the 16-frame group's checkpoints to the lab repository's release `models-20261129-1036` |
+| [`nvidia-smi.txt`](nvidia-smi.txt) | A GPU snapshot (RTX 3060 Ti, driver 560.94, CUDA 12.6) taken between two chunks |
+
+## Training logs
+
+The same format as part 1 ([`../../01_first_finetune_4frame_clips/raw_data/logs/README.md`](../../01_first_finetune_4frame_clips/raw_data/logs/README.md)): a block of setup lines at the start of every 2-epoch chunk (the full configuration, so `n_frames`, `batch_size`, `learning_rate` and `seed` of every chunk can be checked), then one line every 100 steps with loss, bitrate (`bpp_y` + `bpp_z`) and PSNR on the training clips, the learning rate and the time for those 100 steps. Here an epoch is 1,000 steps of 1 sample.
+
+## `pipeline_recipe2.txt`
+
+| Line | Meaning |
+|---|---|
+| `recipe 2 start <time>` | The pipeline was started. The first start (6:59 pm) still had an automatic choice of clip length; it was stopped after the memory test and restarted at 7:14 pm with all three lengths |
+| `memtest: N frames fit, S s per step, about H h for the 3 runs` | Result of the memory test for one clip length |
+| `R2 <N>f <group>: ...` | A group starts, with its settings |
+| `R2 <N>f <group> at epoch E <time>` | Every run of the group finished epoch E (counting from 1), its 64-frame checks included |
+| `upload <runs>: done: <release URL>` | The group's checkpoints and logs were uploaded |
+
+All times are the lab PC's local time (UTC+4).
