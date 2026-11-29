@@ -216,6 +216,18 @@ The participant rule is now the **seat rule** of [`../controller/README.md`](../
 
 The person walking past never holds still, so never gets a seat; talking in profile for 9 s (`rclook`) keeps the seat. Every join and leave is caught. The furthest participant follows the rule: in `rcbck1` the person further back leaves and the smallest face goes from 118 to 139.5 px at 360p (64–127 → ≥ 128 px), in `rcbck2` they come back (105.5 px), and in `rcjoin` the newcomer sits closer, so the furthest participant does not change (122.5 px). At call distance faces are 105–140 px at 360p, close to the 128 px group boundary.
 
+**Walking past slowly does not fool it either.** Someone walking behind a call can walk at any pace, so we replayed the passer-by of `rcwalk` up to 4 times slower than recorded (`scripts/slow_passer.py`: her recorded face positions, spaced out in time, with the seated participant unchanged) and ran the same seat rule on every labelled frame:
+
+| Passer-by | Time to cross 60 % of the frame | Moves per 1/3 s (face heights) | Participants counted | Events |
+|---|---|---|---|---|
+| As recorded (normal walk) | 1.7 s | 2.43 | 1 | 0 |
+| 1.5× slower (slow stroll) | 2.5 s | 1.62 | 1 | 0 |
+| 2× slower | 3.3 s | 1.22 | 1 | 0 |
+| 3× slower | 5.0 s | 0.81 | 1 | 0 |
+| **4× slower** | **6.7 s** | **0.61** | **1** | **0** |
+
+At every walking pace, from a normal walk to a crawl of almost 7 s across the frame, the passer-by never gets a seat and the call stays at one participant. A seat needs a face to stay within about half a face height per 1/3 s for a full second, which a person walking does not do: only someone who has stopped in one place does (`results/seat_rule_slow_passer.csv`).
+
 ## Conclusion
 
 1. **Every face-size group is covered** by this step and the baseline together: the new clips give the small groups (246 faces under 32 px in 9 clips, 236 in 32–63 px in 7 clips), which the baseline lacks; the baseline's talking heads give the large ones. This supports the controller rule "a face of this size needs at least this resolution".
