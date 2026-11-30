@@ -1,0 +1,21 @@
+== R0 SELF-TEST  Tue 01 Dec 02:01 AM
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+Now drawing from 'AC Power'
+
+== 1. controller OFF: B*, loopback with the baseline's incoming stream, 60 s  02:01:39
+2026-12-01 02:02:48.386 [T#39410561][ INFO][codec.cpp:206]: [Enc#0] ~Encoder total: 11.36/2.74/6.33/19.63 (n=1797), reconfigure: 2.87/0.00 (n=1), preprocess: 0.07/0.02, inference: 10.81/2.73, scale_decoder: 0.11/0.02, entropy_coding: 0.31/0.07, interval: 33.58/9.85 (mean/std/min/max)
+   PASS off: send 1732 frames, late 0.12 %, p99 22.3 ms; receive 1737 frames, late 0.46 %, p99 21.9 ms; decode failures 0; dropped 5; switches 0; peak memory 309 MB
+        median ms per task: R1 0.00  R2 0.41  R3 13.71  R4 0.08  R5 0.36  S1 0.00  S2 0.00  S3 0.07  S4 9.39  S5 0.45  S6 0.00
+
+== 2. controller ON: MLVC-S 540p / 720p NE-NE, live Vision on px7ppl, loopback (own stream), 60 s  02:03:08
+2026-12-01 02:04:27.647 [T#39411753][ INFO][codec.cpp:206]: [Enc#0] ~Encoder total: 8.37/0.82/5.25/10.75 (n=962), reconfigure: 2.55/0.00 (n=1), preprocess: 0.18/0.02, inference: 7.76/0.81, scale_decoder: 0.10/0.01, entropy_coding: 0.28/0.06, interval: 72.74/485.49 (mean/std/min/max)
+   PASS on: send 1737 frames, late 0.00 %, p99 17.9 ms; receive 1737 frames, late 0.17 %, p99 29.3 ms; decode failures 0; dropped 0; switches 12; peak memory 617 MB
+        median ms per task: C1 10.70  C2 0.01  C3 0.35  C4 0.00  C5 0.00  C6 0.00  C7 0.00  R1 0.01  R2 0.46  R3 7.42  R4 0.24  R5 0.82  S1 0.00  S2 0.85  S3 0.20  S4 9.18  S5 0.46  S6 0.01
+        controller: 181 labelled frames, detection median 10.7 ms (unit auto), faces per frame median 3 (max 4), participants now 1, decisions 12, state ac
+
+== 3. the controller's decisions against E1's rule (offline, faces from the Step 8 labels)  02:04:27
+   PASS decisions px7ppl (rule a, ac): 300 frames, 0 differ from E1's rule; seat rule 30 of 30 labelled frames identical; 3 switches; decode failures 0
+   PASS decisions ce4peo (rule a, ac): 300 frames, 0 differ from E1's rule; seat rule 30 of 30 labelled frames identical; 1 switches; decode failures 0
+   PASS decisions rcwalk (rule a, ac): 300 frames, 0 differ from E1's rule; seat rule 30 of 30 labelled frames identical; 0 switches; decode failures 0
+
+== SELF-TEST PASSED  02:04:41   (files in /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/r0/selftest)

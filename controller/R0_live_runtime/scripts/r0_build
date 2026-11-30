@@ -1,0 +1,15 @@
+#!/bin/bash
+# Builds R0 (a few minutes the first time). Source: ./src. Build and program: phase2/r0/build/r0. Log: out_r0_build.txt
+D=$(cd "$(dirname "$0")" && pwd); P=$(dirname "$D"); . "$P/settings.sh"
+exec > >(tee "$D/out_r0_build.txt") 2>&1
+eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null)"
+O="$WORK/phase2/r0"; B="$O/build"; mkdir -p "$O"
+echo "== R0 build  $(date '+%a %d %b %I:%M %p')"
+for t in cmake ninja; do command -v $t >/dev/null || { echo "   MISSING $t (brew install $t)"; exit 1; }; done
+[ -d "$WORK/libmlvc" ] || { echo "   MISSING $WORK/libmlvc"; exit 1; }
+( cmake -S "$D/src" -B "$B" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DBUILD_SHARED_LIBS=OFF \
+    -DFETCHCONTENT_SOURCE_DIR_LIBMLVC="$WORK/libmlvc" > "$O/build.log" 2>&1 && cmake --build "$B" >> "$O/build.log" 2>&1 ) \
+  || { echo "== BUILD FAILED (log: $O/build.log)"; grep -E "error|Error" "$O/build.log" | head -30; exit 1; }
+"$B/r0" --help >/dev/null || { echo "== the program does not run"; exit 1; }
+shasum -a 256 "$D"/src/*.cpp "$D"/src/*.mm "$D"/src/*.h | sed "s#$D/src/##" > "$O/build_sources.sha256"
+echo "== BUILD OK: $B/r0"

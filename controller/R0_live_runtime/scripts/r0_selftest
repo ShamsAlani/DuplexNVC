@@ -1,0 +1,55 @@
+#!/bin/bash
+# R0 self-test (Task 0 "done when"): a 60 s loopback call with the controller OFF (B*, the baseline's stored incoming
+# stream, as duplex_bench) and one with the controller ON (MLVC-S 540p and 720p, both networks on the NE, live Apple
+# Vision on px7ppl, the 7-person Step 8 clip); then the controller's decisions checked against E1's rule on three
+# Step 8 clips (offline, faces from the labels). About 8 minutes. Charger in; quiet mode is not needed for this test.
+# Output: phase2/r0/selftest/. Log: out_r0_selftest.txt
+D=$(cd "$(dirname "$0")" && pwd); P=$(dirname "$D"); . "$P/settings.sh"
+exec > >(tee "$D/out_r0_selftest.txt") 2>&1
+eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null)"
+O="$WORK/phase2/r0"; T="$O/selftest"; IN="$O/inputs"; R0="$O/build/r0"; E1D="$P/e1"
+mkdir -p "$T" "$IN"
+echo "== R0 SELF-TEST  $(date '+%a %d %b %I:%M %p')"; sw_vers | tr '\n' ' '; echo; pmset -g batt | head -1
+bad=0
+[ -x "$R0" ] || { echo "   R0 is not built: ./r0_build first"; exit 1; }
+cur=$(shasum -a 256 "$D"/src/*.cpp "$D"/src/*.mm "$D"/src/*.h | sed "s#$D/src/##")
+[ "$cur" = "$(cat "$O/build_sources.sha256" 2>/dev/null)" ] || { echo "   the source changed since the last build: ./r0_build first"; exit 1; }
+for f in "$CAM" "$BINC/incoming.aus" "$WORK/bundles/mlvc" "$WORK/bundles/mlvcs_540p" "$WORK/bundles/mlvcs_720p" \
+         "$E1D/e1_decide.py" "$E1D/data/meta.json" "$E1D/data/exclude.csv" "$E1D/data/faces/px7ppl.json"; do
+  [ -e "$f" ] || { echo "   MISSING $f"; bad=1; }; done
+command -v ffmpeg >/dev/null || { echo "   MISSING ffmpeg"; bad=1; }
+master () { f=$(ls "$WORK/phase2/e1/masters/$1_"*_30.mp4 2>/dev/null | head -1)
+  [ -n "$f" ] || f=$(find ~/Downloads -maxdepth 6 \( -name "$1_1920x1080_30.mp4" -o -name "$1_1280x720_30.mp4" \) 2>/dev/null | head -1); echo "$f"; }
+for c in px7ppl ce4peo rcwalk; do [ -n "$(master $c)" ] || { echo "   MISSING the Step 8 master of $c"; bad=1; }; done
+[ $bad = 0 ] || { echo "== PRE-FLIGHT FAILED"; exit 1; }
+mk () {  # $1 clip, $2 WxH -> nv12 (300 frames)
+  local f="$IN/$1_$2.nv12"
+  if [ ! -s "$f" ]; then
+    ffmpeg -v error -y -i "$(master $1)" -frames:v 300 -vf "scale=${2/x/:}:flags=lanczos" -pix_fmt nv12 -f rawvideo "$f.part" && mv -f "$f.part" "$f"
+  fi
+  echo "$f"; }
+SRC720=$(mk px7ppl 1280x720); for c in ce4peo rcwalk px7ppl; do mk $c 640x360 >/dev/null; done
+caffeinate -dims -w $$ & 
+S540="s540|$WORK/bundles/mlvcs_540p|960x540|npu|npu"; S720="s720|$WORK/bundles/mlvcs_720p|1280x720|npu|npu"
+ok=1
+echo; echo "== 1. controller OFF: B*, loopback with the baseline's incoming stream, 60 s  $(date +%I:%M:%S)"
+"$R0" --mode loopback --loop-source file --incoming "$BINC/incoming.aus" --fixed bstar \
+  --setting "bstar|$WORK/bundles/mlvc|640x360|npu|npu|$CAM" --qp-i-offset 0 --seconds 60 --out-dir "$T/off" 2> "$T/off.log"; tail -1 "$T/off.log"
+"$PY" "$D/r0_check.py" run "$T/off" || ok=0
+sleep 20
+echo; echo "== 2. controller ON: MLVC-S 540p / 720p NE-NE, live Vision on px7ppl, loopback (own stream), 60 s  $(date +%I:%M:%S)"
+"$R0" --mode loopback --loop-source self --controller on --ctl-settings s540,s720 --setting "$S540" --setting "$S720" \
+  --source "$SRC720" --source-size 1280x720 --faces vision --det-every 10 --seconds 60 --out-dir "$T/on" 2> "$T/on.log"; tail -1 "$T/on.log"
+"$PY" "$D/r0_check.py" run "$T/on" controller || ok=0
+echo; echo "== 3. the controller's decisions against E1's rule (offline, faces from the Step 8 labels)  $(date +%I:%M:%S)"
+for c in px7ppl ce4peo rcwalk; do
+  H=$("$PY" -c "import json; print(json.load(open('$E1D/data/meta.json'))['$c']['master_h'])")
+  X=$(awk -F, -v c=$c '$1==c {print $2}' "$E1D/data/exclude.csv"); X=${X:-0}
+  "$R0" --mode offline --controller on --ctl-settings s540,s720 --setting "$S540" --setting "$S720" --source "$IN/${c}_640x360.nv12" \
+    --source-size 640x360 --faces "$E1D/data/faces/$c.json" --faces-h $H --faces-min-h360 $X --rule a --energy-state ac \
+    --save-frames none --out-dir "$T/check_$c" 2> "$T/check_$c.log" || { tail -3 "$T/check_$c.log"; ok=0; continue; }
+  "$PY" "$D/r0_check.py" decisions "$E1D/data" "$E1D/e1_decide.py" "$T/check_$c" $c a ac || ok=0
+done
+echo
+[ $ok = 1 ] && echo "== SELF-TEST PASSED  $(date +%I:%M:%S)   (files in $T)" || echo "== SELF-TEST: SOMETHING FAILED (see above; files in $T)"
+cp "$D/out_r0_selftest.txt" "$T/" 2>/dev/null

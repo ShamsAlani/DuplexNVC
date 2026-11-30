@@ -1,0 +1,65 @@
+
+== E1b ENERGY (s720 NE + A1)  Tue 01 Dec 02:18 AM
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+ -InternalBattery-0 (id=34668643)	80%; AC attached; not charging present: true
+-- password (Low Power Mode is switched with pmset), asked once:
+   Low Power Mode 0  ()
+
+== energy: ac (Low Power Mode 0)  02:18 AM  battery 80 %
+   Low Power Mode 0  ()
+   02:18:44 idle 120 s
+   [ac r1] 02:20:56 s720n  requested=npu resolved=npu  battery 80 %
+   [ac r2] 02:23:51 s720n  requested=npu resolved=npu  battery 80 %
+   [ac r3] 02:26:50 s720n  requested=npu resolved=npu  battery 80 %
+   [ac r4] 02:29:48 s720n  requested=npu resolved=npu  battery 80 %
+   [ac r5] 02:32:47 s720n  requested=npu resolved=npu  battery 80 %
+   Low Power Mode 0  ()
+
+== UNPLUG THE CHARGER NOW  02:35 AM  (waiting up to 15 min)
+== on battery: 80 %
+
+== energy: battery (Low Power Mode 0)  02:48 AM  battery 80 %
+   Low Power Mode 0  ()
+   02:48:18 idle 120 s
+   [battery r1] 02:50:30 s720n  requested=npu resolved=npu  battery 80 %
+   [battery r2] 02:53:25 s720n  requested=npu resolved=npu  battery 80 %
+   [battery r3] 02:56:24 s720n  requested=npu resolved=npu  battery 80 %
+   [battery r4] 02:59:23 s720n  requested=npu resolved=npu  battery 80 %
+   [battery r5] 03:02:21 s720n  requested=npu resolved=npu  battery 80 %
+   Low Power Mode 0  ()
+
+== energy: lpm (Low Power Mode 1)  03:05 AM  battery 80 %
+   Low Power Mode 1  ()
+   03:05:20 idle 120 s
+   [lpm r1] 03:07:36 s720n  requested=npu resolved=npu  battery 80 %
+   [lpm r2] 03:10:35 s720n  requested=npu resolved=npu  battery 80 %
+   [lpm r3] 03:13:34 s720n  requested=npu resolved=npu  battery 79 %
+   [lpm r4] 03:16:33 s720n  requested=npu resolved=npu  battery 79 %
+   [lpm r5] 03:19:31 s720n  requested=npu resolved=npu  battery 79 %
+   Low Power Mode 0  ()
+
+== PLUG THE CHARGER BACK IN NOW  03:22 AM
+== charger connected
+   Low Power Mode 0  ()
+
+== analysis
+   energy per frame pair (chip, mJ, median of runs; min-max), late sent/received %, p99 sent/received ms, laptop mJ on battery
+   AC              B* (full MLVC 360p, NE-NE)            77.0 (76.7-77.0)  late 0.00/0.00
+   AC              MLVC-S 540p (NE-NE)                   52.3 (52.3-52.7)  late 0.00/0.00
+   AC              MLVC-S 720p (GPU-NE, A2 bound)       741.4 (730.0-755.4)  late 0.06/0.06
+   battery         B* (full MLVC 360p, NE-NE)            76.7 (76.3-77.0)  late 0.00/0.00  laptop 137.4
+   battery         MLVC-S 540p (NE-NE)                   52.4 (52.4-52.6)  late 0.00/0.00  laptop 92.8
+   battery         MLVC-S 720p (GPU-NE, A2 bound)       738.9 (724.4-755.0)  late 0.06/0.06  laptop 972.6
+   Low Power Mode  B* (full MLVC 360p, NE-NE)            71.7 (71.7-71.8)  late 0.00/0.00  laptop 106.7
+   Low Power Mode  MLVC-S 540p (NE-NE)                   51.9 (51.9-52.0)  late 0.00/0.00  laptop 73.8
+   Low Power Mode  MLVC-S 720p (GPU-NE, A2 bound)       366.8 (344.7-376.1)  late 0.12/0.00  laptop 571.2
+   AC              MLVC-S 720p (NE-NE, A1)              114.4 (113.9-114.5)  late 0.92/0.06  p99 33.3/32.1
+   battery         MLVC-S 720p (NE-NE, A1)              114.4 (114.0-114.5)  late 0.92/0.06  p99 33.3/31.9  laptop 170.1
+   Low Power Mode  MLVC-S 720p (NE-NE, A1)               95.8 (95.8-96.0)  late 0.06/0.00  p99 30.1/29.5  laptop 137.3
+   written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/e1b/results/energy.csv
+./e1b_energy.sh: line 104: 17570 Terminated: 15          ( while true; do
+    sudo -n -v 2> /dev/null; sleep 50;
+done )
+./e1b_energy.sh: line 104: 17573 Terminated: 15          "$PY" "$P/e1/bat.py" "$E/battery.csv"
+./e1b_energy.sh: line 104: 17574 Terminated: 15          "$TOOLS/thermal_log" >> "$E/thermal.csv"
+== E1b ENERGY END  03:24 AM
