@@ -11,7 +11,7 @@ Built from the complete logs in [`../raw_data/logs/`](../raw_data/logs/) by [`..
 
 **Every number here is a training number:** measured on 4-frame training clips, not on the VCD test clips, and silent about drift across processors and about how the models behave over a long chain of frames.
 
-> **Read this first (added after the Mac tests).** The training numbers below are correct, but they missed the most important property of these models. On the Mac, every model with MLVC's unbounded memory (`control`, `control_s2`, `b2p25`, `b2p75`) **breaks on long chains** of a real video: its memory grows, the bitrate explodes and the quality collapses (part 2, the Mac tests, added to this folder's parent with their raw data). Training on 4-frame clips never shows a chain long enough for this to appear, and validation on real videos was off. Only the B1 models stay stable. Read the comparisons below as "how the runs differ on 4-frame clips", not as their quality in use.
+> **Read this first (added after the Mac tests).** The training numbers below are correct, but they missed the most important property of these models. On the Mac, every model with MLVC's unbounded memory (`control`, `control_s2`, `b2p25`, `b2p75`) **breaks after 9–27 frames** of a real video: its memory grows, the bitrate explodes and the quality collapses ([`../../02_mac_tests_of_first_finetune/`](../../02_mac_tests_of_first_finetune/)). Training on 4-frame clips never shows a chain long enough for this to appear, and validation on real videos was off. Only the B1 models stay stable. Read the comparisons below as "how the runs differ on 4-frame clips", not as their quality in use.
 
 ## Files
 
@@ -119,11 +119,11 @@ I-frame dropout decides how often a training sequence starts without an I-frame 
 
 ## What happened next
 
-The plan at the end of training was to test `control_epo199` against `b1_epo199` and `b1_epo399` on the Mac, under the success criterion fixed beforehand (a change helps if it reduces drift by more than the control-to-control difference, at a VCD quality cost below about 0.2 dB). That test (part 2, added with its raw data) found that the controls could not be measured at all, because they break on long chains, and traced the cause to this recipe's 4-frame clips and high learning rate. The second fine-tune, [`../../03_second_finetune_long_clips/`](../../03_second_finetune_long_clips/), changes exactly those two things.
+The plan at the end of training was to test `control_epo199` against `b1_epo199` and `b1_epo399` on the Mac, under the success criterion fixed beforehand (a change helps if it reduces drift by more than the control-to-control difference, at a VCD quality cost below about 0.2 dB). That test, [`../../02_mac_tests_of_first_finetune/`](../../02_mac_tests_of_first_finetune/), found that the controls could not be measured at all, because they break on long chains, and traced the cause to this recipe's 4-frame clips and high learning rate. The second fine-tune, [`../../03_second_finetune_long_clips/`](../../03_second_finetune_long_clips/), changes exactly those two things.
 
 What still holds from this analysis:
 - **The cost of a fine-tune** (section 1) and **the size of training noise** (section 2) are properties of the pipeline, not of the recipe.
 - **The replayed-samples bug and its fix** (section 3) apply to any training restarted in chunks with MLVC's code.
-- **B1's small cost on 4-frame clips** (section 4) is real, but it measures the wrong thing: on the VCD clips on the Mac, B1 is well below released MLVC, and B1 at epoch 399 further below than at epoch 199, so more training on this recipe moves the model further from released MLVC, not closer (numbers in part 2).
-- **The input gate** (section 5) was clearly worse than B1 on the Mac and is not pursued.
+- **B1's small cost on 4-frame clips** (section 4) is real, but it measures the wrong thing: on the Mac, B1 at epoch 199 is 1.66 dB below released MLVC (BD-PSNR on VCD), and B1 at epoch 399 2.56 dB, so more training on this recipe moves the model further from released MLVC, not closer.
+- **The input gate** (section 5) also lost on the Mac (−4.41 dB BD-PSNR against released MLVC; on the NE 1.8 dB worse than on the GPU, with a decode that is not repeatable) and is not pursued.
 - **I-frame dropout** (section 6): both B2 models break on long chains like the control, so they could not be judged.

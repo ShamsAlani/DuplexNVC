@@ -3,7 +3,7 @@
 **What:** MLVC fine-tuned from its released PSNR checkpoint on the lab GPU, eight runs of 200 epochs that each change one thing in the network or the training, plus B1 continued to 400 epochs.
 **When:** 19–26 Nov 2026, unattended on the university lab PC.
 **Runtime:** ≈ 129 GPU-hours (≈ 94 h of training used, ≈ 27 h set aside, ≈ 8 h data preparation).
-**Outcome:** all runs finished without a failure. The training numbers looked good, but on the Mac (part 2) every model with MLVC's unbounded memory broke on long videos. This recipe is the reason; part 3 fixes it.
+**Outcome:** all runs finished without a failure. The training numbers looked good, but on the Mac ([part 2](../02_mac_tests_of_first_finetune/)) every model with MLVC's unbounded memory broke on long videos. This recipe is the reason; part 3 fixes it.
 
 ## The runs
 
@@ -90,7 +90,7 @@ Full analysis with tables and figures: [`results/README.md`](results/README.md).
 | B1 + input gate | −0.11 dB: no gain over B1 |
 | I-frame dropout 0.25 / 0.75 | ±0.7 dB, ∓10.6 % bits: the dropout changes the training task itself, so training cannot judge it |
 
-**What these numbers did not show.** All of them come from 4-frame training clips. On real videos on the Mac (part 2), the controls and the B2 models break on long chains, and B1, although stable, is well below released MLVC (numbers in part 2). Training on 4-frame clips could not show either.
+**What these numbers did not show.** All of them come from 4-frame training clips. On real videos on the Mac (part 2), the controls and the B2 models break after 9–27 frames, and B1, although stable, is 1.66 dB below released MLVC ([`../02_mac_tests_of_first_finetune/`](../02_mac_tests_of_first_finetune/)). Training on 4-frame clips could not show either.
 
 ## Folder contents
 

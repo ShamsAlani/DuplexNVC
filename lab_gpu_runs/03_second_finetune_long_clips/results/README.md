@@ -1,6 +1,6 @@
 # Results
 
-Built from the logs in [`../raw_data/logs/`](../raw_data/logs/) by [`../scripts/analyze_recipe2.py`](../scripts/) (`python3 analyze_recipe2.py`). The analysis is in [`../README.md`](../README.md). State: 29 Nov, 6 pm (16-frame group complete, 32-frame group at epoch 6 of 20, 24-frame group not started); rerun the script when the logs are updated.
+Built from the logs in [`../raw_data/logs/`](../raw_data/logs/) by [`../scripts/analyze_recipe2.py`](../scripts/) (`python3 analyze_recipe2.py`). The analysis is in [`../README.md`](../README.md). State: 30 Nov, 7:31 pm (16- and 32-frame groups complete, 24-frame group at epoch 16 of 20); rerun the script when the logs are updated.
 
 | File | What it holds | Columns |
 |---|---|---|
@@ -12,10 +12,10 @@ Built from the logs in [`../raw_data/logs/`](../raw_data/logs/) by [`../scripts/
 
 ## Cost
 
-| Clip length | Seconds per step | Minutes per epoch (wall, with restarts and checks) | 20-epoch run |
+| Clip length | Seconds per step (training) | Minutes per epoch (wall, with restarts and checks) | 20-epoch run |
 |---|---|---|---|
 | 16 frames | 0.89 | 15.3 | **5.1 h** |
-| 24 frames | 1.29 (memory test) | — | ≈ 7.2 h |
-| 32 frames | 1.81 | 30.7 | **10.2 h** |
+| 24 frames | 1.36 | 23.1 | **7.7 h** |
+| 32 frames | 1.82 | 30.8 | **10.3 h** |
 
-The time per step grows in proportion to the number of frames per clip: the same number of frames per second of GPU time at every length (about 18 frames per second). Each 64-frame check adds about 1 minute.
+The time per step grows in proportion to the number of frames per clip: about 18 frames per second of GPU time at every length. Each 64-frame check adds about 1 minute. The memory test's short runs (200 steps) are 5–30 % off these figures because they include the start-up of the first steps.

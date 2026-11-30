@@ -1,0 +1,7 @@
+model,q_index,qp,frames,psnr_y_db,estimated_kbps
+released,46,26,12,39.19,509
+released,63,18,12,41.82,905
+control,46,26,12,32.98,927
+control,63,18,12,36.63,667
+b1,46,26,12,33.63,130
+b1,63,18,12,38.03,325

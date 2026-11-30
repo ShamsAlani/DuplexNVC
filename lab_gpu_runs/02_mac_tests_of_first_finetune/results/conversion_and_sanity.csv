@@ -1,0 +1,9 @@
+model,checkpoint,converter_entry,frames,psnr_y_db,kbps,bitrate_vs_released,sanity_check,psnr_y_db_in_first_run,measured_further
+released,mlvc-psnr-v1.ckpt,dmc61sbr_reglu (released bundle),30,39.491,262.3,1.00x,reference,39.491,yes (experiment 11)
+control,control_epo199.ckpt,dmc61sbr_reglu,30,30.844,2357.4,8.99x,FAIL,30.844,no
+control_s2,control_s2_epo199.ckpt,dmc61sbr_reglu,30,30.984,2138.4,8.15x,FAIL,30.984,no
+b1,b1_epo199.ckpt,dmc61sbr_reglu_b1,30,34.122,92.1,0.35x,pass,34.122,yes
+b1_e399,b1_epo399.ckpt,dmc61sbr_reglu_b1,30,34.057,92.6,0.35x,pass,34.057,yes
+b1gate,b1gate_epo199.ckpt,dmc61sbr_reglu_b1gate,30,33.466,94.0,0.36x,pass,33.713,yes
+b2p25,b2p25_epo199.ckpt,dmc61sbr_reglu,30,30.916,2133.4,8.13x,FAIL,30.916,no
+b2p75,b2p75_epo199.ckpt,dmc61sbr_reglu,30,31.165,2243.0,8.55x,FAIL,31.165,no

@@ -29,3 +29,20 @@ R2 32f control+b1: 32-frame clips, batch 1, 1000 samples per epoch, 20 epochs, l
 R2 32f control+b1 at epoch 2  11/29/2026 12:42:20
 R2 32f control+b1 at epoch 4  11/29/2026 14:45:11
 R2 32f control+b1 at epoch 6  11/29/2026 16:48:11
+R2 32f control+b1 at epoch 8  11/29/2026 18:51:09
+R2 32f control+b1 at epoch 10  11/29/2026 20:54:11
+R2 32f control+b1 at epoch 12  11/29/2026 22:56:56
+R2 32f control+b1 at epoch 14  11/30/2026 01:00:04
+R2 32f control+b1 at epoch 16  11/30/2026 03:03:17
+R2 32f control+b1 at epoch 18  11/30/2026 05:06:26
+R2 32f control+b1 at epoch 20  11/30/2026 07:09:35
+upload r2_control_f32,r2_b1_f32: done: https://github.com/ShamsAlani/DuplexNVC-lab/releases/tag/models-20261130-0710
+R2 24f control+b1: 24-frame clips, batch 1, 1000 samples per epoch, 20 epochs, lr 5e-6 (epochs 1-10) then 1e-6 (11-20)  11/30/2026 07:13:43
+R2 24f control+b1 at epoch 2  11/30/2026 08:44:50
+R2 24f control+b1 at epoch 4  11/30/2026 10:17:01
+R2 24f control+b1 at epoch 6  11/30/2026 11:49:17
+R2 24f control+b1 at epoch 8  11/30/2026 13:21:49
+R2 24f control+b1 at epoch 10  11/30/2026 14:54:05
+R2 24f control+b1 at epoch 12  11/30/2026 16:26:53
+R2 24f control+b1 at epoch 14  11/30/2026 17:58:45
+R2 24f control+b1 at epoch 16  11/30/2026 19:31:39

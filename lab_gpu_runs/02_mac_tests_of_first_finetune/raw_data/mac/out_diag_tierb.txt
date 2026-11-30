@@ -1,0 +1,76 @@
+== TIER B DIAGNOSIS  Fri 27 Nov 08:57 PM
+-rw-r--r--  1 shamsalani  staff  73428370 Nov 27 18:57 /Users/shamsalani/Downloads/duplexnvc-baseline/tierb/ckpt/b1_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:56 /Users/shamsalani/Downloads/duplexnvc-baseline/tierb/ckpt/control_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 10 18:50 /Users/shamsalani/mlvc/job-outputs/pretrained/mlvc-psnr-v1.ckpt
+   mlvc: /Users/shamsalani/Downloads/duplexnvc-baseline/libmlvc/install/mac-arm64-ninja-release/bin/mlvc
+
+== A. converter output
+-- control
+1:Torch version 2.10.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+4:Loaded psnr_v1 weights from /Users/shamsalani/Downloads/duplexnvc-baseline/tierb/ckpt/control_epo199.ckpt for: 
+13:Deleting existing model at /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/models/dmc61sbr_reglu-psnr_v1/coreml-apple/640x368
+16:/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/src/utils/onnx_compat.py:12: TracerWarning: Converting a tensor to a Python number might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+18:/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/src/models/common_model.py:528: TracerWarning: Converting a tensor to a Python integer might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+20:/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/src/models/common_model.py:310: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+31:Saved CoreML model to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/models/dmc61sbr_reglu-psnr_v1/coreml-apple/640x368/MLVCEncoder.mlpackage
+39:Saved CoreML model to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/models/dmc61sbr_reglu-psnr_v1/coreml-apple/640x368/MLVCDecoder.mlpackage
+40:Saving metadata to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/models/dmc61sbr_reglu-psnr_v1/coreml-apple/640x368/metadata.json
+42:Clearing existing output directory: /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1
+43:Removing existing archive: /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1.tar
+47:Archive created: /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1/bundled_model.mlpackage.tar
+48:Saving metadata to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1/bundle_manifest.json
+49:Archive created: /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1.tar
+-- b1
+1:Torch version 2.10.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+4:Loaded psnr_v1 weights from /Users/shamsalani/Downloads/duplexnvc-baseline/tierb/ckpt/b1_epo199.ckpt for: 
+15:/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/src/utils/onnx_compat.py:12: TracerWarning: Converting a tensor to a Python number might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+17:/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/src/models/common_model.py:528: TracerWarning: Converting a tensor to a Python integer might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+19:/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/src/models/common_model.py:310: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+30:Saved CoreML model to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/models/dmc61sbr_reglu_b1-psnr_v1/coreml-apple/640x368/MLVCEncoder.mlpackage
+38:Saved CoreML model to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/models/dmc61sbr_reglu_b1-psnr_v1/coreml-apple/640x368/MLVCDecoder.mlpackage
+39:Saving metadata to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/models/dmc61sbr_reglu_b1-psnr_v1/coreml-apple/640x368/metadata.json
+44:Archive created: /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu_b1-psnr_v1-coreml-apple-v0.1/bundled_model.mlpackage.tar
+45:Saving metadata to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu_b1-psnr_v1-coreml-apple-v0.1/bundle_manifest.json
+46:Archive created: /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu_b1-psnr_v1-coreml-apple-v0.1.tar
+
+== B. PyTorch, fp32, no conversion: 12 frames of the sanity clip (first frame from a grey reference)
+-rw-r--r--  1 shamsalani  staff  103680000 Nov 20 00:16 /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/5/in/08ee5e_360p.nv12
+   released  q_index 46 (QP 26): PSNR-Y 39.19 dB, estimated 509 kbps
+   released  q_index 63 (QP 18): PSNR-Y 41.82 dB, estimated 905 kbps
+   control   q_index 46 (QP 26): PSNR-Y 32.98 dB, estimated 927 kbps
+   control   q_index 63 (QP 18): PSNR-Y 36.63 dB, estimated 667 kbps
+   b1        q_index 46 (QP 26): PSNR-Y 33.63 dB, estimated 130 kbps
+   b1        q_index 63 (QP 18): PSNR-Y 38.03 dB, estimated 325 kbps
+
+== C. the released weights through the same conversion, then the sanity check
+   converting  08:57 PM
+   ok
+-- converter output for the released weights
+1:Torch version 2.10.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+4:Loaded psnr_v1 weights from /Users/shamsalani/mlvc/job-outputs/pretrained/mlvc-psnr-v1.ckpt for: 
+13:Deleting existing model at /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/models/dmc61sbr_reglu-psnr_v1/coreml-apple/640x368
+16:/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/src/utils/onnx_compat.py:12: TracerWarning: Converting a tensor to a Python number might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+18:/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/src/models/common_model.py:528: TracerWarning: Converting a tensor to a Python integer might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+20:/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/src/models/common_model.py:310: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+31:Saved CoreML model to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/models/dmc61sbr_reglu-psnr_v1/coreml-apple/640x368/MLVCEncoder.mlpackage
+39:Saved CoreML model to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/models/dmc61sbr_reglu-psnr_v1/coreml-apple/640x368/MLVCDecoder.mlpackage
+40:Saving metadata to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/models/dmc61sbr_reglu-psnr_v1/coreml-apple/640x368/metadata.json
+42:Clearing existing output directory: /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1
+43:Removing existing archive: /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1.tar
+47:Archive created: /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1/bundled_model.mlpackage.tar
+48:Saving metadata to /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1/bundle_manifest.json
+49:Archive created: /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1.tar
+   released: 30 frames, PSNR-Y 39.49 dB (first 35.48, last 37.88), 262.3 kbps
+   relconv: 30 frames, PSNR-Y 39.49 dB (first 35.48, last 37.88), 262.3 kbps
+   control_npu: 30 frames, PSNR-Y 30.84 dB (first 34.40, last 28.32), 2357.4 kbps
+   control_gpu: 30 frames, PSNR-Y 30.92 dB (first 34.39, last 28.34), 2349.3 kbps
+   control_cpu: 30 frames, PSNR-Y 30.94 dB (first 34.40, last 28.29), 2398.9 kbps
+   b1_npu: 30 frames, PSNR-Y 34.12 dB (first 34.32, last 33.09), 92.1 kbps
+-- bundle manifests (released vs relconv vs control)
+   mlvc: 37048320 /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/mlvc/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1.tar
+      {"mlvc_version": {"major": 0, "minor": 1}, "bundle_name": "dmc61sbr_reglu-psnr_v1", "timestamp": "2026-11-10T15:18:04.767820+00:00", "model_type": "coreml", "target_device": "apple", "model_registry": {"dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1": {"model_path": "bundled_model.mlpackage.tar", "weights_path": null, "sha256": "e21e415bf64620aabad68a4d525ca321b7159705b52a45e615cb9d7e1e8e3996"}}, "model_manifests": {"640x368": {"metadata_path": "metadata.json", "scale_decoder_model_path": null, "scale_decoder_weights_path": null, "gaussian_pmf_path": "gaussian_pmf.json", "bit_estimator_pmf_path": "b
+   tb_relconv: 37048320 /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_relconv/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1.tar
+      {"mlvc_version": {"major": 0, "minor": 1}, "bundle_name": "dmc61sbr_reglu-psnr_v1", "timestamp": "2026-11-27T16:57:46.910712+00:00", "model_type": "coreml", "target_device": "apple", "model_registry": {"dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1": {"model_path": "bundled_model.mlpackage.tar", "weights_path": null, "sha256": "64b3475eb896fa8c8e346624f48d7e11095fa5b6e07c1a771de496a5184cd953"}}, "model_manifests": {"640x368": {"metadata_path": "metadata.json", "scale_decoder_model_path": null, "scale_decoder_weights_path": null, "gaussian_pmf_path": "gaussian_pmf.json", "bit_estimator_pmf_path": "b
+   tb_control: 37068800 /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_control/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1.tar
+      {"mlvc_version": {"major": 0, "minor": 1}, "bundle_name": "dmc61sbr_reglu-psnr_v1", "timestamp": "2026-11-27T14:58:24.890776+00:00", "model_type": "coreml", "target_device": "apple", "model_registry": {"dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1": {"model_path": "bundled_model.mlpackage.tar", "weights_path": null, "sha256": "db644faef1b9d47a66641f6badeb689c22007aec723e75ff45e251db7658b3ae"}}, "model_manifests": {"640x368": {"metadata_path": "metadata.json", "scale_decoder_model_path": null, "scale_decoder_weights_path": null, "gaussian_pmf_path": "gaussian_pmf.json", "bit_estimator_pmf_path": "b
+== END  08:58 PM

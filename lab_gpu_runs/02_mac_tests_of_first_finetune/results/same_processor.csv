@@ -1,0 +1,9 @@
+model,unit,jobs,psnr_y_mean_db,bitexact_jobs,decode_repeatable_first_clip,enc_ms_per_frame,dec_ms_per_frame
+released,npu,80,37.119,80,yes,6.7,7.0
+released,gpu,80,37.1,80,yes,14.6,17.7
+b1_e399,npu,80,31.232,80,yes,7.2,6.7
+b1_e399,gpu,80,31.215,80,yes,15.1,15.3
+b1,npu,80,31.807,80,yes,7.1,6.8
+b1,gpu,80,31.779,80,yes,15.2,15.1
+b1gate,npu,80,29.725,80,no,7.2,6.8
+b1gate,gpu,80,31.56,80,yes,15.3,15.4

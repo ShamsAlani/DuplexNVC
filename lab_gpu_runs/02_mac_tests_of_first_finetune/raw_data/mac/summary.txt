@@ -1,0 +1,27 @@
+Tier B on the Mac: quality and drift (B* size 360p, 20 VCD evaluation clips, QP 16/24/32/40, experiment 11's procedure)
+
+Quality, encoder and decoder on the NE (mean over clips; BD-rate: negative = fewer bits for the same PSNR-Y)
+  released    clips 20  QP16 384.12 kbps 41.054 dB  QP24 205.52 kbps 39.307 dB  QP32 92.52 kbps 36.115 dB  QP40 39.66 kbps 32.0 dB
+  b1_e399     clips 20  QP16 168.98 kbps 36.186 dB  QP24 92.98 kbps 33.697 dB  QP32 43.21 kbps 29.637 dB  QP40 20.21 kbps 25.409 dB
+              BD-rate vs released: 71.4 % (per-clip median 51.98 %), BD-PSNR -2.556 dB
+  b1          clips 20  QP16 170.18 kbps 36.935 dB  QP24 88.69 kbps 34.339 dB  QP32 39.55 kbps 30.197 dB  QP40 18.26 kbps 25.758 dB
+              BD-rate vs released: 43.16 % (per-clip median 37.96 %), BD-PSNR -1.661 dB
+  b1gate      clips 20  QP16 178.93 kbps 33.154 dB  QP24 94.39 kbps 31.707 dB  QP32 41.31 kbps 28.777 dB  QP40 19.16 kbps 25.26 dB
+              BD-rate vs released: 208.15 % (per-clip median 152.61 %), BD-PSNR -4.407 dB
+
+Drift: decode on another processor vs the encoder's own reconstruction (PSNR-Y, higher = less drift)
+  pair                              released                        b1_e399                             b1                         b1gate
+  npu>gpu         51.42 (worst 30.0, fail 0)     40.0 (worst 15.99, fail 0)    40.91 (worst 16.76, fail 0)    33.92 (worst 19.75, fail 0)
+  npu>cpu        48.29 (worst 29.79, fail 0)                              -                              -                              -
+  gpu>npu         51.29 (worst 29.7, fail 0)    39.93 (worst 14.79, fail 0)    40.68 (worst 17.03, fail 0)     34.26 (worst 18.7, fail 0)
+  gpu>cpu        50.67 (worst 38.41, fail 0)                              -                              -                              -
+  cpu>npu        48.28 (worst 28.19, fail 0)                              -                              -                              -
+  cpu>gpu        50.65 (worst 35.63, fail 0)                              -                              -                              -
+
+(no control measured: the decision below compares against released MLVC, without a control-to-control noise estimate)
+
+Decision (criterion fixed before the Mac tests): drift gain vs the reference must exceed the control-to-control difference; BD-PSNR vs the reference must be above -0.2 dB
+  noise (|control_s2 - control| mean drift, dB): control_s2 not measured yet
+  b1_e399     drift gain (dB, * = above noise): npu>gpu -11.42, gpu>npu -11.36   BD-PSNR vs released -2.556 dB  (cost TOO HIGH)
+  b1          drift gain (dB, * = above noise): npu>gpu -10.51, gpu>npu -10.61   BD-PSNR vs released -1.661 dB  (cost TOO HIGH)
+  b1gate      drift gain (dB, * = above noise): npu>gpu -17.50, gpu>npu -17.03   BD-PSNR vs released -4.407 dB  (cost TOO HIGH)

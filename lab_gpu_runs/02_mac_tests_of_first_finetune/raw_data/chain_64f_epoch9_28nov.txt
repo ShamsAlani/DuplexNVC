@@ -1,0 +1,15 @@
+# 64-frame chain test of the epoch-9 checkpoints, 28 Nov 2026 (scripts/chain_stability.py, PyTorch fp32 on CPU)
+# Clip v = OpenCV sample vtest.avi, clip m = OpenCV sample Megamind.avi, both scaled to 640x360 (Lanczos).
+# q_index 46 (QP 26). Each entry: PSNR-Y dB / estimated kbps of that frame. Frame 0 is predicted from a grey frame.
+# Run 1: clip v, every 7th frame (0, 7, ..., 63)
+# python3 chain_stability.py <mlvc>/video ./ckpt v.nv12 64 46 control_epo9,control_s2_epo9,b1_epo9,b1gate_epo9 7
+control_epo9     q46 30.6/1255 31.3/60 30.9/73 30.9/113 30.8/75 30.9/109 30.9/105 31.7/741 31.4/146 31.6/615 | mean P 1-63: 31.14 dB 196 kbps | max|mem| 8.4 | 33s
+control_s2_epo9  q46 30.6/1234 31.3/66 30.9/79 30.8/115 30.7/76 30.8/106 30.7/115 31.5/719 31.3/158 31.4/662 | mean P 1-63: 31.02 dB 201 kbps | max|mem| 8.2 | 33s
+b1_epo9          q46 30.5/1284 31.2/62 30.8/83 30.7/119 30.5/79 30.5/94 30.3/70 30.5/126 30.2/73 30.2/87 | mean P 1-63: 30.57 dB 100 kbps | max|mem| 1.0 | 36s
+b1gate_epo9      q46 30.5/1287 31.1/69 30.7/87 30.5/121 30.3/84 30.3/94 30.0/72 30.1/132 29.8/70 29.8/92 | mean P 1-63: 30.35 dB 102 kbps | max|mem| 2.2 | 35s
+# Run 2: clip v, every 4th frame (0, 4, ..., 60)
+control_epo9     q46 30.6/1255 31.2/69 31.2/53 31.0/72 30.9/76 30.7/105 30.7/66 30.8/75 30.8/51 30.7/112 30.7/93 31.0/107 31.2/97 31.5/122 31.4/146 31.4/204 | mean P 1-63: 31.14 dB 196 kbps | max|mem| 8.4 | 33s
+b1_epo9          q46 30.5/1284 31.1/61 31.1/60 30.9/71 30.7/81 30.5/105 30.5/73 30.5/79 30.5/57 30.3/92 30.2/65 30.3/79 30.3/62 30.3/71 30.2/73 30.1/84 | mean P 1-63: 30.57 dB 100 kbps | max|mem| 1.0 | 33s
+# Run 3: clip m, every 4th frame
+control_epo9     q46 50.3/46 38.1/62 38.3/52 38.3/58 38.0/35 38.0/18 37.8/28 37.6/36 37.1/27 37.3/83 38.4/92 39.0/104 39.2/97 39.2/90 39.0/98 39.2/116 | mean P 1-63: 38.73 dB 106 kbps | max|mem| 5.7 | 31s
+b1_epo9          q46 47.3/53 37.9/59 37.6/44 37.4/52 36.9/31 36.9/19 36.6/24 37.1/50 36.7/34 36.6/39 36.3/50 36.5/26 36.1/43 36.6/33 36.3/48 36.5/40 | mean P 1-63: 37.19 dB 65 kbps | max|mem| 1.0 | 33s

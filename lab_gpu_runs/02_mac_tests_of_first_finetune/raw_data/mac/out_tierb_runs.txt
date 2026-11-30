@@ -1,0 +1,571 @@
+
+== TIER B START  Thu 26 Nov 08:34 PM   models: control b1
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/convert.py
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/conversion/_full_model/model_configs.yaml
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/mlvc
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/data/split.json
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/5/r.csv
+   ok  uv
+== 1. models
+   cannot list the releases (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>); Wi-Fi on? Using the checkpoints already here, if any
+   control_epo199.ckpt: not in any release
+   b1_epo199.ckpt: not in any release
+total 0
+== 2. conversion to Core ML (640x368)
+   converter entries dmc61sbr_reglu_b1, dmc61sbr_reglu_b1gate added
+   control: no checkpoint, skipped
+   b1: no checkpoint, skipped
+== 3. sanity check (30 frames of the first evaluation clip, encoder and decoder on the NE, QP 26)
+   released: 30 39.491 262.3  (frames, PSNR-Y dB, kbps)
+== no model passed the sanity check: nothing to measure
+
+== TIER B START  Thu 26 Nov 10:33 PM   models: control b1
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/convert.py
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/conversion/_full_model/model_configs.yaml
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/mlvc
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/data/split.json
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/5/r.csv
+   ok  uv
+== 1. models
+   0 releases: 
+   control_epo199.ckpt: not in any release
+   b1_epo199.ckpt: not in any release
+total 0
+== 2. conversion to Core ML (640x368)
+   control: no checkpoint, skipped
+   b1: no checkpoint, skipped
+== 3. sanity check (30 frames of the first evaluation clip, encoder and decoder on the NE, QP 26)
+   released: 30 39.491 262.3  (frames, PSNR-Y dB, kbps)
+== no model passed the sanity check: nothing to measure
+
+== TIER B START  Fri 27 Nov 06:56 PM   models: control control_s2 b1 b1_e399 b1gate b2p25 b2p75
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/convert.py
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/conversion/_full_model/model_configs.yaml
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/mlvc
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/data/split.json
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/5/r.csv
+   ok  uv
+== 1. models
+   1 releases: lab-gpu-models
+   control_epo199.ckpt: downloading from release lab-gpu-models (73 MB)
+   control_s2_epo199.ckpt: downloading from release lab-gpu-models (73 MB)
+   b1_epo199.ckpt: downloading from release lab-gpu-models (73 MB)
+   b1_e399_epo199.ckpt: not in any release
+   b1gate_epo199.ckpt: downloading from release lab-gpu-models (74 MB)
+   b2p25_epo199.ckpt: downloading from release lab-gpu-models (73 MB)
+   b2p75_epo199.ckpt: downloading from release lab-gpu-models (73 MB)
+total 988184
+-rw-r--r--  1 shamsalani  staff  73428370 Nov 27 18:57 b1_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73559954 Nov 27 18:57 b1gate_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:57 b2p25_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:58 b2p75_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:56 control_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:57 control_s2_epo199.ckpt
+== 2. conversion to Core ML (640x368)
+   control: dmc61sbr_reglu  (06:58 PM)
+   control: ok  35M
+   control_s2: dmc61sbr_reglu  (06:58 PM)
+   control_s2: ok  35M
+   b1: dmc61sbr_reglu_b1  (06:58 PM)
+   b1: ok  35M
+   b1_e399: no checkpoint, skipped
+   b1gate: dmc61sbr_reglu_b1gate  (06:59 PM)
+   b1gate: CONVERSION FAILED, last lines of /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/tierb/logs/convert_b1gate.log:
+    reconstructed_frame=self._prepare_output_frame(outputs.x_hat, padding=padding),
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/conversion/_split_model/_base_split_model.py", line 437, in _prepare_output_frame
+    yuv420 = yuv_444_to_420(yuv444)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/conversion/utils.py", line 301, in yuv_444_to_420
+    return (y, _downsample_uv(u), _downsample_uv(v))
+               ^^^^^^^^^^^^^^^^^
+  File "/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/conversion/utils.py", line 286, in _downsample_uv
+    .mean(axis=(1, 3))
+     ^^^^^^^^^^^^^^^^^
+  File "/Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py", line 132, in _mean
+    ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+   b2p25: dmc61sbr_reglu  (06:59 PM)
+   b2p25: ok  35M
+   b2p75: dmc61sbr_reglu  (06:59 PM)
+
+== TIER B START  Fri 27 Nov 07:00 PM   models: control control_s2 b1 b1_e399 b1gate b2p25 b2p75
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/convert.py
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/conversion/_full_model/model_configs.yaml
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/mlvc
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/data/split.json
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/5/r.csv
+   ok  uv
+== 1. models
+   control_epo199.ckpt: have it
+   control_s2_epo199.ckpt: have it
+   b1_epo199.ckpt: have it
+   b1gate_epo199.ckpt: have it
+   b2p25_epo199.ckpt: have it
+   b2p75_epo199.ckpt: have it
+   b1_epo399.ckpt: downloading from release lab-gpu-models (73 MB)
+total 1153096
+-rw-r--r--  1 shamsalani  staff  73428370 Nov 27 18:57 b1_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428370 Nov 27 19:00 b1_epo399.ckpt
+-rw-r--r--  1 shamsalani  staff  73559954 Nov 27 18:57 b1gate_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:57 b2p25_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:58 b2p75_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:56 control_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:57 control_s2_epo199.ckpt
+== 2. conversion to Core ML (640x368)
+   control: bundle already converted
+   control_s2: bundle already converted
+   b1: bundle already converted
+   b1_e399: dmc61sbr_reglu_b1  (07:00 PM)
+   b1_e399: ok  35M
+   b1gate: dmc61sbr_reglu_b1gate  (07:00 PM)
+   b1gate: ok  35M
+   b2p25: bundle already converted
+   b2p75: dmc61sbr_reglu  (07:01 PM)
+   b2p75: ok  35M
+== 3. sanity check (30 frames of the first evaluation clip, encoder and decoder on the NE, QP 26)
+   released: 30 39.491 262.3  (frames, PSNR-Y dB, kbps)
+   control: 30 30.844 2357.4  (frames, PSNR-Y dB, kbps)
+   control: FAILS the sanity check (more than 1.5 dB below released MLVC, or frames missing): not measured
+   control_s2: 30 30.984 2138.4  (frames, PSNR-Y dB, kbps)
+   control_s2: FAILS the sanity check (more than 1.5 dB below released MLVC, or frames missing): not measured
+   b1: 30 34.122 92.1  (frames, PSNR-Y dB, kbps)
+   b1: FAILS the sanity check (more than 1.5 dB below released MLVC, or frames missing): not measured
+   b1_e399: 30 34.057 92.6  (frames, PSNR-Y dB, kbps)
+   b1_e399: FAILS the sanity check (more than 1.5 dB below released MLVC, or frames missing): not measured
+   b1gate: 30 33.713 94.0  (frames, PSNR-Y dB, kbps)
+   b1gate: FAILS the sanity check (more than 1.5 dB below released MLVC, or frames missing): not measured
+   b2p25: 30 30.916 2133.4  (frames, PSNR-Y dB, kbps)
+   b2p25: FAILS the sanity check (more than 1.5 dB below released MLVC, or frames missing): not measured
+   b2p75: 30 31.165 2243.0  (frames, PSNR-Y dB, kbps)
+   b2p75: FAILS the sanity check (more than 1.5 dB below released MLVC, or frames missing): not measured
+== no model passed the sanity check: nothing to measure
+
+== TIER B START  Fri 27 Nov 07:35 PM   models: control control_s2 b1 b1_e399 b1gate b2p25 b2p75
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/convert.py
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/conversion/_full_model/model_configs.yaml
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/mlvc
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/data/split.json
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/5/r.csv
+   ok  uv
+== 1. models
+   control_epo199.ckpt: have it
+   control_s2_epo199.ckpt: have it
+   b1_epo199.ckpt: have it
+   b1_epo399.ckpt: have it
+   b1gate_epo199.ckpt: have it
+   b2p25_epo199.ckpt: have it
+   b2p75_epo199.ckpt: have it
+total 1153096
+-rw-r--r--  1 shamsalani  staff  73428370 Nov 27 18:57 b1_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428370 Nov 27 19:00 b1_epo399.ckpt
+-rw-r--r--  1 shamsalani  staff  73559954 Nov 27 18:57 b1gate_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:57 b2p25_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:58 b2p75_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:56 control_epo199.ckpt
+-rw-r--r--  1 shamsalani  staff  73428306 Nov 27 18:57 control_s2_epo199.ckpt
+== 2. conversion to Core ML (640x368)
+   control: bundle already converted
+   control_s2: bundle already converted
+   b1: bundle already converted
+   b1_e399: bundle already converted
+   b1gate: bundle already converted
+   b2p25: bundle already converted
+   b2p75: bundle already converted
+== 3. sanity check (30 frames of the first evaluation clip, encoder and decoder on the NE, QP 26; fails if frames are missing or the bitrate is over twice released MLVC's)
+   released: 30 39.491 262.3  (frames, PSNR-Y dB, kbps)
+   control: 30 30.844 2357.4  (frames, PSNR-Y dB, kbps)
+   control: FAILS the sanity check (frames missing, or more than twice released MLVC's bitrate at QP 26): not measured
+   control_s2: 30 30.984 2138.4  (frames, PSNR-Y dB, kbps)
+   control_s2: FAILS the sanity check (frames missing, or more than twice released MLVC's bitrate at QP 26): not measured
+   b1: 30 34.122 92.1  (frames, PSNR-Y dB, kbps)
+   b1_e399: 30 34.057 92.6  (frames, PSNR-Y dB, kbps)
+   b1gate: 30 33.466 94.0  (frames, PSNR-Y dB, kbps)
+   b2p25: 30 30.916 2133.4  (frames, PSNR-Y dB, kbps)
+   b2p25: FAILS the sanity check (frames missing, or more than twice released MLVC's bitrate at QP 26): not measured
+   b2p75: 30 31.165 2243.0  (frames, PSNR-Y dB, kbps)
+   b2p75: FAILS the sanity check (frames missing, or more than twice released MLVC's bitrate at QP 26): not measured
+== 4. quality and drift: b1 b1_e399 b1gate
+
+== model b1  (07:35 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_b1  units npu gpu
+PHASE=main  settings=tbb1_360p
+80 jobs (setting x variant x clip x QP, 9 pairs each), 0 done, 80 to do
+[1/80] 27 19:36 tbb1_360p    main 08ee5e qp16  NE>NE 37.5246 dB  worst drift 27.0 dB  all 9 ok  det 1111  30 s  elapsed 0.0 h  left ~0.7 h
+[2/80] 27 19:36 tbb1_360p    main 08ee5e qp24  NE>NE 34.6954 dB  worst drift 30.1 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~0.6 h
+[3/80] 27 19:37 tbb1_360p    main 08ee5e qp32  NE>NE 30.1163 dB  worst drift 44.3 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~0.5 h
+[4/80] 27 19:37 tbb1_360p    main 08ee5e qp40  NE>NE 25.5618 dB  worst drift 45.9 dB  all 9 ok  det 1111  24 s  elapsed 0.0 h  left ~0.5 h
+[5/80] 27 19:37 tbb1_360p    main 104c93 qp16  NE>NE 37.2153 dB  worst drift 23.9 dB  all 9 ok  15 s  elapsed 0.0 h  left ~0.5 h
+[6/80] 27 19:38 tbb1_360p    main 104c93 qp24  NE>NE 34.2184 dB  worst drift 19.4 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.4 h
+[7/80] 27 19:38 tbb1_360p    main 104c93 qp32  NE>NE 29.8743 dB  worst drift 31.3 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.4 h
+[8/80] 27 19:38 tbb1_360p    main 104c93 qp40  NE>NE 25.444 dB  worst drift 36.7 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.4 h
+[9/80] 27 19:38 tbb1_360p    main 1e8830 qp16  NE>NE 33.5963 dB  worst drift 20.8 dB  all 9 ok  15 s  elapsed 0.0 h  left ~0.4 h
+[10/80] 27 19:39 tbb1_360p    main 1e8830 qp24  NE>NE 31.4023 dB  worst drift 24.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.4 h
+[11/80] 27 19:39 tbb1_360p    main 1e8830 qp32  NE>NE 27.3632 dB  worst drift 35.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[12/80] 27 19:39 tbb1_360p    main 1e8830 qp40  NE>NE 22.6477 dB  worst drift 44.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[13/80] 27 19:39 tbb1_360p    main 38a418 qp16  NE>NE 37.8078 dB  worst drift 17.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[14/80] 27 19:40 tbb1_360p    main 38a418 qp24  NE>NE 35.006 dB  worst drift 17.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[15/80] 27 19:40 tbb1_360p    main 38a418 qp32  NE>NE 30.4492 dB  worst drift 30.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[16/80] 27 19:40 tbb1_360p    main 38a418 qp40  NE>NE 25.261 dB  worst drift 36.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[17/80] 27 19:40 tbb1_360p    main 40fe4d qp16  NE>NE 34.438 dB  worst drift 20.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[18/80] 27 19:40 tbb1_360p    main 40fe4d qp24  NE>NE 32.058 dB  worst drift 21.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[19/80] 27 19:41 tbb1_360p    main 40fe4d qp32  NE>NE 27.9234 dB  worst drift 24.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[20/80] 27 19:41 tbb1_360p    main 40fe4d qp40  NE>NE 23.3594 dB  worst drift 39.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[21/80] 27 19:41 tbb1_360p    main 45bb89 qp16  NE>NE 37.8149 dB  worst drift 27.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[22/80] 27 19:41 tbb1_360p    main 45bb89 qp24  NE>NE 35.0146 dB  worst drift 25.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[23/80] 27 19:42 tbb1_360p    main 45bb89 qp32  NE>NE 30.525 dB  worst drift 40.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[24/80] 27 19:42 tbb1_360p    main 45bb89 qp40  NE>NE 25.5456 dB  worst drift 37.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[25/80] 27 19:42 tbb1_360p    main 4d8ffe qp16  NE>NE 30.9971 dB  worst drift 22.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[26/80] 27 19:42 tbb1_360p    main 4d8ffe qp24  NE>NE 29.0413 dB  worst drift 23.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[27/80] 27 19:43 tbb1_360p    main 4d8ffe qp32  NE>NE 25.769 dB  worst drift 28.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[28/80] 27 19:43 tbb1_360p    main 4d8ffe qp40  NE>NE 23.0822 dB  worst drift 35.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[29/80] 27 19:43 tbb1_360p    main 6aa9cf qp16  NE>NE 40.4631 dB  worst drift 25.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[30/80] 27 19:43 tbb1_360p    main 6aa9cf qp24  NE>NE 37.3036 dB  worst drift 25.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[31/80] 27 19:43 tbb1_360p    main 6aa9cf qp32  NE>NE 32.6201 dB  worst drift 23.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[32/80] 27 19:44 tbb1_360p    main 6aa9cf qp40  NE>NE 27.562 dB  worst drift 27.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[33/80] 27 19:44 tbb1_360p    main 6eb39d qp16  NE>NE 38.4309 dB  worst drift 46.4 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[34/80] 27 19:44 tbb1_360p    main 6eb39d qp24  NE>NE 35.0533 dB  worst drift 45.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[35/80] 27 19:44 tbb1_360p    main 6eb39d qp32  NE>NE 30.4865 dB  worst drift 43.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[36/80] 27 19:45 tbb1_360p    main 6eb39d qp40  NE>NE 26.3929 dB  worst drift 44.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[37/80] 27 19:45 tbb1_360p    main 73f232 qp16  NE>NE 38.7432 dB  worst drift 25.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[38/80] 27 19:45 tbb1_360p    main 73f232 qp24  NE>NE 35.5559 dB  worst drift 26.1 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[39/80] 27 19:45 tbb1_360p    main 73f232 qp32  NE>NE 30.7923 dB  worst drift 37.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[40/80] 27 19:46 tbb1_360p    main 73f232 qp40  NE>NE 26.2174 dB  worst drift 36.2 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[41/80] 27 19:46 tbb1_360p    main 99b38e qp16  NE>NE 40.5848 dB  worst drift 24.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[42/80] 27 19:46 tbb1_360p    main 99b38e qp24  NE>NE 37.7228 dB  worst drift 21.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[43/80] 27 19:46 tbb1_360p    main 99b38e qp32  NE>NE 33.6712 dB  worst drift 34.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[44/80] 27 19:47 tbb1_360p    main 99b38e qp40  NE>NE 29.336 dB  worst drift 39.7 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[45/80] 27 19:47 tbb1_360p    main a17620 qp16  NE>NE 38.3814 dB  worst drift 22.2 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[46/80] 27 19:47 tbb1_360p    main a17620 qp24  NE>NE 35.7656 dB  worst drift 21.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[47/80] 27 19:47 tbb1_360p    main a17620 qp32  NE>NE 31.5168 dB  worst drift 31.8 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[48/80] 27 19:48 tbb1_360p    main a17620 qp40  NE>NE 26.9204 dB  worst drift 42.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[49/80] 27 19:48 tbb1_360p    main b2d792 qp16  NE>NE 36.386 dB  worst drift 25.6 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[50/80] 27 19:48 tbb1_360p    main b2d792 qp24  NE>NE 34.6318 dB  worst drift 28.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[51/80] 27 19:48 tbb1_360p    main b2d792 qp32  NE>NE 31.5084 dB  worst drift 27.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[52/80] 27 19:49 tbb1_360p    main b2d792 qp40  NE>NE 27.6193 dB  worst drift 37.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[53/80] 27 19:49 tbb1_360p    main b8893c qp16  NE>NE 37.4113 dB  worst drift 24.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[54/80] 27 19:49 tbb1_360p    main b8893c qp24  NE>NE 35.2756 dB  worst drift 23.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[55/80] 27 19:49 tbb1_360p    main b8893c qp32  NE>NE 31.4677 dB  worst drift 40.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[56/80] 27 19:50 tbb1_360p    main b8893c qp40  NE>NE 27.0374 dB  worst drift 41.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[57/80] 27 19:50 tbb1_360p    main b91038 qp16  NE>NE 36.121 dB  worst drift 20.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[58/80] 27 19:50 tbb1_360p    main b91038 qp24  NE>NE 33.643 dB  worst drift 19.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[59/80] 27 19:50 tbb1_360p    main b91038 qp32  NE>NE 29.6412 dB  worst drift 33.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[60/80] 27 19:50 tbb1_360p    main b91038 qp40  NE>NE 25.4764 dB  worst drift 42.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[61/80] 27 19:51 tbb1_360p    main c33648 qp16  NE>NE 38.0183 dB  worst drift 20.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.1 h
+[62/80] 27 19:51 tbb1_360p    main c33648 qp24  NE>NE 35.531 dB  worst drift 19.8 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[63/80] 27 19:51 tbb1_360p    main c33648 qp32  NE>NE 31.4737 dB  worst drift 25.4 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[64/80] 27 19:51 tbb1_360p    main c33648 qp40  NE>NE 27.0052 dB  worst drift 41.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.1 h
+[65/80] 27 19:52 tbb1_360p    main c52d75 qp16  NE>NE 36.3016 dB  worst drift 18.1 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[66/80] 27 19:52 tbb1_360p    main c52d75 qp24  NE>NE 33.9228 dB  worst drift 16.8 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[67/80] 27 19:52 tbb1_360p    main c52d75 qp32  NE>NE 30.075 dB  worst drift 22.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.1 h
+[68/80] 27 19:52 tbb1_360p    main c52d75 qp40  NE>NE 24.9553 dB  worst drift 36.1 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[69/80] 27 19:53 tbb1_360p    main cd6bc1 qp16  NE>NE 35.7326 dB  worst drift 17.0 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[70/80] 27 19:53 tbb1_360p    main cd6bc1 qp24  NE>NE 33.1606 dB  worst drift 17.7 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[71/80] 27 19:53 tbb1_360p    main cd6bc1 qp32  NE>NE 28.7249 dB  worst drift 30.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[72/80] 27 19:53 tbb1_360p    main cd6bc1 qp40  NE>NE 23.8272 dB  worst drift 38.2 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[73/80] 27 19:54 tbb1_360p    main db623c qp16  NE>NE 36.3034 dB  worst drift 17.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[74/80] 27 19:54 tbb1_360p    main db623c qp24  NE>NE 34.0197 dB  worst drift 17.8 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[75/80] 27 19:54 tbb1_360p    main db623c qp32  NE>NE 29.8209 dB  worst drift 37.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[76/80] 27 19:54 tbb1_360p    main db623c qp40  NE>NE 25.5415 dB  worst drift 41.4 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[77/80] 27 19:55 tbb1_360p    main fda953 qp16  NE>NE 36.4218 dB  worst drift 26.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[78/80] 27 19:55 tbb1_360p    main fda953 qp24  NE>NE 33.7558 dB  worst drift 25.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[79/80] 27 19:55 tbb1_360p    main fda953 qp32  NE>NE 30.1284 dB  worst drift 30.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[80/80] 27 19:55 tbb1_360p    main fda953 qp40  NE>NE 26.3663 dB  worst drift 37.1 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+== pass finished: 80 jobs attempted, 0.3 h
+
+== model b1  (07:55 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_b1  units npu gpu
+PHASE=main  settings=tbb1_360p
+80 jobs (setting x variant x clip x QP, 9 pairs each), 80 done, 0 to do
+== pass finished: 0 jobs attempted, 0.0 h
+== analysis after b1  07:55 PM
+Tier B on the Mac: quality and drift (B* size 360p, 20 VCD evaluation clips, QP 16/24/32/40, experiment 11's procedure)
+
+Quality, encoder and decoder on the NE (mean over clips; BD-rate: negative = fewer bits for the same PSNR-Y)
+  released    clips 20  QP16 384.12 kbps 41.054 dB  QP24 205.52 kbps 39.307 dB  QP32 92.52 kbps 36.115 dB  QP40 39.66 kbps 32.0 dB
+  b1          clips 20  QP16 170.18 kbps 36.935 dB  QP24 88.69 kbps 34.339 dB  QP32 39.55 kbps 30.197 dB  QP40 18.26 kbps 25.758 dB
+              BD-rate vs released: 43.16 % (per-clip median 37.96 %), BD-PSNR -1.661 dB
+
+Drift: decode on another processor vs the encoder's own reconstruction (PSNR-Y, higher = less drift)
+  pair                              released                             b1
+  npu>gpu         51.42 (worst 30.0, fail 0)    40.91 (worst 16.76, fail 0)
+  npu>cpu        48.29 (worst 29.79, fail 0)                              -
+  gpu>npu         51.29 (worst 29.7, fail 0)    40.68 (worst 17.03, fail 0)
+  gpu>cpu        50.67 (worst 38.41, fail 0)                              -
+  cpu>npu        48.28 (worst 28.19, fail 0)                              -
+  cpu>gpu        50.65 (worst 35.63, fail 0)                              -
+
+(no control measured: the decision below compares against released MLVC, without a control-to-control noise estimate)
+
+Decision (criterion fixed before the Mac tests): drift gain vs the reference must exceed the control-to-control difference; BD-PSNR vs the reference must be above -0.2 dB
+  noise (|control_s2 - control| mean drift, dB): control_s2 not measured yet
+  b1          drift gain (dB, * = above noise): npu>gpu -10.51, gpu>npu -10.61   BD-PSNR vs released -1.661 dB  (cost TOO HIGH)
+
+== written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/tierb/results/quality.csv, drift.csv, summary.txt
+
+== model b1_e399  (07:55 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_b1_e399  units npu gpu
+PHASE=main  settings=tbb1e399_360p
+80 jobs (setting x variant x clip x QP, 9 pairs each), 0 done, 80 to do
+[1/80] 27 19:56 tbb1e399_360p main 08ee5e qp16  NE>NE 37.1973 dB  worst drift 25.9 dB  all 9 ok  det 1111  33 s  elapsed 0.0 h  left ~0.7 h
+[2/80] 27 19:56 tbb1e399_360p main 08ee5e qp24  NE>NE 34.3557 dB  worst drift 44.4 dB  all 9 ok  det 1111  24 s  elapsed 0.0 h  left ~0.6 h
+[3/80] 27 19:57 tbb1e399_360p main 08ee5e qp32  NE>NE 29.6286 dB  worst drift 42.7 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~0.6 h
+[4/80] 27 19:57 tbb1e399_360p main 08ee5e qp40  NE>NE 25.0016 dB  worst drift 29.2 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~0.5 h
+[5/80] 27 19:57 tbb1e399_360p main 104c93 qp16  NE>NE 36.3671 dB  worst drift 27.8 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.5 h
+[6/80] 27 19:57 tbb1e399_360p main 104c93 qp24  NE>NE 33.5667 dB  worst drift 19.8 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.5 h
+[7/80] 27 19:58 tbb1e399_360p main 104c93 qp32  NE>NE 29.2717 dB  worst drift 36.6 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.4 h
+[8/80] 27 19:58 tbb1e399_360p main 104c93 qp40  NE>NE 25.1466 dB  worst drift 35.6 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.4 h
+[9/80] 27 19:58 tbb1e399_360p main 1e8830 qp16  NE>NE 33.4187 dB  worst drift 14.8 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.4 h
+[10/80] 27 19:58 tbb1e399_360p main 1e8830 qp24  NE>NE 31.1798 dB  worst drift 16.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.4 h
+[11/80] 27 19:59 tbb1e399_360p main 1e8830 qp32  NE>NE 27.1473 dB  worst drift 22.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.4 h
+[12/80] 27 19:59 tbb1e399_360p main 1e8830 qp40  NE>NE 22.5049 dB  worst drift 41.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[13/80] 27 19:59 tbb1e399_360p main 38a418 qp16  NE>NE 37.1565 dB  worst drift 17.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[14/80] 27 19:59 tbb1e399_360p main 38a418 qp24  NE>NE 34.4094 dB  worst drift 18.6 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[15/80] 27 20:00 tbb1e399_360p main 38a418 qp32  NE>NE 29.8864 dB  worst drift 28.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[16/80] 27 20:00 tbb1e399_360p main 38a418 qp40  NE>NE 24.9703 dB  worst drift 29.3 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[17/80] 27 20:00 tbb1e399_360p main 40fe4d qp16  NE>NE 33.7204 dB  worst drift 20.3 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[18/80] 27 20:00 tbb1e399_360p main 40fe4d qp24  NE>NE 31.3646 dB  worst drift 27.7 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[19/80] 27 20:01 tbb1e399_360p main 40fe4d qp32  NE>NE 27.5052 dB  worst drift 26.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[20/80] 27 20:01 tbb1e399_360p main 40fe4d qp40  NE>NE 23.1798 dB  worst drift 36.2 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[21/80] 27 20:01 tbb1e399_360p main 45bb89 qp16  NE>NE 37.1578 dB  worst drift 22.3 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[22/80] 27 20:01 tbb1e399_360p main 45bb89 qp24  NE>NE 34.5021 dB  worst drift 25.5 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[23/80] 27 20:02 tbb1e399_360p main 45bb89 qp32  NE>NE 30.0271 dB  worst drift 29.6 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[24/80] 27 20:02 tbb1e399_360p main 45bb89 qp40  NE>NE 25.2416 dB  worst drift 40.4 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[25/80] 27 20:02 tbb1e399_360p main 4d8ffe qp16  NE>NE 30.5228 dB  worst drift 19.6 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[26/80] 27 20:02 tbb1e399_360p main 4d8ffe qp24  NE>NE 28.7062 dB  worst drift 19.7 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[27/80] 27 20:03 tbb1e399_360p main 4d8ffe qp32  NE>NE 25.5461 dB  worst drift 27.0 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[28/80] 27 20:03 tbb1e399_360p main 4d8ffe qp40  NE>NE 22.7137 dB  worst drift 36.3 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[29/80] 27 20:03 tbb1e399_360p main 6aa9cf qp16  NE>NE 39.3095 dB  worst drift 27.4 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[30/80] 27 20:03 tbb1e399_360p main 6aa9cf qp24  NE>NE 36.3659 dB  worst drift 27.0 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[31/80] 27 20:04 tbb1e399_360p main 6aa9cf qp32  NE>NE 31.8208 dB  worst drift 25.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[32/80] 27 20:04 tbb1e399_360p main 6aa9cf qp40  NE>NE 27.0588 dB  worst drift 26.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[33/80] 27 20:04 tbb1e399_360p main 6eb39d qp16  NE>NE 37.1578 dB  worst drift 44.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[34/80] 27 20:04 tbb1e399_360p main 6eb39d qp24  NE>NE 34.1694 dB  worst drift 45.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.2 h
+[35/80] 27 20:05 tbb1e399_360p main 6eb39d qp32  NE>NE 29.931 dB  worst drift 43.5 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[36/80] 27 20:05 tbb1e399_360p main 6eb39d qp40  NE>NE 26.1118 dB  worst drift 39.7 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[37/80] 27 20:05 tbb1e399_360p main 73f232 qp16  NE>NE 37.8096 dB  worst drift 31.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[38/80] 27 20:05 tbb1e399_360p main 73f232 qp24  NE>NE 34.7302 dB  worst drift 29.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[39/80] 27 20:05 tbb1e399_360p main 73f232 qp32  NE>NE 30.1376 dB  worst drift 38.2 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[40/80] 27 20:06 tbb1e399_360p main 73f232 qp40  NE>NE 25.9933 dB  worst drift 41.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[41/80] 27 20:06 tbb1e399_360p main 99b38e qp16  NE>NE 39.3966 dB  worst drift 28.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[42/80] 27 20:06 tbb1e399_360p main 99b38e qp24  NE>NE 36.6923 dB  worst drift 28.7 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[43/80] 27 20:06 tbb1e399_360p main 99b38e qp32  NE>NE 32.6118 dB  worst drift 37.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[44/80] 27 20:07 tbb1e399_360p main 99b38e qp40  NE>NE 28.7989 dB  worst drift 38.9 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[45/80] 27 20:07 tbb1e399_360p main a17620 qp16  NE>NE 37.978 dB  worst drift 24.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.2 h
+[46/80] 27 20:07 tbb1e399_360p main a17620 qp24  NE>NE 35.3942 dB  worst drift 22.9 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[47/80] 27 20:07 tbb1e399_360p main a17620 qp32  NE>NE 31.0065 dB  worst drift 34.4 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[48/80] 27 20:08 tbb1e399_360p main a17620 qp40  NE>NE 26.5206 dB  worst drift 39.3 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[49/80] 27 20:08 tbb1e399_360p main b2d792 qp16  NE>NE 34.0799 dB  worst drift 26.4 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[50/80] 27 20:08 tbb1e399_360p main b2d792 qp24  NE>NE 32.6961 dB  worst drift 24.8 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[51/80] 27 20:08 tbb1e399_360p main b2d792 qp32  NE>NE 30.2542 dB  worst drift 32.0 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[52/80] 27 20:09 tbb1e399_360p main b2d792 qp40  NE>NE 27.2319 dB  worst drift 37.3 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[53/80] 27 20:09 tbb1e399_360p main b8893c qp16  NE>NE 35.7775 dB  worst drift 30.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[54/80] 27 20:09 tbb1e399_360p main b8893c qp24  NE>NE 33.9899 dB  worst drift 32.6 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[55/80] 27 20:09 tbb1e399_360p main b8893c qp32  NE>NE 30.5866 dB  worst drift 27.5 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[56/80] 27 20:10 tbb1e399_360p main b8893c qp40  NE>NE 26.5762 dB  worst drift 36.3 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[57/80] 27 20:10 tbb1e399_360p main b91038 qp16  NE>NE 36.1009 dB  worst drift 19.1 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[58/80] 27 20:10 tbb1e399_360p main b91038 qp24  NE>NE 33.573 dB  worst drift 19.9 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[59/80] 27 20:10 tbb1e399_360p main b91038 qp32  NE>NE 29.3746 dB  worst drift 27.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.1 h
+[60/80] 27 20:11 tbb1e399_360p main b91038 qp40  NE>NE 25.1458 dB  worst drift 30.3 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[61/80] 27 20:11 tbb1e399_360p main c33648 qp16  NE>NE 37.6148 dB  worst drift 22.1 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[62/80] 27 20:11 tbb1e399_360p main c33648 qp24  NE>NE 35.0959 dB  worst drift 21.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.1 h
+[63/80] 27 20:11 tbb1e399_360p main c33648 qp32  NE>NE 30.8866 dB  worst drift 23.4 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[64/80] 27 20:12 tbb1e399_360p main c33648 qp40  NE>NE 26.6303 dB  worst drift 37.6 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[65/80] 27 20:12 tbb1e399_360p main c52d75 qp16  NE>NE 35.8511 dB  worst drift 20.3 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[66/80] 27 20:12 tbb1e399_360p main c52d75 qp24  NE>NE 33.4036 dB  worst drift 17.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.1 h
+[67/80] 27 20:12 tbb1e399_360p main c52d75 qp32  NE>NE 29.6022 dB  worst drift 18.9 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[68/80] 27 20:13 tbb1e399_360p main c52d75 qp40  NE>NE 24.5527 dB  worst drift 28.8 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[69/80] 27 20:13 tbb1e399_360p main cd6bc1 qp16  NE>NE 35.5709 dB  worst drift 15.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[70/80] 27 20:13 tbb1e399_360p main cd6bc1 qp24  NE>NE 32.9938 dB  worst drift 16.3 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[71/80] 27 20:13 tbb1e399_360p main cd6bc1 qp32  NE>NE 28.5306 dB  worst drift 22.9 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[72/80] 27 20:14 tbb1e399_360p main cd6bc1 qp40  NE>NE 23.689 dB  worst drift 22.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[73/80] 27 20:14 tbb1e399_360p main db623c qp16  NE>NE 36.1163 dB  worst drift 18.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[74/80] 27 20:14 tbb1e399_360p main db623c qp24  NE>NE 33.7669 dB  worst drift 21.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[75/80] 27 20:14 tbb1e399_360p main db623c qp32  NE>NE 29.4461 dB  worst drift 30.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[76/80] 27 20:14 tbb1e399_360p main db623c qp40  NE>NE 25.1174 dB  worst drift 36.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[77/80] 27 20:15 tbb1e399_360p main fda953 qp16  NE>NE 35.4098 dB  worst drift 27.2 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[78/80] 27 20:15 tbb1e399_360p main fda953 qp24  NE>NE 32.9857 dB  worst drift 25.2 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[79/80] 27 20:15 tbb1e399_360p main fda953 qp32  NE>NE 29.5297 dB  worst drift 27.6 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[80/80] 27 20:15 tbb1e399_360p main fda953 qp40  NE>NE 25.9905 dB  worst drift 37.3 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+== pass finished: 80 jobs attempted, 0.3 h
+
+== model b1_e399  (08:15 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_b1_e399  units npu gpu
+PHASE=main  settings=tbb1e399_360p
+80 jobs (setting x variant x clip x QP, 9 pairs each), 80 done, 0 to do
+== pass finished: 0 jobs attempted, 0.0 h
+== analysis after b1_e399  08:15 PM
+Tier B on the Mac: quality and drift (B* size 360p, 20 VCD evaluation clips, QP 16/24/32/40, experiment 11's procedure)
+
+Quality, encoder and decoder on the NE (mean over clips; BD-rate: negative = fewer bits for the same PSNR-Y)
+  released    clips 20  QP16 384.12 kbps 41.054 dB  QP24 205.52 kbps 39.307 dB  QP32 92.52 kbps 36.115 dB  QP40 39.66 kbps 32.0 dB
+  b1_e399     clips 20  QP16 168.98 kbps 36.186 dB  QP24 92.98 kbps 33.697 dB  QP32 43.21 kbps 29.637 dB  QP40 20.21 kbps 25.409 dB
+              BD-rate vs released: 71.4 % (per-clip median 51.98 %), BD-PSNR -2.556 dB
+  b1          clips 20  QP16 170.18 kbps 36.935 dB  QP24 88.69 kbps 34.339 dB  QP32 39.55 kbps 30.197 dB  QP40 18.26 kbps 25.758 dB
+              BD-rate vs released: 43.16 % (per-clip median 37.96 %), BD-PSNR -1.661 dB
+
+Drift: decode on another processor vs the encoder's own reconstruction (PSNR-Y, higher = less drift)
+  pair                              released                        b1_e399                             b1
+  npu>gpu         51.42 (worst 30.0, fail 0)     40.0 (worst 15.99, fail 0)    40.91 (worst 16.76, fail 0)
+  npu>cpu        48.29 (worst 29.79, fail 0)                              -                              -
+  gpu>npu         51.29 (worst 29.7, fail 0)    39.93 (worst 14.79, fail 0)    40.68 (worst 17.03, fail 0)
+  gpu>cpu        50.67 (worst 38.41, fail 0)                              -                              -
+  cpu>npu        48.28 (worst 28.19, fail 0)                              -                              -
+  cpu>gpu        50.65 (worst 35.63, fail 0)                              -                              -
+
+(no control measured: the decision below compares against released MLVC, without a control-to-control noise estimate)
+
+Decision (criterion fixed before the Mac tests): drift gain vs the reference must exceed the control-to-control difference; BD-PSNR vs the reference must be above -0.2 dB
+  noise (|control_s2 - control| mean drift, dB): control_s2 not measured yet
+  b1_e399     drift gain (dB, * = above noise): npu>gpu -11.42, gpu>npu -11.36   BD-PSNR vs released -2.556 dB  (cost TOO HIGH)
+  b1          drift gain (dB, * = above noise): npu>gpu -10.51, gpu>npu -10.61   BD-PSNR vs released -1.661 dB  (cost TOO HIGH)
+
+== written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/tierb/results/quality.csv, drift.csv, summary.txt
+
+== model b1gate  (08:15 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_b1gate  units npu gpu
+PHASE=main  settings=tbb1gate_360p
+80 jobs (setting x variant x clip x QP, 9 pairs each), 0 done, 80 to do
+[1/80] 27 20:16 tbb1gate_360p main 08ee5e qp16  NE>NE 34.826 dB  worst drift 29.8 dB  all 9 ok  det 0101  32 s  elapsed 0.0 h  left ~0.7 h
+[2/80] 27 20:16 tbb1gate_360p main 08ee5e qp24  NE>NE 32.4568 dB  worst drift 28.2 dB  all 9 ok  det 0101  22 s  elapsed 0.0 h  left ~0.6 h
+[3/80] 27 20:17 tbb1gate_360p main 08ee5e qp32  NE>NE 28.8777 dB  worst drift 26.0 dB  all 9 ok  det 0101  22 s  elapsed 0.0 h  left ~0.5 h
+[4/80] 27 20:17 tbb1gate_360p main 08ee5e qp40  NE>NE 25.5098 dB  worst drift 31.5 dB  all 9 ok  det 0101  23 s  elapsed 0.0 h  left ~0.5 h
+[5/80] 27 20:17 tbb1gate_360p main 104c93 qp16  NE>NE 32.2787 dB  worst drift 26.2 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.5 h
+[6/80] 27 20:18 tbb1gate_360p main 104c93 qp24  NE>NE 30.6664 dB  worst drift 25.2 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.4 h
+[7/80] 27 20:18 tbb1gate_360p main 104c93 qp32  NE>NE 28.1411 dB  worst drift 26.7 dB  all 9 ok  15 s  elapsed 0.0 h  left ~0.4 h
+[8/80] 27 20:18 tbb1gate_360p main 104c93 qp40  NE>NE 25.0541 dB  worst drift 28.0 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.4 h
+[9/80] 27 20:18 tbb1gate_360p main 1e8830 qp16  NE>NE 29.764 dB  worst drift 25.9 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.4 h
+[10/80] 27 20:19 tbb1gate_360p main 1e8830 qp24  NE>NE 28.4007 dB  worst drift 24.5 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.4 h
+[11/80] 27 20:19 tbb1gate_360p main 1e8830 qp32  NE>NE 25.6257 dB  worst drift 24.9 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.4 h
+[12/80] 27 20:19 tbb1gate_360p main 1e8830 qp40  NE>NE 22.0881 dB  worst drift 26.6 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[13/80] 27 20:19 tbb1gate_360p main 38a418 qp16  NE>NE 36.1592 dB  worst drift 18.7 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[14/80] 27 20:20 tbb1gate_360p main 38a418 qp24  NE>NE 34.5054 dB  worst drift 20.2 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[15/80] 27 20:20 tbb1gate_360p main 38a418 qp32  NE>NE 30.2266 dB  worst drift 39.5 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[16/80] 27 20:20 tbb1gate_360p main 38a418 qp40  NE>NE 25.3358 dB  worst drift 35.6 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[17/80] 27 20:20 tbb1gate_360p main 40fe4d qp16  NE>NE 31.3734 dB  worst drift 19.8 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[18/80] 27 20:21 tbb1gate_360p main 40fe4d qp24  NE>NE 30.3013 dB  worst drift 21.8 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[19/80] 27 20:21 tbb1gate_360p main 40fe4d qp32  NE>NE 26.7351 dB  worst drift 23.4 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[20/80] 27 20:21 tbb1gate_360p main 40fe4d qp40  NE>NE 22.7466 dB  worst drift 26.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.3 h
+[21/80] 27 20:21 tbb1gate_360p main 45bb89 qp16  NE>NE 32.3029 dB  worst drift 27.1 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[22/80] 27 20:21 tbb1gate_360p main 45bb89 qp24  NE>NE 30.9453 dB  worst drift 28.2 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[23/80] 27 20:22 tbb1gate_360p main 45bb89 qp32  NE>NE 28.1636 dB  worst drift 27.1 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[24/80] 27 20:22 tbb1gate_360p main 45bb89 qp40  NE>NE 24.8134 dB  worst drift 27.8 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.3 h
+[25/80] 27 20:22 tbb1gate_360p main 4d8ffe qp16  NE>NE 28.6001 dB  worst drift 21.8 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[26/80] 27 20:22 tbb1gate_360p main 4d8ffe qp24  NE>NE 27.4563 dB  worst drift 23.0 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[27/80] 27 20:23 tbb1gate_360p main 4d8ffe qp32  NE>NE 24.8712 dB  worst drift 25.8 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[28/80] 27 20:23 tbb1gate_360p main 4d8ffe qp40  NE>NE 22.7097 dB  worst drift 26.5 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[29/80] 27 20:23 tbb1gate_360p main 6aa9cf qp16  NE>NE 35.3564 dB  worst drift 25.5 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[30/80] 27 20:23 tbb1gate_360p main 6aa9cf qp24  NE>NE 33.6732 dB  worst drift 24.7 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[31/80] 27 20:24 tbb1gate_360p main 6aa9cf qp32  NE>NE 29.9347 dB  worst drift 22.8 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[32/80] 27 20:24 tbb1gate_360p main 6aa9cf qp40  NE>NE 26.1736 dB  worst drift 22.8 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[33/80] 27 20:24 tbb1gate_360p main 6eb39d qp16  NE>NE 34.4876 dB  worst drift 27.8 dB  all 9 ok  15 s  elapsed 0.1 h  left ~0.2 h
+[34/80] 27 20:24 tbb1gate_360p main 6eb39d qp24  NE>NE 32.5706 dB  worst drift 27.7 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[35/80] 27 20:25 tbb1gate_360p main 6eb39d qp32  NE>NE 29.4054 dB  worst drift 26.8 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[36/80] 27 20:25 tbb1gate_360p main 6eb39d qp40  NE>NE 26.1762 dB  worst drift 27.2 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[37/80] 27 20:25 tbb1gate_360p main 73f232 qp16  NE>NE 34.8922 dB  worst drift 28.6 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[38/80] 27 20:25 tbb1gate_360p main 73f232 qp24  NE>NE 32.644 dB  worst drift 27.6 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[39/80] 27 20:26 tbb1gate_360p main 73f232 qp32  NE>NE 30.0133 dB  worst drift 31.2 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[40/80] 27 20:26 tbb1gate_360p main 73f232 qp40  NE>NE 26.2569 dB  worst drift 28.8 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[41/80] 27 20:26 tbb1gate_360p main 99b38e qp16  NE>NE 33.7673 dB  worst drift 28.0 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[42/80] 27 20:26 tbb1gate_360p main 99b38e qp24  NE>NE 33.1272 dB  worst drift 27.6 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[43/80] 27 20:27 tbb1gate_360p main 99b38e qp32  NE>NE 31.1993 dB  worst drift 23.8 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[44/80] 27 20:27 tbb1gate_360p main 99b38e qp40  NE>NE 29.0496 dB  worst drift 31.1 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[45/80] 27 20:27 tbb1gate_360p main a17620 qp16  NE>NE 31.6937 dB  worst drift 27.9 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.2 h
+[46/80] 27 20:27 tbb1gate_360p main a17620 qp24  NE>NE 30.9569 dB  worst drift 28.3 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[47/80] 27 20:28 tbb1gate_360p main a17620 qp32  NE>NE 29.1904 dB  worst drift 29.3 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[48/80] 27 20:28 tbb1gate_360p main a17620 qp40  NE>NE 26.5085 dB  worst drift 31.6 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[49/80] 27 20:28 tbb1gate_360p main b2d792 qp16  NE>NE 33.8142 dB  worst drift 27.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[50/80] 27 20:28 tbb1gate_360p main b2d792 qp24  NE>NE 32.7636 dB  worst drift 25.6 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[51/80] 27 20:29 tbb1gate_360p main b2d792 qp32  NE>NE 30.1488 dB  worst drift 22.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[52/80] 27 20:29 tbb1gate_360p main b2d792 qp40  NE>NE 25.822 dB  worst drift 21.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.1 h
+[53/80] 27 20:29 tbb1gate_360p main b8893c qp16  NE>NE 36.286 dB  worst drift 26.2 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[54/80] 27 20:29 tbb1gate_360p main b8893c qp24  NE>NE 34.0929 dB  worst drift 30.3 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[55/80] 27 20:30 tbb1gate_360p main b8893c qp32  NE>NE 30.748 dB  worst drift 32.4 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[56/80] 27 20:30 tbb1gate_360p main b8893c qp40  NE>NE 26.8914 dB  worst drift 36.2 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[57/80] 27 20:30 tbb1gate_360p main b91038 qp16  NE>NE 32.1037 dB  worst drift 23.3 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[58/80] 27 20:30 tbb1gate_360p main b91038 qp24  NE>NE 30.8157 dB  worst drift 25.1 dB  all 9 ok  15 s  elapsed 0.2 h  left ~0.1 h
+[59/80] 27 20:31 tbb1gate_360p main b91038 qp32  NE>NE 28.1205 dB  worst drift 27.1 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[60/80] 27 20:31 tbb1gate_360p main b91038 qp40  NE>NE 25.106 dB  worst drift 32.0 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[61/80] 27 20:31 tbb1gate_360p main c33648 qp16  NE>NE 34.605 dB  worst drift 22.2 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[62/80] 27 20:31 tbb1gate_360p main c33648 qp24  NE>NE 33.8026 dB  worst drift 23.0 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[63/80] 27 20:32 tbb1gate_360p main c33648 qp32  NE>NE 30.9567 dB  worst drift 31.1 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[64/80] 27 20:32 tbb1gate_360p main c33648 qp40  NE>NE 26.7406 dB  worst drift 28.2 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[65/80] 27 20:32 tbb1gate_360p main c52d75 qp16  NE>NE 31.6674 dB  worst drift 21.1 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[66/80] 27 20:32 tbb1gate_360p main c52d75 qp24  NE>NE 30.7064 dB  worst drift 20.3 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[67/80] 27 20:33 tbb1gate_360p main c52d75 qp32  NE>NE 28.3849 dB  worst drift 23.8 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[68/80] 27 20:33 tbb1gate_360p main c52d75 qp40  NE>NE 24.203 dB  worst drift 23.5 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.1 h
+[69/80] 27 20:33 tbb1gate_360p main cd6bc1 qp16  NE>NE 31.8058 dB  worst drift 23.0 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[70/80] 27 20:33 tbb1gate_360p main cd6bc1 qp24  NE>NE 30.1066 dB  worst drift 22.9 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[71/80] 27 20:34 tbb1gate_360p main cd6bc1 qp32  NE>NE 26.9153 dB  worst drift 27.3 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[72/80] 27 20:34 tbb1gate_360p main cd6bc1 qp40  NE>NE 23.0369 dB  worst drift 27.2 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[73/80] 27 20:34 tbb1gate_360p main db623c qp16  NE>NE 32.1715 dB  worst drift 20.9 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[74/80] 27 20:34 tbb1gate_360p main db623c qp24  NE>NE 31.1221 dB  worst drift 27.0 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[75/80] 27 20:35 tbb1gate_360p main db623c qp32  NE>NE 28.173 dB  worst drift 26.3 dB  all 9 ok  16 s  elapsed 0.3 h  left ~0.0 h
+[76/80] 27 20:35 tbb1gate_360p main db623c qp40  NE>NE 24.867 dB  worst drift 26.7 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.0 h
+[77/80] 27 20:35 tbb1gate_360p main fda953 qp16  NE>NE 35.1308 dB  worst drift 25.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[78/80] 27 20:35 tbb1gate_360p main fda953 qp24  NE>NE 33.0197 dB  worst drift 27.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[79/80] 27 20:36 tbb1gate_360p main fda953 qp32  NE>NE 29.7101 dB  worst drift 28.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+[80/80] 27 20:36 tbb1gate_360p main fda953 qp40  NE>NE 26.1108 dB  worst drift 28.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.0 h
+== pass finished: 80 jobs attempted, 0.3 h
+
+== model b1gate  (08:36 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_b1gate  units npu gpu
+PHASE=main  settings=tbb1gate_360p
+80 jobs (setting x variant x clip x QP, 9 pairs each), 80 done, 0 to do
+== pass finished: 0 jobs attempted, 0.0 h
+== analysis after b1gate  08:36 PM
+Tier B on the Mac: quality and drift (B* size 360p, 20 VCD evaluation clips, QP 16/24/32/40, experiment 11's procedure)
+
+Quality, encoder and decoder on the NE (mean over clips; BD-rate: negative = fewer bits for the same PSNR-Y)
+  released    clips 20  QP16 384.12 kbps 41.054 dB  QP24 205.52 kbps 39.307 dB  QP32 92.52 kbps 36.115 dB  QP40 39.66 kbps 32.0 dB
+  b1_e399     clips 20  QP16 168.98 kbps 36.186 dB  QP24 92.98 kbps 33.697 dB  QP32 43.21 kbps 29.637 dB  QP40 20.21 kbps 25.409 dB
+              BD-rate vs released: 71.4 % (per-clip median 51.98 %), BD-PSNR -2.556 dB
+  b1          clips 20  QP16 170.18 kbps 36.935 dB  QP24 88.69 kbps 34.339 dB  QP32 39.55 kbps 30.197 dB  QP40 18.26 kbps 25.758 dB
+              BD-rate vs released: 43.16 % (per-clip median 37.96 %), BD-PSNR -1.661 dB
+  b1gate      clips 20  QP16 178.93 kbps 33.154 dB  QP24 94.39 kbps 31.707 dB  QP32 41.31 kbps 28.777 dB  QP40 19.16 kbps 25.26 dB
+              BD-rate vs released: 208.15 % (per-clip median 152.61 %), BD-PSNR -4.407 dB
+
+Drift: decode on another processor vs the encoder's own reconstruction (PSNR-Y, higher = less drift)
+  pair                              released                        b1_e399                             b1                         b1gate
+  npu>gpu         51.42 (worst 30.0, fail 0)     40.0 (worst 15.99, fail 0)    40.91 (worst 16.76, fail 0)    33.92 (worst 19.75, fail 0)
+  npu>cpu        48.29 (worst 29.79, fail 0)                              -                              -                              -
+  gpu>npu         51.29 (worst 29.7, fail 0)    39.93 (worst 14.79, fail 0)    40.68 (worst 17.03, fail 0)     34.26 (worst 18.7, fail 0)
+  gpu>cpu        50.67 (worst 38.41, fail 0)                              -                              -                              -
+  cpu>npu        48.28 (worst 28.19, fail 0)                              -                              -                              -
+  cpu>gpu        50.65 (worst 35.63, fail 0)                              -                              -                              -
+
+(no control measured: the decision below compares against released MLVC, without a control-to-control noise estimate)
+
+Decision (criterion fixed before the Mac tests): drift gain vs the reference must exceed the control-to-control difference; BD-PSNR vs the reference must be above -0.2 dB
+  noise (|control_s2 - control| mean drift, dB): control_s2 not measured yet
+  b1_e399     drift gain (dB, * = above noise): npu>gpu -11.42, gpu>npu -11.36   BD-PSNR vs released -2.556 dB  (cost TOO HIGH)
+  b1          drift gain (dB, * = above noise): npu>gpu -10.51, gpu>npu -10.61   BD-PSNR vs released -1.661 dB  (cost TOO HIGH)
+  b1gate      drift gain (dB, * = above noise): npu>gpu -17.50, gpu>npu -17.03   BD-PSNR vs released -4.407 dB  (cost TOO HIGH)
+
+== written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/tierb/results/quality.csv, drift.csv, summary.txt
+== 5. final analysis  08:36 PM
+Tier B on the Mac: quality and drift (B* size 360p, 20 VCD evaluation clips, QP 16/24/32/40, experiment 11's procedure)
+
+Quality, encoder and decoder on the NE (mean over clips; BD-rate: negative = fewer bits for the same PSNR-Y)
+  released    clips 20  QP16 384.12 kbps 41.054 dB  QP24 205.52 kbps 39.307 dB  QP32 92.52 kbps 36.115 dB  QP40 39.66 kbps 32.0 dB
+  b1_e399     clips 20  QP16 168.98 kbps 36.186 dB  QP24 92.98 kbps 33.697 dB  QP32 43.21 kbps 29.637 dB  QP40 20.21 kbps 25.409 dB
+              BD-rate vs released: 71.4 % (per-clip median 51.98 %), BD-PSNR -2.556 dB
+  b1          clips 20  QP16 170.18 kbps 36.935 dB  QP24 88.69 kbps 34.339 dB  QP32 39.55 kbps 30.197 dB  QP40 18.26 kbps 25.758 dB
+              BD-rate vs released: 43.16 % (per-clip median 37.96 %), BD-PSNR -1.661 dB
+  b1gate      clips 20  QP16 178.93 kbps 33.154 dB  QP24 94.39 kbps 31.707 dB  QP32 41.31 kbps 28.777 dB  QP40 19.16 kbps 25.26 dB
+              BD-rate vs released: 208.15 % (per-clip median 152.61 %), BD-PSNR -4.407 dB
+
+Drift: decode on another processor vs the encoder's own reconstruction (PSNR-Y, higher = less drift)
+  pair                              released                        b1_e399                             b1                         b1gate
+  npu>gpu         51.42 (worst 30.0, fail 0)     40.0 (worst 15.99, fail 0)    40.91 (worst 16.76, fail 0)    33.92 (worst 19.75, fail 0)
+  npu>cpu        48.29 (worst 29.79, fail 0)                              -                              -                              -
+  gpu>npu         51.29 (worst 29.7, fail 0)    39.93 (worst 14.79, fail 0)    40.68 (worst 17.03, fail 0)     34.26 (worst 18.7, fail 0)
+  gpu>cpu        50.67 (worst 38.41, fail 0)                              -                              -                              -
+  cpu>npu        48.28 (worst 28.19, fail 0)                              -                              -                              -
+  cpu>gpu        50.65 (worst 35.63, fail 0)                              -                              -                              -
+
+(no control measured: the decision below compares against released MLVC, without a control-to-control noise estimate)
+
+Decision (criterion fixed before the Mac tests): drift gain vs the reference must exceed the control-to-control difference; BD-PSNR vs the reference must be above -0.2 dB
+  noise (|control_s2 - control| mean drift, dB): control_s2 not measured yet
+  b1_e399     drift gain (dB, * = above noise): npu>gpu -11.42, gpu>npu -11.36   BD-PSNR vs released -2.556 dB  (cost TOO HIGH)
+  b1          drift gain (dB, * = above noise): npu>gpu -10.51, gpu>npu -10.61   BD-PSNR vs released -1.661 dB  (cost TOO HIGH)
+  b1gate      drift gain (dB, * = above noise): npu>gpu -17.50, gpu>npu -17.03   BD-PSNR vs released -4.407 dB  (cost TOO HIGH)
+
+== written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/tierb/results/quality.csv, drift.csv, summary.txt
+== TIER B END  Fri 27 Nov 08:36 PM

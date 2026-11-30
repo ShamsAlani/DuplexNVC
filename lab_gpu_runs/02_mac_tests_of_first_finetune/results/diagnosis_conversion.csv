@@ -1,0 +1,7 @@
+bundle,unit,frames,psnr_y_db,first_frame_db,last_frame_db,kbps
+"released MLVC, its own bundle (bundles/mlvc)",npu,30,39.49,35.48,37.88,262.3
+released MLVC re-converted (tb_relconv),npu,30,39.49,35.48,37.88,262.3
+control,npu,30,30.84,34.40,28.32,2357.4
+control,gpu,30,30.92,34.39,28.34,2349.3
+control,cpu,30,30.94,34.40,28.29,2398.9
+b1,npu,30,34.12,34.32,33.09,92.1

@@ -6,10 +6,11 @@ Everything here was recorded on the lab PC by [`../scripts/lab3_recipe2.ps1`](..
 |---|---|
 | [`logs/chain.txt`](logs/chain.txt) | Every 64-frame check: first released MLVC (the reference), then one line per run after every 2 epochs (format in [`../scripts/README.md`](../scripts/README.md)) |
 | [`logs/r2_control.txt.gz`](logs/), `r2_b1`, `r2_control_s2` | Complete training logs of the 16-frame group, epochs 0–19 |
-| `logs/r2_control_f32.txt.gz`, `r2_b1_f32` | Training logs of the 32-frame group so far (epochs 0–5 on 29 Nov, 6 pm) |
+| `logs/r2_control_f32.txt.gz`, `r2_b1_f32` | Complete training logs of the 32-frame group, epochs 0–19 |
+| `logs/r2_control_f24.txt.gz`, `r2_b1_f24` | Training logs of the 24-frame group so far (epochs 0–15 on 30 Nov, 7:31 pm) |
 | `logs/memtest_32.txt.gz`, `memtest_24`, `memtest_16` | The 200-step memory tests of 28 Nov |
 | [`logs/pipeline_recipe2.txt`](logs/pipeline_recipe2.txt) | The pipeline log from the start of part 3: memory test, every finished round with its time, uploads |
-| [`logs/upload_r2.txt`](logs/upload_r2.txt) | The upload of the 16-frame group's checkpoints to the lab repository's release `models-20261129-1036` |
+| [`logs/upload_r2.txt`](logs/upload_r2.txt) | The latest upload: the 32-frame group's checkpoints to the lab repository's release `models-20261130-0710` (the 16-frame group went to `models-20261129-1036`, see `pipeline_recipe2.txt`) |
 | [`nvidia-smi.txt`](nvidia-smi.txt) | A GPU snapshot (RTX 3060 Ti, driver 560.94, CUDA 12.6) taken between two chunks |
 
 ## Training logs

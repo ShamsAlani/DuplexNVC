@@ -100,4 +100,26 @@ It trains the 16-, 32- and 24-frame groups with the 64-frame check after every 2
 
 ## 3. Test the models (Mac)
 
-The Mac tests (parts 2 and 4) and how to rerun them are added with their raw data. They use the baseline's Mac setup ([`../baseline/REPRODUCE.md`](../baseline/REPRODUCE.md)) and the checkpoints of the release [`lab-gpu-models`](https://github.com/ShamsAlani/DuplexNVC/releases/tag/lab-gpu-models).
+Needs the baseline's Mac setup ([`../baseline/REPRODUCE.md`](../baseline/REPRODUCE.md)): MLVC's tools (`mlvc-tools`, with `uv`), the libmlvc command-line tool, the VCD clips and experiment 11's results and inputs. Checkpoints come from this repository's release [`lab-gpu-models`](https://github.com/ShamsAlani/DuplexNVC/releases/tag/lab-gpu-models).
+
+**Mac tests of the first fine-tune** ([`02_mac_tests_of_first_finetune/`](02_mac_tests_of_first_finetune/)): put `tierb_runs.sh`, `tierb_runner.py`, `tierb_tables.py`, `diag_tierb.sh` and part 1's `patch_input_gate.py` into `~/Downloads/d/tb/`, then
+
+```bash
+cd ~/Downloads/d/tb && TB_MODELS="control control_s2 b1 b1_e399 b1gate b2p25 b2p75" TB_UNITS="npu gpu" ./tierb_runs.sh    # about 1.5 h
+./diag_tierb.sh                                                                                                         # about 1 min
+```
+
+Then, on any computer, rebuild the tables and figures from the raw outputs:
+
+```bash
+cd lab_gpu_runs/02_mac_tests_of_first_finetune/scripts
+python3 build_tables.py && python3 make_figures.py
+```
+
+The long-chain test runs anywhere with PyTorch and MLVC's code:
+
+```bash
+python3 chain_stability.py ~/mlvc/code/video ./ckpt v.nv12 64 46 control_epo9,control_s2_epo9,b1_epo9 7
+```
+
+**Mac tests of the second fine-tune** (part 4) are added when they have run.
