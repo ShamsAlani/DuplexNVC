@@ -1,0 +1,110 @@
+clip    rule state    segments (frames: setting)
+ce4peo  a    ac       0-39:s540  40-299:s720g
+ce4peo  a    battery  0-39:s540  40-299:s720g
+ce4peo  a    lpm      0-299:s540*260
+ce4peo  b    ac       0-39:s540  40-299:s720g
+ce4peo  b    battery  0-39:s540  40-299:s720g
+ce4peo  b    lpm      0-299:s540*260
+cejohn  a    ac       0-299:s540
+cejohn  a    battery  0-299:s540
+cejohn  a    lpm      0-299:s540
+cejohn  b    ac       0-299:s540
+cejohn  b    battery  0-299:s540
+cejohn  b    lpm      0-299:s540
+cekris  a    ac       0-299:s540
+cekris  a    battery  0-299:s540
+cekris  a    lpm      0-299:s540
+cekris  b    ac       0-39:s540  40-99:s720g  100-139:s540  140-299:s720g
+cekris  b    battery  0-299:s540*220
+cekris  b    lpm      0-299:s540*220
+px2ent  a    ac       0-239:s540  240-299:s720g*60
+px2ent  a    battery  0-239:s540  240-299:s720g*60
+px2ent  a    lpm      0-299:s540*60
+px2ent  b    ac       0-239:s540  240-299:s720g*60
+px2ent  b    battery  0-239:s540  240-299:s720g*60
+px2ent  b    lpm      0-299:s540*60
+px4ppl  a    ac       0-169:s540  170-299:s720g*130
+px4ppl  a    battery  0-169:s540  170-299:s720g*130
+px4ppl  a    lpm      0-299:s540*130
+px4ppl  b    ac       0-169:s540  170-299:s720g*130
+px4ppl  b    battery  0-169:s540  170-299:s720g*130
+px4ppl  b    lpm      0-299:s540*130
+px5ppl  a    ac       0-39:s540  40-299:s720g*260
+px5ppl  a    battery  0-39:s540  40-299:s720g*260
+px5ppl  a    lpm      0-299:s540*260
+px5ppl  b    ac       0-39:s540  40-299:s720g*260
+px5ppl  b    battery  0-39:s540  40-299:s720g*260
+px5ppl  b    lpm      0-299:s540*260
+px7ppl  a    ac       0-39:s540  40-179:s720g*140  180-209:s540  210-299:s720g
+px7ppl  a    battery  0-39:s540  40-179:s720g*140  180-209:s540  210-299:s720g
+px7ppl  a    lpm      0-299:s540*230
+px7ppl  b    ac       0-39:s540  40-299:s720g*140
+px7ppl  b    battery  0-39:s540  40-179:s720g*140  180-209:s540*30  210-299:s720g
+px7ppl  b    lpm      0-299:s540*260
+pxcrwd  a    ac       0-199:s540  200-229:s720g*30  230-264:s540
+pxcrwd  a    battery  0-199:s540  200-229:s720g*30  230-264:s540
+pxcrwd  a    lpm      0-264:s540*30
+pxcrwd  b    ac       0-199:s540  200-229:s720g*30  230-264:s540
+pxcrwd  b    battery  0-199:s540  200-229:s720g*30  230-264:s540
+pxcrwd  b    lpm      0-264:s540*30
+pxdown  a    ac       0-181:s540
+pxdown  a    battery  0-181:s540
+pxdown  a    lpm      0-181:s540
+pxdown  b    ac       0-181:s540
+pxdown  b    battery  0-181:s540
+pxdown  b    lpm      0-181:s540
+pxentr  a    ac       0-179:s540  180-299:s720g*120
+pxentr  a    battery  0-179:s540  180-299:s720g*120
+pxentr  a    lpm      0-299:s540*120
+pxentr  b    ac       0-179:s540  180-299:s720g*120
+pxentr  b    battery  0-179:s540  180-299:s720g*120
+pxentr  b    lpm      0-299:s540*120
+pxleav  a    ac       0-147:s540
+pxleav  a    battery  0-147:s540
+pxleav  a    lpm      0-147:s540
+pxleav  b    ac       0-147:s540
+pxleav  b    battery  0-147:s540
+pxleav  b    lpm      0-147:s540
+rc2to1  a    ac       0-299:s540
+rc2to1  a    battery  0-299:s540
+rc2to1  a    lpm      0-299:s540
+rc2to1  b    ac       0-299:s540
+rc2to1  b    battery  0-299:s540
+rc2to1  b    lpm      0-299:s540
+rcbck1  a    ac       0-299:s540
+rcbck1  a    battery  0-299:s540
+rcbck1  a    lpm      0-299:s540
+rcbck1  b    ac       0-299:s540
+rcbck1  b    battery  0-299:s540
+rcbck1  b    lpm      0-299:s540
+rcbck2  a    ac       0-293:s540
+rcbck2  a    battery  0-293:s540
+rcbck2  a    lpm      0-293:s540
+rcbck2  b    ac       0-293:s540
+rcbck2  b    battery  0-293:s540
+rcbck2  b    lpm      0-293:s540
+rcjoin  a    ac       0-299:s540
+rcjoin  a    battery  0-299:s540
+rcjoin  a    lpm      0-299:s540
+rcjoin  b    ac       0-299:s540
+rcjoin  b    battery  0-299:s540
+rcjoin  b    lpm      0-299:s540
+rcleav  a    ac       0-299:s540
+rcleav  a    battery  0-299:s540
+rcleav  a    lpm      0-299:s540
+rcleav  b    ac       0-299:s540
+rcleav  b    battery  0-299:s540
+rcleav  b    lpm      0-299:s540
+rclook  a    ac       0-299:s540
+rclook  a    battery  0-299:s540
+rclook  a    lpm      0-299:s540
+rclook  b    ac       0-299:s540
+rclook  b    battery  0-299:s540
+rclook  b    lpm      0-299:s540
+rcwalk  a    ac       0-299:s540
+rcwalk  a    battery  0-299:s540
+rcwalk  a    lpm      0-299:s540
+rcwalk  b    ac       0-299:s540
+rcwalk  b    battery  0-299:s540
+rcwalk  b    lpm      0-299:s540
+(*n = n frames are threshold misses: the furthest face needs more than any allowed 30 fps setting gives)

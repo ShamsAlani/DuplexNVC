@@ -1,0 +1,120 @@
+E1: the controller against fixed B* and fixed MLVC-S 540p (Step 8 windows: 7 from our call clips, 11 stock clips)
+
+== decisions (frames per setting, switches, threshold misses; * = segments shown per clip in decisions.csv)
+   rule a, ac       our call clips  720p (GPU encoder)   0.0 % of frames,  0 switches, faces needing 1080p   0.0 % of frames
+   rule a, ac       stock clips     720p (GPU encoder)  36.4 % of frames, 10 switches (shortest gap 1.0 s), faces needing 1080p  24.7 % of frames
+   rule a, ac       all             720p (GPU encoder)  21.4 % of frames, 10 switches (shortest gap 1.0 s), faces needing 1080p  14.5 % of frames
+   rule a, battery  our call clips  720p (GPU encoder)   0.0 % of frames,  0 switches, faces needing 1080p   0.0 % of frames
+   rule a, battery  stock clips     720p (GPU encoder)  36.4 % of frames, 10 switches (shortest gap 1.0 s), faces needing 1080p  24.7 % of frames
+   rule a, battery  all             720p (GPU encoder)  21.4 % of frames, 10 switches (shortest gap 1.0 s), faces needing 1080p  14.5 % of frames
+   rule a, lpm      our call clips  720p (GPU encoder)   0.0 % of frames,  0 switches, faces needing 1080p   0.0 % of frames
+   rule a, lpm      stock clips     720p (GPU encoder)   0.0 % of frames,  0 switches, faces needing 1080p  36.4 % of frames
+   rule a, lpm      all             720p (GPU encoder)   0.0 % of frames,  0 switches, faces needing 1080p  21.4 % of frames
+   rule b, ac       our call clips  720p (GPU encoder)   0.0 % of frames,  0 switches, faces needing 1080p   0.0 % of frames
+   rule b, ac       stock clips     720p (GPU encoder)  44.7 % of frames, 11 switches (shortest gap 1.0 s), faces needing 1080p  24.7 % of frames
+   rule b, ac       all             720p (GPU encoder)  26.3 % of frames, 11 switches (shortest gap 1.0 s), faces needing 1080p  14.5 % of frames
+   rule b, battery  our call clips  720p (GPU encoder)   0.0 % of frames,  0 switches, faces needing 1080p   0.0 % of frames
+   rule b, battery  stock clips     720p (GPU encoder)  36.4 % of frames, 10 switches (shortest gap 1.0 s), faces needing 1080p  33.1 % of frames
+   rule b, battery  all             720p (GPU encoder)  21.4 % of frames, 10 switches (shortest gap 1.0 s), faces needing 1080p  19.5 % of frames
+   rule b, lpm      our call clips  720p (GPU encoder)   0.0 % of frames,  0 switches, faces needing 1080p   0.0 % of frames
+   rule b, lpm      stock clips     720p (GPU encoder)   0.0 % of frames,  0 switches, faces needing 1080p  44.7 % of frames
+   rule b, lpm      all             720p (GPU encoder)   0.0 % of frames,  0 switches, faces needing 1080p  26.3 % of frames
+
+== energy per frame pair of each setting (chip, mJ, median of runs; min-max), late frames send/receive (%), laptop mJ on battery
+   AC                         B* (full MLVC 360p, NE-NE)          77.0 (76.7-77.0)  late 0.00/0.00
+   AC                         MLVC-S 540p (NE-NE)                 52.3 (52.3-52.7)  late 0.00/0.00
+   AC                         MLVC-S 720p (GPU-NE, A2 bound)     741.4 (730.0-755.4)  late 0.06/0.06
+   battery                    B* (full MLVC 360p, NE-NE)          76.7 (76.3-77.0)  late 0.00/0.00  laptop 137.4
+   battery                    MLVC-S 540p (NE-NE)                 52.4 (52.4-52.6)  late 0.00/0.00  laptop 92.8
+   battery                    MLVC-S 720p (GPU-NE, A2 bound)     738.9 (724.4-755.0)  late 0.06/0.06  laptop 972.6
+   Low Power Mode (battery)   B* (full MLVC 360p, NE-NE)          71.7 (71.7-71.8)  late 0.00/0.00  laptop 106.7
+   Low Power Mode (battery)   MLVC-S 540p (NE-NE)                 51.9 (51.9-52.0)  late 0.00/0.00  laptop 73.8
+   Low Power Mode (battery)   MLVC-S 720p (GPU-NE, A2 bound)     366.8 (344.7-376.1)  late 0.12/0.00  laptop 571.2
+
+== quality: BD-rate against B* (negative = fewer bits for the same quality); BD-quality in brackets
+   our call clips
+     s540                           display PSNR-Y  +14.6 % (-0.173)   face PSNR-Y  +23.4 % (-0.574)   face LPIPS   -4.3 % (-0.004)
+     s540a1                         display PSNR-Y   +9.6 % (-0.079)   face PSNR-Y  +20.7 % (-0.497)   face LPIPS  -16.5 % (-0.009)
+     ctl_a_ac                       display PSNR-Y   +9.6 % (-0.079)   face PSNR-Y  +20.7 % (-0.497)   face LPIPS  -16.5 % (-0.009)
+     ctl_a_battery (= ctl_a_ac)     display PSNR-Y   +9.6 % (-0.079)   face PSNR-Y  +20.7 % (-0.497)   face LPIPS  -16.5 % (-0.009)
+     ctl_a_lpm     (= s540a1)       display PSNR-Y   +9.6 % (-0.079)   face PSNR-Y  +20.7 % (-0.497)   face LPIPS  -16.5 % (-0.009)
+     ctl_b_ac                       display PSNR-Y   +9.6 % (-0.079)   face PSNR-Y  +20.7 % (-0.497)   face LPIPS  -16.5 % (-0.009)
+     ctl_b_battery (= ctl_a_ac)     display PSNR-Y   +9.6 % (-0.079)   face PSNR-Y  +20.7 % (-0.497)   face LPIPS  -16.5 % (-0.009)
+     ctl_b_lpm     (= s540a1)       display PSNR-Y   +9.6 % (-0.079)   face PSNR-Y  +20.7 % (-0.497)   face LPIPS  -16.5 % (-0.009)
+   stock clips
+     s540                           display PSNR-Y   -3.9 % (+0.456)   face PSNR-Y  +13.4 % (-0.311)   face LPIPS  -14.4 % (-0.023)
+     s540a1                         display PSNR-Y  -12.7 % (+0.637)   face PSNR-Y  +16.2 % (-0.413)   face LPIPS  -16.4 % (-0.024)
+     ctl_a_ac                       display PSNR-Y  -11.2 % (+0.689)   face PSNR-Y  +20.8 % (-0.523)   face LPIPS  -19.3 % (-0.028)
+     ctl_a_battery (= ctl_a_ac)     display PSNR-Y  -11.2 % (+0.689)   face PSNR-Y  +20.8 % (-0.523)   face LPIPS  -19.3 % (-0.028)
+     ctl_a_lpm     (= s540a1)       display PSNR-Y  -12.7 % (+0.637)   face PSNR-Y  +16.2 % (-0.413)   face LPIPS  -16.4 % (-0.024)
+     ctl_b_ac                       display PSNR-Y  -12.5 % (+0.740)   face PSNR-Y  +20.4 % (-0.511)   face LPIPS  -18.7 % (-0.028)
+     ctl_b_battery (= ctl_a_ac)     display PSNR-Y  -11.2 % (+0.689)   face PSNR-Y  +20.8 % (-0.523)   face LPIPS  -19.3 % (-0.028)
+     ctl_b_lpm     (= s540a1)       display PSNR-Y  -12.7 % (+0.637)   face PSNR-Y  +16.2 % (-0.413)   face LPIPS  -16.4 % (-0.024)
+   all
+     s540                           display PSNR-Y   +2.6 % (+0.216)   face PSNR-Y  +16.5 % (-0.406)   face LPIPS  -11.8 % (-0.016)
+     s540a1                         display PSNR-Y   -5.1 % (+0.365)   face PSNR-Y  +17.3 % (-0.436)   face LPIPS  -16.6 % (-0.018)
+     ctl_a_ac                       display PSNR-Y   -0.3 % (+0.333)   face PSNR-Y  +24.1 % (-0.589)   face LPIPS  -17.8 % (-0.021)
+     ctl_a_battery (= ctl_a_ac)     display PSNR-Y   -0.3 % (+0.333)   face PSNR-Y  +24.1 % (-0.589)   face LPIPS  -17.8 % (-0.021)
+     ctl_a_lpm     (= s540a1)       display PSNR-Y   -5.1 % (+0.365)   face PSNR-Y  +17.3 % (-0.436)   face LPIPS  -16.6 % (-0.018)
+     ctl_b_ac                       display PSNR-Y   -0.6 % (+0.354)   face PSNR-Y  +24.5 % (-0.596)   face LPIPS  -17.2 % (-0.020)
+     ctl_b_battery (= ctl_a_ac)     display PSNR-Y   -0.3 % (+0.333)   face PSNR-Y  +24.1 % (-0.589)   face LPIPS  -17.8 % (-0.021)
+     ctl_b_lpm     (= s540a1)       display PSNR-Y   -5.1 % (+0.365)   face PSNR-Y  +17.3 % (-0.436)   face LPIPS  -16.6 % (-0.018)
+
+== quality: BD-rate against MLVC-S 540p (negative = fewer bits for the same quality); BD-quality in brackets
+   our call clips
+     s540a1                         display PSNR-Y   -0.8 % (+0.017)   face PSNR-Y   -0.5 % (+0.012)   face LPIPS   -4.9 % (-0.002)
+     ctl_a_ac                       display PSNR-Y   -0.8 % (+0.017)   face PSNR-Y   -0.5 % (+0.012)   face LPIPS   -4.9 % (-0.002)
+     ctl_a_battery (= ctl_a_ac)     display PSNR-Y   -0.8 % (+0.017)   face PSNR-Y   -0.5 % (+0.012)   face LPIPS   -4.9 % (-0.002)
+     ctl_a_lpm     (= s540a1)       display PSNR-Y   -0.8 % (+0.017)   face PSNR-Y   -0.5 % (+0.012)   face LPIPS   -4.9 % (-0.002)
+     ctl_b_ac                       display PSNR-Y   -0.8 % (+0.017)   face PSNR-Y   -0.5 % (+0.012)   face LPIPS   -4.9 % (-0.002)
+     ctl_b_battery (= ctl_a_ac)     display PSNR-Y   -0.8 % (+0.017)   face PSNR-Y   -0.5 % (+0.012)   face LPIPS   -4.9 % (-0.002)
+     ctl_b_lpm     (= s540a1)       display PSNR-Y   -0.8 % (+0.017)   face PSNR-Y   -0.5 % (+0.012)   face LPIPS   -4.9 % (-0.002)
+   stock clips
+     s540a1                         display PSNR-Y   -2.9 % (+0.081)   face PSNR-Y   +3.8 % (-0.135)   face LPIPS   +1.6 % (+0.001)
+     ctl_a_ac                       display PSNR-Y   -2.5 % (+0.087)   face PSNR-Y   +7.9 % (-0.277)   face LPIPS   -1.7 % (-0.002)
+     ctl_a_battery (= ctl_a_ac)     display PSNR-Y   -2.5 % (+0.087)   face PSNR-Y   +7.9 % (-0.277)   face LPIPS   -1.7 % (-0.002)
+     ctl_a_lpm     (= s540a1)       display PSNR-Y   -2.9 % (+0.081)   face PSNR-Y   +3.8 % (-0.135)   face LPIPS   +1.6 % (+0.001)
+     ctl_b_ac                       display PSNR-Y   -3.8 % (+0.133)   face PSNR-Y   +7.9 % (-0.274)   face LPIPS   -0.7 % (-0.001)
+     ctl_b_battery (= ctl_a_ac)     display PSNR-Y   -2.5 % (+0.087)   face PSNR-Y   +7.9 % (-0.277)   face LPIPS   -1.7 % (-0.002)
+     ctl_b_lpm     (= s540a1)       display PSNR-Y   -2.9 % (+0.081)   face PSNR-Y   +3.8 % (-0.135)   face LPIPS   +1.6 % (+0.001)
+   all
+     s540a1                         display PSNR-Y   -2.3 % (+0.056)   face PSNR-Y   +2.3 % (-0.074)   face LPIPS   -0.2 % (-0.000)
+     ctl_a_ac                       display PSNR-Y   -0.0 % (+0.009)   face PSNR-Y   +7.2 % (-0.227)   face LPIPS   -2.5 % (-0.002)
+     ctl_a_battery (= ctl_a_ac)     display PSNR-Y   -0.0 % (+0.009)   face PSNR-Y   +7.2 % (-0.227)   face LPIPS   -2.5 % (-0.002)
+     ctl_a_lpm     (= s540a1)       display PSNR-Y   -2.3 % (+0.056)   face PSNR-Y   +2.3 % (-0.074)   face LPIPS   -0.2 % (-0.000)
+     ctl_b_ac                       display PSNR-Y   -0.6 % (+0.030)   face PSNR-Y   +7.6 % (-0.237)   face LPIPS   -1.6 % (-0.001)
+     ctl_b_battery (= ctl_a_ac)     display PSNR-Y   -0.0 % (+0.009)   face PSNR-Y   +7.2 % (-0.227)   face LPIPS   -2.5 % (-0.002)
+     ctl_b_lpm     (= s540a1)       display PSNR-Y   -2.3 % (+0.056)   face PSNR-Y   +2.3 % (-0.074)   face LPIPS   -0.2 % (-0.000)
+
+== against B*: group scenes, energy and smoothness (measured; no targets)
+   rule a, group scenes (>= 3 participants): face PSNR-Y against B* at equal bitrate -0.45 dB
+   rule a, ac       energy  199.9 vs B*  77.0 mJ per frame pair (+159.7 %), worst late 0.06 %, 10 switches
+   rule a, battery  energy  199.5 vs B*  76.7 mJ per frame pair (+159.9 %), worst late 0.06 %, 10 switches
+   rule a, lpm      energy   51.9 vs B*  71.7 mJ per frame pair (-27.6 %), worst late 0.00 %, 0 switches
+   rule b, group scenes (>= 3 participants): face PSNR-Y against B* at equal bitrate -0.45 dB
+   rule b, ac       energy  233.8 vs B*  77.0 mJ per frame pair (+203.7 %), worst late 0.06 %, 11 switches
+   rule b, battery  energy  199.5 vs B*  76.7 mJ per frame pair (+159.9 %), worst late 0.06 %, 10 switches
+   rule b, lpm      energy   51.9 vs B*  71.7 mJ per frame pair (-27.6 %), worst late 0.00 %, 0 switches
+
+== energy per frame pair of each policy in each state (frame-weighted over all 18 windows; worst late %)
+   AC                         B*                                                  77.0 mJ   late 0.00 %
+   AC                         MLVC-S 540p                                         52.3 mJ   late 0.00 %
+   AC                         energy-only (MLVC-S 540p + A1)                      52.3 mJ   late 0.00 %
+   AC                         controller rule a                                  199.9 mJ   late 0.06 %
+   AC                         controller rule b                                  233.8 mJ   late 0.06 %
+   AC                         content-only rule a (ignores the energy state)     199.9 mJ   late 0.06 %
+   AC                         content-only rule b (ignores the energy state)     233.8 mJ   late 0.06 %
+   battery                    B*                                                  76.7 mJ   late 0.00 %
+   battery                    MLVC-S 540p                                         52.4 mJ   late 0.00 %
+   battery                    energy-only (MLVC-S 540p + A1)                      52.4 mJ   late 0.00 %
+   battery                    controller rule a                                  199.5 mJ   late 0.06 %
+   battery                    controller rule b                                  199.5 mJ   late 0.06 %
+   battery                    content-only rule a (ignores the energy state)     199.5 mJ   late 0.06 %
+   battery                    content-only rule b (ignores the energy state)     233.2 mJ   late 0.06 %
+   Low Power Mode (battery)   B*                                                  71.7 mJ   late 0.00 %
+   Low Power Mode (battery)   MLVC-S 540p                                         51.9 mJ   late 0.00 %
+   Low Power Mode (battery)   energy-only (MLVC-S 540p + A1)                      51.9 mJ   late 0.00 %
+   Low Power Mode (battery)   controller rule a                                   51.9 mJ   late 0.00 %
+   Low Power Mode (battery)   controller rule b                                   51.9 mJ   late 0.00 %
+   Low Power Mode (battery)   content-only rule a (ignores the energy state)     119.4 mJ   late 0.12 %
+   Low Power Mode (battery)   content-only rule b (ignores the energy state)     134.8 mJ   late 0.12 %
