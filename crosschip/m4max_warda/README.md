@@ -128,7 +128,7 @@ The baseline's own protocols and analysis (experiments 03, 04, 06, 09 and 12), w
 
 | Date | Experiments | Duration | What |
 |---|---|---|---|
-| 22 Nov, 27 Nov | Setup | 65 min | Machine specifications, environment and checks that every network runs |
+| 22 Nov | Setup and installation for experiments 03, 04, 06, 09 and 12 | 65 min | Machine specifications, environment and checks that every network runs |
 | 27 Nov | Experiments 03 (timing) and 06 (energy) | 41 min | B\*: each network alone, taking turns and both at once (2 rounds of 60 s); three paced 30 fps calls with `powermetrics` and 120 s idle; the other six settings, each network alone on the NE (1 round) |
 | 27 Nov | Experiments 04 (correctness), 03 (timing) and 09 (placement, each network alone) | 96 min | Decoding of the M4 Pro's 8 streams on the NE (twice), GPU and CPU, and the B\* incoming video re-encoded on the NE; each network alone on the GPU and on the CPU, all 7 settings (40 s runs) |
 | 27 Nov | Experiments 12 (contention) and 09 (placement, GPU-encoder calls) | 68 min | Experiment 12 contention (12 memstress threads, 3 rounds × 4 loads × 2 workloads, 60 s runs, 60 s rests); encoder-GPU / decoder-NE 30 fps calls for full MLVC 720p and MLVC-S 1080p (3 × 60 s each, with `powermetrics`) |
