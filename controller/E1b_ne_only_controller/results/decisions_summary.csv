@@ -1,0 +1,25 @@
+rule,state,group,frames,frames_720p,switches,miss_frames
+a,ac,our call clips,2094,0,0,0
+a,ac,stock clips,2995,1090,10,740
+a,ac,all,5089,1090,10,740
+a,battery720,our call clips,2094,0,0,0
+a,battery720,stock clips,2995,1090,10,740
+a,battery720,all,5089,1090,10,740
+a,battery540,our call clips,2094,0,0,0
+a,battery540,stock clips,2995,0,0,1090
+a,battery540,all,5089,0,0,1090
+a,lpm,our call clips,2094,0,0,0
+a,lpm,stock clips,2995,0,0,1090
+a,lpm,all,5089,0,0,1090
+b,ac,our call clips,2094,0,0,0
+b,ac,stock clips,2995,1340,11,740
+b,ac,all,5089,1340,11,740
+b,battery720,our call clips,2094,0,0,0
+b,battery720,stock clips,2995,1340,11,740
+b,battery720,all,5089,1340,11,740
+b,battery540,our call clips,2094,0,0,0
+b,battery540,stock clips,2995,0,0,1340
+b,battery540,all,5089,0,0,1340
+b,lpm,our call clips,2094,0,0,0
+b,lpm,stock clips,2995,0,0,1340
+b,lpm,all,5089,0,0,1340

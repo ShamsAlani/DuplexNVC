@@ -1,0 +1,478 @@
+
+== OVERNIGHT BATCH START  Tue 01 Dec 03:35 AM   tasks: 6 2 8 9 10 11 7 3
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+ -InternalBattery-0 (id=34668643)	83%; charging; 0:57 remaining present: true
+   Low Power Mode is on: turn it off
+== PRE-FLIGHT FAILED: nothing was run
+
+== OVERNIGHT BATCH START  Tue 01 Dec 03:36 AM   tasks: 6 2 8 9 10 11 7 3
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+ -InternalBattery-0 (id=34668643)	84%; charging; 0:54 remaining present: true
+   Low Power Mode is on: turn it off
+== PRE-FLIGHT FAILED: nothing was run
+
+== OVERNIGHT BATCH START  Tue 01 Dec 03:38 AM   tasks: 6 2 8 9 10 11 7 3
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+ -InternalBattery-0 (id=34668643)	85%; charging; 0:50 remaining present: true
+-- password (powermetrics needs it), asked once:
+
+== Task 6 (D0): R0 against B*, 5 x 60 s  03:38 AM
+   03:38:47 idle 120 s
+== stopped Tue Dec  1 03:40:46 +04 2026 - run ./n1_runs again to continue
+
+== OVERNIGHT BATCH START  Tue 01 Dec 03:41 AM   tasks: 6 2 8 9 10 11 7 3
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+ -InternalBattery-0 (id=34668643)	87%; charging; 0:44 remaining present: true
+-- password (powermetrics needs it), asked once:
+mv: rename /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/n1_inputs/rcjoin_640x360.nv12.part to /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/n1_inputs/rcjoin_640x360.nv12: No such file or directory
+mv: rename /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/n1_inputs/rcjoin_960x540.nv12.part to /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/n1_inputs/rcjoin_960x540.nv12: No such file or directory
+
+== Task 6 (D0): R0 against B*, 5 x 60 s  03:41 AM
+   03:41:24 idle 120 s
+   [D0 r1] 03:46:36 R0 B*  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D0 r2] 03:49:09 R0 B*  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+== stopped Tue Dec  1 03:50:58 +04 2026 - run ./n1_runs again to continue
+
+== OVERNIGHT BATCH START  Tue 01 Dec 03:51 AM   tasks: 6 2 8 9 10 11 7 3
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+ -InternalBattery-0 (id=34668643)	93%; charging; 0:31 remaining present: true
+-- password (powermetrics needs it), asked once:
+
+== Task 6 (D0): R0 against B*, 5 x 60 s  03:51 AM
+   [D0 r4] 03:53:53 R0 B*  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D0 r5] 03:56:26 R0 B*  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   SHA-256 r0=a3ab4471622647d91f09e7751b0fb3b2528ada5f77e04902f4c6cfae078eb5af
+   SHA-256 duplex_bench=a3ab4471622647d91f09e7751b0fb3b2528ada5f77e04902f4c6cfae078eb5af
+   r0_bstar_r1      30.0      30.0            0.0            0.0         25.0         24.5   65.0     77.5
+   r0_bstar_r2      30.0      30.0            0.0            0.0         25.0         24.3   65.0     77.5
+   r0_bstar_r3      30.0      30.0            0.0            0.0         24.9         24.5   65.0     77.5
+   r0_bstar_r4      30.0      30.0            0.0            0.0         25.0         24.5   65.1     77.6
+   r0_bstar_r5      30.0      30.0            0.0            0.0         24.9         24.5   65.0     77.6
+
+median over runs, with exp 06's B* for comparison
+                        arm  runs  send_fps  recv_fps  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  pm_mJ  chip_mJ
+                   r0_bstar     5      30.0      30.0            0.0            0.0         25.0         24.5   65.0     77.5
+   B* exp 06 (duplex_bench)     5      30.0      30.0            0.0            0.0         29.3         28.9   65.3         
+
+   bitstream, same clip and QP: R0 offline vs duplex_bench prepare: identical
+
+== Task 2: GPU-gap check, s720g x (no flags, A1, A1 + A2) x 3  03:56 AM
+   03:56:39 idle 120 s
+   [gap r1] 04:01:50 none  requested=gpu resolved=gpu requested=npu resolved=npu 
+   [gap r1] 04:04:22 a1  requested=gpu resolved=gpu requested=npu resolved=npu 
+   [gap r1] 04:06:54 a1a2  requested=gpu resolved=gpu requested=npu resolved=npu 
+   [gap r2] 04:09:27 a1  requested=gpu resolved=gpu requested=npu resolved=npu 
+   [gap r2] 04:11:59 a1a2  requested=gpu resolved=gpu requested=npu resolved=npu 
+   [gap r2] 04:14:32 none  requested=gpu resolved=gpu requested=npu resolved=npu 
+   [gap r3] 04:17:04 a1a2  requested=gpu resolved=gpu requested=npu resolved=npu 
+   [gap r3] 04:19:37 none  requested=gpu resolved=gpu requested=npu resolved=npu 
+   [gap r3] 04:22:09 a1  requested=gpu resolved=gpu requested=npu resolved=npu 
+
+Task 2: s720g (GPU encoder, NE decoder), both energy methods at once; E1 measured 741 mJ, exp 09/10 333-339 mJ
+    arm  runs  pm_mJ  chip_mJ  pm_gpu_mJ  chip_GPU_mJ  chip_ANE_mJ  chip_DRAM_mJ  gpu_mhz  gpu_active_pct  send_late_pct  recv_late_pct
+     a1     3  294.1    698.2      249.6        628.5         38.6          25.4   1558.0            52.1            0.0            0.0
+   a1a2     3  389.2    798.1      344.9        728.2         38.7          25.5   1558.0            52.2            0.0            0.0
+   none     3  309.2    714.1      264.7        644.3         38.7          25.1   1558.0            52.1            0.0            0.0
+
+== Task 8 (D6): NE scheduling, 3 settings x 5 modes x 3  04:22 AM
+   04:22:11 idle 120 s
+   [D6 r1] 04:27:25 mlvc_360p shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:29:58 mlvc_360p turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:32:32 mlvc_360p offset4  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:35:05 mlvc_360p offset2  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:37:36 mlvc_360p keepwarm  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:40:10 mlvcs_540p shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:42:43 mlvcs_540p turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:45:17 mlvcs_540p offset4  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:47:50 mlvcs_540p offset2  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:50:21 mlvcs_540p keepwarm  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:52:54 mlvcs_720p shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:55:27 mlvcs_720p turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 04:58:01 mlvcs_720p offset4  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 05:00:34 mlvcs_720p offset2  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r1] 05:03:05 mlvcs_720p keepwarm  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:05:39 mlvcs_540p shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:08:12 mlvcs_540p turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:10:45 mlvcs_540p offset4  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:13:19 mlvcs_540p offset2  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:15:50 mlvcs_540p keepwarm  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:18:23 mlvcs_720p shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:20:56 mlvcs_720p turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:23:29 mlvcs_720p offset4  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:26:03 mlvcs_720p offset2  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:28:34 mlvcs_720p keepwarm  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:31:07 mlvc_360p shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:33:41 mlvc_360p turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:36:14 mlvc_360p offset4  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:38:48 mlvc_360p offset2  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r2] 05:41:19 mlvc_360p keepwarm  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 05:43:52 mlvcs_720p shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 05:46:25 mlvcs_720p turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 05:48:58 mlvcs_720p offset4  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 05:51:32 mlvcs_720p offset2  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 05:54:03 mlvcs_720p keepwarm  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 05:56:37 mlvc_360p shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 05:59:10 mlvc_360p turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 06:01:43 mlvc_360p offset4  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 06:04:17 mlvc_360p offset2  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 06:06:48 mlvc_360p keepwarm  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 06:09:21 mlvcs_540p shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 06:11:55 mlvcs_540p turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 06:14:28 mlvcs_540p offset4  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 06:17:01 mlvcs_540p offset2  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D6 r3] 06:19:32 mlvcs_540p keepwarm  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+
+Task 8 (D6): NE schedules (median over runs; late % = late or dropped)
+      setting  schedule  runs  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  pm_mJ  chip_mJ
+    mlvc_360p  keepwarm     3            0.0            0.0         25.8         25.3  111.1    159.8
+    mlvc_360p   offset2     3            0.0            0.0         21.4         21.9   64.1     76.9
+    mlvc_360p   offset4     3            0.0            0.0         23.7         22.2   65.0     77.7
+    mlvc_360p    shared     3            0.0            0.0         30.7         30.2   66.6     79.2
+    mlvc_360p     turns     3            0.0            0.1         22.4         32.3   66.8     79.4
+   mlvcs_540p  keepwarm     3            0.0            0.0         22.5         23.3   97.5    142.2
+   mlvcs_540p   offset2     3            0.0            0.0         20.5         20.8   45.4     52.9
+   mlvcs_540p   offset4     3            0.0            0.0         26.5         19.5   45.5     53.0
+   mlvcs_540p    shared     3            0.0            0.0         26.5         25.6   45.9     53.4
+   mlvcs_540p     turns     3            0.0            0.0         18.7         27.8   45.5     53.0
+   mlvcs_720p  keepwarm     3            0.1            0.0         32.5         32.1  150.0    196.6
+   mlvcs_720p   offset2     3            0.0            0.0         22.4         22.4  111.1    119.4
+   mlvcs_720p   offset4     3            0.6            0.0         27.4         26.9  110.6    118.8
+   mlvcs_720p    shared     3            4.2            0.6         34.1         32.9  110.6    118.8
+   mlvcs_720p     turns     3            0.0            1.4         22.3         33.8  111.8    120.0
+
+== Task 9 (D4): controller QoS, 3 classes x (B*, s540) x 3, rcjoin, live Vision  06:19 AM
+   06:19:42 idle 120 s
+   [D4 r1] 06:24:56 mlvc_360p user-interactive  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r1] 06:27:29 mlvc_360p utility  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r1] 06:30:02 mlvc_360p background  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r1] 06:32:36 mlvcs_540p user-interactive  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r1] 06:35:09 mlvcs_540p utility  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r1] 06:37:42 mlvcs_540p background  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r2] 06:40:16 mlvc_360p background  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r2] 06:42:49 mlvcs_540p user-interactive  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r2] 06:45:22 mlvcs_540p utility  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r2] 06:47:56 mlvcs_540p background  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r2] 06:50:29 mlvc_360p user-interactive  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r2] 06:53:02 mlvc_360p utility  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r3] 06:55:36 mlvcs_540p utility  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r3] 06:58:09 mlvcs_540p background  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r3] 07:00:42 mlvc_360p user-interactive  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r3] 07:03:16 mlvc_360p utility  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r3] 07:05:49 mlvc_360p background  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D4 r3] 07:08:22 mlvcs_540p user-interactive  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+
+Task 9 (D4): controller thread QoS (median over runs)
+   setting               qos  runs  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  detect_ms_med  decision_delay_ms_med  decision_delay_ms_p99  pm_mJ  chip_mJ  chip_CPU_mJ
+     bstar        background     3            0.0            0.0         30.7         30.3           25.2                   25.8                   32.6   67.2     79.8          2.7
+     bstar  user-interactive     3            0.0            0.0         31.0         30.5            8.5                    8.9                   14.9   68.2     80.9          3.0
+     bstar           utility     3            0.0            0.0         30.7         30.3           22.1                   22.5                   29.8   68.4     81.1          3.1
+      s540        background     3            0.0            0.0         26.6         25.8           23.2                   23.8                   30.9   46.5     54.1          2.9
+      s540  user-interactive     3            0.0            0.0         27.0         26.4            8.9                    9.3                   16.0   47.3     54.9          3.3
+      s540           utility     3            0.0            0.0         27.2         26.0           19.2                   19.7                   28.8   47.4     55.0          3.4
+
+== Task 10 (D5): detector unit x interval x (B*, s540) x 3, rcjoin  07:08 AM
+   07:08:27 idle 120 s
+   [D5 r1] 07:13:40 mlvc_360p ne every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r1] 07:16:13 mlvc_360p ne every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r1] 07:18:47 mlvc_360p ne every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r1] 07:21:20 mlvc_360p gpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r1] 07:23:54 mlvc_360p gpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r1] 07:26:27 mlvc_360p gpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r1] 07:28:59 mlvc_360p cpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r1] 07:31:32 mlvc_360p cpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r1] 07:34:05 mlvc_360p cpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r1] 07:36:39 mlvc_360p auto every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r1] 07:39:12 mlvc_360p auto every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r1] 07:41:45 mlvc_360p auto every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r1] 07:44:19 mlvcs_540p ne every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r1] 07:46:52 mlvcs_540p ne every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r1] 07:49:25 mlvcs_540p ne every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r1] 07:51:59 mlvcs_540p gpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r1] 07:54:32 mlvcs_540p gpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r1] 07:57:05 mlvcs_540p gpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r1] 07:59:37 mlvcs_540p cpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r1] 08:02:10 mlvcs_540p cpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r1] 08:04:43 mlvcs_540p cpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r1] 08:07:16 mlvcs_540p auto every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r1] 08:09:50 mlvcs_540p auto every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r1] 08:12:23 mlvcs_540p auto every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r2] 08:14:56 mlvc_360p cpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r2] 08:17:29 mlvc_360p cpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r2] 08:20:02 mlvc_360p auto every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r2] 08:22:36 mlvc_360p auto every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r2] 08:25:09 mlvc_360p auto every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r2] 08:27:42 mlvcs_540p ne every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r2] 08:30:16 mlvcs_540p ne every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r2] 08:32:49 mlvcs_540p ne every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r2] 08:35:22 mlvcs_540p gpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r2] 08:37:55 mlvcs_540p gpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r2] 08:40:28 mlvcs_540p gpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r2] 08:43:01 mlvcs_540p cpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r2] 08:45:34 mlvcs_540p cpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r2] 08:48:07 mlvcs_540p cpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r2] 08:50:40 mlvcs_540p auto every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r2] 08:53:13 mlvcs_540p auto every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r2] 08:55:46 mlvcs_540p auto every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r2] 08:58:20 mlvc_360p ne every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r2] 09:00:53 mlvc_360p ne every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r2] 09:03:26 mlvc_360p ne every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r2] 09:06:00 mlvc_360p gpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r2] 09:08:33 mlvc_360p gpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r2] 09:11:06 mlvc_360p gpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r2] 09:13:39 mlvc_360p cpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r3] 09:16:12 mlvcs_540p ne every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r3] 09:18:45 mlvcs_540p gpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r3] 09:21:19 mlvcs_540p gpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r3] 09:23:52 mlvcs_540p gpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r3] 09:26:24 mlvcs_540p cpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r3] 09:28:57 mlvcs_540p cpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r3] 09:31:30 mlvcs_540p cpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r3] 09:34:03 mlvcs_540p auto every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r3] 09:36:37 mlvcs_540p auto every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r3] 09:39:10 mlvcs_540p auto every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r3] 09:41:43 mlvc_360p ne every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r3] 09:44:17 mlvc_360p ne every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r3] 09:46:50 mlvc_360p ne every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r3] 09:49:23 mlvc_360p gpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r3] 09:51:57 mlvc_360p gpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r3] 09:54:30 mlvc_360p gpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r3] 09:57:03 mlvc_360p cpu every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r3] 09:59:35 mlvc_360p cpu every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r3] 10:02:08 mlvc_360p cpu every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r3] 10:04:42 mlvc_360p auto every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r3] 10:07:15 mlvc_360p auto every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+   [D5 r3] 10:09:49 mlvc_360p auto every 30  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 61
+   [D5 r3] 10:12:22 mlvcs_540p ne every 10  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181
+   [D5 r3] 10:14:55 mlvcs_540p ne every 15  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 121
+      s540  auto     10     3            8.9           17.6             100.0             100.0            0.0            0.0   47.4     55.0         43.9          0.0
+      s540  auto     15     3            8.9           17.9             100.0             100.0            0.0            0.0   46.9     54.5         43.6          0.0
+      s540  auto     30     3            9.6           19.1             100.0             100.0            0.0            0.0   46.3     53.8         43.3          0.0
+      s540   cpu     10     3           27.6           36.1             100.0             100.0            0.0            0.0   53.6     62.0         44.0          0.0
+      s540   cpu     15     3           29.0           37.7             100.0             100.0            0.0            0.0   50.9     59.0         43.6          0.0
+      s540   cpu     30     3           29.3           39.6             100.0             100.0            0.0            0.0   48.4     56.2         43.3          0.0
+      s540   gpu     10     3           19.4           25.9             100.0             100.0            0.0            0.0   48.3     57.9         43.1          3.7
+      s540   gpu     15     3           19.6           26.2             100.0             100.0            0.0            0.0   47.5     56.4         43.1          2.4
+      s540   gpu     30     3           19.8           27.0             100.0             100.0            0.0            0.0   46.8     55.0         43.1          1.2
+      s540    ne     10     3            9.0           15.1             100.0             100.0            0.0            0.0   47.2     54.8         43.8          0.0
+      s540    ne     15     3            9.4           15.5             100.0             100.0            0.0            0.0   47.1     54.6         43.6          0.0
+      s540    ne     30     3            9.5           19.4             100.0             100.0            0.0            0.0   46.5     53.9         43.4          0.0
+
+== Task 11 (D1 + D7): switches s540 <-> s720 NE every 150 frames, preload all / ondemand x 3; idle with models  10:15 AM
+   10:15:12 idle 120 s
+   [D1/D7 r1] 10:20:25 switches, preload all  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 11, decisions 0
+   [D1/D7 r1] 10:22:59 switches, preload ondemand  done: sent 1800, received/decoded 1800, decode failures 0, dropped 2, switches 11, decisions 0
+   [D1/D7 r2] 10:25:32 switches, preload all  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 11, decisions 0
+   [D1/D7 r2] 10:28:05 switches, preload ondemand  done: sent 1799, received/decoded 1799, decode failures 0, dropped 3, switches 11, decisions 0
+   [D1/D7 r3] 10:30:38 switches, preload all  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 11, decisions 0
+   [D1/D7 r3] 10:33:11 switches, preload ondemand  done: sent 1800, received/decoded 1800, decode failures 0, dropped 2, switches 11, decisions 0
+   [D7 r1] 10:35:45 models held, preload all  done: sent 0, received/decoded 0, decode failures 0, dropped 0, switches 0, decisions 0
+   [D7 r1] 10:38:19 models held, preload ondemand  done: sent 0, received/decoded 0, decode failures 0, dropped 0, switches 0, decisions 0
+   [D7 r2] 10:40:53 models held, preload all  done: sent 0, received/decoded 0, decode failures 0, dropped 0, switches 0, decisions 0
+   [D7 r2] 10:43:26 models held, preload ondemand  done: sent 0, received/decoded 0, decode failures 0, dropped 0, switches 0, decisions 0
+   [D7 r3] 10:46:00 models held, preload all  done: sent 0, received/decoded 0, decode failures 0, dropped 0, switches 0, decisions 0
+   [D7 r3] 10:48:34 models held, preload ondemand  done: sent 0, received/decoded 0, decode failures 0, dropped 0, switches 0, decisions 0
+
+Task 11 (D1): 11 switches s540 <-> s720 NE per run (median over runs)
+               arm  runs  send_late_pct  recv_late_pct  send_late_near_switch_pct  recv_late_near_switch_pct  send_max_ms_at_switch  loads  load_ms_med  load_ms_max  mem_mb_peak  pm_mJ  chip_mJ
+        switch_all     3            0.0           17.4                        0.0                       16.1                   27.7      0                                 1477.6   80.6     86.4
+   switch_ondemand     3            0.7           13.0                        3.2                       13.0                  126.7     11         36.6        110.8       1468.0   81.7     87.3
+
+Task 11 (D7): models held in memory, no call (power above the empty idle)
+                    arm  runs  pm_mW  chip_mW  chip_DRAM_mW  mem_mb_med  mem_mb_peak
+        idle_models_all     3            -0.6          -0.4      1431.0       1431.2
+   idle_models_ondemand     3            -7.8          -0.6      1372.1       1372.3
+
+   quality around switches: frames saved in raw_data/switch_*/decoded (received_index.csv); scored afterwards
+
+== Task 7 (D2): 23 placements x (shared, turns) x 3  10:48 AM
+   10:48:37 idle 120 s
+   [D2 r1 1/46] 10:53:50 mlvc_360p npu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 2/46] 10:56:23 mlvc_360p npu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 3/46] 10:58:56 mlvc_360p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 4/46] 11:01:28 mlvc_360p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 5/46] 11:03:59 mlvc_360p npu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 6/46] 11:06:30 mlvc_360p npu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 7/46] 11:09:02 mlvc_360p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 8/46] 11:11:34 mlvc_360p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 9/46] 11:14:06 mlvc_360p gpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 10/46] 11:16:38 mlvc_360p gpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 11/46] 11:19:09 mlvc_360p gpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 12/46] 11:21:39 mlvc_360p gpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 13/46] 11:24:10 mlvc_360p cpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 14/46] 11:26:41 mlvc_360p cpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 15/46] 11:29:12 mlvc_360p cpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 16/46] 11:31:43 mlvc_360p cpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 17/46] 11:34:14 mlvc_360p cpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 18/46] 11:36:44 mlvc_360p cpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 19/46] 11:39:15 mlvc_540p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 20/46] 11:41:45 mlvc_540p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 21/46] 11:44:16 mlvc_540p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 22/46] 11:46:46 mlvc_540p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 23/46] 11:49:19 mlvcs_540p npu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 24/46] 11:51:53 mlvcs_540p npu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 25/46] 11:54:25 mlvcs_540p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 26/46] 11:56:58 mlvcs_540p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 27/46] 11:59:29 mlvcs_540p npu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 28/46] 12:02:00 mlvcs_540p npu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 29/46] 12:04:32 mlvcs_540p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 30/46] 12:07:05 mlvcs_540p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 31/46] 12:09:37 mlvcs_540p gpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 32/46] 12:12:09 mlvcs_540p gpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 33/46] 12:14:40 mlvcs_540p gpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 34/46] 12:17:11 mlvcs_540p gpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 35/46] 12:19:42 mlvcs_540p cpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 36/46] 12:22:13 mlvcs_540p cpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 37/46] 12:24:44 mlvcs_540p cpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 38/46] 12:27:14 mlvcs_540p cpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 39/46] 12:29:46 mlvcs_540p cpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 40/46] 12:32:16 mlvcs_540p cpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 41/46] 12:34:46 mlvcs_720p gpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 42/46] 12:37:17 mlvcs_720p gpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 43/46] 12:39:49 mlvcs_720p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 44/46] 12:42:19 mlvcs_720p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 45/46] 12:44:51 mlvcs_720p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r1 46/46] 12:47:22 mlvcs_720p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 1/46] 12:49:52 mlvc_360p cpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 2/46] 12:52:24 mlvc_360p cpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 3/46] 12:54:54 mlvc_360p cpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 4/46] 12:57:26 mlvc_540p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 5/46] 12:59:55 mlvc_540p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 6/46] 01:02:27 mlvc_540p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 7/46] 01:04:57 mlvc_540p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 8/46] 01:07:30 mlvcs_540p npu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 9/46] 01:10:04 mlvcs_540p npu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 10/46] 01:12:36 mlvcs_540p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 11/46] 01:15:09 mlvcs_540p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 12/46] 01:17:40 mlvcs_540p npu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 13/46] 01:20:10 mlvcs_540p npu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 14/46] 01:22:43 mlvcs_540p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 15/46] 01:25:16 mlvcs_540p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 16/46] 01:27:48 mlvcs_540p gpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 17/46] 01:30:20 mlvcs_540p gpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 18/46] 01:32:51 mlvcs_540p gpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 19/46] 01:35:22 mlvcs_540p gpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 20/46] 01:37:53 mlvcs_540p cpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 21/46] 01:40:24 mlvcs_540p cpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 22/46] 01:42:55 mlvcs_540p cpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 23/46] 01:45:25 mlvcs_540p cpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 24/46] 01:47:57 mlvcs_540p cpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 25/46] 01:50:27 mlvcs_540p cpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 26/46] 01:52:57 mlvcs_720p gpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 27/46] 01:55:28 mlvcs_720p gpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 28/46] 01:58:00 mlvcs_720p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 29/46] 02:00:30 mlvcs_720p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 30/46] 02:03:02 mlvcs_720p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 31/46] 02:05:33 mlvcs_720p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 32/46] 02:08:06 mlvc_360p npu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 33/46] 02:10:40 mlvc_360p npu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 34/46] 02:13:12 mlvc_360p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 35/46] 02:15:44 mlvc_360p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 36/46] 02:18:15 mlvc_360p npu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 37/46] 02:20:46 mlvc_360p npu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 38/46] 02:23:18 mlvc_360p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 39/46] 02:25:50 mlvc_360p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 40/46] 02:28:23 mlvc_360p gpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 41/46] 02:30:54 mlvc_360p gpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 42/46] 02:33:25 mlvc_360p gpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 43/46] 02:35:56 mlvc_360p gpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 44/46] 02:38:27 mlvc_360p cpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 45/46] 02:40:58 mlvc_360p cpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r2 46/46] 02:43:28 mlvc_360p cpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 1/46] 02:46:01 mlvcs_540p gpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 2/46] 02:48:33 mlvcs_540p gpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 3/46] 02:51:04 mlvcs_540p gpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 4/46] 02:53:34 mlvcs_540p gpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 5/46] 02:56:05 mlvcs_540p cpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 6/46] 02:58:36 mlvcs_540p cpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 7/46] 03:01:07 mlvcs_540p cpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 8/46] 03:03:38 mlvcs_540p cpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 9/46] 03:06:09 mlvcs_540p cpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 10/46] 03:08:40 mlvcs_540p cpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 11/46] 03:11:10 mlvcs_720p gpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 12/46] 03:13:40 mlvcs_720p gpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 13/46] 03:16:12 mlvcs_720p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 14/46] 03:18:43 mlvcs_720p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 15/46] 03:21:15 mlvcs_720p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 16/46] 03:23:45 mlvcs_720p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 17/46] 03:26:19 mlvc_360p npu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 18/46] 03:28:52 mlvc_360p npu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 19/46] 03:31:25 mlvc_360p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 20/46] 03:33:57 mlvc_360p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 21/46] 03:36:28 mlvc_360p npu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 22/46] 03:38:59 mlvc_360p npu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 23/46] 03:41:31 mlvc_360p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 24/46] 03:44:03 mlvc_360p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 25/46] 03:46:35 mlvc_360p gpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 26/46] 03:49:07 mlvc_360p gpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 27/46] 03:51:38 mlvc_360p gpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 28/46] 03:54:08 mlvc_360p gpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 29/46] 03:56:39 mlvc_360p cpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 30/46] 03:59:10 mlvc_360p cpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 31/46] 04:01:41 mlvc_360p cpu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 32/46] 04:04:12 mlvc_360p cpu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 33/46] 04:06:43 mlvc_360p cpu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 34/46] 04:09:13 mlvc_360p cpu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 35/46] 04:11:45 mlvc_540p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 36/46] 04:14:14 mlvc_540p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 37/46] 04:16:46 mlvc_540p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 38/46] 04:19:16 mlvc_540p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 39/46] 04:21:49 mlvcs_540p npu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 40/46] 04:24:23 mlvcs_540p npu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 41/46] 04:26:55 mlvcs_540p npu-gpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 42/46] 04:29:28 mlvcs_540p npu-gpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 43/46] 04:31:58 mlvcs_540p npu-cpu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 44/46] 04:34:28 mlvcs_540p npu-cpu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 45/46] 04:37:01 mlvcs_540p gpu-npu shared  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   [D2 r3 46/46] 04:39:33 mlvcs_540p gpu-npu turns  done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+
+Task 7 (D2): per placement (medians over runs). T_turns = t_enc + t_dec in turns; T_shared = the longer pipeline in shared (paced); S = T_turns / T_shared; ceiling = (t_enc + t_dec) / max
+   model   res  enc  dec  t_enc_shared_ms  t_dec_shared_ms  T_turns_ms  T_shared_ms    S  ceiling  exp09_S  shared_send_late_pct  shared_recv_late_pct  shared_pm_mJ  exp09_mJ
+    mlvc  360p  cpu  cpu             26.8             27.4        41.1         27.6  1.5      2.0      1.5                   0.0                   0.0         249.7     246.5
+    mlvc  360p  cpu  gpu             20.4             13.5        34.1         20.4  1.7      1.7      1.7                   0.0                   0.0         334.8     290.1
+    mlvc  360p  cpu  npu             20.5              6.2        26.4         20.5  1.3      1.3      1.2                   0.0                   0.0         171.1     167.5
+    mlvc  360p  gpu  cpu             13.7             20.6        34.7         20.8  1.7      1.7      1.6                   0.0                   0.0         277.5     287.5
+    mlvc  360p  gpu  gpu             23.1             22.4        27.9         23.1  1.2      2.0      1.2                   0.0                   0.0         525.1     431.6
+    mlvc  360p  gpu  npu             14.9             10.7        26.8         14.9  1.8      1.7      1.4                   0.0                   0.0         207.2     253.4
+    mlvc  360p  npu  cpu              6.2             20.8        26.9         21.1  1.3      1.3      1.2                   0.0                   0.0         174.2     170.6
+    mlvc  360p  npu  gpu             10.5             14.6        26.3         15.0  1.7      1.7      1.4                   0.0                   0.0         256.3     212.3
+    mlvc  360p  npu  npu             12.2             13.1        18.5         13.6  1.4      1.9      1.1                   0.0                   0.0          67.0      65.3
+    mlvc  540p  gpu  npu             27.5             15.5        38.3         27.5  1.4      1.6      1.4                   0.0                   0.0         667.3     635.1
+    mlvc  540p  npu  gpu             14.1             27.6        38.5         28.5  1.3      1.5      1.4                   0.0                   0.1         657.7     672.0
+   mlvcs  540p  cpu  cpu             25.1             26.5        41.9         27.0  1.6      2.0      1.5                   0.0                   0.0         239.8     234.7
+   mlvcs  540p  cpu  gpu             19.8             11.2        30.9         19.8  1.6      1.6      1.6                   0.0                   0.0         259.1     288.9
+   mlvcs  540p  cpu  npu             19.9              5.1        25.4         19.9  1.3      1.3      1.2                   0.0                   0.0         153.8     150.8
+   mlvcs  540p  gpu  cpu             10.9             21.2        32.1         21.7  1.5      1.5      1.5                   0.0                   0.0         253.5     276.4
+   mlvcs  540p  gpu  gpu             18.8             18.9        22.7         19.9  1.1      2.0      1.2                   0.0                   0.0         424.1     340.0
+   mlvcs  540p  gpu  npu             12.1              9.3        23.5         12.1  1.9      1.8      1.4                   0.0                   0.0         196.8     126.4
+   mlvcs  540p  npu  cpu              5.1             21.5        26.3         21.9  1.2      1.2      1.2                   0.0                   0.0         165.9     159.2
+   mlvcs  540p  npu  gpu              8.7             12.3        22.1         13.3  1.7      1.7      1.3                   0.0                   0.0         167.6     125.2
+   mlvcs  540p  npu  npu             10.9             11.6        18.4         12.4  1.5      1.9      1.1                   0.0                   0.0          46.7      45.0
+   mlvcs  720p  gpu  gpu             30.3             30.3        34.3         31.2  1.1      2.0      1.1                   0.1                   0.1         833.2     835.1
+   mlvcs  720p  gpu  npu             18.3             14.7        26.9         18.3  1.5      1.8      1.5                   0.1                   0.0         400.0     333.4
+   mlvcs  720p  npu  gpu             13.4             19.1        27.3         20.8  1.3      1.7      1.4                   0.0                   0.0         382.7     383.1
+
+== Task 3 (E1b quality): NE-only controllers on the 18 Step 8 windows  04:40 PM
+   ce4peo  a    ac       0-39:s540  40-299:s720n
+   ce4peo  a    battery720 0-39:s540  40-299:s720n
+   px2ent  a    ac       0-239:s540  240-299:s720n*60
+   px2ent  a    battery720 0-239:s540  240-299:s720n*60
+   px4ppl  a    ac       0-169:s540  170-299:s720n*130
+   px4ppl  a    battery720 0-169:s540  170-299:s720n*130
+   px5ppl  a    ac       0-39:s540  40-299:s720n*260
+   px5ppl  a    battery720 0-39:s540  40-299:s720n*260
+   px7ppl  a    ac       0-39:s540  40-179:s720n*140  180-209:s540  210-299:s720n
+   px7ppl  a    battery720 0-39:s540  40-179:s720n*140  180-209:s540  210-299:s720n
+   pxentr  a    ac       0-179:s540  180-299:s720n*120
+   pxentr  a    battery720 0-179:s540  180-299:s720n*120
+   [140/144] ctl_a_ac       qp40     43.1 kbps  disp 34.66  face 28.96 / 0.272  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+   [141/144] ctl_b_ac       qp16    623.9 kbps  disp 40.39  face 36.38 / 0.156  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+   [142/144] ctl_b_ac       qp24    289.8 kbps  disp 39.38  face 34.88 / 0.178  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+   [143/144] ctl_b_ac       qp32     96.9 kbps  disp 37.43  face 32.18 / 0.215  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+   [144/144] ctl_b_ac       qp40     43.1 kbps  disp 34.66  face 28.96 / 0.272  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+== 144 runs, 0 failed, 11.0 min
+
+== OVERNIGHT BATCH END  Tue 01 Dec 04:51 PM  (779 min)
+./n1_runs: line 205: 23904 Terminated: 15          ( while true; do
+    sudo -n -v 2> /dev/null; sleep 50;
+done )
+./n1_runs: line 205: 23907 Terminated: 15          "$TOOLS/thermal_log" >> "$P2/n1_thermal.csv"

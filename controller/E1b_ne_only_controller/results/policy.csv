@@ -1,0 +1,61 @@
+state,policy,group,chip_mJ,laptop_mJ,late_max
+ac,B*,our call clips,76.98,,0
+ac,B*,stock clips,76.98,,0
+ac,B*,all,76.98,,0
+ac,MLVC-S 540p,our call clips,52.34,,0
+ac,MLVC-S 540p,stock clips,52.34,,0
+ac,MLVC-S 540p,all,52.34,,0
+ac,energy-only (MLVC-S 540p + A1),our call clips,52.34,,0
+ac,energy-only (MLVC-S 540p + A1),stock clips,52.34,,0
+ac,energy-only (MLVC-S 540p + A1),all,52.34,,0
+ac,controller rule a,our call clips,52.34,,0
+ac,controller rule a,stock clips,74.93,,0.9211283822682786
+ac,controller rule a,all,65.63,,0.9211283822682786
+ac,controller rule b,our call clips,52.34,,0
+ac,controller rule b,stock clips,80.11,,0.9211283822682786
+ac,controller rule b,all,68.68,,0.9211283822682786
+battery720,B*,our call clips,76.74,137.4,0
+battery720,B*,stock clips,76.74,137.4,0
+battery720,B*,all,76.74,137.4,0
+battery720,MLVC-S 540p,our call clips,52.43,92.8,0
+battery720,MLVC-S 540p,stock clips,52.43,92.8,0
+battery720,MLVC-S 540p,all,52.43,92.8,0
+battery720,energy-only (MLVC-S 540p + A1),our call clips,52.43,92.8,0
+battery720,energy-only (MLVC-S 540p + A1),stock clips,52.43,92.8,0
+battery720,energy-only (MLVC-S 540p + A1),all,52.43,92.8,0
+battery720,controller rule a,our call clips,52.43,92.8,0
+battery720,controller rule a,stock clips,74.97,121.0,0.9211283822682786
+battery720,controller rule a,all,65.69,109.4,0.9211283822682786
+battery720,controller rule b,our call clips,52.43,92.8,0
+battery720,controller rule b,stock clips,80.14,127.4,0.9211283822682786
+battery720,controller rule b,all,68.74,113.2,0.9211283822682786
+battery540,B*,our call clips,76.74,137.4,0
+battery540,B*,stock clips,76.74,137.4,0
+battery540,B*,all,76.74,137.4,0
+battery540,MLVC-S 540p,our call clips,52.43,92.8,0
+battery540,MLVC-S 540p,stock clips,52.43,92.8,0
+battery540,MLVC-S 540p,all,52.43,92.8,0
+battery540,energy-only (MLVC-S 540p + A1),our call clips,52.43,92.8,0
+battery540,energy-only (MLVC-S 540p + A1),stock clips,52.43,92.8,0
+battery540,energy-only (MLVC-S 540p + A1),all,52.43,92.8,0
+battery540,controller rule a,our call clips,52.43,92.8,0
+battery540,controller rule a,stock clips,52.43,92.8,0
+battery540,controller rule a,all,52.43,92.8,0
+battery540,controller rule b,our call clips,52.43,92.8,0
+battery540,controller rule b,stock clips,52.43,92.8,0
+battery540,controller rule b,all,52.43,92.8,0
+lpm,B*,our call clips,71.72,106.7,0
+lpm,B*,stock clips,71.72,106.7,0
+lpm,B*,all,71.72,106.7,0
+lpm,MLVC-S 540p,our call clips,51.92,73.8,0
+lpm,MLVC-S 540p,stock clips,51.92,73.8,0
+lpm,MLVC-S 540p,all,51.92,73.8,0
+lpm,energy-only (MLVC-S 540p + A1),our call clips,51.92,73.8,0
+lpm,energy-only (MLVC-S 540p + A1),stock clips,51.92,73.8,0
+lpm,energy-only (MLVC-S 540p + A1),all,51.92,73.8,0
+lpm,controller rule a,our call clips,51.92,73.8,0
+lpm,controller rule a,stock clips,51.92,73.8,0
+lpm,controller rule a,all,51.92,73.8,0
+lpm,controller rule b,our call clips,51.92,73.8,0
+lpm,controller rule b,stock clips,51.92,73.8,0
+lpm,controller rule b,all,51.92,73.8,0

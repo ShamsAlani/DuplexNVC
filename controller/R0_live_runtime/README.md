@@ -2,6 +2,8 @@
 
 One process that runs one end of a full-duplex MLVC call, encoder and decoder at the same time, with the controller inside it. Built on libmlvc from the baseline's `duplex_bench.cpp` (pacing, dropped-frame rule, warm-up, `run.txt`) and the E2 call program (`e2_call.cpp`: UDP transport, the setting carried in every packet, switching). Apple Vision, the power state and scaling are in `platform_mac.mm` (Objective-C++).
 
+**Version:** `code/` is the version used for the runtime experiments of 1 Dec ([`../runtime_experiments/`](../runtime_experiments/)). It adds options for those experiments: `--plan` switches by call frame, `--mode idle`, `--save-frames switches`, unloading the previous model with `--preload ondemand`, and face boxes in `decisions.csv`. The self-test below ran on the previous commit's version, whose decision and seat-rule logic is identical.
+
 **Folders:** `code/` (the source: `r0.cpp`, `platform_mac.mm`, `platform.h`, `seat_rule.h`, `CMakeLists.txt`), `scripts/` (build and self-test), `raw_data/selftest/` (the self-test's runs), `raw_data/logs/`.
 
 ## Self-test (1 Dec 2026, MacBook Pro M4 Pro, macOS 26.6.2, on AC)

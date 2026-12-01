@@ -1,0 +1,204 @@
+#!/bin/bash
+# The overnight batch (1 Dec): every remaining Mac task that needs no one present, in full, in this order:
+#   Task 6 (D0: does R0 reproduce B*), Task 2 (GPU-gap check), Task 8 (D6: NE scheduling), Task 9 (D4: controller QoS),
+#   Task 10 (D5: detector unit x interval), Task 11 (D1 + D7: switches and preloading), Task 7 (D2: time per task,
+#   23 placements x shared/turns), Task 3 (E1b quality). About 12 h. Quiet mode, charger in, do not touch the Mac.
+# Every timed run: paced 30 fps, 60 s, then 60 s rest; arms interleaved in rounds; first 64 frames of each direction
+# discarded; energy with the baseline's method (powermetrics cpu_power,gpu_power, 100 ms, idle subtracted) and, at the
+# same time, E1's method (the chip's counters, ioe). Each task records its own 120 s idle first.
+# RESUMABLE: run ./n1_runs again and finished runs are skipped. Only some tasks: TASKS="6 2" ./n1_runs
+# Output: phase2/<task>/ (d0, gpugap, d6, d4, d5, d1_d7, d2, e1b) with raw_data/ and results/. Log: out_n1_runs.txt
+D=$(cd "$(dirname "$0")" && pwd); P=$(dirname "$D"); . "$P/settings.sh"; . "$P/settings_phase2.sh"
+exec > >(tee -a "$D/out_n1_runs.txt") 2>&1
+eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null)"
+R0="$WORK/phase2/r0/build/r0"; HB="$WORK/harness_a1/build/ninja-release/libmlvc_example"; E1D="$P/e1"
+REST=${REST:-60}; SECS=${SECS:-60}; TASKS=${TASKS:-"6 2 8 9 10 11 7 3"}
+P2="$WORK/phase2"; IN="$P2/n1_inputs"; mkdir -p "$IN"
+now () { "$PY" -c 'import time; print(f"{time.time():.3f}")'; }
+onac () { pmset -g batt | head -1 | grep -q "AC Power"; }
+echo; echo "== OVERNIGHT BATCH START  $(date '+%a %d %b %I:%M %p')   tasks: $TASKS"; sw_vers | tr '\n' ' '; echo; pmset -g batt | head -2 | tail -1
+
+# ---------------------------------------------------------------- pre-flight
+bad=0
+for f in "$R0" "$HB" "$TOOLS/ioe" "$TOOLS/analyze_run.py" "$TOOLS/thermal_log" "$CAM" "$BINC/incoming.aus" "$NV/cam_540p.nv12" \
+         "$NV/cam_720p.nv12" "$INCD/mlvc_540p-qp26/incoming.aus" "$INCD/mlvcs_540p-qp26/incoming.aus" "$INCD/mlvcs_720p-qp26/incoming.aus" \
+         "$WORK/bundles/mlvc" "$WORK/bundles/mlvc_540p" "$WORK/bundles/mlvcs_540p" "$WORK/bundles/mlvcs_720p" "$E1D/e1_decide.py" \
+         "$E1D/quality_runner.py" "$E1D/data/faces/rcjoin.json" "$P2/e1/q.csv" "$P2/e1/m1080"; do
+  [ -e "$f" ] || { echo "   MISSING $f"; bad=1; }; done
+cur=$(shasum -a 256 "$P"/r0/src/*.cpp "$P"/r0/src/*.mm "$P"/r0/src/*.h 2>/dev/null | sed "s#$P/r0/src/##")
+[ "$cur" = "$(cat "$P2/r0/build_sources.sha256" 2>/dev/null)" ] || { echo "   R0's source changed since its build: cd ~/Downloads/d/r0 && ./r0_build"; bad=1; }
+master () { f=$(ls "$P2/e1/masters/$1_"*_30.mp4 2>/dev/null | head -1); echo "$f"; }
+[ -n "$(master rcjoin)" ] || { echo "   MISSING the rcjoin master (phase2/e1/masters)"; bad=1; }
+onac || { echo "   the charger is not connected"; bad=1; }
+pmset -g | grep -qiE "^ *(low)?powermode +[1-9]" && { echo "   Low Power Mode is on: turn it off"; bad=1; }
+free=$(df -g "$WORK" | tail -1 | awk '{print $4}'); [ "$free" -ge 25 ] || { echo "   free disk ${free} GB (need 25)"; bad=1; }
+pgrep -f "e1b_energy.sh|e1_runs.sh|r0_selftest" >/dev/null && { echo "   another measurement is running"; bad=1; }
+[ $bad = 0 ] || { echo "== PRE-FLIGHT FAILED: nothing was run"; exit 1; }
+echo "-- password (powermetrics needs it), asked once:"; sudo -v || exit 1
+( while true; do sudo -n -v 2>/dev/null; sleep 50; done ) & KEEP=$!
+caffeinate -dims -w $$ &
+"$TOOLS/thermal_log" >> "$P2/n1_thermal.csv" & THERM=$!
+trap 'kill $KEEP $THERM 2>/dev/null; sudo -n pkill -f "powermetrics.*n1_pm" 2>/dev/null; echo "== stopped $(date) - run ./n1_runs again to continue"; exit 1' INT TERM
+
+# inputs: rcjoin (a call clip with people joining) prescaled for the controller tasks
+mk () { local f="$IN/$1_$2.nv12"
+  [ -s "$f" ] || { ffmpeg -v error -y -i "$(master $1)" -frames:v 300 -vf "scale=${2/x/:}:flags=lanczos" -pix_fmt nv12 -f rawvideo "$f.part" && mv -f "$f.part" "$f"; }
+  echo "$f"; }
+J360=$(mk rcjoin 640x360); J540=$(mk rcjoin 960x540)
+[ -s "$J360" ] && [ -s "$J540" ] || { echo "== STOPPED: the rcjoin inputs could not be made (ffmpeg)"; exit 1; }
+JH=$("$PY" -c "import json; print(json.load(open('$E1D/data/meta.json'))['rcjoin']['master_h'])")
+
+# ---------------------------------------------------------------- one measured run
+# measured <dir> <command...>: powermetrics + ioe around the command, then rest. Skips a finished run.
+done_run () { [ -s "$1/power.txt" ] && [ -s "$1/run.txt" ] && grep -q "^t_end=" "$1/t.txt" 2>/dev/null; }
+measured () {
+  local R=$1; shift
+  rm -rf "$R"; mkdir -p "$R"
+  sudo -n powermetrics --samplers cpu_power,gpu_power -i 100 -n $(( (SECS + 15) * 10 )) -o "$R/power.txt" >/dev/null 2>&1 &
+  local PM=$!
+  "$TOOLS/ioe" 100 $(( (SECS + 15) * 10 )) "$R/ioe.csv" & local IO=$!
+  sleep 5
+  echo "t_start=$(now)" > "$R/t.txt"
+  "$@" > "$R/console.log" 2>&1; local rc=$?
+  echo "t_end=$(now)" >> "$R/t.txt"; echo "rc=$rc" >> "$R/t.txt"
+  wait $PM $IO 2>/dev/null
+  mkdir -p "$R/bench"; [ -f "$R/bench_frames.csv" ] && ln -sf ../bench_frames.csv "$R/bench/frames.csv" && ln -sf ../run.txt "$R/bench/run.txt"
+  [ $rc = 0 ] || echo "      (exit $rc: $(tail -2 "$R/console.log" | tr '\n' ' '))"
+  sleep $REST
+}
+idle () {  # $1 dir: 120 s of nothing, both methods
+  done_run_idle () { [ -s "$1/power.txt" ] && grep -q t_end "$1/t.txt" 2>/dev/null; }
+  done_run_idle "$1" && return; mkdir -p "$1"; echo "   $(date +%I:%M:%S) idle 120 s"
+  echo "t_start=$(now)" > "$1/t.txt"
+  sudo -n powermetrics --samplers cpu_power,gpu_power -i 100 -n 1200 -o "$1/power.txt" >/dev/null 2>&1 & local PM=$!
+  "$TOOLS/ioe" 100 1200 "$1/ioe.csv"; wait $PM
+  echo "t_end=$(now)" >> "$1/t.txt"; sleep 10
+}
+line () { echo "   [$1] $(date +%I:%M:%S) $2  $(grep -E "^done:" "$3/console.log" 2>/dev/null | sed 's/ -> .*//' | cut -c1-110)"; }
+cfgsz () { cfg $1; echo $VSIZE; }
+st () {  # setting spec for R0: name, bundle key, enc, dec (prescaled camera of that resolution)
+  echo "$1|$(bund $2)|$(cfgsz $2)|$3|$4|$(camf $2)"; }
+r0loop () {  # dir, bundle key, enc, dec, extra R0 args...: B*-style loopback with the setting's stored incoming stream
+  local R=$1 k=$2 e=$3 d=$4; shift 4
+  measured "$R" "$R0" --mode loopback --loop-source file --incoming "$(incf $k)" --fixed x --setting "$(st x $k $e $d)" \
+    --qp 26 --iframe-period 64 --qp-i-offset 0 --a2 off --fps 30 --seconds $SECS --warmup-frames 64 --out-dir "$R" "$@"
+}
+T0=$(date +%s)
+
+# ================================================================= Task 6: D0
+if [[ " $TASKS " == *" 6 "* ]]; then
+  O="$P2/d0/raw_data"; mkdir -p "$O"; echo; echo "== Task 6 (D0): R0 against B*, 5 x 60 s  $(date +%I:%M\ %p)"
+  idle "$O/idle"
+  for r in 1 2 3 4 5; do R="$O/r0_bstar_r$r"; done_run "$R" && continue
+    r0loop "$R" mlvc_360p npu npu; line "D0 r$r" "R0 B*" "$R"; done
+  if [ ! -s "$O/sha.txt" ]; then   # same clip, same QP: R0 (offline) and duplex_bench (prepare)
+    rm -rf "$O/sha_r0" "$O/sha_db"; mkdir -p "$O/sha_db"
+    "$R0" --mode offline --fixed x --setting "$(st x mlvc_360p npu npu)" --qp 26 --iframe-period 64 --qp-i-offset 0 --a2 off \
+      --save-frames none --out-dir "$O/sha_r0" > "$O/sha_r0.log" 2>&1
+    "$HB" prepare --input "$CAM" --size 640x360 --qp 26 --iframe-period 64 --bundles "$WORK/bundles/mlvc" --enc-cu npu --out-dir "$O/sha_db" > "$O/sha_db.log" 2>&1
+    h () { [ -f "$1" ] && shasum -a 256 "$1" | cut -d' ' -f1 || echo missing; }
+    { echo "r0=$(h "$O/sha_r0/outgoing.aus")"; echo "duplex_bench=$(h "$O/sha_db/incoming.aus")"; } > "$O/sha.txt"
+  fi
+  sed 's/^/   SHA-256 /' "$O/sha.txt"
+  "$PY" "$D/n1_tables.py" d0 "$P2/d0" | tail -12
+fi
+
+# ================================================================= Task 2: GPU-gap check
+if [[ " $TASKS " == *" 2 "* ]]; then
+  O="$P2/gpugap/raw_data"; mkdir -p "$O"; echo; echo "== Task 2: GPU-gap check, s720g x (no flags, A1, A1 + A2) x 3  $(date +%I:%M\ %p)"
+  idle "$O/idle"; cfg mlvcs_720p
+  arms=(none a1 a1a2)
+  for r in 1 2 3; do for i in 0 1 2; do a=${arms[$(( (i + r - 1) % 3 ))]}; R="$O/${a}_r$r"; done_run "$R" && continue
+    case $a in none) fl="";; a1) fl="--qp-i-offset -8";; a1a2) fl="--qp-i-offset -8 --ltr-period 16 --ltr-recovery-period 2";; esac
+    measured "$R" "$HB" duplex --input "$(camf mlvcs_720p)" --size $VSIZE --qp 26 --iframe-period 64 --bundles "$(bund mlvcs_720p)" \
+      --incoming "$(incf mlvcs_720p)" --enc-cu gpu --dec-cu npu $fl --fps 30 --seconds $SECS --warmup-frames 64 --out-dir "$R"
+    echo "   [gap r$r] $(date +%I:%M:%S) $a  $(grep -oE "requested=[a-z]+ resolved=[a-z]+" "$R/console.log" | sort -u | tr '\n' ' ')"
+  done; done
+  "$PY" "$D/n1_tables.py" gpugap "$P2/gpugap" | tail -8
+fi
+
+# ================================================================= Task 8: D6
+if [[ " $TASKS " == *" 8 "* ]]; then
+  O="$P2/d6/raw_data"; mkdir -p "$O"; echo; echo "== Task 8 (D6): NE scheduling, 3 settings x 5 modes x 3  $(date +%I:%M\ %p)"
+  idle "$O/idle"
+  arms=(); for k in mlvc_360p mlvcs_540p mlvcs_720p; do for m in shared turns offset4 offset2 keepwarm; do arms+=("$k:$m"); done; done
+  n=${#arms[@]}
+  for r in 1 2 3; do for i in $(seq 0 $((n-1))); do a=${arms[$(( (i + (r-1)*5) % n ))]}; k=${a%%:*}; m=${a##*:}; R="$O/${k}_${m}_r$r"
+    done_run "$R" && continue; r0loop "$R" $k npu npu --ne-sched $m; line "D6 r$r" "$k $m" "$R"; done; done
+  "$PY" "$D/n1_tables.py" d6 "$P2/d6" | tail -20
+fi
+
+# ================================================================= Task 9: D4
+if [[ " $TASKS " == *" 9 "* ]]; then
+  O="$P2/d4/raw_data"; mkdir -p "$O"; echo; echo "== Task 9 (D4): controller QoS, 3 classes x (B*, s540) x 3, rcjoin, live Vision  $(date +%I:%M\ %p)"
+  idle "$O/idle"
+  arms=(); for k in mlvc_360p mlvcs_540p; do for q in user-interactive utility background; do arms+=("$k:$q"); done; done
+  for r in 1 2 3; do for i in 0 1 2 3 4 5; do a=${arms[$(( (i + (r-1)*2) % 6 ))]}; k=${a%%:*}; q=${a##*:}; R="$O/${k}_${q}_r$r"
+    done_run "$R" && continue
+    src=$J360; [ $k = mlvcs_540p ] && src=$J540
+    measured "$R" "$R0" --mode loopback --loop-source file --incoming "$(incf $k)" --controller on --ctl-settings x \
+      --setting "x|$(bund $k)|$(cfgsz $k)|npu|npu|$src" --qp 26 --iframe-period 64 --qp-i-offset 0 --a2 off --faces vision --det-every 10 \
+      --ctl-qos $q --fps 30 --seconds $SECS --warmup-frames 64 --out-dir "$R"
+    line "D4 r$r" "$k $q" "$R"; done; done
+  "$PY" "$D/n1_tables.py" d4 "$P2/d4" | tail -10
+fi
+
+# ================================================================= Task 10: D5
+if [[ " $TASKS " == *" 10 "* ]]; then
+  O="$P2/d5/raw_data"; mkdir -p "$O"; echo; echo "== Task 10 (D5): detector unit x interval x (B*, s540) x 3, rcjoin  $(date +%I:%M\ %p)"
+  idle "$O/idle"
+  arms=(); for k in mlvc_360p mlvcs_540p; do for u in ne gpu cpu auto; do for e in 10 15 30; do arms+=("$k:$u:$e"); done; done; done
+  n=${#arms[@]}
+  for r in 1 2 3; do for i in $(seq 0 $((n-1))); do a=${arms[$(( (i + (r-1)*7) % n ))]}; IFS=: read k u e <<< "$a"; R="$O/${k}_${u}_${e}_r$r"
+    done_run "$R" && continue
+    src=$J360; [ $k = mlvcs_540p ] && src=$J540
+    measured "$R" "$R0" --mode loopback --loop-source file --incoming "$(incf $k)" --controller on --ctl-settings x \
+      --setting "x|$(bund $k)|$(cfgsz $k)|npu|npu|$src" --qp 26 --iframe-period 64 --qp-i-offset 0 --a2 off --faces vision --det-every $e \
+      --det-unit $u --fps 30 --seconds $SECS --warmup-frames 64 --out-dir "$R"
+    line "D5 r$r" "$k $u every $e" "$R"; done; done
+  "$PY" "$D/n1_tables.py" d5 "$P2/d5" "$E1D/data/faces/rcjoin.json" "$JH" | tail -12
+fi
+
+# ================================================================= Task 11: D1 + D7
+if [[ " $TASKS " == *" 11 "* ]]; then
+  O="$P2/d1_d7/raw_data"; mkdir -p "$O"; echo; echo "== Task 11 (D1 + D7): switches s540 <-> s720 NE every 150 frames, preload all / ondemand x 3; idle with models  $(date +%I:%M\ %p)"
+  idle "$O/idle"
+  PLAN=$("$PY" -c "print(','.join(f'{f}:{\"s540\" if (f // 150) % 2 == 0 else \"s720\"}' for f in range(0, 1800, 150)))")
+  S540="$(st s540 mlvcs_540p npu npu)"; S720="$(st s720 mlvcs_720p npu npu)"
+  for r in 1 2 3; do for pol in all ondemand; do R="$O/switch_${pol}_r$r"; done_run "$R" && continue
+    measured "$R" "$R0" --mode loopback --loop-source self --plan "$PLAN" --setting "$S540" --setting "$S720" --preload $pol \
+      --qp 26 --iframe-period 64 --qp-i-offset -8 --a2 off --fps 30 --seconds $SECS --warmup-frames 64 --save-frames switches --out-dir "$R"
+    line "D1/D7 r$r" "switches, preload $pol" "$R"
+  done; done
+  for r in 1 2 3; do for pol in all ondemand; do R="$O/idle_models_${pol}_r$r"; done_run "$R" && continue
+    measured "$R" "$R0" --mode idle --preload $pol --fixed s540 --setting "$S540" --setting "$S720" --seconds $SECS --out-dir "$R"
+    line "D7 r$r" "models held, preload $pol" "$R"
+  done; done
+  "$PY" "$D/n1_tables.py" d1d7 "$P2/d1_d7" | tail -12
+fi
+
+# ================================================================= Task 7: D2
+if [[ " $TASKS " == *" 7 "* ]]; then
+  O="$P2/d2/raw_data"; mkdir -p "$O"; echo; echo "== Task 7 (D2): 23 placements x (shared, turns) x 3  $(date +%I:%M\ %p)"
+  idle "$O/idle"
+  combos=(mlvc_360p:npu:npu mlvc_360p:npu:gpu mlvc_360p:npu:cpu mlvc_360p:gpu:npu mlvc_360p:gpu:gpu mlvc_360p:gpu:cpu mlvc_360p:cpu:npu
+          mlvc_360p:cpu:gpu mlvc_360p:cpu:cpu mlvc_540p:gpu:npu mlvc_540p:npu:gpu mlvcs_540p:npu:npu mlvcs_540p:npu:gpu mlvcs_540p:npu:cpu
+          mlvcs_540p:gpu:npu mlvcs_540p:gpu:gpu mlvcs_540p:gpu:cpu mlvcs_540p:cpu:npu mlvcs_540p:cpu:gpu mlvcs_540p:cpu:cpu
+          mlvcs_720p:gpu:gpu mlvcs_720p:gpu:npu mlvcs_720p:npu:gpu)
+  arms=(); for c in "${combos[@]}"; do for m in shared turns; do arms+=("$c:$m"); done; done
+  n=${#arms[@]}
+  for r in 1 2 3; do for i in $(seq 0 $((n-1))); do a=${arms[$(( (i + (r-1)*15) % n ))]}; IFS=: read k e d m <<< "$a"; R="$O/${k}_${e}_${d}_${m}_r$r"
+    done_run "$R" && continue; r0loop "$R" $k $e $d --ne-sched $m; line "D2 r$r $((i+1))/$n" "$k $e-$d $m" "$R"; done; done
+  "$PY" "$D/n1_tables.py" d2 "$P2/d2" "$D/table_feasible.csv" | tail -30
+fi
+
+# ================================================================= Task 3: E1b quality
+if [[ " $TASKS " == *" 3 "* ]]; then
+  O="$P2/e1b"; mkdir -p "$O"; echo; echo "== Task 3 (E1b quality): NE-only controllers on the 18 Step 8 windows  $(date +%I:%M\ %p)"
+  "$PY" "$D/e1b_decide.py" "$E1D/data" "$O" > "$O/decisions.txt" || echo "   decisions FAILED"
+  grep -E " a +(ac|battery720) " "$O/decisions.txt" | grep -v ":s540$" | head -12 | sed 's/^/   /'
+  caffeinate -ims "$PY" -u "$D/e1b_quality.py" "$P2/e1/masters" 2>&1 | grep -v "Warning\|warnings.warn\|weights" | tail -6
+fi
+
+kill $KEEP $THERM 2>/dev/null; trap - INT TERM
+echo; echo "== OVERNIGHT BATCH END  $(date '+%a %d %b %I:%M %p')  ($(( ($(date +%s) - T0) / 60 )) min)"

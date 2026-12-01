@@ -68,7 +68,7 @@ Settings
             that prescaled clip (bit-identical inputs, as duplex_bench); without, S2 scales --source to WxH.
   --source clip.nv12 --source-size WxH        the camera clip at its own size (needed if a setting has no input)
   --fixed NAME                                one setting for the whole run (controller off)
-  --plan "frame:NAME,frame:NAME,..."          fixed switches at clip frames (controller off; Task 11)
+  --plan "frame:NAME,frame:NAME,..."          fixed switches at call frames (slots; controller off; Task 11)
   --controller on                             the controller chooses (C1-C7)
   --qp 26  --iframe-period 64  --qp-i-offset -8 (A1, on by default; 0 = off)  --qp-ltr-offset 0
   --a2 auto|on|off                            A2 (LTR recovery every 32: --ltr-period 16 --ltr-recovery-period 2):
@@ -98,8 +98,10 @@ Transport
   --mode loopback --loop-source self          decode this side's own stream
   --mode network --peer IP --port 5600 [--listen-port P] [--start-at EPOCH] [--mtu 1200]
   --mode offline [--frames N]                 one pass over the clip, unpaced; decodes and saves the frames
+  --mode idle --seconds N                     load the models of --preload (as a call would) and hold them N s, no
+                                              call (idle energy and memory with models loaded; Task 11)
 Output
-  --out-dir DIR  --save-frames auto|none|all      frames.csv (per frame and task), bench_frames.csv (duplex_bench's
+  --out-dir DIR  --save-frames auto|none|all|switches (switches: frames within 15 of a plan switch)      frames.csv (per frame and task), bench_frames.csv (duplex_bench's
                                               columns), decisions.csv, memory.csv, run.txt, outgoing.aus/.mlvc,
                                               received.aus/.mlvc, decoded/ (offline or --save-frames all)
 )";
@@ -190,10 +192,10 @@ static Args ParseArgs(int argc, char** argv)
     if (a.deadlineMs <= 0) a.deadlineMs = 1000.0 / a.fps;
     if (a.settingSpecs.empty()) Die("at least one --setting is needed");
     if (!a.controller && a.fixed.empty() && a.plan.empty()) Die("choose --fixed NAME, --plan ... or --controller on");
-    if (a.mode != "loopback" && a.mode != "network" && a.mode != "offline") Die("--mode loopback|network|offline");
+    if (a.mode != "loopback" && a.mode != "network" && a.mode != "offline" && a.mode != "idle") Die("--mode loopback|network|offline|idle");
     if (a.mode == "loopback" && a.loopSource == "file" && a.incoming.empty()) Die("--loop-source file needs --incoming");
-    if (a.mode == "loopback" && a.loopSource == "file" && (a.controller || !a.plan.empty()))
-        Die("a stored incoming stream has one setting: use --loop-source self with the controller or a plan");
+    if (a.mode == "loopback" && a.loopSource == "file" && (!a.plan.empty() || (a.controller && a.ctlSettings.find(',') != std::string::npos)))
+        Die("a stored incoming stream has one setting: use --loop-source self with switches (a plan, or a controller with several settings)");
     if (a.neSched == "turns" && a.mode == "network") Die("--ne-sched turns needs loopback");
     static const std::set<std::string> scheds{ "shared", "turns", "offset4", "offset2", "keepwarm" };
     if (!scheds.count(a.neSched)) Die("--ne-sched shared|turns|offset4|offset2|keepwarm");
@@ -531,7 +533,7 @@ struct Shared {
 struct Decision {
     long slot, src; int64_t timeUs; int faces; int participants; double h360; std::string group;
     r0::PowerState ps; std::string state; double lateSendPct, lateRecvPct; int confirmed; int needRes; std::string decision;
-    int miss; std::string current; int requested; long effectiveSlot = -1; double detMs; std::string unit, note;
+    int miss; std::string current; int requested; long effectiveSlot = -1; double detMs; std::string unit, note, boxes;
 };
 
 int main(int argc, char** argv)
@@ -540,7 +542,8 @@ int main(int argc, char** argv)
     fs::create_directories(a.outDir);
     std::vector<Setting> S = ParseSettings(a);
     const int nS = static_cast<int>(S.size());
-    const bool offline = a.mode == "offline", network = a.mode == "network";
+    const bool idleMode = a.mode == "idle";
+    const bool offline = a.mode == "offline" || idleMode, network = a.mode == "network";
     const bool selfLoop = a.mode == "loopback" && a.loopSource == "self";
     const bool fileLoop = a.mode == "loopback" && a.loopSource == "file";
     const auto period = std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double, std::milli>(1000.0 / a.fps));
@@ -709,9 +712,18 @@ int main(int argc, char** argv)
     long dropped = 0, failures = 0, lostFrames = 0, incomplete = 0;
     std::mutex memMu; std::vector<std::array<double, 2>> memRows;
     std::atomic<bool> running{ true };
+    double t0EpochMsIdle = 0;
 
+    if (idleMode) {  // hold the loaded models, sample memory, no call
+        const auto tI = Clock::now();
+        t0EpochMsIdle = NowUs() / 1000.0;
+        while (Clock::now() < tI + std::chrono::seconds(a.seconds)) {
+            memRows.push_back({ std::chrono::duration<double, std::milli>(Clock::now() - tI).count(), static_cast<double>(r0::ResidentBytes()) / 1e6 });
+            std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        }
+    }
     // offline: one pass, unpaced, controller inline, decode and save every frame
-    if (offline) {
+    if (offline && !idleMode) {
         fs::create_directories(a.outDir + "/decoded");
         std::map<int, std::ofstream> dec;
         std::ofstream idx(a.outDir + "/decoded/index.csv");
@@ -839,6 +851,8 @@ int main(int argc, char** argv)
 
     // ---------------------------------------------------------------- R2-R5 for one access unit
     std::map<int, std::ofstream> saveFiles;
+    struct SavedRow { long slot, src; int set; long index; };
+    std::vector<SavedRow> savedIdx; std::map<int, long> savedCount;
     auto decodeOne = [&](MlvcDecoder& dec, const std::vector<std::byte>& au, long slot, long src, int set, int64_t r1s, int64_t r1e,
                          double schedMs, int ftHint, std::vector<TRow>& rows, std::vector<BRec>& bench) {
         const auto s = Clock::now();
@@ -858,12 +872,15 @@ int main(int argc, char** argv)
             ft = static_cast<int>(res->info.frameType);
             const auto t5 = Clock::now();
             const uint64_t h = Fnv1a(res->frame.YPlane());
-            if (a.saveFrames == "all") {
+            bool save = a.saveFrames == "all";
+            if (a.saveFrames == "switches") for (auto& p : plan) if (std::labs(slot - p.first) <= 15 && p.first > 0) { save = true; break; }
+            if (save) {
                 auto& f = saveFiles[set];
                 if (!f.is_open()) { fs::create_directories(a.outDir + "/decoded"); f.open(a.outDir + "/decoded/received_" + (set >= 0 && set < nS ? S[set].name : "x") + ".nv12", std::ios::binary); }
                 const auto& v = res->frame;
                 for (int y = 0; y < v.Height(); ++y) f.write(reinterpret_cast<const char*>(v.YPlane().data()) + static_cast<size_t>(y) * v.Stride(), v.Width());
                 for (int y = 0; y < v.Height() / 2; ++y) f.write(reinterpret_cast<const char*>(v.UvPlane().data()) + static_cast<size_t>(y) * v.Stride(), v.Width());
+                savedIdx.push_back({ slot, src, set, savedCount[set]++ });
             }
             std::ostringstream hs; hs << std::hex << h;
             rows.push_back({ slot, src, 'R', "R5", us(t5), us(Clock::now()), "cpu", set, res->qp, 0, hs.str() });
@@ -882,7 +899,7 @@ int main(int argc, char** argv)
     auto encodeOne = [&](long k, long src, Clock::time_point sched, bool& sentOk) {
         // switch? (C7 request or plan)
         int want = cur;
-        if (!plan.empty()) want = planAt(src);
+        if (!plan.empty()) want = planAt(k);
         else if (a.controller) { const int w = sh.want.load(); if (w >= 0) want = w; }
         if (want != cur) {
             if (codecs[want].state.load() == 2 && codecs[want].enc) {
@@ -1005,6 +1022,7 @@ int main(int argc, char** argv)
 
     // loopback, own stream: decode each frame when it is handed over (not before its slot + offset)
     auto selfRecvLoop = [&] {
+        int lastSet = -1;
         while (true) {
             Q q;
             {
@@ -1021,9 +1039,18 @@ int main(int argc, char** argv)
                 codecs.Load(q.setting, frameOf(q.setting, 0, tmp), nullptr, nullptr, nullptr, false, true);
                 rRows.push_back({ k, -1, 'R', "LOAD", us(t), us(Clock::now()), S[q.setting].decCu, q.setting, -1, 0, "decoder loaded on demand" });
             }
+            {
             std::lock_guard<std::mutex> g(codecs[q.setting].use);
             decodeOne(*codecs[q.setting].dec, q.au, k, k >= 0 ? k % clipLen : 0, q.setting, q.pushUs, us(Clock::now()),
                       k >= 0 ? ms(t0 + k * period) : 0, q.ft, rRows, rB);
+            }
+            // load on demand: once the new setting's first frame is decoded, the previous setting is released (both ends)
+            if (a.preload == "ondemand" && lastSet >= 0 && lastSet != q.setting && codecs[lastSet].state.load() == 2) {
+                const auto t = Clock::now();
+                codecs.Unload(lastSet);
+                rRows.push_back({ k, -1, 'R', "UNLOAD", us(t), us(Clock::now()), "cpu", lastSet, -1, 0, "released (ondemand)" });
+            }
+            lastSet = q.setting;
             recvAus.push_back(std::move(q.au));
         }
     };
@@ -1132,6 +1159,9 @@ int main(int argc, char** argv)
             } else { auto it = facesLab.find(job.src); if (it != facesLab.end()) boxes = it->second; fh = a.facesH; d.unit = "file"; }
             job.frame.reset();
             const auto c1e = Clock::now();
+            { std::ostringstream bs; bs.precision(1); bs << std::fixed;
+              for (auto& b : boxes) bs << b.x * 360.0 / fh << ':' << b.y * 360.0 / fh << ':' << b.w * 360.0 / fh << ':' << b.h * 360.0 / fh << ';';
+              d.boxes = bs.str(); }
             d.detMs = std::chrono::duration<double, std::milli>(c1e - c1).count();
             d.faces = static_cast<int>(boxes.size());
             cRows.push_back({ job.slot, job.src, 'C', "C1", us(c1), us(c1e), a.faces == "vision" ? a.detUnit : "file", job.setting, -1, d.faces,
@@ -1295,18 +1325,23 @@ int main(int argc, char** argv)
     {
         std::ofstream f(a.outDir + "/decisions.csv");
         f << "slot,src,time_us,faces,participants,furthest_h360,group,ac,battery_pct,low_power,state,late_send_pct,late_recv_pct,"
-             "confirmed,need_res,decision,miss,current,requested,effective_slot,detect_ms,det_unit,note\n";
+             "confirmed,need_res,decision,miss,current,requested,effective_slot,detect_ms,det_unit,note,boxes_360\n";
         for (const auto& d : decisions)
             f << d.slot << ',' << d.src << ',' << d.timeUs << ',' << d.faces << ',' << d.participants << ','
               << (d.h360 < 0 ? std::string("") : std::to_string(d.h360)) << ',' << d.group << ',' << d.ps.ac << ',' << d.ps.batteryPct << ','
               << d.ps.lowPower << ',' << d.state << ',' << d.lateSendPct << ',' << d.lateRecvPct << ',' << d.confirmed << ',' << d.needRes << ','
               << d.decision << ',' << d.miss << ',' << d.current << ',' << d.requested << ',' << d.effectiveSlot << ',' << d.detMs << ','
-              << d.unit << ",\"" << d.note << "\"\n";
+              << d.unit << ",\"" << d.note << "\"," << d.boxes << '\n';
     }
     {
         std::ofstream f(a.outDir + "/switches.csv");
         f << "slot,src,from,to,at_us\n";
         for (const auto& s : switches) f << s.slot << ',' << s.src << ',' << S[s.from].name << ',' << S[s.to].name << ',' << s.atUs << '\n';
+    }
+    if (!savedIdx.empty()) {
+        std::ofstream f(a.outDir + "/decoded/received_index.csv");
+        f << "slot,src,setting,file,index\n";
+        for (const auto& r : savedIdx) f << r.slot << ',' << r.src << ',' << S[r.set].name << ",received_" << S[r.set].name << ".nv12," << r.index << '\n';
     }
     if (!memRows.empty()) {
         std::ofstream f(a.outDir + "/memory.csv");
@@ -1325,7 +1360,7 @@ int main(int argc, char** argv)
     const auto ps = r0::ReadPowerState();
     std::ofstream meta(a.outDir + "/run.txt");
     meta.precision(15);
-    meta << "t0_epoch_ms=" << t0EpochMs << "\nprogram=r0\ncommand=" << a.cmdline << "\nmode=" << a.mode
+    meta << "t0_epoch_ms=" << (idleMode ? t0EpochMsIdle : t0EpochMs) << "\nprogram=r0\ncommand=" << a.cmdline << "\nmode=" << a.mode
          << "\nloop_source=" << (a.mode == "loopback" ? a.loopSource : "-") << "\nmachine=" << r0::ChipName() << "\nmemory_bytes=" << r0::MemoryBytes()
          << "\nos=" << r0::OsBuild() << "\npower_ac=" << ps.ac << "\nbattery_pct=" << ps.batteryPct << "\nlow_power_mode=" << ps.lowPower
          << "\nqp=" << a.qp << "\nqp_i_offset=" << a.qpIOffset << "\nqp_ltr_offset=" << a.qpLtrOffset << "\niframe_period=" << a.iframePeriod

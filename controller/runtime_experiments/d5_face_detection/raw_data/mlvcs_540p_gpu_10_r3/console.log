@@ -1,0 +1,99 @@
+2026-12-01 09:16:17.811 [T#39618044][ INFO][manager.cpp:216]: Initializing MlvcManager from bundles dir: compute_unit=npu, enable_model_cache=1, session_preload_mode=at-init, versions=[v0.1]
+2026-12-01 09:16:17.812 [T#39618044][ INFO][platform_info.cpp:644]: Build: libmlvc 0.1.0 (eb5d60a, HEAD)
+2026-12-01 09:16:17.812 [T#39618044][ INFO][platform_info.cpp:646]: Platform: OS=macOS 26.6, HW=Apple Mac16,8
+2026-12-01 09:16:17.812 [T#39618044][ INFO][platform_info.cpp:654]: Platform: CPU=Apple M4 Pro (Apple M4, arm64), FP16=yes, DotProd=yes
+2026-12-01 09:16:17.812 [T#39618044][ INFO][platform_info.cpp:666]: Platform: enumeration time: 0.0 ms
+2026-12-01 09:16:17.812 [T#39618044][ INFO][engine.mm:630]: CoreML initialized: compute_unit=npu, os_ver=26, os_build=25G83, env_hash=2aeaf3ba
+2026-12-01 09:16:17.812 [T#39618044][ INFO][bundle.cpp:160]: Discovering model bundles...
+2026-12-01 09:16:17.812 [T#39618044][ INFO][bundle.cpp:211]: Found model bundle: dmc61sbr_mini_reglu-psnr_v1-coreml-apple-v0.1.tar
+2026-12-01 09:16:17.814 [T#39618044][ INFO][manager.cpp:519]: Loading model bundle 1/1 (11.3 MB)...
+2026-12-01 09:16:17.815 [T#39618044][ INFO][bundle.cpp:680]: Preparing model cache for bundle v0.1...
+2026-12-01 09:16:17.815 [T#39618044][ INFO][bundle.cpp:711]: Preloading inference sessions for bundle v0.1...
+2026-12-01 09:16:17.815 [T#39618044][ INFO][bundle.cpp:838]: Creating inference session for model 960x544, part=MLVCEncoder, registry_id=dmc61sbr_mini_reglu-psnr_v1-coreml-apple-v0.1 func=MLVCEncoder_960x544
+2026-12-01 09:16:17.867 [T#39618044][ INFO][bundle.cpp:838]: Creating inference session for model 960x544, part=MLVCDecoder, registry_id=dmc61sbr_mini_reglu-psnr_v1-coreml-apple-v0.1 func=MLVCDecoder_960x544
+2026-12-01 09:16:17.896 [T#39618044][ INFO][bundle.cpp:732]: Preloaded 2 inference sessions
+2026-12-01 09:16:17.896 [T#39618044][ INFO][bundle.cpp:608]: Loaded bundle: v0.1, dmc61sbr_mini_reglu-psnr_v1, coreml, apple, ts: 2026-11-12T20:37:32.565957+00:00, registry: 1, models: 1
+2026-12-01 09:16:17.896 [T#39618044][ INFO][manager.cpp:545]: Loading model bundle 1/1 completed
+2026-12-01 09:16:17.898 [T#39618044][ INFO][manager.cpp:571]: MLVC Manager initialized with 1 bundle(s)
+2026-12-01 09:16:17.898 [T#39618044][ INFO][codec.cpp:469]: [Enc#0] Configuring encoder: version=v0.1, size=960x540, iframe_period=64, num_temporal_layers=1, ltr_mode=internal, ltr_start_idx=8, ltr_period=16, ltr_num_slots=4, ltr_recovery_period=4
+2026-12-01 09:16:17.900 [T#39618044][ INFO][codec.cpp:534]: [Enc#0] Configured encoder in 2.42 ms
+[x] loaded: encoder 8.54708 ms, decoder 0 ms, A2 off (peer decodes on npu)
+2026-12-01 09:16:17.907 [T#39618044][ INFO][manager.cpp:216]: Initializing MlvcManager from bundles dir: compute_unit=npu, enable_model_cache=1, session_preload_mode=at-init, versions=[v0.1]
+2026-12-01 09:16:17.907 [T#39618044][ INFO][engine.mm:630]: CoreML initialized: compute_unit=npu, os_ver=26, os_build=25G83, env_hash=2aeaf3ba
+2026-12-01 09:16:17.907 [T#39618044][ INFO][bundle.cpp:160]: Discovering model bundles...
+2026-12-01 09:16:17.907 [T#39618044][ INFO][bundle.cpp:211]: Found model bundle: dmc61sbr_mini_reglu-psnr_v1-coreml-apple-v0.1.tar
+2026-12-01 09:16:17.909 [T#39618044][ INFO][manager.cpp:519]: Loading model bundle 1/1 (11.3 MB)...
+2026-12-01 09:16:17.909 [T#39618044][ INFO][bundle.cpp:680]: Preparing model cache for bundle v0.1...
+2026-12-01 09:16:17.909 [T#39618044][ INFO][bundle.cpp:711]: Preloading inference sessions for bundle v0.1...
+2026-12-01 09:16:17.909 [T#39618044][ INFO][bundle.cpp:838]: Creating inference session for model 960x544, part=MLVCEncoder, registry_id=dmc61sbr_mini_reglu-psnr_v1-coreml-apple-v0.1 func=MLVCEncoder_960x544
+2026-12-01 09:16:17.935 [T#39618044][ INFO][bundle.cpp:838]: Creating inference session for model 960x544, part=MLVCDecoder, registry_id=dmc61sbr_mini_reglu-psnr_v1-coreml-apple-v0.1 func=MLVCDecoder_960x544
+2026-12-01 09:16:17.960 [T#39618044][ INFO][bundle.cpp:732]: Preloaded 2 inference sessions
+2026-12-01 09:16:17.960 [T#39618044][ INFO][bundle.cpp:608]: Loaded bundle: v0.1, dmc61sbr_mini_reglu-psnr_v1, coreml, apple, ts: 2026-11-12T20:37:32.565957+00:00, registry: 1, models: 1
+2026-12-01 09:16:17.960 [T#39618044][ INFO][manager.cpp:545]: Loading model bundle 1/1 completed
+2026-12-01 09:16:17.962 [T#39618044][ INFO][manager.cpp:571]: MLVC Manager initialized with 1 bundle(s)
+2026-12-01 09:16:17.962 [T#39618044][ INFO][codec.cpp:665]: [Dec#0] Configuring decoder: version=v0.1, model_id=960x544, display=960x540
+2026-12-01 09:16:17.962 [T#39618044][ INFO][codec.cpp:719]: [Dec#0] Configured decoder in 0.49 ms
+decoder first-frame (init) ms: 9.43946
+2026-12-01 09:16:22.388 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 28.8, kbps: 539.4 (1.00/0.00), idr: 3, ltr_recoveries: 0
+2026-12-01 09:16:22.388 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.35/2.70/5.74/18.39 (n=128), reconfigure: 0.49/0.00 (n=1), entropy_coding: 0.44/0.11, scale_decoder: 0.08/0.02, inference: 11.62/2.70, postprocess: 0.16/0.08, interval: 34.78/17.89 (mean/std/min/max)
+2026-12-01 09:16:22.395 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 28.3, kbps: 162.4 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:16:22.395 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 11.57/2.90/5.95/18.94 (n=128), reconfigure: 2.42/0.00 (n=1), preprocess: 0.17/0.08, inference: 10.96/2.90, scale_decoder: 0.07/0.02, entropy_coding: 0.31/0.06, interval: 35.34/23.08 (mean/std/min/max)
+2026-12-01 09:16:26.652 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.0, kbps: 568.7 (1.00/0.00), idr: 2, ltr_recoveries: 0
+2026-12-01 09:16:26.652 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.46/2.61/8.66/18.49 (n=128), reconfigure: n/a, entropy_coding: 0.47/0.13, scale_decoder: 0.08/0.01, inference: 11.67/2.56, postprocess: 0.16/0.08, interval: 33.32/6.15 (mean/std/min/max)
+2026-12-01 09:16:26.659 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 30.0, kbps: 251.8 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:16:26.659 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 11.80/2.63/7.73/19.25 (n=128), reconfigure: n/a, preprocess: 0.17/0.06, inference: 11.20/2.63, scale_decoder: 0.07/0.02, entropy_coding: 0.33/0.05, interval: 33.32/8.19 (mean/std/min/max)
+2026-12-01 09:16:30.919 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 30.1, kbps: 185.7 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:16:30.919 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 11.69/2.88/7.65/18.84 (n=128), reconfigure: n/a, preprocess: 0.17/0.07, inference: 11.10/2.88, scale_decoder: 0.07/0.02, entropy_coding: 0.32/0.06, interval: 33.27/8.80 (mean/std/min/max)
+2026-12-01 09:16:30.924 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.0, kbps: 622.8 (1.00/0.00), idr: 2, ltr_recoveries: 0
+2026-12-01 09:16:30.924 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.49/2.55/7.99/18.03 (n=128), reconfigure: n/a, entropy_coding: 0.47/0.21, scale_decoder: 0.08/0.01, inference: 11.72/2.58, postprocess: 0.17/0.08, interval: 33.37/6.53 (mean/std/min/max)
+2026-12-01 09:16:35.188 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.0, kbps: 430.3 (1.00/0.00), idr: 2, ltr_recoveries: 0
+2026-12-01 09:16:35.188 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.19/2.78/7.25/18.89 (n=128), reconfigure: n/a, entropy_coding: 0.42/0.31, scale_decoder: 0.08/0.01, inference: 11.48/2.75, postprocess: 0.17/0.09, interval: 33.31/6.38 (mean/std/min/max)
+2026-12-01 09:16:35.195 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 29.9, kbps: 232.5 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:16:35.195 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 11.80/2.77/7.39/19.03 (n=128), reconfigure: n/a, preprocess: 0.17/0.07, inference: 11.21/2.76, scale_decoder: 0.07/0.02, entropy_coding: 0.32/0.06, interval: 33.41/7.82 (mean/std/min/max)
+2026-12-01 09:16:39.454 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 30.0, kbps: 217.2 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:16:39.454 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 11.78/2.98/7.40/18.97 (n=128), reconfigure: n/a, preprocess: 0.17/0.07, inference: 11.19/2.97, scale_decoder: 0.07/0.02, entropy_coding: 0.32/0.06, interval: 33.28/8.26 (mean/std/min/max)
+2026-12-01 09:16:39.461 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.0, kbps: 572.8 (1.00/0.00), idr: 3, ltr_recoveries: 0
+2026-12-01 09:16:39.461 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.25/2.68/7.18/17.88 (n=128), reconfigure: n/a, entropy_coding: 0.45/0.30, scale_decoder: 0.08/0.01, inference: 11.49/2.68, postprocess: 0.18/0.09, interval: 33.38/7.53 (mean/std/min/max)
+2026-12-01 09:16:43.720 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.1, kbps: 560.4 (1.00/0.00), idr: 2, ltr_recoveries: 0
+2026-12-01 09:16:43.720 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.29/2.55/7.49/18.84 (n=128), reconfigure: n/a, entropy_coding: 0.45/0.11, scale_decoder: 0.08/0.02, inference: 11.55/2.55, postprocess: 0.17/0.09, interval: 33.27/6.38 (mean/std/min/max)
+2026-12-01 09:16:43.728 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 30.0, kbps: 199.3 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:16:43.728 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 12.08/3.07/8.09/19.13 (n=128), reconfigure: n/a, preprocess: 0.18/0.08, inference: 11.48/3.05, scale_decoder: 0.07/0.02, entropy_coding: 0.32/0.05, interval: 33.38/8.87 (mean/std/min/max)
+2026-12-01 09:16:47.989 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.0, kbps: 538.8 (1.00/0.00), idr: 2, ltr_recoveries: 0
+2026-12-01 09:16:47.989 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.48/2.64/7.44/17.41 (n=128), reconfigure: n/a, entropy_coding: 0.47/0.15, scale_decoder: 0.08/0.01, inference: 11.72/2.66, postprocess: 0.17/0.08, interval: 33.35/7.79 (mean/std/min/max)
+2026-12-01 09:16:47.996 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 30.0, kbps: 239.3 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:16:47.996 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 11.61/2.72/7.71/19.24 (n=128), reconfigure: n/a, preprocess: 0.16/0.06, inference: 11.02/2.72, scale_decoder: 0.07/0.02, entropy_coding: 0.32/0.06, interval: 33.34/7.07 (mean/std/min/max)
+2026-12-01 09:16:52.256 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.0, kbps: 662.9 (1.00/0.00), idr: 2, ltr_recoveries: 0
+2026-12-01 09:16:52.256 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.23/2.53/7.38/18.11 (n=128), reconfigure: n/a, entropy_coding: 0.50/0.32, scale_decoder: 0.08/0.01, inference: 11.43/2.57, postprocess: 0.17/0.09, interval: 33.34/5.94 (mean/std/min/max)
+2026-12-01 09:16:52.263 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 30.0, kbps: 187.4 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:16:52.263 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 11.85/2.78/8.02/18.83 (n=128), reconfigure: n/a, preprocess: 0.17/0.07, inference: 11.26/2.78, scale_decoder: 0.07/0.02, entropy_coding: 0.32/0.06, interval: 33.34/8.64 (mean/std/min/max)
+2026-12-01 09:16:56.517 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 30.1, kbps: 251.8 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:16:56.517 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 11.55/2.57/7.82/18.83 (n=128), reconfigure: n/a, preprocess: 0.17/0.07, inference: 10.96/2.57, scale_decoder: 0.07/0.02, entropy_coding: 0.32/0.06, interval: 33.24/7.19 (mean/std/min/max)
+2026-12-01 09:16:56.523 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.0, kbps: 441.0 (1.00/0.00), idr: 2, ltr_recoveries: 0
+2026-12-01 09:16:56.523 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.36/2.63/8.11/17.42 (n=128), reconfigure: n/a, entropy_coding: 0.42/0.28, scale_decoder: 0.08/0.01, inference: 11.65/2.63, postprocess: 0.18/0.09, interval: 33.34/7.30 (mean/std/min/max)
+2026-12-01 09:17:00.788 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 30.0, kbps: 187.0 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:17:00.788 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 12.06/2.85/8.28/18.79 (n=128), reconfigure: n/a, preprocess: 0.17/0.07, inference: 11.47/2.84, scale_decoder: 0.07/0.02, entropy_coding: 0.32/0.06, interval: 33.37/8.33 (mean/std/min/max)
+2026-12-01 09:17:00.794 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.0, kbps: 544.9 (1.00/0.00), idr: 3, ltr_recoveries: 0
+2026-12-01 09:17:00.795 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.15/2.54/7.73/17.88 (n=128), reconfigure: n/a, entropy_coding: 0.45/0.25, scale_decoder: 0.08/0.01, inference: 11.41/2.52, postprocess: 0.17/0.08, interval: 33.37/7.51 (mean/std/min/max)
+2026-12-01 09:17:05.053 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.1, kbps: 556.4 (1.00/0.00), idr: 2, ltr_recoveries: 0
+2026-12-01 09:17:05.053 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.32/2.55/8.39/17.70 (n=128), reconfigure: n/a, entropy_coding: 0.46/0.12, scale_decoder: 0.08/0.01, inference: 11.56/2.54, postprocess: 0.18/0.09, interval: 33.27/7.05 (mean/std/min/max)
+2026-12-01 09:17:05.060 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 30.0, kbps: 230.7 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:17:05.060 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 12.16/2.95/8.40/19.20 (n=128), reconfigure: n/a, preprocess: 0.19/0.15, inference: 11.54/2.93, scale_decoder: 0.07/0.02, entropy_coding: 0.31/0.06, interval: 33.37/7.64 (mean/std/min/max)
+2026-12-01 09:17:09.319 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 30.1, kbps: 220.4 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:17:09.319 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 11.82/2.85/7.75/19.23 (n=128), reconfigure: n/a, preprocess: 0.16/0.07, inference: 11.24/2.85, scale_decoder: 0.07/0.02, entropy_coding: 0.33/0.06, interval: 33.28/7.74 (mean/std/min/max)
+2026-12-01 09:17:09.326 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.0, kbps: 657.5 (1.00/0.00), idr: 2, ltr_recoveries: 0
+2026-12-01 09:17:09.326 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.35/2.40/8.26/17.13 (n=128), reconfigure: n/a, entropy_coding: 0.49/0.24, scale_decoder: 0.08/0.01, inference: 11.56/2.43, postprocess: 0.18/0.09, interval: 33.38/5.67 (mean/std/min/max)
+2026-12-01 09:17:13.587 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 30.0, kbps: 196.7 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:17:13.587 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 11.90/2.90/7.84/18.98 (n=128), reconfigure: n/a, preprocess: 0.17/0.06, inference: 11.30/2.89, scale_decoder: 0.07/0.02, entropy_coding: 0.32/0.06, interval: 33.34/8.96 (mean/std/min/max)
+2026-12-01 09:17:13.593 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.0, kbps: 558.4 (1.00/0.00), idr: 2, ltr_recoveries: 0
+2026-12-01 09:17:13.593 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.19/2.46/7.77/18.41 (n=128), reconfigure: n/a, entropy_coding: 0.46/0.29, scale_decoder: 0.08/0.01, inference: 11.44/2.48, postprocess: 0.17/0.09, interval: 33.34/6.36 (mean/std/min/max)
+2026-12-01 09:17:17.856 [T#39618069][ INFO][codec.cpp:173]: [Dec#0] Decoder calls: 128, frames: 128/128 (128/0), fps: 30.0, kbps: 443.4 (1.00/0.00), idr: 2, ltr_recoveries: 0
+2026-12-01 09:17:17.856 [T#39618069][ INFO][codec.cpp:180]: [Dec#0] Decoder total: 12.41/2.63/8.17/17.62 (n=128), reconfigure: n/a, entropy_coding: 0.42/0.29, scale_decoder: 0.08/0.01, inference: 11.69/2.63, postprocess: 0.17/0.08, interval: 33.30/7.37 (mean/std/min/max)
+2026-12-01 09:17:17.863 [T#39618068][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 29.9, kbps: 241.7 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:17:17.863 [T#39618068][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 11.69/3.00/6.72/19.01 (n=128), reconfigure: n/a, preprocess: 0.16/0.06, inference: 11.11/3.00, scale_decoder: 0.07/0.02, entropy_coding: 0.32/0.06, interval: 33.40/7.93 (mean/std/min/max)
+done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 181 -> /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/d5/raw_data/mlvcs_540p_gpu_10_r3
+2026-12-01 09:17:18.458 [T#39618044][ INFO][core.cpp:317]: ~Decoder core: entropy_coding: 0.45/0.24 (n=1802), scale_decoder: 0.08/0.01 (n=1802), inference: 11.57/2.60 (n=1802), postprocess: 0.17/0.09 (n=1802) (mean/std)
+2026-12-01 09:17:18.458 [T#39618044][ INFO][codec.cpp:564]: [Dec#0] ~Decoder calls: 1802, frames: 1802/1802 (1802/0), fps: 29.9, kbps: 549.5 (1.00/0.00), idr: 32, ltr_recoveries: 0
+2026-12-01 09:17:18.458 [T#39618044][ INFO][codec.cpp:571]: [Dec#0] ~Decoder total: 12.32/2.59/5.74/18.89 (n=1802), reconfigure: 0.49/0.00 (n=1), entropy_coding: 0.45/0.24, scale_decoder: 0.08/0.01, inference: 11.57/2.60, postprocess: 0.17/0.09, interval: 33.43/8.11 (mean/std/min/max)
+2026-12-01 09:17:18.459 [T#39618044][ INFO][core.cpp:112]: ~Encoder core: preprocess: 0.17/0.08 (n=1802), inference: 11.22/2.84 (n=1802), scale_decoder: 0.07/0.02 (n=1802), entropy_coding: 0.32/0.06 (n=1802) (mean/std)
+2026-12-01 09:17:18.459 [T#39618044][ INFO][codec.cpp:199]: [Enc#0] ~Encoder frames: 1802/1802 (1802/0), fps: 29.9, kbps: 215.8 (1.00/0.00), idr: 0/29 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-01 09:17:18.459 [T#39618044][ INFO][codec.cpp:206]: [Enc#0] ~Encoder total: 11.81/2.85/5.95/19.25 (n=1802), reconfigure: 2.42/0.00 (n=1), preprocess: 0.17/0.08, inference: 11.22/2.84, scale_decoder: 0.07/0.02, entropy_coding: 0.32/0.06, interval: 33.47/9.95 (mean/std/min/max)

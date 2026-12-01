@@ -121,5 +121,6 @@ A change in the number of participants, or in the furthest participant's size gr
 1. ~~Implement the seat rule and run it on the call clips.~~ Done (28 Nov): `controller_data/scripts/participant_rule.py`; on our call clips it catches 5 of 5 joins and leaves with no false event ([results](../controller_data/README.md#the-seat-rule-replaces-it)).
 2. ~~Build the controller with these rules and measure it against B\* with the baseline's protocol.~~ Built and measured:
    - [`E1_offline_controller/`](E1_offline_controller/): the controller run offline on the 18 Step 8 windows (decisions, quality, energy).
-   - [`E1b_ne_only_controller/`](E1b_ne_only_controller/): the 720p step moved from the GPU to the Neural Engine (energy measured; quality to follow).
+   - [`E1b_ne_only_controller/`](E1b_ne_only_controller/): the 720p step moved from the GPU to the Neural Engine (energy and quality): 15 % less energy than B\* with better display PSNR-Y and face LPIPS, and two thirds less energy than E1's controller.
    - [`R0_live_runtime/`](R0_live_runtime/): the controller as code inside a live full-duplex runtime, with its self-test.
+   - [`runtime_experiments/`](runtime_experiments/): R0 reproduces B\* exactly (D0); the GPU energy gap explained; NE scheduling (D6), controller priority (D4), face detection unit and interval (D5), switching and preload (D1 + D7), time per task on the 23 placements (D2).

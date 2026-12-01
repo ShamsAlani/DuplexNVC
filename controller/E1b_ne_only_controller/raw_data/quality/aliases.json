@@ -1,0 +1,8 @@
+{
+ "ctl_a_battery720": "ctl_a_ac",
+ "ctl_a_battery540": "s540a1",
+ "ctl_a_lpm": "s540a1",
+ "ctl_b_battery720": "ctl_b_ac",
+ "ctl_b_battery540": "s540a1",
+ "ctl_b_lpm": "s540a1"
+}
