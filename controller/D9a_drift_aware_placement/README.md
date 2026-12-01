@@ -64,19 +64,25 @@ Outlined points are on the front; each line joins one setting's front. Placement
 
 ### On the M4 Max
 
-The M4 Max's own measurements ([`crosschip/m4max_warda/`](../../crosschip/m4max_warda/)), together with the bit costs of experiment 11 and A2 (NE decoding on the M4 Max is bit-identical to the M4 Pro's, and its GPU and CPU drift the same way). Only what was measured is shown.
+The M4 Max's own measurements ([`crosschip/m4max_warda/`](../../crosschip/m4max_warda/), table 8), together with the bit costs of experiment 11 and A2 (NE decoding on the M4 Max is bit-identical to the M4 Pro's, and its GPU and CPU drift the same way). Energy is the NE plus the GPU per frame pair, at paced 30 fps.
 
-| Setting | Placement | Energy per frame pair | 30 fps | Bits if the other laptop decodes on the NE | Bits if it decodes on the GPU |
+| Setting | Peer decodes on | Choice 1: energy only | Drift-aware alternative | Extra energy | Bits saved (own stream) |
 |---|---|---|---|---|---|
-| Full MLVC 360p (B\*) | NE–NE | 64.7 mJ | yes | no drift, 0 % | +3.7 % mismatch; +38.3 % with A2's bound |
-| **Full MLVC 720p** | GPU–NE | 1,145.5 mJ | **yes (15 fps only on the M4 Pro)** | +5.1 % mismatch; A2's bound costs +30.6 % | no drift, 0 % |
-| **MLVC-S 1080p** | GPU–NE | 869.4 mJ | **yes (15 fps only on the M4 Pro)** | +5.5 % mismatch; A2's bound costs +8.7 % | no drift, 0 % |
+| Full MLVC 360p (B\*) | NE | NE–NE, 62.7 mJ, 0 % | same | — | — |
+| Full MLVC 360p (B\*) | **GPU** | NE–NE, 62.7 mJ, **+38.3 %** with A2's bound | **GPU–NE**, 153.7 mJ, −0.3 % | +91.0 mJ (2.5×) | **38.6 %** |
+| MLVC-S 540p | NE | NE–NE, 56.0 mJ, 0 % | same | — | — |
+| MLVC-S 540p | **GPU** | NE–NE, 56.0 mJ, **+10.9 %** | **GPU–NE**, 84.7 mJ, −0.1 % | +28.7 mJ (1.5×) | **11.0 %** |
+| **Full MLVC 720p** | NE | GPU–NE, 1,130.7 mJ, 30 fps, +5.1 % (A2's bound +30.6 %) | NE–GPU, 1,136.1 mJ, 2.1 % late sends (below 30 fps) | — | — |
+| Full MLVC 720p | GPU | GPU–NE, 1,130.7 mJ, 0 % | same | — | — |
+| **MLVC-S 1080p** | NE | GPU–NE, 856.0 mJ, 30 fps, +5.5 % (A2's bound +8.7 %) | NE–GPU, 946.7 mJ, 7.1 % late sends (below 30 fps) | — | — |
+| MLVC-S 1080p | GPU | GPU–NE, 856.0 mJ, 0 % | same | — | — |
 
 **What it shows.**
-1. **The M4 Max's larger GPU adds two settings to the 30 fps list**, both with the encoder on the GPU and the decoder on the NE, and both with the same drift behaviour as the M4 Pro's GPU-encoder settings: if the other laptop decodes on the NE, the stream drifts (+5 % bits, or A2's bound at +31 % and +9 %); if it decodes on the GPU, there is no drift.
-2. **B\* and the rule are unchanged:** on the M4 Max, NE–NE is the same as on the M4 Pro (64.7 against 65.3 mJ), so the decision for the NE settings depends only on what the other laptop decodes on.
+1. **The decisions are the same as on the M4 Pro.** Both laptops decoding on the NE needs no bound and is the cheapest; if the other laptop decodes on the GPU, the sender pays +11 % (MLVC-S 540p) or +38 % (B\*) in bits, or moves its encoder to the GPU for 1.5–2.5× the energy.
+2. **The bigger GPU makes the drift-free choice cheaper:** the GPU–NE placements use 0.62–0.69 of the M4 Pro's NE + GPU energy for the same 30 fps call, so the price of encoding on the peer's processor is +28.7 mJ (MLVC-S 540p) and +91.0 mJ (B\*), against +80 and +223 mJ on the M4 Pro.
+3. **The two settings the M4 Max adds to the 30 fps list (full MLVC 720p, MLVC-S 1080p) keep the encoder on the GPU.** With the encoder on the NE and the decoder on the GPU they run at 2.1 % and 7.1 % late sends, so the swap that removes drift for the NE-decoding peer is not available at 30 fps there; the choice is GPU–NE, which drifts for a peer decoding on the NE unless A2's bound is on.
 
-`scripts/d9a_m4max.py` and `results/d9a_m4max.csv` list these values.
+`scripts/d9a_m4max_runs.py` computes the energy and late frames from the raw runs, and `results/d9a_m4max_measured.csv` lists them next to the M4 Pro's values.
 
 ### Other chips
 
@@ -94,5 +100,6 @@ A full answer per chip would repeat experiments 09 and 11 on that chip; the scri
 | `scripts/d9a.py` | The analysis: reads the four inputs, writes the tables and the figure. Run from the repository root: `python3 controller/D9a_drift_aware_placement/scripts/d9a.py` |
 | `results/d9a_table.csv` | Every 30 fps placement × peer case: energy, late frames, p99, bit cost of our stream without and with A2, worst frame, bit cost of the incoming stream, both streams, A2's cost on 160 clips |
 | `results/d9a_choices.csv` | Per setting, peer case and way of counting bits: choice 1, the front, the drift-aware alternative, extra energy and bits saved |
-| `scripts/d9a_m4max.py`, `results/d9a_m4max.csv` | The M4 Max values: energy and 30 fps from `crosschip/m4max_warda/`, bit costs from experiment 11 and A2 |
+| `scripts/d9a_m4max.py`, `results/d9a_m4max.csv` | The M4 Max bit costs: from experiment 11 and A2 |
+| `scripts/d9a_m4max_runs.py`, `results/d9a_m4max_measured.csv` | The M4 Max runs: late frames, p99 and NE + GPU energy of every placement, next to the M4 Pro |
 | `results/fig_d9a.png`, `.pdf` | Energy vs bit cost per placement, one panel per peer case |

@@ -106,6 +106,23 @@ Baseline experiment 12's script on all three chips: memory loaded at 0–75 % du
 
 The NE decode is deterministic on the M4 Max, and re-encoding the B\* incoming video on the M4 Max's NE gives a **byte-identical bitstream** to the M4 Pro's. GPU and CPU decodes drift exactly as on the M4 Pro (worst frame 38.5 dB) and the M1 (38.51 dB). Per stream: [`results/M4Max_decode_vs_M4Pro.csv`](results/M4Max_decode_vs_M4Pro.csv).
 
+### 8. Which processor holds the encoder: the energy of each placement (NE + GPU)
+
+Paced 30 fps calls, 3 × 60 s, with `powermetrics`; energy per frame pair on the Neural Engine and the GPU, which are the same two measurements for both chips.
+
+| Setting | Encoder → decoder | M4 Max | NE + GPU energy (mJ) | M4 Pro | M4 Max / M4 Pro |
+|---|---|---|---|---|---|
+| MLVC-S 540p | NE → NE | **30 fps** (0.0 / 0.0 % late) | 56.0 | 43.2 | 1.30 |
+| MLVC-S 540p | GPU → NE | **30 fps** (0.0 / 0.0 % late) | 84.7 | 123.0 | 0.69 |
+| Full MLVC 360p (B\*) | GPU → NE | **30 fps** (0.0 / 0.0 % late) | 153.7 | 248.4 | 0.62 |
+| Full MLVC 720p | GPU → NE | **30 fps** (0.1 / 0.3 % late) | 1,130.7 | 15 fps only: 1,217.1 | 0.93 |
+| Full MLVC 720p | NE → GPU | 2.1 / 0.6 % late | 1,136.1 | 15 fps only: 1,234.7 | 0.92 |
+| MLVC-S 1080p | GPU → NE | **30 fps** (0.0 / 0.5 % late) | 856.0 | 15 fps only: 966.3 | 0.89 |
+| MLVC-S 1080p | NE → GPU | 7.1 / 0.4 % late | 946.7 | 15 fps only: 1,022.1 | 0.93 |
+
+- **The NE's share is the same on both chips** (B\* GPU → NE: 26.6 against 25.7 mJ; MLVC-S 540p GPU → NE: 20.2 against 19.9); the saving comes from the GPU, which uses 0.57–0.63 of the M4 Pro's GPU energy for the same call at 30 fps.
+- **With the encoder on the GPU, the M4 Max holds 30 fps for all four settings**, including the two (full MLVC 720p, MLVC-S 1080p) the M4 Pro runs at 15 fps. With the encoder on the NE and the decoder on the GPU, those two settings stay just below 30 fps on the M4 Max.
+
 ## Why
 
 1. **The NE's own compute sets MLVC's speed, not memory.** Doubling bandwidth (273 → 546 GB/s) changed no network's NE time by more than 2.3 %. Loading the memory with 337 GB/s, more than the M4 Pro can move at all, slowed the encoder by only 4.1 %, as on the M4 Pro (4.4 %). Only the M1, with 68 GB/s, is held back by memory (18.8 %).
@@ -132,6 +149,7 @@ The baseline's own protocols and analysis (experiments 03, 04, 06, 09 and 12), w
 | 27 Nov | Experiments 03 (timing) and 06 (energy) | 41 min | B\*: each network alone, taking turns and both at once (2 rounds of 60 s); three paced 30 fps calls with `powermetrics` and 120 s idle; the other six settings, each network alone on the NE (1 round) |
 | 27 Nov | Experiments 04 (correctness), 03 (timing) and 09 (placement, each network alone) | 96 min | Decoding of the M4 Pro's 8 streams on the NE (twice), GPU and CPU, and the B\* incoming video re-encoded on the NE; each network alone on the GPU and on the CPU, all 7 settings (40 s runs) |
 | 27 Nov | Experiments 12 (contention) and 09 (placement, GPU-encoder calls) | 68 min | Experiment 12 contention (12 memstress threads, 3 rounds × 4 loads × 2 workloads, 60 s runs, 60 s rests); encoder-GPU / decoder-NE 30 fps calls for full MLVC 720p and MLVC-S 1080p (3 × 60 s each, with `powermetrics`) |
+| 1 Dec | Experiments 09 (placement) and 06 (energy) | 29 min | Paced 30 fps calls, 3 × 60 s with `powermetrics` and 120 s idle: full MLVC 360p and MLVC-S 540p with the encoder on the GPU, MLVC-S 540p on the NE, full MLVC 720p and MLVC-S 1080p with the encoder on the NE and the decoder on the GPU |
 
 The rests were 30 s (20 s in the GPU and CPU runs) instead of the baseline's 60 s, and the six other settings ran once each, to fit the M4 Max's limited availability. Not measured on the M4 Max: the full placement sweep of experiment 09.
 
@@ -142,6 +160,8 @@ The rests were 30 s (20 s in the GPU and CPU runs) instead of the baseline's 60 
 | `results/M4Max_Bstar_vs_M4Pro.csv` | Table 1, every B\* metric with both chips and the ratio |
 | `results/M4Max_alone_vs_M4Pro_M3Pro.csv` | Table 2 |
 | `results/generations_Bstar.csv` | Table 3 |
+| `results/M4Max_placements_d9a.csv` | Table 8: late frames, p99 and NE + GPU energy of every placement above, next to the M4 Pro |
+| `scripts/cc_d9a` | The 1 Dec runs of Table 8 (run `bash cc_d9a d9a`) |
 | `results/M4Max_GPU_CPU_alone_vs_M4Pro.csv` | Table 4 |
 | `results/M4Max_GPU_NE_30fps.csv` | Table 5 |
 | `results/contention_3chips.csv` | Table 6 |
