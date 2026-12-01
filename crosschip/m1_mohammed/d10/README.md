@@ -44,4 +44,30 @@
 
 ## Results
 
-Not yet run.
+**Run:** Tue 1 Dec 2026, 22:37–22:52, MacBook Air M1, 8 GB, macOS 27.2.1 (26B131), on AC, quiet mode, libmlvc `eb5d60a`. Every run sent 1,802 and received 1,801 frames, with 0 dropped and 0 decode failures. The thermal state was `nominal` for all 877 logged seconds.
+
+| Run | Frame rate send / receive | Late send / receive | p99 send / receive (ms) | mJ per frame pair |
+|---|---|---|---|---|
+| 1 | 30.0 / 30.0 | 0.0 / 0.0 % | 30.7 / 28.3 | 120.8 |
+| 2 | 30.0 / 30.0 | 0.0 / 0.0 % | 31.3 / 28.8 | 120.8 |
+| 3 | 30.0 / 30.0 | 0.0 / 0.0 % | 30.4 / 27.7 | 120.8 |
+| 4 | 30.0 / 30.0 | 2.1 / 0.5 % | 34.8 / 32.7 | 121.2 |
+| 5 | 30.0 / 30.0 | 5.6 / 0.7 % | 35.9 / 32.9 | 121.3 |
+
+| | R0, B\* (median of 5) | M1's B\* (`duplex_bench`) | Difference |
+|---|---|---|---|
+| Frame rate, send / receive | 30.01 / 30.00 | 30.01 / 30.00 | −0.01 / +0.02 % |
+| Late frames, send / receive | 0.0 / 0.0 % (max 5.6 / 0.7) | 7.14 / 1.32 % | −7.1 / −1.3 points |
+| p99, send / receive | 31.3 / 28.8 ms | 37.2 / 33.5 ms | −15.9 / −13.8 % |
+| Energy, mJ per frame pair | **120.8** (120.8–121.3) | **121.2** | **−0.3 %** |
+| Bitstream SHA-256 (same clip, QP 26) | `a3ab4471…eb5af` | `a3ab4471…eb5af` | Identical; also identical to D0 on the reference Mac |
+
+### What it shows
+
+- **R0 reproduces the M1's B\* energy within 0.3 %**, inside the 1–2 % asked for. The bitstream is byte-identical to `duplex_bench`'s on this Mac and to D0's on the M4 Pro, so R0 codes exactly the same stream on both chips.
+- **R0 adds no time.** Its p99 is 4–6 ms lower and it has fewer late frames than `duplex_bench` on Day 2. D0 found the same on the M4 Pro (about 4 ms lower).
+- **B\* is still borderline at 30 fps on the M1.** Three runs had no late frames, but runs 4 and 5 had 2.1 % and 5.6 % late sends, above the 1 % limit. This agrees with Day 2: on this chip B\* is not reliably real time, whichever program runs it.
+
+### A first attempt that was set aside
+
+A first run, started one minute after R0 was built, was disturbed by background work. During its 120 s idle recording the Mac drew 625 mW (262 mW on the Neural Engine) against 38 mW on Day 5. Its first two runs dropped 262 and 99 frames. The over-large idle made every run's energy about 20 mJ too low (102.9 mJ). The run was repeated after Spotlight was paused and the Mac had settled. The first attempt is kept on the M1 (`runs/m1_d10_first`) and is not used here.

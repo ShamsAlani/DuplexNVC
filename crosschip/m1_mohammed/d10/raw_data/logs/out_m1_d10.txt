@@ -1,0 +1,96 @@
+
+== M1 D10 START  Tue  1 Dec 2026 22:04:50 +04
+chip: Apple M1  memory: 8 GB  model: MacBookAir10,1
+ProductName:		macOS ProductVersion:		27.2.1 BuildVersion:		26B131 
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=36307043)	98%; charging; 0:22 remaining present: true
+-- password (powermetrics needs it), asked once:
+   22:04:51 idle 120 s, do not touch the laptop
+   [1/5] 22:07:18 R0 B* loopback, 60 s
+      done: sent 1540, received/decoded 1801, decode failures 0, dropped 262, switches 0, decisions 0 -> /Users/home/Downloads
+   [2/5] 22:09:43 R0 B* loopback, 60 s
+      done: sent 1703, received/decoded 1801, decode failures 0, dropped 99, switches 0, decisions 0 -> /Users/home/Downloads/
+   [3/5] 22:12:08 R0 B* loopback, 60 s
+      done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0 -> /Users/home/Downloads/d
+   [4/5] 22:14:35 R0 B* loopback, 60 s
+      done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0 -> /Users/home/Downloads/d
+   [5/5] 22:17:01 R0 B* loopback, 60 s
+      done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0 -> /Users/home/Downloads/d
+   22:19:27 bitstream check: R0 offline and duplex_bench prepare, same clip, QP 26
+   SHA-256 r0=a3ab4471622647d91f09e7751b0fb3b2528ada5f77e04902f4c6cfae078eb5af
+   SHA-256 duplex_bench=a3ab4471622647d91f09e7751b0fb3b2528ada5f77e04902f4c6cfae078eb5af
+== M1 D10 RUNS END  Tue  1 Dec 2026 22:19:46 +04
+thermal states seen:  872 nominal 1 thermal_state 
+
+Task 14 (D10) on the M1: R0 running B* (file loopback, A1 off), per run
+         run  send_fps  recv_fps  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  pm_mJ  dropped
+   M1_d10_r1      25.8      30.0           17.6           29.1        354.6        361.9  130.3      262
+   M1_d10_r2      28.4      30.0           11.6           11.2         38.2        337.5  112.6       99
+   M1_d10_r3      30.0      30.0            5.6            0.5         36.2         33.0  102.9        0
+   M1_d10_r4      30.0      30.0            7.1            0.8         37.1         33.1  102.7        0
+   M1_d10_r5      30.0      30.0            4.6            0.9         36.0         33.1  102.7        0
+
+median over runs, with the M1's own B*
+                                                arm  runs  send_fps  recv_fps  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  pm_mJ
+                                             M1_d10     5      30.0      30.0            7.1            0.9         37.1         33.1  102.9
+   M1 B* (duplex_bench: Day 2 timing, Day 5 energy)     5      30.0      30.0            7.1            1.3         37.2         33.5  121.2
+
+== D10 on the M1: R0 against the M1's own B* (difference in %; late frames: difference in points)
+   send_fps        R0    30.00   B*    30.01   diff   -0.02
+   recv_fps        R0    30.01   B*    30.00   diff    0.02
+   send_late_pct   R0     7.08   B*     7.14   diff   -0.06
+   recv_late_pct   R0     0.92   B*     1.32   diff   -0.40
+   send_p99_ms     R0    37.10   B*    37.18   diff   -0.23
+   recv_p99_ms     R0    33.14   B*    33.47   diff   -1.00
+   pm_mJ           R0   102.85   B*   121.20   diff  -15.14
+   bitstream: R0 = duplex_bench: yes;  R0 = the reference Mac's D0 bitstream: yes
+   -> /Users/home/Downloads/duplexnvc-m1/runs/m1_d10/results/d10_comparison.csv
+== copied into /Users/home/Downloads/DuplexNVC/crosschip/m1_mohammed/d10
+   next: cd /Users/home/Downloads/DuplexNVC && git status && git add crosschip/m1_mohammed/d10 && git commit -m 'D10 on the M1'
+
+== M1 D10 START  Tue  1 Dec 2026 22:37:12 +04
+chip: Apple M1  memory: 8 GB  model: MacBookAir10,1
+ProductName:		macOS ProductVersion:		27.2.1 BuildVersion:		26B131 
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=36307043)	100%; charged; 0:00 remaining present: true
+-- password (powermetrics needs it), asked once:
+   22:37:12 idle 120 s, do not touch the laptop
+   [1/5] 22:39:44 R0 B* loopback, 60 s
+      done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0 -> /Users/home/Downloads/d
+   [2/5] 22:42:09 R0 B* loopback, 60 s
+      done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0 -> /Users/home/Downloads/d
+   [3/5] 22:44:35 R0 B* loopback, 60 s
+      done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0 -> /Users/home/Downloads/d
+   [4/5] 22:47:01 R0 B* loopback, 60 s
+      done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0 -> /Users/home/Downloads/d
+   [5/5] 22:49:27 R0 B* loopback, 60 s
+      done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0 -> /Users/home/Downloads/d
+   22:51:53 bitstream check: R0 offline and duplex_bench prepare, same clip, QP 26
+   SHA-256 r0=a3ab4471622647d91f09e7751b0fb3b2528ada5f77e04902f4c6cfae078eb5af
+   SHA-256 duplex_bench=a3ab4471622647d91f09e7751b0fb3b2528ada5f77e04902f4c6cfae078eb5af
+== M1 D10 RUNS END  Tue  1 Dec 2026 22:52:12 +04
+thermal states seen:  877 nominal 1 thermal_state 
+
+Task 14 (D10) on the M1: R0 running B* (file loopback, A1 off), per run
+         run  send_fps  recv_fps  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  pm_mJ  dropped
+   M1_d10_r1      30.0      30.0            0.0            0.0         30.7         28.3  120.8        0
+   M1_d10_r2      30.0      30.0            0.0            0.0         31.3         28.8  120.8        0
+   M1_d10_r3      30.0      30.0            0.0            0.0         30.4         27.7  120.8        0
+   M1_d10_r4      30.0      30.0            2.1            0.5         34.8         32.7  121.2        0
+   M1_d10_r5      30.0      30.0            5.6            0.7         35.9         32.9  121.3        0
+
+median over runs, with the M1's own B*
+                                                arm  runs  send_fps  recv_fps  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  pm_mJ
+                                             M1_d10     5      30.0      30.0            0.0            0.0         31.3         28.8  120.8
+   M1 B* (duplex_bench: Day 2 timing, Day 5 energy)     5      30.0      30.0            7.1            1.3         37.2         33.5  121.2
+
+== D10 on the M1: R0 against the M1's own B* (difference in %; late frames: difference in points)
+   send_fps        R0    30.01   B*    30.01   diff   -0.01
+   recv_fps        R0    30.00   B*    30.00   diff    0.02
+   send_late_pct   R0     0.00   B*     7.14   diff   -7.14
+   recv_late_pct   R0     0.00   B*     1.32   diff   -1.32
+   send_p99_ms     R0    31.26   B*    37.18   diff  -15.93
+   recv_p99_ms     R0    28.84   B*    33.47   diff  -13.83
+   pm_mJ           R0   120.83   B*   121.20   diff   -0.31
+   bitstream: R0 = duplex_bench: yes;  R0 = the reference Mac's D0 bitstream: yes
+   -> /Users/home/Downloads/duplexnvc-m1/runs/m1_d10/results/d10_comparison.csv

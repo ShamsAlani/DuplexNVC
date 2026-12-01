@@ -1,0 +1,6 @@
+run,rc,send_late_pct,send_p99_ms,send_fps,send_fail,send_kbps,recv_late_pct,recv_p99_ms,recv_fps,recv_fail,recv_kbps,dropped,pm_cpu_mJ,pm_gpu_mJ,pm_ane_mJ,pm_mJ,gpu_mhz,gpu_active_pct,peak_resident_mb,switches,decisions,resolved_units,load_ms,encoder_dropped,decoder_failures
+M1_d10_r1,0,0.0,30.682,30.002,0,120.457,0.0,28.335,30.007,0,287.085,0,1.137,-0.001,119.69,120.826,0.0,0.0,315.278176,0,0,/Users/home/Downloads/duplexnvc-m1/bundles/mlvc|npu->npu ,246.263666,0,0
+M1_d10_r2,0,0.0,31.259,30.008,0,120.457,0.0,28.841,30.004,0,287.085,0,1.675,0.302,118.851,120.828,0.0,0.0,319.046496,0,0,/Users/home/Downloads/duplexnvc-m1/bundles/mlvc|npu->npu ,229.186875,0,0
+M1_d10_r3,0,0.0,30.448,30.01,0,120.457,0.0,27.668,30.006,0,287.085,0,1.073,0.006,119.67,120.751,0.0,0.0,317.408048,0,0,/Users/home/Downloads/duplexnvc-m1/bundles/mlvc|npu->npu ,212.298375,0,0
+M1_d10_r4,0,2.073,34.767,30.008,0,120.457,0.518,32.693,30.004,0,287.085,0,1.107,-0.002,120.049,121.156,0.0,0.0,316.179272,0,0,/Users/home/Downloads/duplexnvc-m1/bundles/mlvc|npu->npu ,213.382417,0,0
+M1_d10_r5,0,5.642,35.925,30.008,0,120.457,0.691,32.863,30.005,0,287.085,0,1.015,-0.002,120.324,121.338,0.0,0.0,314.950496,0,0,/Users/home/Downloads/duplexnvc-m1/bundles/mlvc|npu->npu ,214.890417,0,0

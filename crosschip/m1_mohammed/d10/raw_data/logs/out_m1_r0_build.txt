@@ -1,0 +1,9 @@
+== M1 R0 BUILD  Tue  1 Dec 2026 22:03:20 +04
+chip: Apple M1  memory: 8 GB  model: MacBookAir10,1
+ProductName:		macOS ProductVersion:		27.2.1 BuildVersion:		26B131 
+   libmlvc commit: eb5d60a24cbaa487b9ca33e232e645b511841b96
+9e5233df2fff2a031b57ac4c7e57472fa121bf97de519b2cc47db3b9a9197d8f  r0.cpp
+7750c91eeb88ab2564c8423736aa0397387c08f9e14355b33b95739597f2c7bc  platform_mac.mm
+0c3767de0e7953b9b5cb1d965958c08836ea4e813b21d5100ff878e405161bdd  platform.h
+0feae66c9a7358dfd7281bff34c7180d0db14f702d5572a01f6dc34a20079265  seat_rule.h
+== BUILD OK: /Users/home/Downloads/duplexnvc-m1/phase2/r0/build/r0   (next: ./m1_quiet, then ./m1_d10)
