@@ -1,0 +1,4 @@
+setting,placement,mJ_per_pair,peer_NE_bits_pct,peer_GPU_bits_unbounded_pct,peer_GPU_bits_A2_pct,peer_NE_bits_A2_pct
+mlvc_360p,NE-NE,64.7,0.0,3.7354,38.3114,
+mlvc_720p,GPU-NE,1145.5,5.072,0.0,,30.6221
+mlvcs_1080p,GPU-NE,869.4,5.4597,0.0,,8.7202

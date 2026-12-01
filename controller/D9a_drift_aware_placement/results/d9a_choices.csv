@@ -1,0 +1,17 @@
+setting,peer_decodes_on,bits_counted,choice1,choice1_mJ,choice1_bits_pct,front,cheaper_bits_alternative,extra_mJ,bits_saved_pct,choices_differ
+mlvc_540p,NE,own stream,GPU-NE,635.1,34.85,"GPU-NE (635 mJ, +34.9 %) ; NE-GPU (672 mJ, +0.0 %)",NE-GPU,36.9,34.9,yes
+mlvc_540p,NE,both streams,GPU-NE,635.1,17.43,"GPU-NE (635 mJ, +17.4 %)",,,,no
+mlvc_540p,GPU,own stream,GPU-NE,635.1,-0.39,"GPU-NE (635 mJ, -0.4 %)",,,,no
+mlvc_540p,GPU,both streams,GPU-NE,635.1,-0.2,"GPU-NE (635 mJ, -0.2 %)",,,,no
+mlvcs_720p,NE,own stream,GPU-NE,333.4,11.37,"GPU-NE (333 mJ, +11.4 %) ; NE-GPU (383 mJ, +0.0 %)",NE-GPU,49.7,11.4,yes
+mlvcs_720p,NE,both streams,GPU-NE,333.4,5.68,"GPU-NE (333 mJ, +5.7 %) ; NE-GPU (383 mJ, +5.6 %)",,,,no
+mlvcs_720p,GPU,own stream,GPU-NE,333.4,-0.15,"GPU-NE (333 mJ, -0.1 %)",,,,no
+mlvcs_720p,GPU,both streams,GPU-NE,333.4,-0.07,"GPU-NE (333 mJ, -0.1 %)",,,,no
+mlvc_360p,NE,own stream,NE-NE,65.3,0.0,"NE-NE (65 mJ, +0.0 %)",,,,no
+mlvc_360p,NE,both streams,NE-NE,65.3,0.0,"NE-NE (65 mJ, +0.0 %)",,,,no
+mlvc_360p,GPU,own stream,NE-NE,65.3,38.31,"NE-NE (65 mJ, +38.3 %) ; GPU-NE (253 mJ, -0.3 %)",GPU-NE,188.1,38.6,yes
+mlvc_360p,GPU,both streams,NE-NE,65.3,19.16,"NE-NE (65 mJ, +19.2 %) ; GPU-NE (253 mJ, -0.1 %)",GPU-NE,188.1,19.3,yes
+mlvcs_540p,NE,own stream,NE-NE,45.0,0.0,"NE-NE (45 mJ, +0.0 %)",,,,no
+mlvcs_540p,NE,both streams,NE-NE,45.0,0.0,"NE-NE (45 mJ, +0.0 %)",,,,no
+mlvcs_540p,GPU,own stream,NE-NE,45.0,10.91,"NE-NE (45 mJ, +10.9 %) ; GPU-NE (126 mJ, -0.1 %)",GPU-NE,81.4,11.0,yes
+mlvcs_540p,GPU,both streams,NE-NE,45.0,5.46,"NE-NE (45 mJ, +5.5 %) ; GPU-NE (126 mJ, -0.0 %)",GPU-NE,81.4,5.5,yes
