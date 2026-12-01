@@ -1,0 +1,127 @@
+== settings (experiment 10 quality on 20 VCD clips; energy per frame pair, NE + CPU + GPU, idle subtracted)
+   MLVC-S 540p                   43.3 mJ  (exp. 10, median of QP 16-40)  30 fps            74-   843 kbps
+   MLVC 360p (B*)                63.3 mJ  (exp. 10, median of QP 16-40)  30 fps            40-   384 kbps
+   MLVC-S 720p                  108.9 mJ  (exp. 09, QP 26)  15 fps only      108-  1416 kbps
+   MLVC 540p                    184.2 mJ  (exp. 09, QP 26)  15 fps only       71-   784 kbps
+   MLVC-S 1080p                 292.6 mJ  (exp. 10, median of QP 16-40)  15 fps only      191-  3033 kbps
+   MLVC-S 720p GPU-NE           335.9 mJ  (exp. 10, median of QP 16-40)  30 fps           108-  1412 kbps
+   MLVC 720p                    405.2 mJ  (exp. 10, median of QP 16-40)  15 fps only      100-  1304 kbps
+   MLVC 540p GPU-NE             625.7 mJ  (exp. 10, median of QP 16-40)  30 fps            70-   779 kbps
+   MLVC 1080p                  1563.6 mJ  (exp. 10, median of QP 16-40)  infeasible       181-  2825 kbps
+
+== quality at equal bitrate (PCHIP on log rate, no extrapolation) and the quality-energy front
+   front = no other setting has less or equal energy and better or equal quality; * all settings, + 30 fps only
+
+   170 kbps            mJ   display    face Y    LPIPS
+   MLVC-S 540p          43   34.03*+   33.33*+  0.238*+  30 fps
+   MLVC 360p (B*)       63   33.51     33.67*+  0.255    30 fps
+   MLVC-S 720p         109   34.23*    33.15    0.233*   15 fps only
+   MLVC 540p           184   34.74*    34.01*   0.224*   15 fps only
+   MLVC-S 720p GPU-NE   336   34.16 +   33.08    0.234 +  30 fps
+   MLVC 720p           405   35.19*    34.08*   0.215*   15 fps only
+   MLVC 540p GPU-NE    626   34.65 +   33.89 +  0.223 +  30 fps
+
+   287 kbps            mJ   display    face Y    LPIPS
+   MLVC-S 540p          43   35.50*+   35.05*+  0.202*+  30 fps
+   MLVC 360p (B*)       63   34.26     34.80    0.233    30 fps
+   MLVC-S 720p         109   36.08*    35.11*   0.192*   15 fps only
+   MLVC 540p           184   36.11*    35.65*   0.191*   15 fps only
+   MLVC-S 1080p        293   35.76     34.54    0.202    15 fps only
+   MLVC-S 720p GPU-NE   336   35.99 +   35.02    0.192 +  30 fps
+   MLVC 720p           405   36.85*    35.87*   0.179*   15 fps only
+   MLVC 540p GPU-NE    626   35.99 +   35.49 +  0.191 +  30 fps
+   MLVC 1080p         1564   36.69     35.40    0.190    infeasible
+
+   400 kbps            mJ   display    face Y    LPIPS
+   MLVC-S 540p          43   36.21*+   35.95*+  0.185*+  30 fps
+   MLVC-S 720p         109   37.00*    36.16*   0.172*   15 fps only
+   MLVC 540p           184   36.76     36.48*   0.175    15 fps only
+   MLVC-S 1080p        293   37.01*    35.78    0.179    15 fps only
+   MLVC-S 720p GPU-NE   336   36.91 +   36.06 +  0.172 +  30 fps
+   MLVC 720p           405   37.68*    36.85*   0.161*   15 fps only
+   MLVC 540p GPU-NE    626   36.62     36.32 +  0.175    30 fps
+   MLVC 1080p         1564   37.81*    36.53    0.170    infeasible
+
+   600 kbps            mJ   display    face Y    LPIPS
+   MLVC-S 540p          43   36.85*+   36.82*+  0.168*+  30 fps
+   MLVC-S 720p         109   37.92*    37.27*   0.151*   15 fps only
+   MLVC 540p           184   37.37     37.33*   0.160    15 fps only
+   MLVC-S 1080p        293   38.22*    37.04    0.157    15 fps only
+   MLVC-S 720p GPU-NE   336   37.82 +   37.14 +  0.152 +  30 fps
+   MLVC 720p           405   38.50*    37.87*   0.143*   15 fps only
+   MLVC 540p GPU-NE    626   37.22     37.15 +  0.160    30 fps
+   MLVC 1080p         1564   38.92*    37.70    0.150    infeasible
+
+   1000 kbps            mJ   display    face Y    LPIPS
+   MLVC-S 720p         109   38.81*    38.41*   0.132*   15 fps only
+   MLVC-S 1080p        293   39.44*    38.36    0.136    15 fps only
+   MLVC-S 720p GPU-NE   336   38.69 +   38.24 +  0.132 +  30 fps
+   MLVC 720p           405   39.33     38.94*   0.126*   15 fps only
+   MLVC 1080p         1564   40.07*    38.98*   0.129    infeasible
+
+== BD-rate against MLVC 360p (B*) (negative = fewer bits for the same quality; - = no overlap); BD-quality in brackets
+   MLVC-S 540p           43 mJ (  -32 %)  display   -4.3 % (0.48)  face Y  +15.7 % (-0.32)  LPIPS  -11.8 % (-0.015)
+   MLVC-S 720p          109 mJ (  +72 %)  display  -18.1 % (1.09)  face Y  +15.4 % (-0.23)  LPIPS  -26.6 % (-0.028)
+   MLVC 540p            184 mJ ( +191 %)  display  -27.7 % (1.17)  face Y   -7.7 % (0.36)  LPIPS  -31.9 % (-0.030)
+   MLVC-S 1080p         293 mJ ( +362 %)  display  -31.1 % (1.32)  face Y  +23.0 % (-0.39)  LPIPS  -35.9 % (-0.028)
+   MLVC-S 720p GPU-NE    336 mJ ( +431 %)  display  -16.4 % (1.01)  face Y  +17.7 % (-0.31)  LPIPS  -25.7 % (-0.027)
+   MLVC 720p            405 mJ ( +540 %)  display  -44.0 % (1.91)  face Y  -13.2 % (0.60)  LPIPS  -47.1 % (-0.043)
+   MLVC 540p GPU-NE     626 mJ ( +889 %)  display  -25.9 % (1.08)  face Y   -5.0 % (0.25)  LPIPS  -32.6 % (-0.031)
+   MLVC 1080p          1564 mJ (+2371 %)  display        - (2.21)  face Y   -9.2 % (0.44)  LPIPS        - (-0.040)
+
+== BD-rate against MLVC-S 540p (negative = fewer bits for the same quality; - = no overlap); BD-quality in brackets
+   MLVC 360p (B*)        63 mJ (  +46 %)  display   +4.5 % (-0.48)  face Y  -13.6 % (0.32)  LPIPS  +13.4 % (0.015)
+   MLVC-S 720p          109 mJ ( +152 %)  display  -14.8 % (0.59)  face Y   -1.5 % (0.09)  LPIPS  -13.4 % (-0.010)
+   MLVC 540p            184 mJ ( +326 %)  display  -22.1 % (0.66)  face Y  -19.0 % (0.64)  LPIPS  -18.7 % (-0.014)
+   MLVC-S 1080p         293 mJ ( +576 %)  display  -14.6 % (0.76)  face Y   +9.4 % (-0.18)  LPIPS   -7.3 % (-0.005)
+   MLVC-S 720p GPU-NE    336 mJ ( +676 %)  display  -12.7 % (0.50)  face Y   +1.1 % (-0.00)  LPIPS  -13.0 % (-0.010)
+   MLVC 720p            405 mJ ( +836 %)  display  -36.6 % (1.36)  face Y  -23.7 % (0.86)  LPIPS  -31.7 % (-0.024)
+   MLVC 540p GPU-NE     626 mJ (+1345 %)  display  -19.1 % (0.56)  face Y  -15.6 % (0.51)  LPIPS  -19.5 % (-0.014)
+   MLVC 1080p          1564 mJ (+3512 %)  display  -38.7 % (1.56)  face Y  -15.7 % (0.57)  LPIPS  -23.5 % (-0.015)
+
+== E1 controllers (720p step: MLVC-S 720p, encoder on the GPU (s720g)); 18 Step 8 windows
+   state      policy                                         chip mJ  laptop   BD-rate vs B* (all windows): display / face Y / LPIPS
+   ac         B*                                                77.0       -          - /        - /        -
+   ac         MLVC-S 540p                                       52.3       -     +2.6 % /  +16.5 % /  -11.8 %
+   ac         energy-only (MLVC-S 540p + A1)                    52.3       -     -5.1 % /  +17.3 % /  -16.6 %
+   ac         controller rule a                                199.9       -     -0.3 % /  +24.1 % /  -17.8 %
+   ac         controller rule b                                233.8       -     -0.6 % /  +24.5 % /  -17.2 %
+   ac         content-only rule a (ignores the energy state)   199.9       -     -0.3 % /  +24.1 % /  -17.8 %
+   ac         content-only rule b (ignores the energy state)   233.8       -     -0.6 % /  +24.5 % /  -17.2 %
+   battery    B*                                                76.7       -          - /        - /        -
+   battery    MLVC-S 540p                                       52.4       -     +2.6 % /  +16.5 % /  -11.8 %
+   battery    energy-only (MLVC-S 540p + A1)                    52.4       -     -5.1 % /  +17.3 % /  -16.6 %
+   battery    controller rule a                                199.4       -     -0.3 % /  +24.1 % /  -17.8 %
+   battery    controller rule b                                199.4       -     -0.3 % /  +24.1 % /  -17.8 %
+   battery    content-only rule a (ignores the energy state)   199.4       -     -0.3 % /  +24.1 % /  -17.8 %
+   battery    content-only rule b (ignores the energy state)   233.2       -     -0.6 % /  +24.5 % /  -17.2 %
+   lpm        B*                                                71.7       -          - /        - /        -
+   lpm        MLVC-S 540p                                       51.9       -     +2.6 % /  +16.5 % /  -11.8 %
+   lpm        energy-only (MLVC-S 540p + A1)                    51.9       -     -5.1 % /  +17.3 % /  -16.6 %
+   lpm        controller rule a                                 51.9       -     -5.1 % /  +17.3 % /  -16.6 %
+   lpm        controller rule b                                 51.9       -     -5.1 % /  +17.3 % /  -16.6 %
+   lpm        content-only rule a (ignores the energy state)   119.4       -     -0.3 % /  +24.1 % /  -17.8 %
+   lpm        content-only rule b (ignores the energy state)   134.8       -     -0.6 % /  +24.5 % /  -17.2 %
+
+== E1b controllers (720p step: MLVC-S 720p on the NE with A1 (s720n)); 18 Step 8 windows
+   state      policy                                         chip mJ  laptop   BD-rate vs B* (all windows): display / face Y / LPIPS
+   ac         B*                                                77.0       -          - /        - /        -
+   ac         MLVC-S 540p                                       52.3       -     +2.6 % /  +16.5 % /  -11.8 %
+   ac         energy-only (MLVC-S 540p + A1)                    52.3       -     -5.1 % /  +17.3 % /  -16.6 %
+   ac         controller rule a                                 65.6       -     -4.2 % /  +19.8 % /  -21.5 %
+   ac         controller rule b                                 68.7       -     -5.6 % /  +19.0 % /  -21.8 %
+   battery720 B*                                                76.7   137.4          - /        - /        -
+   battery720 MLVC-S 540p                                       52.4    92.8     +2.6 % /  +16.5 % /  -11.8 %
+   battery720 energy-only (MLVC-S 540p + A1)                    52.4    92.8     -5.1 % /  +17.3 % /  -16.6 %
+   battery720 controller rule a                                 65.7   109.4     -4.2 % /  +19.8 % /  -21.5 %
+   battery720 controller rule b                                 68.7   113.2     -5.6 % /  +19.0 % /  -21.8 %
+   battery540 B*                                                76.7   137.4          - /        - /        -
+   battery540 MLVC-S 540p                                       52.4    92.8     +2.6 % /  +16.5 % /  -11.8 %
+   battery540 energy-only (MLVC-S 540p + A1)                    52.4    92.8     -5.1 % /  +17.3 % /  -16.6 %
+   battery540 controller rule a                                 52.4    92.8     -5.1 % /  +17.3 % /  -16.6 %
+   battery540 controller rule b                                 52.4    92.8     -5.1 % /  +17.3 % /  -16.6 %
+   lpm        B*                                                71.7   106.7          - /        - /        -
+   lpm        MLVC-S 540p                                       51.9    73.8     +2.6 % /  +16.5 % /  -11.8 %
+   lpm        energy-only (MLVC-S 540p + A1)                    51.9    73.8     -5.1 % /  +17.3 % /  -16.6 %
+   lpm        controller rule a                                 51.9    73.8     -5.1 % /  +17.3 % /  -16.6 %
+   lpm        controller rule b                                 51.9    73.8     -5.1 % /  +17.3 % /  -16.6 %

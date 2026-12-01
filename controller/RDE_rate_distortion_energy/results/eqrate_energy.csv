@@ -1,0 +1,38 @@
+target_kbps,cfg,setting,label,mJ_per_pair,psnr_y_display,face_psnr_y,face_lpips,front_display_all,front_display_30fps,front_face Y_all,front_face Y_30fps,front_LPIPS_all,front_LPIPS_30fps
+170,mlvcs_540p_npu-npu,MLVC-S 540p,30 fps,43.284,34.0345,33.3335,0.2381,1,1,1,1,1,1
+170,mlvc_360p_npu-npu,MLVC 360p (B*),30 fps,63.268,33.5051,33.6681,0.2546,0,0,1,1,0,0
+170,mlvcs_720p_npu-npu,MLVC-S 720p,15 fps only,108.9,34.2303,33.1458,0.2333,1,0,0,0,1,0
+170,mlvc_540p_npu-npu,MLVC 540p,15 fps only,184.2,34.739,34.0067,0.2236,1,0,1,0,1,0
+170,mlvcs_720p_gpu-npu,MLVC-S 720p GPU-NE,30 fps,335.916,34.1555,33.0797,0.2338,0,1,0,0,0,1
+170,mlvc_720p_npu-npu,MLVC 720p,15 fps only,405.162,35.1888,34.0763,0.215,1,0,1,0,1,0
+170,mlvc_540p_gpu-npu,MLVC 540p GPU-NE,30 fps,625.657,34.6456,33.8935,0.2227,0,1,0,1,0,1
+287,mlvcs_540p_npu-npu,MLVC-S 540p,30 fps,43.284,35.5013,35.0516,0.2025,1,1,1,1,1,1
+287,mlvc_360p_npu-npu,MLVC 360p (B*),30 fps,63.268,34.2579,34.7991,0.233,0,0,0,0,0,0
+287,mlvcs_720p_npu-npu,MLVC-S 720p,15 fps only,108.9,36.0829,35.1141,0.1919,1,0,1,0,1,0
+287,mlvc_540p_npu-npu,MLVC 540p,15 fps only,184.2,36.1103,35.6473,0.1909,1,0,1,0,1,0
+287,mlvcs_1080p_npu-npu,MLVC-S 1080p,15 fps only,292.572,35.7618,34.5372,0.2023,0,0,0,0,0,0
+287,mlvcs_720p_gpu-npu,MLVC-S 720p GPU-NE,30 fps,335.916,35.9878,35.0204,0.1921,0,1,0,0,0,1
+287,mlvc_720p_npu-npu,MLVC 720p,15 fps only,405.162,36.8466,35.8727,0.1793,1,0,1,0,1,0
+287,mlvc_540p_gpu-npu,MLVC 540p GPU-NE,30 fps,625.657,35.9896,35.4863,0.1906,0,1,0,1,0,1
+287,mlvc_1080p_npu-npu,MLVC 1080p,infeasible,1563.618,36.6941,35.3967,0.1902,0,0,0,0,0,0
+400,mlvcs_540p_npu-npu,MLVC-S 540p,30 fps,43.284,36.2078,35.949,0.1849,1,1,1,1,1,1
+400,mlvcs_720p_npu-npu,MLVC-S 720p,15 fps only,108.9,37.0022,36.1638,0.1717,1,0,1,0,1,0
+400,mlvc_540p_npu-npu,MLVC 540p,15 fps only,184.2,36.7555,36.4813,0.175,0,0,1,0,0,0
+400,mlvcs_1080p_npu-npu,MLVC-S 1080p,15 fps only,292.572,37.0132,35.7822,0.1789,1,0,0,0,0,0
+400,mlvcs_720p_gpu-npu,MLVC-S 720p GPU-NE,30 fps,335.916,36.907,36.0602,0.1718,0,1,0,1,0,1
+400,mlvc_720p_npu-npu,MLVC 720p,15 fps only,405.162,37.6761,36.8544,0.1609,1,0,1,0,1,0
+400,mlvc_540p_gpu-npu,MLVC 540p GPU-NE,30 fps,625.657,36.6152,36.3176,0.1748,0,0,0,1,0,0
+400,mlvc_1080p_npu-npu,MLVC 1080p,infeasible,1563.618,37.8104,36.5281,0.17,1,0,0,0,0,0
+600,mlvcs_540p_npu-npu,MLVC-S 540p,30 fps,43.284,36.8453,36.8205,0.1684,1,1,1,1,1,1
+600,mlvcs_720p_npu-npu,MLVC-S 720p,15 fps only,108.9,37.9241,37.2725,0.1515,1,0,1,0,1,0
+600,mlvc_540p_npu-npu,MLVC 540p,15 fps only,184.2,37.3701,37.3296,0.16,0,0,1,0,0,0
+600,mlvcs_1080p_npu-npu,MLVC-S 1080p,15 fps only,292.572,38.2202,37.04,0.157,1,0,0,0,0,0
+600,mlvcs_720p_gpu-npu,MLVC-S 720p GPU-NE,30 fps,335.916,37.8167,37.1383,0.1516,0,1,0,1,0,1
+600,mlvc_720p_npu-npu,MLVC 720p,15 fps only,405.162,38.5001,37.8662,0.1431,1,0,1,0,1,0
+600,mlvc_540p_gpu-npu,MLVC 540p GPU-NE,30 fps,625.657,37.2152,37.148,0.1599,0,0,0,1,0,0
+600,mlvc_1080p_npu-npu,MLVC 1080p,infeasible,1563.618,38.9154,37.7043,0.1497,1,0,0,0,0,0
+1000,mlvcs_720p_npu-npu,MLVC-S 720p,15 fps only,108.9,38.8127,38.4113,0.1316,1,0,1,0,1,0
+1000,mlvcs_1080p_npu-npu,MLVC-S 1080p,15 fps only,292.572,39.4353,38.3574,0.1355,1,0,0,0,0,0
+1000,mlvcs_720p_gpu-npu,MLVC-S 720p GPU-NE,30 fps,335.916,38.6871,38.2445,0.1319,0,1,0,1,0,1
+1000,mlvc_720p_npu-npu,MLVC 720p,15 fps only,405.162,39.335,38.9438,0.1257,0,0,1,0,1,0
+1000,mlvc_1080p_npu-npu,MLVC 1080p,infeasible,1563.618,40.0709,38.9761,0.1288,1,0,1,0,0,0
