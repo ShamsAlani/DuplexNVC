@@ -126,11 +126,12 @@ The M4 Max is 1–2 % slower than the M4 Pro on the NE at the higher resolutions
 
 The baseline's own protocols and analysis (experiments 03, 04, 06, 09 and 12), with the same Core ML models and bitstreams copied from Shams's Mac. Quiet mode throughout: AC power, maximum brightness, Wi-Fi and Bluetooth off, no other apps. Thermal state `nominal` in every logged second.
 
-| Date (+04) | Time | Duration | What |
+| Date | Experiments | Duration | What |
 |---|---|---|---|
-| Fri 27 Nov 2026 | 02:00–02:42 | 41 min | B\*: each network alone, taking turns and both at once (2 rounds of 60 s); three paced 30 fps calls with `powermetrics` and 120 s idle; the other six settings, each network alone on the NE (1 round) |
-| Fri 27 Nov 2026 | 03:08–04:44 | 96 min | Decoding of the M4 Pro's 8 streams on the NE (twice), GPU and CPU, and the B\* incoming video re-encoded on the NE; each network alone on the GPU and on the CPU, all 7 settings (40 s runs) |
-| Fri 27 Nov 2026 | 04:52–06:00 | 68 min | Experiment 12 contention (12 memstress threads, 3 rounds × 4 loads × 2 workloads, 60 s runs, 60 s rests); encoder-GPU / decoder-NE 30 fps calls for full MLVC 720p and MLVC-S 1080p (3 × 60 s each, with `powermetrics`) |
+| 22 Nov | Setup for experiments 03, 04, 06, 09 and 12 | 35 min | Machine specifications, Core ML models and bitstreams copied from Shams's Mac, checks that every network runs |
+| 27 Nov | Experiments 03 (timing) and 06 (energy) | 41 min | B\*: each network alone, taking turns and both at once (2 rounds of 60 s); three paced 30 fps calls with `powermetrics` and 120 s idle; the other six settings, each network alone on the NE (1 round) |
+| 27 Nov | Experiments 04 (correctness), 03 (timing) and 09 (placement, each network alone) | 96 min | Decoding of the M4 Pro's 8 streams on the NE (twice), GPU and CPU, and the B\* incoming video re-encoded on the NE; each network alone on the GPU and on the CPU, all 7 settings (40 s runs) |
+| 27 Nov | Experiments 12 (contention) and 09 (placement, GPU-encoder calls) | 68 min | Experiment 12 contention (12 memstress threads, 3 rounds × 4 loads × 2 workloads, 60 s runs, 60 s rests); encoder-GPU / decoder-NE 30 fps calls for full MLVC 720p and MLVC-S 1080p (3 × 60 s each, with `powermetrics`) |
 
 The rests were 30 s (20 s in the GPU and CPU runs) instead of the baseline's 60 s, and the six other settings ran once each, to fit the M4 Max's limited availability. Not measured on the M4 Max: the full placement sweep of experiment 09.
 
