@@ -1,0 +1,31 @@
+#!/bin/bash
+# D10 control on the M4 Max: the chip's own B* (duplex_bench, the baseline program) measured today, the same way as the R0 runs
+# (120 s idle, 5 x 60 s paced 30 fps with powermetrics, same rests), so R0 and B* can be compared on the same day.
+#   bash d10_control        (about 15 min; asks for the password once)    Result: ~/Downloads/d10_control_m4max.zip
+# Needs: charger in, Low Power Mode off, Wi-Fi and Bluetooth off, maximum brightness, no other apps.  Finished runs are skipped.
+D=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$D" && while [ ! -d baseline ] && [ "$PWD" != / ]; do cd ..; done; pwd)
+S="$REPO/baseline/common/scripts"; . "$S/settings.sh"; . "$S/settings_phase2.sh"
+O="$WORK/d10"; RAW="$O/raw_data_control"; mkdir -p "$RAW"; exec > >(tee -a "$O/out_d10_control.txt") 2>&1
+echo; echo "== D10 CONTROL START  $(date '+%a %d %b %I:%M %p')   $(sysctl -n machdep.cpu.brand_string)"
+bad=0
+pmset -g batt | head -1 | grep -q "AC Power" || { echo "STOPPED: plug in the charger."; bad=1; }
+WIFI=$(networksetup -listallhardwareports | awk '/Wi-Fi/{getline; print $2}')
+networksetup -getairportpower "$WIFI" 2>/dev/null | grep -q "On" && { echo "STOPPED: turn Wi-Fi off (and Bluetooth)."; bad=1; }
+[ -e "$BENCH" ] || { echo "MISSING $BENCH -> run cc_setup first"; bad=1; }
+[ $bad = 0 ] || { echo "== CHECKS FAILED: nothing was run"; exit 1; }
+sudo -v || exit 1
+( while true; do sudo -n true 2>/dev/null; sleep 50; done ) & KEEP=$!
+caffeinate -dims -w $$ &
+trap 'kill $KEEP 2>/dev/null; exit 1' INT TERM
+REST=${REST:-60}
+if ! [ -s "$RAW/idle/power.txt" ]; then mkdir -p "$RAW/idle"; echo "   $(date +%I:%M:%S) idle 120 s"
+  sudo -n powermetrics --samplers cpu_power,gpu_power -i 100 -n 1200 -o "$RAW/idle/power.txt" >/dev/null 2>&1; sleep 10; fi
+for r in 1 2 3 4 5; do R="$RAW/W_r$r"
+  [ -s "$R/frames.csv" ] && [ -s "$R/power.txt" ] && { echo "   skip (done) W_r$r"; continue; }
+  echo "   $(date +%I:%M:%S) B* duplex 30 fps + power, run $r/5"; rm -rf "$R"; mkdir -p "$R"
+  sudo -n powermetrics --samplers cpu_power,gpu_power -i 100 -n 800 -o "$R/power.txt" >/dev/null 2>&1 & PM=$!
+  sleep 5; "$BENCH" duplex $BL --fps 30 --seconds 60 --out-dir "$R" 2> "$R.log"; wait $PM; sleep $REST
+done
+kill $KEEP 2>/dev/null
+( cd "$O" && rm -f "$HOME/Downloads/d10_control_m4max.zip" && zip -qr "$HOME/Downloads/d10_control_m4max.zip" raw_data_control out_d10_control.txt -x '*/outgoing.*' '*/received.*' '*/clock.csv' )
+echo; echo "== D10 CONTROL END  $(date '+%a %d %b %I:%M %p') -> ~/Downloads/d10_control_m4max.zip  (turn Wi-Fi on and send it)"
