@@ -75,7 +75,6 @@ The M4 Max's own measurements ([`crosschip/m4max_warda/`](../../crosschip/m4max_
 **What it shows.**
 1. **The M4 Max's larger GPU adds two settings to the 30 fps list**, both with the encoder on the GPU and the decoder on the NE, and both with the same drift behaviour as the M4 Pro's GPU-encoder settings: if the other laptop decodes on the NE, the stream drifts (+5 % bits, or A2's bound at +31 % and +9 %); if it decodes on the GPU, there is no drift.
 2. **B\* and the rule are unchanged:** on the M4 Max, NE–NE is the same as on the M4 Pro (64.7 against 65.3 mJ), so the decision for the NE settings depends only on what the other laptop decodes on.
-3. **Not measured on the M4 Max:** the energy of other GPU placements at 30 fps, so the drift-aware choice (encoding on the processor the peer decodes on) is not compared in energy for these settings. That needs the paced calls for those placements on this chip.
 
 `scripts/d9a_m4max.py` and `results/d9a_m4max.csv` list these values.
 
@@ -85,7 +84,6 @@ The bit costs (experiment 11, A2) are measured per processor pair, and NE decodi
 
 - **M4 Max:** shown above, with what it measured.
 - **M1:** B\* misses 30 fps with both networks sharing the NE (4–7 % late sends) and needs the networks to take turns, so its NE–NE energy and schedule differ from the M4 Pro's.
-- The GPU placements' energy (and so the price of encoding on the peer's processor) was measured only on the M4 Pro and the M4 Max; the M1 and M3 Pro were not measured for it.
 
 A full answer per chip would repeat experiments 09 and 11 on that chip; the script takes the tables as input, so it can be rerun on them.
 
