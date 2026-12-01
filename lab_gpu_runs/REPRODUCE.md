@@ -10,9 +10,11 @@ python3 analyze_training.py                 # reads ../raw_data/logs, writes ../
 cd ../../03_second_finetune_long_clips/scripts
 python3 analyze_recipe2.py                  # 64-frame checks, training tables, cost, figure
 python3 analyze_training.py /path/to/logs   # or another log folder, e.g. the full logs from the release
+cd ../../04_mac_tests_of_second_finetune/scripts
+python3 analyze_part4.py                    # Mac tests of the second fine-tune: quality, drift, decision, figures
 ```
 
-Needs Python 3.9+ and matplotlib (`pip install matplotlib`); without matplotlib only the CSV files are written.
+Part 2's tables are rebuilt by its own scripts (section 3). Needs Python 3.9+ and matplotlib (part 4 also numpy and scipy; `pip install matplotlib numpy scipy`); without matplotlib only the CSV files are written.
 
 ## 2. Train (Windows PC with an NVIDIA GPU)
 
@@ -122,4 +124,15 @@ The long-chain test runs anywhere with PyTorch and MLVC's code:
 python3 chain_stability.py ~/mlvc/code/video ./ckpt v.nv12 64 46 control_epo9,control_s2_epo9,b1_epo9 7
 ```
 
-**Mac tests of the second fine-tune** (part 4) are added when they have run.
+**Mac tests of the second fine-tune** ([`04_mac_tests_of_second_finetune/`](04_mac_tests_of_second_finetune/)): needs part 2's converter entry `dmc61sbr_reglu_b1` (run part 2 first, or add the entry as `tierb_runs.sh` does) and experiment 11's scripts in `~/Downloads/d/5/`. Put `p4_runs.sh`, `p4_runner.py` and `p4_tables.py` into `~/Downloads/d/p4/`, then
+
+```bash
+bash ~/Downloads/d/p4/p4_runs.sh        # about 3.5 h: downloads, converts and tests the 5 models; resumable
+```
+
+Then, on any computer, rebuild the tables and figures from the raw outputs:
+
+```bash
+cd lab_gpu_runs/04_mac_tests_of_second_finetune/scripts
+python3 analyze_part4.py
+```

@@ -1,0 +1,68 @@
+
+==== I-frame every 64 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 384.12 kbps 41.054 dB  QP24 205.52 kbps 39.307 dB  QP32 92.52 kbps 36.115 dB  QP40 39.66 kbps 32.0 dB
+  r2_b1_e19            clips 20  QP16 287.21 kbps 38.274 dB  QP24 147.82 kbps 36.315 dB  QP32 61.54 kbps 32.81 dB  QP40 25.28 kbps 28.437 dB
+                       vs released: BD-rate 47.68 %, BD-PSNR -1.647 dB
+                       vs control: BD-rate -77.63 %, BD-PSNR 6.78 dB
+  r2_b1_f32_e19        clips 20  QP16 366.08 kbps 39.369 dB  QP24 192.72 kbps 37.762 dB  QP32 82.02 kbps 34.609 dB  QP40 33.44 kbps 30.569 dB
+                       vs released: BD-rate 31.1 %, BD-PSNR -1.118 dB
+                       vs control: BD-rate -13.7 %, BD-PSNR 0.518 dB
+  r2_control_e19       clips 20  QP16 708.82 kbps 37.59 dB  QP24 445.24 kbps 35.802 dB  QP32 302.54 kbps 32.928 dB  QP40 198.49 kbps 29.435 dB
+                       vs released: BD-rate 468.91 %, BD-PSNR -7.998 dB
+  r2_control_f32_e19   clips 20  QP16 402.31 kbps 40.064 dB  QP24 219.25 kbps 38.191 dB  QP32 103.61 kbps 34.753 dB  QP40 42.55 kbps 30.433 dB
+                       vs released: BD-rate 48.68 %, BD-PSNR -1.64 dB
+  r2_control_s2_e19    clips 20  QP16 699.29 kbps 37.555 dB  QP24 434.71 kbps 35.737 dB  QP32 280.63 kbps 32.809 dB  QP40 174.85 kbps 29.235 dB
+                       vs released: BD-rate 451.9 %, BD-PSNR -7.778 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  51.42 dB  worst frame   30.0 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  51.29 dB  worst frame   29.7 dB  (80 jobs, 0 failures)
+  r2_b1_e19            npu>gpu  mean  42.94 dB  worst frame   19.8 dB  (80 jobs, 0 failures)
+  r2_b1_e19            gpu>npu  mean  44.04 dB  worst frame  19.72 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        npu>gpu  mean  47.25 dB  worst frame  23.49 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        gpu>npu  mean  47.62 dB  worst frame  22.12 dB  (80 jobs, 0 failures)
+  r2_control_e19       npu>gpu  mean  25.31 dB  worst frame   7.82 dB  (80 jobs, 0 failures)
+  r2_control_e19       gpu>npu  mean   27.4 dB  worst frame   7.56 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  34.72 dB  worst frame  11.37 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  36.89 dB  worst frame   18.0 dB  (80 jobs, 0 failures)
+  r2_control_s2_e19    npu>gpu  mean  26.36 dB  worst frame   8.01 dB  (80 jobs, 0 failures)
+  r2_control_s2_e19    gpu>npu  mean  28.45 dB  worst frame   7.82 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+  r2_b1_f32_e19 vs r2_control_f32_e19 npu>gpu: drift gain +12.53 dB, noise 1.05 dB -> ABOVE noise; BD-PSNR vs control 0.518 dB (cost OK)
+  r2_b1_f32_e19 vs r2_control_f32_e19 gpu>npu: drift gain +10.73 dB, noise 1.05 dB -> ABOVE noise; BD-PSNR vs control 0.518 dB (cost OK)
+  r2_b1_e19 vs r2_control_e19 npu>gpu: drift gain +17.62 dB, noise 1.05 dB -> ABOVE noise; BD-PSNR vs control 6.78 dB (cost OK)
+  r2_b1_e19 vs r2_control_e19 gpu>npu: drift gain +16.64 dB, noise 1.05 dB -> ABOVE noise; BD-PSNR vs control 6.78 dB (cost OK)
+
+==== I-frame every 32 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 535.65 kbps 41.069 dB  QP24 307.57 kbps 39.365 dB  QP32 145.2 kbps 36.199 dB  QP40 62.32 kbps 32.085 dB
+  r2_b1_e19            clips 20  QP16 402.21 kbps 38.796 dB  QP24 219.19 kbps 36.999 dB  QP32 93.73 kbps 33.639 dB  QP40 37.4 kbps 29.538 dB
+                       vs released: BD-rate 20.21 %, BD-PSNR -0.831 dB
+                       vs control: BD-rate -43.54 %, BD-PSNR 2.045 dB
+  r2_b1_f32_e19        clips 20  QP16 492.51 kbps 39.455 dB  QP24 279.2 kbps 37.94 dB  QP32 124.52 kbps 34.851 dB  QP40 50.29 kbps 30.841 dB
+                       vs released: BD-rate 20.39 %, BD-PSNR -0.817 dB
+                       vs control: BD-rate 26.27 %, BD-PSNR -1.016 dB
+  r2_control_e19       clips 20  QP16 504.43 kbps 39.609 dB  QP24 305.5 kbps 37.622 dB  QP32 203.53 kbps 34.212 dB  QP40 123.17 kbps 30.139 dB
+                       vs released: BD-rate 85.01 %, BD-PSNR -2.799 dB
+  r2_control_f32_e19   clips 20  QP16 480.64 kbps 40.929 dB  QP24 266.36 kbps 39.053 dB  QP32 119.22 kbps 35.557 dB  QP40 49.29 kbps 31.252 dB
+                       vs released: BD-rate -5.84 %, BD-PSNR 0.254 dB
+  r2_control_s2_e19    clips 20  QP16 501.74 kbps 39.584 dB  QP24 300.09 kbps 37.565 dB  QP32 191.55 kbps 34.113 dB  QP40 120.62 kbps 30.057 dB
+                       vs released: BD-rate 80.06 %, BD-PSNR -2.663 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  54.86 dB  worst frame   39.3 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  54.87 dB  worst frame  40.09 dB  (80 jobs, 0 failures)
+  r2_b1_e19            npu>gpu  mean  52.81 dB  worst frame  25.16 dB  (80 jobs, 0 failures)
+  r2_b1_e19            gpu>npu  mean  53.25 dB  worst frame   32.3 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        npu>gpu  mean  52.89 dB  worst frame   27.9 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        gpu>npu  mean  53.17 dB  worst frame  32.82 dB  (80 jobs, 0 failures)
+  r2_control_e19       npu>gpu  mean  39.99 dB  worst frame  16.29 dB  (80 jobs, 0 failures)
+  r2_control_e19       gpu>npu  mean  43.87 dB  worst frame  16.78 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  55.21 dB  worst frame  40.08 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  55.17 dB  worst frame  38.04 dB  (80 jobs, 0 failures)
+  r2_control_s2_e19    npu>gpu  mean  40.47 dB  worst frame  16.52 dB  (80 jobs, 0 failures)
+  r2_control_s2_e19    gpu>npu  mean   44.5 dB  worst frame  17.29 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+  r2_b1_f32_e19 vs r2_control_f32_e19 npu>gpu: drift gain -2.31 dB, noise 0.48 dB -> within noise; BD-PSNR vs control -1.016 dB (cost too high)
+  r2_b1_f32_e19 vs r2_control_f32_e19 gpu>npu: drift gain -2.00 dB, noise 0.63 dB -> within noise; BD-PSNR vs control -1.016 dB (cost too high)
+  r2_b1_e19 vs r2_control_e19 npu>gpu: drift gain +12.82 dB, noise 0.48 dB -> ABOVE noise; BD-PSNR vs control 2.045 dB (cost OK)
+  r2_b1_e19 vs r2_control_e19 gpu>npu: drift gain +9.38 dB, noise 0.63 dB -> ABOVE noise; BD-PSNR vs control 2.045 dB (cost OK)

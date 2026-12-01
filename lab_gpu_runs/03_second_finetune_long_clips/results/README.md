@@ -1,6 +1,6 @@
 # Results
 
-Built from the logs in [`../raw_data/logs/`](../raw_data/logs/) by [`../scripts/analyze_recipe2.py`](../scripts/) (`python3 analyze_recipe2.py`). The analysis is in [`../README.md`](../README.md). State: 30 Nov, 7:31 pm (16- and 32-frame groups complete, 24-frame group at epoch 16 of 20); rerun the script when the logs are updated.
+Built from the logs in [`../raw_data/logs/`](../raw_data/logs/) by [`../scripts/analyze_recipe2.py`](../scripts/) (`python3 analyze_recipe2.py`). The analysis is in [`../README.md`](../README.md). State: final (all seven runs complete, 30 Nov, 10:41 pm).
 
 | File | What it holds | Columns |
 |---|---|---|

@@ -1,0 +1,7 @@
+model,frames,psnr_y_db,kbps,kbps_vs_released,result
+released,30,39.491,262.3,1.0,reference
+r2_control_f32_e19,30,38.99,220.9,0.84,passes
+r2_b1_f32_e19,30,38.089,230.0,0.88,passes
+r2_b1_e19,30,36.858,171.0,0.65,passes
+r2_control_e19,30,37.397,254.3,0.97,passes
+r2_control_s2_e19,30,37.318,245.8,0.94,passes

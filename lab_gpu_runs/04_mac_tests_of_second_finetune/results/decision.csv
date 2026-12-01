@@ -1,0 +1,9 @@
+structure,b1,control,pair,drift_gain_db,noise_db,drift_verdict,bdpsnr_vs_control_db,cost,helps
+main,r2_b1_f32_e19,r2_control_f32_e19,npu>gpu,12.53,1.05,above the noise: B1 drifts less,0.518,OK,yes
+main,r2_b1_f32_e19,r2_control_f32_e19,gpu>npu,10.73,1.05,above the noise: B1 drifts less,0.518,OK,yes
+main,r2_b1_e19,r2_control_e19,npu>gpu,17.62,1.05,above the noise: B1 drifts less,6.78,OK,yes
+main,r2_b1_e19,r2_control_e19,gpu>npu,16.64,1.05,above the noise: B1 drifts less,6.78,OK,yes
+i32,r2_b1_f32_e19,r2_control_f32_e19,npu>gpu,-2.31,0.48,below the noise: B1 drifts more,-1.016,too high,no
+i32,r2_b1_f32_e19,r2_control_f32_e19,gpu>npu,-2.0,0.63,below the noise: B1 drifts more,-1.016,too high,no
+i32,r2_b1_e19,r2_control_e19,npu>gpu,12.82,0.48,above the noise: B1 drifts less,2.045,OK,yes
+i32,r2_b1_e19,r2_control_e19,gpu>npu,9.38,0.63,above the noise: B1 drifts less,2.045,OK,yes

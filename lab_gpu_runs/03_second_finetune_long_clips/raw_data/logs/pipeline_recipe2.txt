@@ -46,3 +46,7 @@ R2 24f control+b1 at epoch 10  11/30/2026 14:54:05
 R2 24f control+b1 at epoch 12  11/30/2026 16:26:53
 R2 24f control+b1 at epoch 14  11/30/2026 17:58:45
 R2 24f control+b1 at epoch 16  11/30/2026 19:31:39
+R2 24f control+b1 at epoch 18  11/30/2026 21:04:42
+R2 24f control+b1 at epoch 20  11/30/2026 22:37:20
+upload r2_control_f24,r2_b1_f24: done: https://github.com/ShamsAlani/DuplexNVC-lab/releases/tag/models-20261130-2238
+RECIPE 2 DONE 11/30/2026 22:41:22

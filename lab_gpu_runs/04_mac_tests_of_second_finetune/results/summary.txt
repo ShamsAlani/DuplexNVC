@@ -1,0 +1,60 @@
+Sanity check (30 frames of the first evaluation clip, NE, QP 26)
+  released MLVC          39.49 dB  262.3 kbps (1.0x)  reference
+  control, 32f           38.99 dB  220.9 kbps (0.84x)  passes
+  B1, 32f                38.09 dB  230.0 kbps (0.88x)  passes
+  B1, 16f                36.86 dB  171.0 kbps (0.65x)  passes
+  control, 16f           37.40 dB  254.3 kbps (0.97x)  passes
+  control, 16f, seed 2   37.32 dB  245.8 kbps (0.94x)  passes
+
+==== I-frame every 64 ====
+Quality, NE -> NE, mean over 20 clips: BD against released MLVC (and against the control)
+  released MLVC          
+  control, 32f           BD-rate +48.7 %, BD-PSNR -1.64 dB
+  B1, 32f                BD-rate +31.1 %, BD-PSNR -1.12 dB   vs control: BD-rate -13.7 %, BD-PSNR +0.52 dB
+  control, 16f           BD-rate +468.9 %, BD-PSNR -8.00 dB
+  control, 16f, seed 2   BD-rate +451.9 %, BD-PSNR -7.78 dB
+  B1, 16f                BD-rate +47.7 %, BD-PSNR -1.65 dB   vs control: BD-rate -77.6 %, BD-PSNR +6.78 dB
+Drift (PSNR-Y of the other processor's decode against the encoder's reconstruction; higher = less drift)
+  released MLVC          NE>GPU  51.42 dB (worst frame 30.00)   GPU>NE  51.29 dB (worst frame 29.70)   failures 0
+  control, 32f           NE>GPU  34.72 dB (worst frame 11.37)   GPU>NE  36.89 dB (worst frame 18.00)   failures 0
+  B1, 32f                NE>GPU  47.25 dB (worst frame 23.49)   GPU>NE  47.62 dB (worst frame 22.12)   failures 0
+  control, 16f           NE>GPU  25.31 dB (worst frame  7.82)   GPU>NE  27.40 dB (worst frame  7.56)   failures 0
+  control, 16f, seed 2   NE>GPU  26.36 dB (worst frame  8.01)   GPU>NE  28.45 dB (worst frame  7.82)   failures 0
+  B1, 16f                NE>GPU  42.94 dB (worst frame 19.80)   GPU>NE  44.04 dB (worst frame 19.72)   failures 0
+Decision (fixed before the tests): B1's drift gain over its control > |control_s2 - control| (16f), at BD-PSNR vs the control > -0.2 dB
+  B1, 32f vs control, 32f, NE>GPU: gain +12.53 dB, noise 1.05 dB -> above the noise: B1 drifts less; BD-PSNR vs control +0.52 dB (cost OK) -> helps: yes
+  B1, 32f vs control, 32f, GPU>NE: gain +10.73 dB, noise 1.05 dB -> above the noise: B1 drifts less; BD-PSNR vs control +0.52 dB (cost OK) -> helps: yes
+  B1, 16f vs control, 16f, NE>GPU: gain +17.62 dB, noise 1.05 dB -> above the noise: B1 drifts less; BD-PSNR vs control +6.78 dB (cost OK) -> helps: yes
+  B1, 16f vs control, 16f, GPU>NE: gain +16.64 dB, noise 1.05 dB -> above the noise: B1 drifts less; BD-PSNR vs control +6.78 dB (cost OK) -> helps: yes
+  Note: in the 16f pair the control is unstable on long chains (part 3), so a gain there measures that instability, not B1 alone.
+
+==== I-frame every 32 ====
+Quality, NE -> NE, mean over 20 clips: BD against released MLVC (and against the control)
+  released MLVC             vs released, I-frame every 64: BD-rate +51.4 %, BD-PSNR -1.69 dB
+  control, 32f           BD-rate -5.8 %, BD-PSNR +0.25 dB   vs released, I-frame every 64: BD-rate +42.7 %, BD-PSNR -1.48 dB
+  B1, 32f                BD-rate +20.4 %, BD-PSNR -0.82 dB   vs control: BD-rate +26.3 %, BD-PSNR -1.02 dB   vs released, I-frame every 64: BD-rate +84.3 %, BD-PSNR -2.44 dB
+  control, 16f           BD-rate +85.0 %, BD-PSNR -2.80 dB   vs released, I-frame every 64: BD-rate +184.3 %, BD-PSNR -4.64 dB
+  control, 16f, seed 2   BD-rate +80.1 %, BD-PSNR -2.66 dB   vs released, I-frame every 64: BD-rate +176.7 %, BD-PSNR -4.46 dB
+  B1, 16f                BD-rate +20.2 %, BD-PSNR -0.83 dB   vs control: BD-rate -43.5 %, BD-PSNR +2.04 dB   vs released, I-frame every 64: BD-rate +84.6 %, BD-PSNR -2.47 dB
+Drift (PSNR-Y of the other processor's decode against the encoder's reconstruction; higher = less drift)
+  released MLVC          NE>GPU  54.86 dB (worst frame 39.30)   GPU>NE  54.87 dB (worst frame 40.09)   failures 0
+  control, 32f           NE>GPU  55.21 dB (worst frame 40.08)   GPU>NE  55.17 dB (worst frame 38.04)   failures 0
+  B1, 32f                NE>GPU  52.89 dB (worst frame 27.90)   GPU>NE  53.17 dB (worst frame 32.82)   failures 0
+  control, 16f           NE>GPU  39.99 dB (worst frame 16.29)   GPU>NE  43.87 dB (worst frame 16.78)   failures 0
+  control, 16f, seed 2   NE>GPU  40.47 dB (worst frame 16.52)   GPU>NE  44.50 dB (worst frame 17.29)   failures 0
+  B1, 16f                NE>GPU  52.81 dB (worst frame 25.16)   GPU>NE  53.25 dB (worst frame 32.30)   failures 0
+Decision (fixed before the tests): B1's drift gain over its control > |control_s2 - control| (16f), at BD-PSNR vs the control > -0.2 dB
+  B1, 32f vs control, 32f, NE>GPU: gain -2.31 dB, noise 0.48 dB -> below the noise: B1 drifts more; BD-PSNR vs control -1.02 dB (cost too high) -> helps: no
+  B1, 32f vs control, 32f, GPU>NE: gain -2.00 dB, noise 0.63 dB -> below the noise: B1 drifts more; BD-PSNR vs control -1.02 dB (cost too high) -> helps: no
+  B1, 16f vs control, 16f, NE>GPU: gain +12.82 dB, noise 0.48 dB -> above the noise: B1 drifts less; BD-PSNR vs control +2.04 dB (cost OK) -> helps: yes
+  B1, 16f vs control, 16f, GPU>NE: gain +9.38 dB, noise 0.63 dB -> above the noise: B1 drifts less; BD-PSNR vs control +2.04 dB (cost OK) -> helps: yes
+  Note: in the 16f pair the control is unstable on long chains (part 3), so a gain there measures that instability, not B1 alone.
+
+Drift by position after the I-frame, I-frame every 64, NE>GPU, mean of the per-frame dB over clips and QPs
+                            0-0    1-15   16-31   32-47   48-63
+  released MLVC            59.0    56.5    53.1    49.4    46.3   (experiment 11)
+  control, 32f             59.6    57.4    54.2    43.5    30.0
+  B1, 32f                  56.8    55.0    52.5    49.1    45.2
+  control, 16f             59.4    57.1    41.0    26.9    20.6
+  control, 16f, seed 2     59.2    57.0    41.2    27.8    21.7
+  B1, 16f                  57.3    55.6    52.8    47.8    40.7

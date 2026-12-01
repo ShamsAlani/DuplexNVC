@@ -2,7 +2,7 @@ clip_frames,source,seconds_per_step,minutes_per_epoch_wall,hours_per_20_epoch_ru
 32,memory test,1.73,,9.6,"last 100 of 200 steps; batch 1, 256x256"
 32,training (control+b1),1.82,30.8,10.3,median of 9 rounds / (2 run(s) x 2 epochs); includes restarts and the 64-frame checks
 24,memory test,1.29,,7.2,"last 100 of 200 steps; batch 1, 256x256"
-24,training (control+b1),1.36,23.1,7.7,median of 7 rounds / (2 run(s) x 2 epochs); includes restarts and the 64-frame checks
+24,training (control+b1),1.36,23.1,7.7,median of 9 rounds / (2 run(s) x 2 epochs); includes restarts and the 64-frame checks
 16,memory test,1.16,,6.4,"last 100 of 200 steps; batch 1, 256x256"
 16,training (control+b1),0.89,15.3,5.1,median of 9 rounds / (2 run(s) x 2 epochs); includes restarts and the 64-frame checks
 16,training (control_s2),0.89,15.5,5.2,median of 9 rounds / (1 run(s) x 2 epochs); includes restarts and the 64-frame checks

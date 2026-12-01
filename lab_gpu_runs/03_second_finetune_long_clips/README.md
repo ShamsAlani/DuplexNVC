@@ -2,8 +2,8 @@
 
 **What:** MLVC fine-tuned again from its released checkpoint, with the two settings that broke the first fine-tune changed: **16-, 32- and 24-frame training clips** instead of 4, and a **learning rate of 5·10⁻⁶ then 1·10⁻⁶** instead of 1·10⁻⁵, for 20 epochs instead of 200. After every 2 epochs every run is checked over **64 frames against released MLVC**, so a run that goes wrong shows up within hours.
 **When:** from 28 Nov 2026, 6:59 pm, unattended on the lab PC.
-**Runtime:** memory test 12 min; 16-frame group (3 runs) 15.3 h, done 29 Nov, 10:35 am; 32-frame group (2 runs) 20.5 h, done 30 Nov, 7:10 am; 24-frame group (2 runs) ≈ 15.4 h, at epoch 16 of 20 on 30 Nov, 7:31 pm, done about 10:40 pm.
-**Outcome:** with 16-frame clips the control **still breaks**, within the first 2,000 steps, while its training loss stays flat. The longer the clips, the smaller the damage (16 → 24 → 32 frames: +175 % → +49 % → +18 % bitrate on 64-frame chains), but no control is fully stable. **B1 is stable at every check**, and with 32-frame clips it matches the control's quality on 64-frame chains with fewer bits.
+**Runtime:** memory test 12 min; 16-frame group (3 runs) 15.3 h, done 29 Nov, 10:35 am; 32-frame group (2 runs) 20.5 h, done 30 Nov, 7:10 am; 24-frame group (2 runs) 15.4 h, done 30 Nov, 10:37 pm. All runs finished and uploaded by 30 Nov, 10:41 pm.
+**Outcome:** with 16-frame clips the control **still breaks**, within the first 2,000 steps, while its training loss stays flat. The longer the clips, the smaller the damage (16 → 24 → 32 frames: +175 % → +48 % → +18 % bitrate on 64-frame chains), but no control is fully stable. **B1 is stable at every check**, and with 32-frame clips it matches the control's quality on 64-frame chains with fewer bits. The Mac tests of these models are [part 4](../04_mac_tests_of_second_finetune/).
 
 ## Hypotheses and how each is tested
 
@@ -78,28 +78,28 @@ All 64-frame checks: [`results/chain_checks.csv`](results/chain_checks.csv) (raw
 - **B1 adapts faster with longer clips** and ends with the same PSNR as the control (37.39 against 37.36 dB) at **5 % fewer bits** (138 against 145 kbps), growth at released MLVC's level.
 - **On the 32-frame training clips B1 is still about 1 dB behind the control** (−0.96 dB, +4.1 % bits at epochs 18–19, [`results/training_pairs.csv`](results/training_pairs.csv)), yet on 64-frame chains it is level. The control's lead on short chains is spent on the instability of long ones.
 
-### 3. 24-frame clips: in between (epoch 16 of 20)
+### 3. 24-frame clips: in between
 
-| Run | After 2 epochs | After 10 epochs | After 16 epochs |
+| Run | After 2 epochs | After 10 epochs | After 20 epochs |
 |---|---|---|---|
-| `r2_control_f24` | 36.82 dB, 205 kbps, growth 2.08 | 36.88 dB, 187 kbps, growth 1.85 | 36.88 dB, 184 kbps (+49 %), growth 1.86, `UNSTABLE` |
-| `r2_b1_f24` | 35.72 dB, 176 kbps, growth 0.77 | 36.97 dB, 131 kbps, growth 0.71 | 37.07 dB, 128 kbps (+4 %), growth 0.69, stable |
+| `r2_control_f24` | 36.82 dB, 205 kbps, growth 2.08 | 36.88 dB, 187 kbps, growth 1.85 | **36.86 dB, 183 kbps (+48 %), growth 1.88**, `UNSTABLE` |
+| `r2_b1_f24` | 35.72 dB, 176 kbps, growth 0.77 | 36.97 dB, 131 kbps, growth 0.71 | **37.01 dB, 123 kbps (±0 %), growth 0.69**, stable |
 
-As at 32 frames, the control's numbers settle within the first few checks; B1 overtakes the control on 64-frame chains after about 8 epochs and ends 0.19 dB above it with 30 % fewer bits.
+As at 32 frames, the control's numbers settle within the first few checks and then stay put (growth 1.84–1.94 from epoch 4 on). B1 overtakes the control on 64-frame chains after about 8 epochs and ends 0.15 dB above it with **33 % fewer bits**, at released MLVC's bitrate. On the 24-frame training clips B1 is still 0.93 dB behind the control (+4.1 % bits at epochs 18–19), as at 16 and 32 frames.
 
 ### 4. Clip length against damage
 
-At the end of training (24 frames: epoch 16), on the 64-frame check against released MLVC (38.32 dB, 123 kbps, growth 0.64):
+At the end of training (20 epochs), on the 64-frame check against released MLVC (38.32 dB, 123 kbps, growth 0.64):
 
 | Training clips | Control: PSNR | Control: kbps | Control: growth | B1: PSNR | B1: kbps | B1 against the control |
 |---|---|---|---|---|---|---|
 | 4 frames (part 1) | broke after 9–27 frames ([part 2](../02_mac_tests_of_first_finetune/)) | up to 9× at QP 26 | — | stable | — | — |
 | 16 frames | −2.30 dB | +175 % | 2.51 | −2.28 dB | −22 % | same PSNR, **72 % fewer bits** |
-| 24 frames | −1.43 dB | +49 % | 1.86 | −1.24 dB | +4 % | +0.19 dB, **30 % fewer bits** |
+| 24 frames | −1.46 dB | +48 % | 1.88 | −1.31 dB | ±0 % | +0.15 dB, **33 % fewer bits** |
 | 32 frames | −0.96 dB | +18 % | 1.15 | −0.93 dB | +11 % | +0.03 dB, **5 % fewer bits** |
 
 - **H1′ holds:** every number of the control improves steadily with the clip length. Extrapolating, a control trained on 64-frame clips, as MLVC's last stage is, would match released MLVC; our 8 GB GPU fits at most 32.
-- **B1's advantage over the control shrinks as the control becomes stable** (72 % → 30 % → 5 % fewer bits): B1's gain on long chains is its stability, not better compression.
+- **B1's advantage over the control shrinks as the control becomes stable** (72 % → 33 % → 5 % fewer bits): B1's gain on long chains is its stability, not better compression.
 - **The cost of fine-tuning itself, separate from B1,** is about 1 dB on the 64-frame check even at 32 frames: B1 and the control lose about the same against released MLVC.
 
 ## Why the control breaks even with 16-frame clips
@@ -116,17 +116,19 @@ Other differences from MLVC's last stage that could add to the effect, not teste
 
 ## What this means
 
-- **For the write-up:** MLVC as released cannot be safely fine-tuned on clips shorter than the I-frame period it is used with. The damage is fast (2,000 steps), invisible in the training loss, and grows as the clips get shorter (4 frames: total collapse; 16: +175 % bitrate on 64 frames; 24: +49 %; 32: +18 %). A bounded memory (B1) removes this failure mode entirely; with 32-frame clips B1 and the control end level on 64-frame chains.
+- **For the write-up:** MLVC as released cannot be safely fine-tuned on clips shorter than the I-frame period it is used with. The damage is fast (2,000 steps), invisible in the training loss, and grows as the clips get shorter (4 frames: total collapse; 16: +175 % bitrate on 64 frames; 24: +48 %; 32: +18 %). A bounded memory (B1) removes this failure mode entirely; with 32-frame clips B1 and the control end level on 64-frame chains.
 - **For the drift question (H2):** the 32-frame pair (`r2_control_f32`, `r2_b1_f32`) is the closest to a fair comparison: both within about 1 dB of released MLVC, trained on the same samples, the control only mildly unstable. With an I-frame every 32 frames the control stays inside the chain length it was trained on. These are the models to test on the Mac.
+
+**What the Mac tests found ([part 4](../04_mac_tests_of_second_finetune/)):** with an I-frame every 32 frames, the 32-frame control is as good as released MLVC on VCD (BD-PSNR +0.25 dB) and drifts no more (55.2 against 54.9 dB), and B1 drifts about 2 dB more than it. With an I-frame every 64 frames, past what the control was trained on, the control drifts much more and B1 limits that. So the 64-frame check's verdicts carry over to the Mac: what makes the difference is stability over the chain, and B1 only helps where the control is unstable.
 
 ## Next steps
 
-| Step | Where | When |
-|---|---|---|
-| 24-frame group finishes (epochs 17–20) and uploads itself | Lab PC | 30 Nov, about 10:40 pm |
-| Copy the new models into the release `lab-gpu-models` | Mac (`mirror`) | After each upload (16 and 32 frames are uploaded) |
-| Mac tests of `r2_control_f32` and `r2_b1_f32` (and `r2_b1` at 16 frames): sanity, VCD quality against released MLVC and against the control, drift NE/GPU (and CPU), with an I-frame every 64 and every 32 frames | Mac | Next |
-| Learning rate 0 control (2 epochs): does the instability come from the weight updates? | Lab PC, about 30 min | If a lab visit is possible |
+| Step | Where | When | Status |
+|---|---|---|---|
+| 24-frame group finishes and uploads itself | Lab PC | 30 Nov, 10:41 pm | Done (`models-20261130-2238`) |
+| Copy every lab model into the release `lab-gpu-models` | Mac (`mirror`) | 1 Dec | Done |
+| Mac tests of the 16- and 32-frame models with an I-frame every 64 and every 32 frames | Mac | 1 Dec | Done: [part 4](../04_mac_tests_of_second_finetune/) |
+| Learning rate 0 and 5·10⁻⁷ controls (2 epochs each): does the instability come from the weight updates? | Lab PC, about 65 min | 2 Dec | Planned |
 
 ## Folder contents
 

@@ -1,0 +1,1137 @@
+
+== PART 4 START  Tue 01 Dec 06:05 PM   models: r2_control_f32_e19 r2_b1_f32_e19 r2_b1_e19 r2_control_e19 r2_control_s2_e19
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/convert.py
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/mlvc-tools/video/conversion/_full_model/model_configs.yaml
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/mlvc
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/data/split.json
+   ok  /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/5/r.csv
+   ok  /Users/shamsalani/Downloads/d/p4/../5
+   ok  converter entry dmc61sbr_reglu_b1
+   ok  uv
+== 1. checkpoints
+   r2_control_f32_epo19.ckpt: downloading from ShamsAlani/DuplexNVC-lab models-20261130-0710 (73 MB)
+   r2_b1_f32_epo19.ckpt: downloading from ShamsAlani/DuplexNVC-lab models-20261130-0710 (73 MB)
+   r2_b1_epo19.ckpt: downloading from ShamsAlani/DuplexNVC-lab models-20261129-1036 (73 MB)
+   r2_control_epo19.ckpt: downloading from ShamsAlani/DuplexNVC-lab models-20261129-1036 (73 MB)
+   r2_control_s2_epo19.ckpt: downloading from ShamsAlani/DuplexNVC-lab models-20261129-1036 (73 MB)
+== 2. conversion to Core ML (640x368)
+   r2_control_f32_e19: dmc61sbr_reglu  (06:07 PM)
+   r2_control_f32_e19: ok
+   r2_b1_f32_e19: dmc61sbr_reglu_b1  (06:07 PM)
+   r2_b1_f32_e19: ok
+   r2_b1_e19: dmc61sbr_reglu_b1  (06:08 PM)
+   r2_b1_e19: ok
+   r2_control_e19: dmc61sbr_reglu  (06:08 PM)
+   r2_control_e19: ok
+   r2_control_s2_e19: dmc61sbr_reglu  (06:08 PM)
+   r2_control_s2_e19: ok
+== 3. sanity check (30 frames, NE, QP 26; fails if frames are missing or the bitrate is over 2x released MLVC's)
+   released: 30 39.491 262.3  (frames, PSNR-Y dB, kbps)
+   r2_control_f32_e19: 30 38.990 220.9  (frames, PSNR-Y dB, kbps)
+   r2_b1_f32_e19: 30 38.089 230.0  (frames, PSNR-Y dB, kbps)
+   r2_b1_e19: 30 36.858 171.0  (frames, PSNR-Y dB, kbps)
+   r2_control_e19: 30 37.397 254.3  (frames, PSNR-Y dB, kbps)
+   r2_control_s2_e19: 30 37.318 245.8  (frames, PSNR-Y dB, kbps)
+== 4. quality and drift: r2_control_f32_e19 r2_b1_f32_e19 r2_b1_e19 r2_control_e19 r2_control_s2_e19
+
+== model r2_control_f32_e19  (06:09 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_r2_control_f32_e19
+PHASE=all  settings=p4r2controlf32e19_360p
+160 jobs (setting x variant x clip x QP, 9 pairs each), 0 done, 160 to do
+[1/160] 01 18:10 p4r2controlf32e19_360p main 08ee5e qp16  NE>NE 40.7162 dB  worst drift 25.9 dB  all 9 ok  det 1111  29 s  elapsed 0.0 h  left ~1.3 h
+[2/160] 01 18:10 p4r2controlf32e19_360p main 08ee5e qp24  NE>NE 38.7703 dB  worst drift 28.6 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[3/160] 01 18:11 p4r2controlf32e19_360p main 08ee5e qp32  NE>NE 34.9611 dB  worst drift 26.0 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[4/160] 01 18:11 p4r2controlf32e19_360p main 08ee5e qp40  NE>NE 30.3529 dB  worst drift 22.4 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[5/160] 01 18:11 p4r2controlf32e19_360p main 104c93 qp16  NE>NE 40.4848 dB  worst drift 21.0 dB  all 9 ok  13 s  elapsed 0.0 h  left ~1.0 h
+[6/160] 01 18:12 p4r2controlf32e19_360p main 104c93 qp24  NE>NE 38.3119 dB  worst drift 22.3 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.9 h
+[7/160] 01 18:12 p4r2controlf32e19_360p main 104c93 qp32  NE>NE 34.5133 dB  worst drift 19.8 dB  all 9 ok  13 s  elapsed 0.0 h  left ~0.8 h
+[8/160] 01 18:12 p4r2controlf32e19_360p main 104c93 qp40  NE>NE 30.0521 dB  worst drift 19.4 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.8 h
+[9/160] 01 18:12 p4r2controlf32e19_360p main 1e8830 qp16  NE>NE 36.2339 dB  worst drift 21.9 dB  all 9 ok  13 s  elapsed 0.0 h  left ~0.8 h
+[10/160] 01 18:12 p4r2controlf32e19_360p main 1e8830 qp24  NE>NE 34.9725 dB  worst drift 22.7 dB  all 9 ok  13 s  elapsed 0.0 h  left ~0.7 h
+[11/160] 01 18:13 p4r2controlf32e19_360p main 1e8830 qp32  NE>NE 31.9651 dB  worst drift 24.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[12/160] 01 18:13 p4r2controlf32e19_360p main 1e8830 qp40  NE>NE 27.6138 dB  worst drift 18.4 dB  all 9 ok  13 s  elapsed 0.1 h  left ~0.7 h
+[13/160] 01 18:13 p4r2controlf32e19_360p main 38a418 qp16  NE>NE 41.0234 dB  worst drift 21.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[14/160] 01 18:13 p4r2controlf32e19_360p main 38a418 qp24  NE>NE 39.0183 dB  worst drift 22.9 dB  all 9 ok  13 s  elapsed 0.1 h  left ~0.7 h
+[15/160] 01 18:14 p4r2controlf32e19_360p main 38a418 qp32  NE>NE 35.4305 dB  worst drift 22.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[16/160] 01 18:14 p4r2controlf32e19_360p main 38a418 qp40  NE>NE 30.9214 dB  worst drift 19.0 dB  all 9 ok  13 s  elapsed 0.1 h  left ~0.6 h
+[17/160] 01 18:14 p4r2controlf32e19_360p main 40fe4d qp16  NE>NE 37.725 dB  worst drift 22.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[18/160] 01 18:14 p4r2controlf32e19_360p main 40fe4d qp24  NE>NE 36.104 dB  worst drift 27.3 dB  all 9 ok  13 s  elapsed 0.1 h  left ~0.6 h
+[19/160] 01 18:14 p4r2controlf32e19_360p main 40fe4d qp32  NE>NE 32.8583 dB  worst drift 21.7 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[20/160] 01 18:15 p4r2controlf32e19_360p main 40fe4d qp40  NE>NE 28.3521 dB  worst drift 18.0 dB  all 9 ok  13 s  elapsed 0.1 h  left ~0.6 h
+[21/160] 01 18:15 p4r2controlf32e19_360p main 45bb89 qp16  NE>NE 40.8903 dB  worst drift 18.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[22/160] 01 18:15 p4r2controlf32e19_360p main 45bb89 qp24  NE>NE 38.9068 dB  worst drift 20.3 dB  all 9 ok  13 s  elapsed 0.1 h  left ~0.6 h
+[23/160] 01 18:15 p4r2controlf32e19_360p main 45bb89 qp32  NE>NE 35.384 dB  worst drift 20.4 dB  all 9 ok  13 s  elapsed 0.1 h  left ~0.6 h
+[24/160] 01 18:16 p4r2controlf32e19_360p main 45bb89 qp40  NE>NE 30.8295 dB  worst drift 18.7 dB  all 9 ok  13 s  elapsed 0.1 h  left ~0.6 h
+[25/160] 01 18:16 p4r2controlf32e19_360p main 4d8ffe qp16  NE>NE 33.3581 dB  worst drift 30.7 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[26/160] 01 18:16 p4r2controlf32e19_360p main 4d8ffe qp24  NE>NE 32.1542 dB  worst drift 31.1 dB  all 9 ok  13 s  elapsed 0.1 h  left ~0.6 h
+[27/160] 01 18:16 p4r2controlf32e19_360p main 4d8ffe qp32  NE>NE 29.5191 dB  worst drift 23.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[28/160] 01 18:16 p4r2controlf32e19_360p main 4d8ffe qp40  NE>NE 25.8506 dB  worst drift 20.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[29/160] 01 18:17 p4r2controlf32e19_360p main 6aa9cf qp16  NE>NE 43.5479 dB  worst drift 18.7 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[30/160] 01 18:17 p4r2controlf32e19_360p main 6aa9cf qp24  NE>NE 41.3157 dB  worst drift 20.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[31/160] 01 18:17 p4r2controlf32e19_360p main 6aa9cf qp32  NE>NE 37.5784 dB  worst drift 21.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[32/160] 01 18:17 p4r2controlf32e19_360p main 6aa9cf qp40  NE>NE 32.9647 dB  worst drift 18.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[33/160] 01 18:18 p4r2controlf32e19_360p main 6eb39d qp16  NE>NE 40.5165 dB  worst drift 37.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[34/160] 01 18:18 p4r2controlf32e19_360p main 6eb39d qp24  NE>NE 38.0669 dB  worst drift 37.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[35/160] 01 18:18 p4r2controlf32e19_360p main 6eb39d qp32  NE>NE 34.3437 dB  worst drift 35.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[36/160] 01 18:18 p4r2controlf32e19_360p main 6eb39d qp40  NE>NE 30.045 dB  worst drift 27.7 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[37/160] 01 18:19 p4r2controlf32e19_360p main 73f232 qp16  NE>NE 41.1432 dB  worst drift 22.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[38/160] 01 18:19 p4r2controlf32e19_360p main 73f232 qp24  NE>NE 38.8442 dB  worst drift 24.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[39/160] 01 18:19 p4r2controlf32e19_360p main 73f232 qp32  NE>NE 34.9801 dB  worst drift 23.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[40/160] 01 18:19 p4r2controlf32e19_360p main 73f232 qp40  NE>NE 30.5003 dB  worst drift 18.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[41/160] 01 18:20 p4r2controlf32e19_360p main 99b38e qp16  NE>NE 43.6321 dB  worst drift 25.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[42/160] 01 18:20 p4r2controlf32e19_360p main 99b38e qp24  NE>NE 41.515 dB  worst drift 25.1 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[43/160] 01 18:20 p4r2controlf32e19_360p main 99b38e qp32  NE>NE 37.8833 dB  worst drift 22.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[44/160] 01 18:20 p4r2controlf32e19_360p main 99b38e qp40  NE>NE 33.8734 dB  worst drift 20.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[45/160] 01 18:20 p4r2controlf32e19_360p main a17620 qp16  NE>NE 41.8572 dB  worst drift 27.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[46/160] 01 18:21 p4r2controlf32e19_360p main a17620 qp24  NE>NE 39.9389 dB  worst drift 24.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[47/160] 01 18:21 p4r2controlf32e19_360p main a17620 qp32  NE>NE 36.2993 dB  worst drift 24.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[48/160] 01 18:21 p4r2controlf32e19_360p main a17620 qp40  NE>NE 31.8201 dB  worst drift 21.1 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[49/160] 01 18:21 p4r2controlf32e19_360p main b2d792 qp16  NE>NE 41.5285 dB  worst drift 19.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[50/160] 01 18:22 p4r2controlf32e19_360p main b2d792 qp24  NE>NE 39.638 dB  worst drift 17.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[51/160] 01 18:22 p4r2controlf32e19_360p main b2d792 qp32  NE>NE 36.5458 dB  worst drift 13.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[52/160] 01 18:22 p4r2controlf32e19_360p main b2d792 qp40  NE>NE 32.7628 dB  worst drift 11.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[53/160] 01 18:22 p4r2controlf32e19_360p main b8893c qp16  NE>NE 41.8892 dB  worst drift 23.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[54/160] 01 18:23 p4r2controlf32e19_360p main b8893c qp24  NE>NE 40.0082 dB  worst drift 22.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[55/160] 01 18:23 p4r2controlf32e19_360p main b8893c qp32  NE>NE 36.5497 dB  worst drift 20.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[56/160] 01 18:23 p4r2controlf32e19_360p main b8893c qp40  NE>NE 32.1067 dB  worst drift 19.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[57/160] 01 18:23 p4r2controlf32e19_360p main b91038 qp16  NE>NE 39.2706 dB  worst drift 28.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[58/160] 01 18:24 p4r2controlf32e19_360p main b91038 qp24  NE>NE 37.6247 dB  worst drift 32.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[59/160] 01 18:24 p4r2controlf32e19_360p main b91038 qp32  NE>NE 34.1608 dB  worst drift 27.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[60/160] 01 18:24 p4r2controlf32e19_360p main b91038 qp40  NE>NE 29.7914 dB  worst drift 21.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[61/160] 01 18:24 p4r2controlf32e19_360p main c33648 qp16  NE>NE 40.5991 dB  worst drift 23.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[62/160] 01 18:24 p4r2controlf32e19_360p main c33648 qp24  NE>NE 38.7846 dB  worst drift 23.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[63/160] 01 18:25 p4r2controlf32e19_360p main c33648 qp32  NE>NE 35.5164 dB  worst drift 23.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[64/160] 01 18:25 p4r2controlf32e19_360p main c33648 qp40  NE>NE 31.3491 dB  worst drift 20.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[65/160] 01 18:25 p4r2controlf32e19_360p main c52d75 qp16  NE>NE 39.1197 dB  worst drift 20.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[66/160] 01 18:25 p4r2controlf32e19_360p main c52d75 qp24  NE>NE 37.4018 dB  worst drift 20.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[67/160] 01 18:26 p4r2controlf32e19_360p main c52d75 qp32  NE>NE 34.2339 dB  worst drift 22.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[68/160] 01 18:26 p4r2controlf32e19_360p main c52d75 qp40  NE>NE 30.1078 dB  worst drift 19.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[69/160] 01 18:26 p4r2controlf32e19_360p main cd6bc1 qp16  NE>NE 38.7235 dB  worst drift 29.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[70/160] 01 18:26 p4r2controlf32e19_360p main cd6bc1 qp24  NE>NE 37.039 dB  worst drift 27.2 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[71/160] 01 18:27 p4r2controlf32e19_360p main cd6bc1 qp32  NE>NE 33.6277 dB  worst drift 23.2 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[72/160] 01 18:27 p4r2controlf32e19_360p main cd6bc1 qp40  NE>NE 28.9544 dB  worst drift 18.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[73/160] 01 18:27 p4r2controlf32e19_360p main db623c qp16  NE>NE 38.9986 dB  worst drift 24.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[74/160] 01 18:27 p4r2controlf32e19_360p main db623c qp24  NE>NE 37.7109 dB  worst drift 25.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[75/160] 01 18:28 p4r2controlf32e19_360p main db623c qp32  NE>NE 34.6304 dB  worst drift 24.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[76/160] 01 18:28 p4r2controlf32e19_360p main db623c qp40  NE>NE 30.152 dB  worst drift 21.2 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[77/160] 01 18:28 p4r2controlf32e19_360p main fda953 qp16  NE>NE 40.0143 dB  worst drift 22.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[78/160] 01 18:28 p4r2controlf32e19_360p main fda953 qp24  NE>NE 37.6939 dB  worst drift 21.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[79/160] 01 18:28 p4r2controlf32e19_360p main fda953 qp32  NE>NE 34.0798 dB  worst drift 21.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[80/160] 01 18:29 p4r2controlf32e19_360p main fda953 qp40  NE>NE 30.2535 dB  worst drift 21.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[81/160] 01 18:29 p4r2controlf32e19_360p i32  08ee5e qp16  NE>NE 41.6272 dB  worst drift 53.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[82/160] 01 18:29 p4r2controlf32e19_360p i32  08ee5e qp24  NE>NE 39.7127 dB  worst drift 52.7 dB  all 9 ok  15 s  elapsed 0.3 h  left ~0.3 h
+[83/160] 01 18:29 p4r2controlf32e19_360p i32  08ee5e qp32  NE>NE 35.8164 dB  worst drift 50.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[84/160] 01 18:30 p4r2controlf32e19_360p i32  08ee5e qp40  NE>NE 31.1285 dB  worst drift 46.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[85/160] 01 18:30 p4r2controlf32e19_360p i32  104c93 qp16  NE>NE 41.5387 dB  worst drift 41.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[86/160] 01 18:30 p4r2controlf32e19_360p i32  104c93 qp24  NE>NE 39.3865 dB  worst drift 40.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[87/160] 01 18:30 p4r2controlf32e19_360p i32  104c93 qp32  NE>NE 35.509 dB  worst drift 40.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[88/160] 01 18:31 p4r2controlf32e19_360p i32  104c93 qp40  NE>NE 30.992 dB  worst drift 38.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[89/160] 01 18:31 p4r2controlf32e19_360p i32  1e8830 qp16  NE>NE 36.704 dB  worst drift 51.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[90/160] 01 18:31 p4r2controlf32e19_360p i32  1e8830 qp24  NE>NE 35.4906 dB  worst drift 49.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[91/160] 01 18:31 p4r2controlf32e19_360p i32  1e8830 qp32  NE>NE 32.5305 dB  worst drift 46.2 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[92/160] 01 18:32 p4r2controlf32e19_360p i32  1e8830 qp40  NE>NE 28.2628 dB  worst drift 41.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[93/160] 01 18:32 p4r2controlf32e19_360p i32  38a418 qp16  NE>NE 42.161 dB  worst drift 51.6 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[94/160] 01 18:32 p4r2controlf32e19_360p i32  38a418 qp24  NE>NE 40.1501 dB  worst drift 50.3 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[95/160] 01 18:32 p4r2controlf32e19_360p i32  38a418 qp32  NE>NE 36.4456 dB  worst drift 49.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[96/160] 01 18:32 p4r2controlf32e19_360p i32  38a418 qp40  NE>NE 31.8356 dB  worst drift 47.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[97/160] 01 18:33 p4r2controlf32e19_360p i32  40fe4d qp16  NE>NE 38.4717 dB  worst drift 50.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[98/160] 01 18:33 p4r2controlf32e19_360p i32  40fe4d qp24  NE>NE 36.8446 dB  worst drift 50.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[99/160] 01 18:33 p4r2controlf32e19_360p i32  40fe4d qp32  NE>NE 33.542 dB  worst drift 48.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[100/160] 01 18:33 p4r2controlf32e19_360p i32  40fe4d qp40  NE>NE 29.0518 dB  worst drift 47.2 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[101/160] 01 18:34 p4r2controlf32e19_360p i32  45bb89 qp16  NE>NE 41.825 dB  worst drift 51.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[102/160] 01 18:34 p4r2controlf32e19_360p i32  45bb89 qp24  NE>NE 39.8522 dB  worst drift 50.3 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[103/160] 01 18:34 p4r2controlf32e19_360p i32  45bb89 qp32  NE>NE 36.2915 dB  worst drift 48.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[104/160] 01 18:34 p4r2controlf32e19_360p i32  45bb89 qp40  NE>NE 31.8998 dB  worst drift 44.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[105/160] 01 18:35 p4r2controlf32e19_360p i32  4d8ffe qp16  NE>NE 33.9301 dB  worst drift 47.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[106/160] 01 18:35 p4r2controlf32e19_360p i32  4d8ffe qp24  NE>NE 32.7883 dB  worst drift 45.6 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[107/160] 01 18:35 p4r2controlf32e19_360p i32  4d8ffe qp32  NE>NE 30.1163 dB  worst drift 45.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[108/160] 01 18:35 p4r2controlf32e19_360p i32  4d8ffe qp40  NE>NE 26.225 dB  worst drift 44.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[109/160] 01 18:36 p4r2controlf32e19_360p i32  6aa9cf qp16  NE>NE 44.5675 dB  worst drift 49.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[110/160] 01 18:36 p4r2controlf32e19_360p i32  6aa9cf qp24  NE>NE 42.2942 dB  worst drift 48.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[111/160] 01 18:36 p4r2controlf32e19_360p i32  6aa9cf qp32  NE>NE 38.5017 dB  worst drift 46.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[112/160] 01 18:36 p4r2controlf32e19_360p i32  6aa9cf qp40  NE>NE 34.0855 dB  worst drift 46.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[113/160] 01 18:37 p4r2controlf32e19_360p i32  6eb39d qp16  NE>NE 41.119 dB  worst drift 44.6 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[114/160] 01 18:37 p4r2controlf32e19_360p i32  6eb39d qp24  NE>NE 38.6576 dB  worst drift 42.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[115/160] 01 18:37 p4r2controlf32e19_360p i32  6eb39d qp32  NE>NE 34.9119 dB  worst drift 41.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[116/160] 01 18:37 p4r2controlf32e19_360p i32  6eb39d qp40  NE>NE 30.6779 dB  worst drift 46.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[117/160] 01 18:37 p4r2controlf32e19_360p i32  73f232 qp16  NE>NE 42.1453 dB  worst drift 48.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[118/160] 01 18:38 p4r2controlf32e19_360p i32  73f232 qp24  NE>NE 39.7887 dB  worst drift 48.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[119/160] 01 18:38 p4r2controlf32e19_360p i32  73f232 qp32  NE>NE 35.9106 dB  worst drift 45.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[120/160] 01 18:38 p4r2controlf32e19_360p i32  73f232 qp40  NE>NE 31.3959 dB  worst drift 46.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[121/160] 01 18:38 p4r2controlf32e19_360p i32  99b38e qp16  NE>NE 44.6957 dB  worst drift 45.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[122/160] 01 18:39 p4r2controlf32e19_360p i32  99b38e qp24  NE>NE 42.5347 dB  worst drift 40.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[123/160] 01 18:39 p4r2controlf32e19_360p i32  99b38e qp32  NE>NE 38.7066 dB  worst drift 44.9 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[124/160] 01 18:39 p4r2controlf32e19_360p i32  99b38e qp40  NE>NE 34.7154 dB  worst drift 51.1 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[125/160] 01 18:39 p4r2controlf32e19_360p i32  a17620 qp16  NE>NE 42.8089 dB  worst drift 54.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[126/160] 01 18:40 p4r2controlf32e19_360p i32  a17620 qp24  NE>NE 40.9 dB  worst drift 54.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[127/160] 01 18:40 p4r2controlf32e19_360p i32  a17620 qp32  NE>NE 37.2105 dB  worst drift 53.4 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[128/160] 01 18:40 p4r2controlf32e19_360p i32  a17620 qp40  NE>NE 32.6997 dB  worst drift 52.5 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[129/160] 01 18:40 p4r2controlf32e19_360p i32  b2d792 qp16  NE>NE 42.4553 dB  worst drift 48.6 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[130/160] 01 18:41 p4r2controlf32e19_360p i32  b2d792 qp24  NE>NE 40.5275 dB  worst drift 49.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[131/160] 01 18:41 p4r2controlf32e19_360p i32  b2d792 qp32  NE>NE 37.3685 dB  worst drift 45.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[132/160] 01 18:41 p4r2controlf32e19_360p i32  b2d792 qp40  NE>NE 33.608 dB  worst drift 46.6 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[133/160] 01 18:41 p4r2controlf32e19_360p i32  b8893c qp16  NE>NE 42.813 dB  worst drift 51.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[134/160] 01 18:41 p4r2controlf32e19_360p i32  b8893c qp24  NE>NE 40.9309 dB  worst drift 52.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[135/160] 01 18:42 p4r2controlf32e19_360p i32  b8893c qp32  NE>NE 37.4354 dB  worst drift 51.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[136/160] 01 18:42 p4r2controlf32e19_360p i32  b8893c qp40  NE>NE 33.0384 dB  worst drift 50.1 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[137/160] 01 18:42 p4r2controlf32e19_360p i32  b91038 qp16  NE>NE 40.0824 dB  worst drift 54.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[138/160] 01 18:42 p4r2controlf32e19_360p i32  b91038 qp24  NE>NE 38.4325 dB  worst drift 55.0 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[139/160] 01 18:43 p4r2controlf32e19_360p i32  b91038 qp32  NE>NE 34.8556 dB  worst drift 54.8 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[140/160] 01 18:43 p4r2controlf32e19_360p i32  b91038 qp40  NE>NE 30.4079 dB  worst drift 53.6 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[141/160] 01 18:43 p4r2controlf32e19_360p i32  c33648 qp16  NE>NE 41.5099 dB  worst drift 52.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[142/160] 01 18:43 p4r2controlf32e19_360p i32  c33648 qp24  NE>NE 39.6913 dB  worst drift 52.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[143/160] 01 18:44 p4r2controlf32e19_360p i32  c33648 qp32  NE>NE 36.3927 dB  worst drift 50.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[144/160] 01 18:44 p4r2controlf32e19_360p i32  c33648 qp40  NE>NE 32.3302 dB  worst drift 48.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[145/160] 01 18:44 p4r2controlf32e19_360p i32  c52d75 qp16  NE>NE 40.0126 dB  worst drift 42.3 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[146/160] 01 18:44 p4r2controlf32e19_360p i32  c52d75 qp24  NE>NE 38.3168 dB  worst drift 42.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[147/160] 01 18:45 p4r2controlf32e19_360p i32  c52d75 qp32  NE>NE 35.1162 dB  worst drift 42.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[148/160] 01 18:45 p4r2controlf32e19_360p i32  c52d75 qp40  NE>NE 31.1462 dB  worst drift 44.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[149/160] 01 18:45 p4r2controlf32e19_360p i32  cd6bc1 qp16  NE>NE 39.5697 dB  worst drift 48.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[150/160] 01 18:45 p4r2controlf32e19_360p i32  cd6bc1 qp24  NE>NE 37.8955 dB  worst drift 50.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[151/160] 01 18:45 p4r2controlf32e19_360p i32  cd6bc1 qp32  NE>NE 34.4776 dB  worst drift 48.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[152/160] 01 18:46 p4r2controlf32e19_360p i32  cd6bc1 qp40  NE>NE 29.7957 dB  worst drift 49.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[153/160] 01 18:46 p4r2controlf32e19_360p i32  db623c qp16  NE>NE 39.4687 dB  worst drift 53.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[154/160] 01 18:46 p4r2controlf32e19_360p i32  db623c qp24  NE>NE 38.1946 dB  worst drift 54.4 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[155/160] 01 18:46 p4r2controlf32e19_360p i32  db623c qp32  NE>NE 35.1595 dB  worst drift 53.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[156/160] 01 18:47 p4r2controlf32e19_360p i32  db623c qp40  NE>NE 30.7925 dB  worst drift 52.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[157/160] 01 18:47 p4r2controlf32e19_360p i32  fda953 qp16  NE>NE 41.0784 dB  worst drift 49.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[158/160] 01 18:47 p4r2controlf32e19_360p i32  fda953 qp24  NE>NE 38.6724 dB  worst drift 49.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[159/160] 01 18:47 p4r2controlf32e19_360p i32  fda953 qp32  NE>NE 34.8364 dB  worst drift 48.8 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[160/160] 01 18:48 p4r2controlf32e19_360p i32  fda953 qp40  NE>NE 30.9599 dB  worst drift 45.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+== pass finished: 160 jobs attempted, 0.6 h
+
+== model r2_control_f32_e19  (06:48 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_r2_control_f32_e19
+PHASE=all  settings=p4r2controlf32e19_360p
+160 jobs (setting x variant x clip x QP, 9 pairs each), 160 done, 0 to do
+== pass finished: 0 jobs attempted, 0.0 h
+== analysis after r2_control_f32_e19  06:48 PM
+
+==== I-frame every 64 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 384.12 kbps 41.054 dB  QP24 205.52 kbps 39.307 dB  QP32 92.52 kbps 36.115 dB  QP40 39.66 kbps 32.0 dB
+  r2_control_f32_e19   clips 20  QP16 402.31 kbps 40.064 dB  QP24 219.25 kbps 38.191 dB  QP32 103.61 kbps 34.753 dB  QP40 42.55 kbps 30.433 dB
+                       vs released: BD-rate 48.68 %, BD-PSNR -1.64 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  51.42 dB  worst frame   30.0 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  51.29 dB  worst frame   29.7 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  34.72 dB  worst frame  11.37 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  36.89 dB  worst frame   18.0 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+
+==== I-frame every 32 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 535.65 kbps 41.069 dB  QP24 307.57 kbps 39.365 dB  QP32 145.2 kbps 36.199 dB  QP40 62.32 kbps 32.085 dB
+  r2_control_f32_e19   clips 20  QP16 480.64 kbps 40.929 dB  QP24 266.36 kbps 39.053 dB  QP32 119.22 kbps 35.557 dB  QP40 49.29 kbps 31.252 dB
+                       vs released: BD-rate -5.84 %, BD-PSNR 0.254 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  54.86 dB  worst frame   39.3 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  54.87 dB  worst frame  40.09 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  55.21 dB  worst frame  40.08 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  55.17 dB  worst frame  38.04 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+
+== written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/p4/results/summary.txt, quality.csv, drift.csv
+
+== model r2_b1_f32_e19  (06:48 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_r2_b1_f32_e19
+PHASE=all  settings=p4r2b1f32e19_360p
+160 jobs (setting x variant x clip x QP, 9 pairs each), 0 done, 160 to do
+[1/160] 01 18:48 p4r2b1f32e19_360p main 08ee5e qp16  NE>NE 40.1958 dB  worst drift 51.3 dB  all 9 ok  det 1111  30 s  elapsed 0.0 h  left ~1.3 h
+[2/160] 01 18:48 p4r2b1f32e19_360p main 08ee5e qp24  NE>NE 38.6826 dB  worst drift 48.0 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.2 h
+[3/160] 01 18:49 p4r2b1f32e19_360p main 08ee5e qp32  NE>NE 35.1468 dB  worst drift 46.9 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[4/160] 01 18:49 p4r2b1f32e19_360p main 08ee5e qp40  NE>NE 30.6159 dB  worst drift 43.6 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[5/160] 01 18:49 p4r2b1f32e19_360p main 104c93 qp16  NE>NE 39.9745 dB  worst drift 29.0 dB  all 9 ok  14 s  elapsed 0.0 h  left ~1.0 h
+[6/160] 01 18:50 p4r2b1f32e19_360p main 104c93 qp24  NE>NE 38.1678 dB  worst drift 28.7 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.9 h
+[7/160] 01 18:50 p4r2b1f32e19_360p main 104c93 qp32  NE>NE 34.5887 dB  worst drift 29.5 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.9 h
+[8/160] 01 18:50 p4r2b1f32e19_360p main 104c93 qp40  NE>NE 30.1904 dB  worst drift 31.2 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.8 h
+[9/160] 01 18:50 p4r2b1f32e19_360p main 1e8830 qp16  NE>NE 34.5581 dB  worst drift 40.0 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.8 h
+[10/160] 01 18:51 p4r2b1f32e19_360p main 1e8830 qp24  NE>NE 33.6463 dB  worst drift 40.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.8 h
+[11/160] 01 18:51 p4r2b1f32e19_360p main 1e8830 qp32  NE>NE 31.2884 dB  worst drift 44.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[12/160] 01 18:51 p4r2b1f32e19_360p main 1e8830 qp40  NE>NE 27.5826 dB  worst drift 44.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[13/160] 01 18:51 p4r2b1f32e19_360p main 38a418 qp16  NE>NE 39.913 dB  worst drift 30.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[14/160] 01 18:52 p4r2b1f32e19_360p main 38a418 qp24  NE>NE 38.3013 dB  worst drift 31.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[15/160] 01 18:52 p4r2b1f32e19_360p main 38a418 qp32  NE>NE 35.0059 dB  worst drift 42.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[16/160] 01 18:52 p4r2b1f32e19_360p main 38a418 qp40  NE>NE 30.7265 dB  worst drift 42.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[17/160] 01 18:52 p4r2b1f32e19_360p main 40fe4d qp16  NE>NE 36.1772 dB  worst drift 47.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[18/160] 01 18:53 p4r2b1f32e19_360p main 40fe4d qp24  NE>NE 34.9574 dB  worst drift 30.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[19/160] 01 18:53 p4r2b1f32e19_360p main 40fe4d qp32  NE>NE 32.2452 dB  worst drift 31.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[20/160] 01 18:53 p4r2b1f32e19_360p main 40fe4d qp40  NE>NE 28.2988 dB  worst drift 36.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[21/160] 01 18:53 p4r2b1f32e19_360p main 45bb89 qp16  NE>NE 40.3971 dB  worst drift 40.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[22/160] 01 18:54 p4r2b1f32e19_360p main 45bb89 qp24  NE>NE 38.7777 dB  worst drift 39.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[23/160] 01 18:54 p4r2b1f32e19_360p main 45bb89 qp32  NE>NE 35.4651 dB  worst drift 38.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[24/160] 01 18:54 p4r2b1f32e19_360p main 45bb89 qp40  NE>NE 31.176 dB  worst drift 40.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[25/160] 01 18:54 p4r2b1f32e19_360p main 4d8ffe qp16  NE>NE 32.7259 dB  worst drift 25.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[26/160] 01 18:54 p4r2b1f32e19_360p main 4d8ffe qp24  NE>NE 31.7525 dB  worst drift 22.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[27/160] 01 18:55 p4r2b1f32e19_360p main 4d8ffe qp32  NE>NE 29.3442 dB  worst drift 24.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[28/160] 01 18:55 p4r2b1f32e19_360p main 4d8ffe qp40  NE>NE 25.802 dB  worst drift 34.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[29/160] 01 18:55 p4r2b1f32e19_360p main 6aa9cf qp16  NE>NE 43.299 dB  worst drift 37.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[30/160] 01 18:55 p4r2b1f32e19_360p main 6aa9cf qp24  NE>NE 41.1785 dB  worst drift 34.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[31/160] 01 18:56 p4r2b1f32e19_360p main 6aa9cf qp32  NE>NE 37.5573 dB  worst drift 33.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[32/160] 01 18:56 p4r2b1f32e19_360p main 6aa9cf qp40  NE>NE 33.2912 dB  worst drift 31.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[33/160] 01 18:56 p4r2b1f32e19_360p main 6eb39d qp16  NE>NE 40.3343 dB  worst drift 46.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[34/160] 01 18:56 p4r2b1f32e19_360p main 6eb39d qp24  NE>NE 38.086 dB  worst drift 46.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[35/160] 01 18:57 p4r2b1f32e19_360p main 6eb39d qp32  NE>NE 34.4142 dB  worst drift 42.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[36/160] 01 18:57 p4r2b1f32e19_360p main 6eb39d qp40  NE>NE 30.3159 dB  worst drift 40.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[37/160] 01 18:57 p4r2b1f32e19_360p main 73f232 qp16  NE>NE 40.5877 dB  worst drift 42.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[38/160] 01 18:57 p4r2b1f32e19_360p main 73f232 qp24  NE>NE 38.5274 dB  worst drift 36.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[39/160] 01 18:58 p4r2b1f32e19_360p main 73f232 qp32  NE>NE 34.9721 dB  worst drift 34.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[40/160] 01 18:58 p4r2b1f32e19_360p main 73f232 qp40  NE>NE 30.68 dB  worst drift 34.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[41/160] 01 18:58 p4r2b1f32e19_360p main 99b38e qp16  NE>NE 43.6713 dB  worst drift 37.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[42/160] 01 18:58 p4r2b1f32e19_360p main 99b38e qp24  NE>NE 41.5911 dB  worst drift 30.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[43/160] 01 18:59 p4r2b1f32e19_360p main 99b38e qp32  NE>NE 38.023 dB  worst drift 23.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[44/160] 01 18:59 p4r2b1f32e19_360p main 99b38e qp40  NE>NE 34.1363 dB  worst drift 30.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[45/160] 01 18:59 p4r2b1f32e19_360p main a17620 qp16  NE>NE 40.4878 dB  worst drift 46.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[46/160] 01 18:59 p4r2b1f32e19_360p main a17620 qp24  NE>NE 38.9708 dB  worst drift 47.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[47/160] 01 18:59 p4r2b1f32e19_360p main a17620 qp32  NE>NE 35.879 dB  worst drift 49.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[48/160] 01 19:00 p4r2b1f32e19_360p main a17620 qp40  NE>NE 31.9423 dB  worst drift 48.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[49/160] 01 19:00 p4r2b1f32e19_360p main b2d792 qp16  NE>NE 40.919 dB  worst drift 36.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[50/160] 01 19:00 p4r2b1f32e19_360p main b2d792 qp24  NE>NE 39.1705 dB  worst drift 35.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[51/160] 01 19:00 p4r2b1f32e19_360p main b2d792 qp32  NE>NE 36.2425 dB  worst drift 35.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[52/160] 01 19:01 p4r2b1f32e19_360p main b2d792 qp40  NE>NE 32.6754 dB  worst drift 37.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[53/160] 01 19:01 p4r2b1f32e19_360p main b8893c qp16  NE>NE 41.5415 dB  worst drift 46.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[54/160] 01 19:01 p4r2b1f32e19_360p main b8893c qp24  NE>NE 39.961 dB  worst drift 47.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[55/160] 01 19:01 p4r2b1f32e19_360p main b8893c qp32  NE>NE 36.741 dB  worst drift 43.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[56/160] 01 19:02 p4r2b1f32e19_360p main b8893c qp40  NE>NE 32.4775 dB  worst drift 43.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[57/160] 01 19:02 p4r2b1f32e19_360p main b91038 qp16  NE>NE 38.7091 dB  worst drift 28.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[58/160] 01 19:02 p4r2b1f32e19_360p main b91038 qp24  NE>NE 37.3948 dB  worst drift 28.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[59/160] 01 19:02 p4r2b1f32e19_360p main b91038 qp32  NE>NE 34.2401 dB  worst drift 33.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[60/160] 01 19:03 p4r2b1f32e19_360p main b91038 qp40  NE>NE 30.0751 dB  worst drift 49.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[61/160] 01 19:03 p4r2b1f32e19_360p main c33648 qp16  NE>NE 40.141 dB  worst drift 49.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[62/160] 01 19:03 p4r2b1f32e19_360p main c33648 qp24  NE>NE 38.5507 dB  worst drift 46.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[63/160] 01 19:03 p4r2b1f32e19_360p main c33648 qp32  NE>NE 35.6071 dB  worst drift 48.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[64/160] 01 19:03 p4r2b1f32e19_360p main c33648 qp40  NE>NE 31.7325 dB  worst drift 48.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[65/160] 01 19:04 p4r2b1f32e19_360p main c52d75 qp16  NE>NE 37.9103 dB  worst drift 32.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[66/160] 01 19:04 p4r2b1f32e19_360p main c52d75 qp24  NE>NE 36.4697 dB  worst drift 29.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[67/160] 01 19:04 p4r2b1f32e19_360p main c52d75 qp32  NE>NE 33.7276 dB  worst drift 27.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[68/160] 01 19:04 p4r2b1f32e19_360p main c52d75 qp40  NE>NE 30.157 dB  worst drift 33.8 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[69/160] 01 19:05 p4r2b1f32e19_360p main cd6bc1 qp16  NE>NE 37.7958 dB  worst drift 35.1 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[70/160] 01 19:05 p4r2b1f32e19_360p main cd6bc1 qp24  NE>NE 36.4787 dB  worst drift 27.8 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[71/160] 01 19:05 p4r2b1f32e19_360p main cd6bc1 qp32  NE>NE 33.4321 dB  worst drift 29.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[72/160] 01 19:05 p4r2b1f32e19_360p main cd6bc1 qp40  NE>NE 29.0052 dB  worst drift 34.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[73/160] 01 19:06 p4r2b1f32e19_360p main db623c qp16  NE>NE 38.0359 dB  worst drift 37.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[74/160] 01 19:06 p4r2b1f32e19_360p main db623c qp24  NE>NE 37.0398 dB  worst drift 36.1 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[75/160] 01 19:06 p4r2b1f32e19_360p main db623c qp32  NE>NE 34.4263 dB  worst drift 38.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[76/160] 01 19:06 p4r2b1f32e19_360p main db623c qp40  NE>NE 30.2413 dB  worst drift 43.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[77/160] 01 19:07 p4r2b1f32e19_360p main fda953 qp16  NE>NE 40.0136 dB  worst drift 32.1 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[78/160] 01 19:07 p4r2b1f32e19_360p main fda953 qp24  NE>NE 37.5427 dB  worst drift 32.1 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[79/160] 01 19:07 p4r2b1f32e19_360p main fda953 qp32  NE>NE 33.8313 dB  worst drift 32.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[80/160] 01 19:07 p4r2b1f32e19_360p main fda953 qp40  NE>NE 30.2637 dB  worst drift 35.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[81/160] 01 19:07 p4r2b1f32e19_360p i32  08ee5e qp16  NE>NE 40.2607 dB  worst drift 54.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[82/160] 01 19:08 p4r2b1f32e19_360p i32  08ee5e qp24  NE>NE 38.7994 dB  worst drift 53.8 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[83/160] 01 19:08 p4r2b1f32e19_360p i32  08ee5e qp32  NE>NE 35.3121 dB  worst drift 52.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[84/160] 01 19:08 p4r2b1f32e19_360p i32  08ee5e qp40  NE>NE 30.8471 dB  worst drift 49.8 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[85/160] 01 19:08 p4r2b1f32e19_360p i32  104c93 qp16  NE>NE 40.0836 dB  worst drift 40.8 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[86/160] 01 19:09 p4r2b1f32e19_360p i32  104c93 qp24  NE>NE 38.3715 dB  worst drift 39.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[87/160] 01 19:09 p4r2b1f32e19_360p i32  104c93 qp32  NE>NE 34.9084 dB  worst drift 37.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[88/160] 01 19:09 p4r2b1f32e19_360p i32  104c93 qp40  NE>NE 30.5541 dB  worst drift 39.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[89/160] 01 19:09 p4r2b1f32e19_360p i32  1e8830 qp16  NE>NE 34.5385 dB  worst drift 51.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[90/160] 01 19:10 p4r2b1f32e19_360p i32  1e8830 qp24  NE>NE 33.6509 dB  worst drift 51.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[91/160] 01 19:10 p4r2b1f32e19_360p i32  1e8830 qp32  NE>NE 31.3259 dB  worst drift 50.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[92/160] 01 19:10 p4r2b1f32e19_360p i32  1e8830 qp40  NE>NE 27.6645 dB  worst drift 49.3 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[93/160] 01 19:10 p4r2b1f32e19_360p i32  38a418 qp16  NE>NE 39.9156 dB  worst drift 50.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[94/160] 01 19:11 p4r2b1f32e19_360p i32  38a418 qp24  NE>NE 38.3753 dB  worst drift 50.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[95/160] 01 19:11 p4r2b1f32e19_360p i32  38a418 qp32  NE>NE 35.1838 dB  worst drift 49.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[96/160] 01 19:11 p4r2b1f32e19_360p i32  38a418 qp40  NE>NE 31.0017 dB  worst drift 50.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[97/160] 01 19:11 p4r2b1f32e19_360p i32  40fe4d qp16  NE>NE 36.3063 dB  worst drift 51.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[98/160] 01 19:12 p4r2b1f32e19_360p i32  40fe4d qp24  NE>NE 35.1359 dB  worst drift 48.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[99/160] 01 19:12 p4r2b1f32e19_360p i32  40fe4d qp32  NE>NE 32.4547 dB  worst drift 47.3 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[100/160] 01 19:12 p4r2b1f32e19_360p i32  40fe4d qp40  NE>NE 28.5524 dB  worst drift 45.8 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[101/160] 01 19:12 p4r2b1f32e19_360p i32  45bb89 qp16  NE>NE 40.5372 dB  worst drift 49.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[102/160] 01 19:12 p4r2b1f32e19_360p i32  45bb89 qp24  NE>NE 38.9906 dB  worst drift 48.3 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[103/160] 01 19:13 p4r2b1f32e19_360p i32  45bb89 qp32  NE>NE 35.7894 dB  worst drift 48.6 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[104/160] 01 19:13 p4r2b1f32e19_360p i32  45bb89 qp40  NE>NE 31.5896 dB  worst drift 45.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[105/160] 01 19:13 p4r2b1f32e19_360p i32  4d8ffe qp16  NE>NE 32.7713 dB  worst drift 29.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[106/160] 01 19:13 p4r2b1f32e19_360p i32  4d8ffe qp24  NE>NE 31.8766 dB  worst drift 27.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[107/160] 01 19:14 p4r2b1f32e19_360p i32  4d8ffe qp32  NE>NE 29.5358 dB  worst drift 42.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[108/160] 01 19:14 p4r2b1f32e19_360p i32  4d8ffe qp40  NE>NE 25.9715 dB  worst drift 40.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[109/160] 01 19:14 p4r2b1f32e19_360p i32  6aa9cf qp16  NE>NE 43.4365 dB  worst drift 43.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[110/160] 01 19:14 p4r2b1f32e19_360p i32  6aa9cf qp24  NE>NE 41.4742 dB  worst drift 40.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[111/160] 01 19:15 p4r2b1f32e19_360p i32  6aa9cf qp32  NE>NE 37.9749 dB  worst drift 38.6 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[112/160] 01 19:15 p4r2b1f32e19_360p i32  6aa9cf qp40  NE>NE 33.7787 dB  worst drift 39.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[113/160] 01 19:15 p4r2b1f32e19_360p i32  6eb39d qp16  NE>NE 40.3576 dB  worst drift 49.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[114/160] 01 19:15 p4r2b1f32e19_360p i32  6eb39d qp24  NE>NE 38.1538 dB  worst drift 49.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[115/160] 01 19:16 p4r2b1f32e19_360p i32  6eb39d qp32  NE>NE 34.5845 dB  worst drift 47.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[116/160] 01 19:16 p4r2b1f32e19_360p i32  6eb39d qp40  NE>NE 30.5945 dB  worst drift 45.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[117/160] 01 19:16 p4r2b1f32e19_360p i32  73f232 qp16  NE>NE 40.7335 dB  worst drift 44.0 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[118/160] 01 19:16 p4r2b1f32e19_360p i32  73f232 qp24  NE>NE 38.7666 dB  worst drift 43.6 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[119/160] 01 19:17 p4r2b1f32e19_360p i32  73f232 qp32  NE>NE 35.2816 dB  worst drift 37.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[120/160] 01 19:17 p4r2b1f32e19_360p i32  73f232 qp40  NE>NE 31.0191 dB  worst drift 42.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[121/160] 01 19:17 p4r2b1f32e19_360p i32  99b38e qp16  NE>NE 43.7903 dB  worst drift 43.4 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[122/160] 01 19:17 p4r2b1f32e19_360p i32  99b38e qp24  NE>NE 41.8675 dB  worst drift 36.4 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[123/160] 01 19:17 p4r2b1f32e19_360p i32  99b38e qp32  NE>NE 38.3356 dB  worst drift 29.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[124/160] 01 19:18 p4r2b1f32e19_360p i32  99b38e qp40  NE>NE 34.5321 dB  worst drift 34.1 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[125/160] 01 19:18 p4r2b1f32e19_360p i32  a17620 qp16  NE>NE 40.5814 dB  worst drift 53.6 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[126/160] 01 19:18 p4r2b1f32e19_360p i32  a17620 qp24  NE>NE 39.1609 dB  worst drift 52.6 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[127/160] 01 19:18 p4r2b1f32e19_360p i32  a17620 qp32  NE>NE 36.0714 dB  worst drift 53.1 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[128/160] 01 19:19 p4r2b1f32e19_360p i32  a17620 qp40  NE>NE 32.0695 dB  worst drift 52.4 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[129/160] 01 19:19 p4r2b1f32e19_360p i32  b2d792 qp16  NE>NE 41.0619 dB  worst drift 37.1 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[130/160] 01 19:19 p4r2b1f32e19_360p i32  b2d792 qp24  NE>NE 39.4639 dB  worst drift 36.9 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[131/160] 01 19:19 p4r2b1f32e19_360p i32  b2d792 qp32  NE>NE 36.6581 dB  worst drift 37.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[132/160] 01 19:20 p4r2b1f32e19_360p i32  b2d792 qp40  NE>NE 33.1503 dB  worst drift 41.5 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[133/160] 01 19:20 p4r2b1f32e19_360p i32  b8893c qp16  NE>NE 41.6428 dB  worst drift 51.6 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[134/160] 01 19:20 p4r2b1f32e19_360p i32  b8893c qp24  NE>NE 40.1446 dB  worst drift 50.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[135/160] 01 19:20 p4r2b1f32e19_360p i32  b8893c qp32  NE>NE 36.9779 dB  worst drift 50.4 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[136/160] 01 19:21 p4r2b1f32e19_360p i32  b8893c qp40  NE>NE 32.7217 dB  worst drift 49.6 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[137/160] 01 19:21 p4r2b1f32e19_360p i32  b91038 qp16  NE>NE 38.7375 dB  worst drift 47.6 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[138/160] 01 19:21 p4r2b1f32e19_360p i32  b91038 qp24  NE>NE 37.4872 dB  worst drift 48.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[139/160] 01 19:21 p4r2b1f32e19_360p i32  b91038 qp32  NE>NE 34.3197 dB  worst drift 52.4 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[140/160] 01 19:21 p4r2b1f32e19_360p i32  b91038 qp40  NE>NE 30.1098 dB  worst drift 53.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[141/160] 01 19:22 p4r2b1f32e19_360p i32  c33648 qp16  NE>NE 40.2503 dB  worst drift 52.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[142/160] 01 19:22 p4r2b1f32e19_360p i32  c33648 qp24  NE>NE 38.7742 dB  worst drift 51.6 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[143/160] 01 19:22 p4r2b1f32e19_360p i32  c33648 qp32  NE>NE 35.8595 dB  worst drift 52.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[144/160] 01 19:22 p4r2b1f32e19_360p i32  c33648 qp40  NE>NE 31.9871 dB  worst drift 52.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[145/160] 01 19:23 p4r2b1f32e19_360p i32  c52d75 qp16  NE>NE 38.023 dB  worst drift 48.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[146/160] 01 19:23 p4r2b1f32e19_360p i32  c52d75 qp24  NE>NE 36.6882 dB  worst drift 44.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[147/160] 01 19:23 p4r2b1f32e19_360p i32  c52d75 qp32  NE>NE 34.0172 dB  worst drift 44.3 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[148/160] 01 19:23 p4r2b1f32e19_360p i32  c52d75 qp40  NE>NE 30.4776 dB  worst drift 42.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[149/160] 01 19:24 p4r2b1f32e19_360p i32  cd6bc1 qp16  NE>NE 37.9313 dB  worst drift 52.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[150/160] 01 19:24 p4r2b1f32e19_360p i32  cd6bc1 qp24  NE>NE 36.6762 dB  worst drift 40.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[151/160] 01 19:24 p4r2b1f32e19_360p i32  cd6bc1 qp32  NE>NE 33.6555 dB  worst drift 44.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[152/160] 01 19:24 p4r2b1f32e19_360p i32  cd6bc1 qp40  NE>NE 29.2167 dB  worst drift 50.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[153/160] 01 19:25 p4r2b1f32e19_360p i32  db623c qp16  NE>NE 38.0183 dB  worst drift 52.6 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[154/160] 01 19:25 p4r2b1f32e19_360p i32  db623c qp24  NE>NE 37.0788 dB  worst drift 51.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[155/160] 01 19:25 p4r2b1f32e19_360p i32  db623c qp32  NE>NE 34.4936 dB  worst drift 51.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[156/160] 01 19:25 p4r2b1f32e19_360p i32  db623c qp40  NE>NE 30.3063 dB  worst drift 51.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[157/160] 01 19:26 p4r2b1f32e19_360p i32  fda953 qp16  NE>NE 40.1202 dB  worst drift 48.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[158/160] 01 19:26 p4r2b1f32e19_360p i32  fda953 qp24  NE>NE 37.8634 dB  worst drift 48.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[159/160] 01 19:26 p4r2b1f32e19_360p i32  fda953 qp32  NE>NE 34.2833 dB  worst drift 45.3 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[160/160] 01 19:26 p4r2b1f32e19_360p i32  fda953 qp40  NE>NE 30.6828 dB  worst drift 45.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+== pass finished: 160 jobs attempted, 0.6 h
+
+== model r2_b1_f32_e19  (07:26 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_r2_b1_f32_e19
+PHASE=all  settings=p4r2b1f32e19_360p
+160 jobs (setting x variant x clip x QP, 9 pairs each), 160 done, 0 to do
+== pass finished: 0 jobs attempted, 0.0 h
+== analysis after r2_b1_f32_e19  07:26 PM
+
+==== I-frame every 64 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 384.12 kbps 41.054 dB  QP24 205.52 kbps 39.307 dB  QP32 92.52 kbps 36.115 dB  QP40 39.66 kbps 32.0 dB
+  r2_b1_f32_e19        clips 20  QP16 366.08 kbps 39.369 dB  QP24 192.72 kbps 37.762 dB  QP32 82.02 kbps 34.609 dB  QP40 33.44 kbps 30.569 dB
+                       vs released: BD-rate 31.1 %, BD-PSNR -1.118 dB
+                       vs control: BD-rate -13.7 %, BD-PSNR 0.518 dB
+  r2_control_f32_e19   clips 20  QP16 402.31 kbps 40.064 dB  QP24 219.25 kbps 38.191 dB  QP32 103.61 kbps 34.753 dB  QP40 42.55 kbps 30.433 dB
+                       vs released: BD-rate 48.68 %, BD-PSNR -1.64 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  51.42 dB  worst frame   30.0 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  51.29 dB  worst frame   29.7 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        npu>gpu  mean  47.25 dB  worst frame  23.49 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        gpu>npu  mean  47.62 dB  worst frame  22.12 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  34.72 dB  worst frame  11.37 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  36.89 dB  worst frame   18.0 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+  r2_b1_f32_e19 vs r2_control_f32_e19 npu>gpu: drift gain +12.53 dB, noise not measured yet; BD-PSNR vs control 0.518 dB (cost OK)
+  r2_b1_f32_e19 vs r2_control_f32_e19 gpu>npu: drift gain +10.73 dB, noise not measured yet; BD-PSNR vs control 0.518 dB (cost OK)
+
+==== I-frame every 32 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 535.65 kbps 41.069 dB  QP24 307.57 kbps 39.365 dB  QP32 145.2 kbps 36.199 dB  QP40 62.32 kbps 32.085 dB
+  r2_b1_f32_e19        clips 20  QP16 492.51 kbps 39.455 dB  QP24 279.2 kbps 37.94 dB  QP32 124.52 kbps 34.851 dB  QP40 50.29 kbps 30.841 dB
+                       vs released: BD-rate 20.39 %, BD-PSNR -0.817 dB
+                       vs control: BD-rate 26.27 %, BD-PSNR -1.016 dB
+  r2_control_f32_e19   clips 20  QP16 480.64 kbps 40.929 dB  QP24 266.36 kbps 39.053 dB  QP32 119.22 kbps 35.557 dB  QP40 49.29 kbps 31.252 dB
+                       vs released: BD-rate -5.84 %, BD-PSNR 0.254 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  54.86 dB  worst frame   39.3 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  54.87 dB  worst frame  40.09 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        npu>gpu  mean  52.89 dB  worst frame   27.9 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        gpu>npu  mean  53.17 dB  worst frame  32.82 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  55.21 dB  worst frame  40.08 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  55.17 dB  worst frame  38.04 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+  r2_b1_f32_e19 vs r2_control_f32_e19 npu>gpu: drift gain -2.31 dB, noise not measured yet; BD-PSNR vs control -1.016 dB (cost too high)
+  r2_b1_f32_e19 vs r2_control_f32_e19 gpu>npu: drift gain -2.00 dB, noise not measured yet; BD-PSNR vs control -1.016 dB (cost too high)
+
+== written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/p4/results/summary.txt, quality.csv, drift.csv
+
+== model r2_b1_e19  (07:26 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_r2_b1_e19
+PHASE=all  settings=p4r2b1e19_360p
+160 jobs (setting x variant x clip x QP, 9 pairs each), 0 done, 160 to do
+[1/160] 01 19:27 p4r2b1e19_360p main 08ee5e qp16  NE>NE 39.1309 dB  worst drift 37.6 dB  all 9 ok  det 1111  30 s  elapsed 0.0 h  left ~1.3 h
+[2/160] 01 19:27 p4r2b1e19_360p main 08ee5e qp24  NE>NE 37.0246 dB  worst drift 34.2 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.2 h
+[3/160] 01 19:27 p4r2b1e19_360p main 08ee5e qp32  NE>NE 33.0241 dB  worst drift 32.5 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[4/160] 01 19:28 p4r2b1e19_360p main 08ee5e qp40  NE>NE 28.1356 dB  worst drift 31.0 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[5/160] 01 19:28 p4r2b1e19_360p main 104c93 qp16  NE>NE 38.7526 dB  worst drift 29.0 dB  all 9 ok  14 s  elapsed 0.0 h  left ~1.0 h
+[6/160] 01 19:28 p4r2b1e19_360p main 104c93 qp24  NE>NE 36.4638 dB  worst drift 29.1 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.9 h
+[7/160] 01 19:29 p4r2b1e19_360p main 104c93 qp32  NE>NE 32.4674 dB  worst drift 28.5 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.9 h
+[8/160] 01 19:29 p4r2b1e19_360p main 104c93 qp40  NE>NE 27.9708 dB  worst drift 27.5 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.8 h
+[9/160] 01 19:29 p4r2b1e19_360p main 1e8830 qp16  NE>NE 33.8926 dB  worst drift 42.6 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.8 h
+[10/160] 01 19:29 p4r2b1e19_360p main 1e8830 qp24  NE>NE 32.7003 dB  worst drift 42.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.8 h
+[11/160] 01 19:30 p4r2b1e19_360p main 1e8830 qp32  NE>NE 29.8505 dB  worst drift 38.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[12/160] 01 19:30 p4r2b1e19_360p main 1e8830 qp40  NE>NE 25.7433 dB  worst drift 43.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[13/160] 01 19:30 p4r2b1e19_360p main 38a418 qp16  NE>NE 38.794 dB  worst drift 23.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[14/160] 01 19:30 p4r2b1e19_360p main 38a418 qp24  NE>NE 36.7239 dB  worst drift 22.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[15/160] 01 19:31 p4r2b1e19_360p main 38a418 qp32  NE>NE 33.0709 dB  worst drift 32.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[16/160] 01 19:31 p4r2b1e19_360p main 38a418 qp40  NE>NE 28.5455 dB  worst drift 30.7 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[17/160] 01 19:31 p4r2b1e19_360p main 40fe4d qp16  NE>NE 35.231 dB  worst drift 27.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[18/160] 01 19:31 p4r2b1e19_360p main 40fe4d qp24  NE>NE 33.7659 dB  worst drift 23.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[19/160] 01 19:31 p4r2b1e19_360p main 40fe4d qp32  NE>NE 30.625 dB  worst drift 22.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[20/160] 01 19:32 p4r2b1e19_360p main 40fe4d qp40  NE>NE 26.4759 dB  worst drift 21.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[21/160] 01 19:32 p4r2b1e19_360p main 45bb89 qp16  NE>NE 39.0538 dB  worst drift 32.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[22/160] 01 19:32 p4r2b1e19_360p main 45bb89 qp24  NE>NE 36.9233 dB  worst drift 26.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[23/160] 01 19:32 p4r2b1e19_360p main 45bb89 qp32  NE>NE 33.2209 dB  worst drift 25.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[24/160] 01 19:33 p4r2b1e19_360p main 45bb89 qp40  NE>NE 28.4778 dB  worst drift 28.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[25/160] 01 19:33 p4r2b1e19_360p main 4d8ffe qp16  NE>NE 32.1045 dB  worst drift 22.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[26/160] 01 19:33 p4r2b1e19_360p main 4d8ffe qp24  NE>NE 30.8294 dB  worst drift 22.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[27/160] 01 19:33 p4r2b1e19_360p main 4d8ffe qp32  NE>NE 27.8517 dB  worst drift 26.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[28/160] 01 19:34 p4r2b1e19_360p main 4d8ffe qp40  NE>NE 24.2664 dB  worst drift 28.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[29/160] 01 19:34 p4r2b1e19_360p main 6aa9cf qp16  NE>NE 41.8113 dB  worst drift 37.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[30/160] 01 19:34 p4r2b1e19_360p main 6aa9cf qp24  NE>NE 39.2797 dB  worst drift 31.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[31/160] 01 19:34 p4r2b1e19_360p main 6aa9cf qp32  NE>NE 35.3165 dB  worst drift 31.7 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[32/160] 01 19:35 p4r2b1e19_360p main 6aa9cf qp40  NE>NE 30.4782 dB  worst drift 33.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[33/160] 01 19:35 p4r2b1e19_360p main 6eb39d qp16  NE>NE 40.0949 dB  worst drift 47.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[34/160] 01 19:35 p4r2b1e19_360p main 6eb39d qp24  NE>NE 37.5962 dB  worst drift 39.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[35/160] 01 19:35 p4r2b1e19_360p main 6eb39d qp32  NE>NE 33.4751 dB  worst drift 39.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[36/160] 01 19:36 p4r2b1e19_360p main 6eb39d qp40  NE>NE 29.0587 dB  worst drift 40.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[37/160] 01 19:36 p4r2b1e19_360p main 73f232 qp16  NE>NE 39.6527 dB  worst drift 38.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[38/160] 01 19:36 p4r2b1e19_360p main 73f232 qp24  NE>NE 37.4154 dB  worst drift 29.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[39/160] 01 19:36 p4r2b1e19_360p main 73f232 qp32  NE>NE 33.4471 dB  worst drift 29.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[40/160] 01 19:36 p4r2b1e19_360p main 73f232 qp40  NE>NE 28.8676 dB  worst drift 32.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[41/160] 01 19:37 p4r2b1e19_360p main 99b38e qp16  NE>NE 42.0597 dB  worst drift 28.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[42/160] 01 19:37 p4r2b1e19_360p main 99b38e qp24  NE>NE 39.5948 dB  worst drift 21.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[43/160] 01 19:37 p4r2b1e19_360p main 99b38e qp32  NE>NE 35.9548 dB  worst drift 19.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[44/160] 01 19:37 p4r2b1e19_360p main 99b38e qp40  NE>NE 31.6395 dB  worst drift 41.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[45/160] 01 19:38 p4r2b1e19_360p main a17620 qp16  NE>NE 39.3102 dB  worst drift 39.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[46/160] 01 19:38 p4r2b1e19_360p main a17620 qp24  NE>NE 37.4583 dB  worst drift 38.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[47/160] 01 19:38 p4r2b1e19_360p main a17620 qp32  NE>NE 34.1321 dB  worst drift 44.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[48/160] 01 19:38 p4r2b1e19_360p main a17620 qp40  NE>NE 29.9835 dB  worst drift 44.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[49/160] 01 19:39 p4r2b1e19_360p main b2d792 qp16  NE>NE 39.6626 dB  worst drift 29.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[50/160] 01 19:39 p4r2b1e19_360p main b2d792 qp24  NE>NE 37.6503 dB  worst drift 27.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[51/160] 01 19:39 p4r2b1e19_360p main b2d792 qp32  NE>NE 34.5015 dB  worst drift 25.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[52/160] 01 19:39 p4r2b1e19_360p main b2d792 qp40  NE>NE 30.6741 dB  worst drift 26.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[53/160] 01 19:40 p4r2b1e19_360p main b8893c qp16  NE>NE 40.2273 dB  worst drift 30.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[54/160] 01 19:40 p4r2b1e19_360p main b8893c qp24  NE>NE 38.2578 dB  worst drift 26.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[55/160] 01 19:40 p4r2b1e19_360p main b8893c qp32  NE>NE 34.6262 dB  worst drift 27.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[56/160] 01 19:40 p4r2b1e19_360p main b8893c qp40  NE>NE 30.0582 dB  worst drift 27.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[57/160] 01 19:40 p4r2b1e19_360p main b91038 qp16  NE>NE 37.4701 dB  worst drift 30.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[58/160] 01 19:41 p4r2b1e19_360p main b91038 qp24  NE>NE 35.7115 dB  worst drift 27.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[59/160] 01 19:41 p4r2b1e19_360p main b91038 qp32  NE>NE 32.2686 dB  worst drift 24.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[60/160] 01 19:41 p4r2b1e19_360p main b91038 qp40  NE>NE 27.832 dB  worst drift 28.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[61/160] 01 19:41 p4r2b1e19_360p main c33648 qp16  NE>NE 38.8142 dB  worst drift 40.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[62/160] 01 19:42 p4r2b1e19_360p main c33648 qp24  NE>NE 36.9872 dB  worst drift 45.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[63/160] 01 19:42 p4r2b1e19_360p main c33648 qp32  NE>NE 33.7587 dB  worst drift 36.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[64/160] 01 19:42 p4r2b1e19_360p main c33648 qp40  NE>NE 29.4184 dB  worst drift 34.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[65/160] 01 19:42 p4r2b1e19_360p main c52d75 qp16  NE>NE 36.8936 dB  worst drift 26.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[66/160] 01 19:43 p4r2b1e19_360p main c52d75 qp24  NE>NE 35.1408 dB  worst drift 22.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[67/160] 01 19:43 p4r2b1e19_360p main c52d75 qp32  NE>NE 32.0513 dB  worst drift 24.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[68/160] 01 19:43 p4r2b1e19_360p main c52d75 qp40  NE>NE 27.9441 dB  worst drift 28.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[69/160] 01 19:43 p4r2b1e19_360p main cd6bc1 qp16  NE>NE 36.8508 dB  worst drift 24.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[70/160] 01 19:44 p4r2b1e19_360p main cd6bc1 qp24  NE>NE 35.1696 dB  worst drift 21.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[71/160] 01 19:44 p4r2b1e19_360p main cd6bc1 qp32  NE>NE 31.6828 dB  worst drift 19.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[72/160] 01 19:44 p4r2b1e19_360p main cd6bc1 qp40  NE>NE 26.6536 dB  worst drift 20.8 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[73/160] 01 19:44 p4r2b1e19_360p main db623c qp16  NE>NE 37.1819 dB  worst drift 32.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[74/160] 01 19:45 p4r2b1e19_360p main db623c qp24  NE>NE 35.7803 dB  worst drift 33.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[75/160] 01 19:45 p4r2b1e19_360p main db623c qp32  NE>NE 32.6081 dB  worst drift 36.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[76/160] 01 19:45 p4r2b1e19_360p main db623c qp40  NE>NE 27.9789 dB  worst drift 29.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[77/160] 01 19:45 p4r2b1e19_360p main fda953 qp16  NE>NE 38.4981 dB  worst drift 30.1 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[78/160] 01 19:45 p4r2b1e19_360p main fda953 qp24  NE>NE 35.8281 dB  worst drift 26.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[79/160] 01 19:46 p4r2b1e19_360p main fda953 qp32  NE>NE 32.2731 dB  worst drift 23.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[80/160] 01 19:46 p4r2b1e19_360p main fda953 qp40  NE>NE 28.5343 dB  worst drift 25.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[81/160] 01 19:46 p4r2b1e19_360p i32  08ee5e qp16  NE>NE 39.5865 dB  worst drift 54.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[82/160] 01 19:46 p4r2b1e19_360p i32  08ee5e qp24  NE>NE 37.6745 dB  worst drift 53.8 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[83/160] 01 19:47 p4r2b1e19_360p i32  08ee5e qp32  NE>NE 33.8734 dB  worst drift 52.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[84/160] 01 19:47 p4r2b1e19_360p i32  08ee5e qp40  NE>NE 29.4907 dB  worst drift 49.1 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[85/160] 01 19:47 p4r2b1e19_360p i32  104c93 qp16  NE>NE 39.3889 dB  worst drift 40.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[86/160] 01 19:47 p4r2b1e19_360p i32  104c93 qp24  NE>NE 37.3268 dB  worst drift 38.6 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[87/160] 01 19:48 p4r2b1e19_360p i32  104c93 qp32  NE>NE 33.5675 dB  worst drift 40.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[88/160] 01 19:48 p4r2b1e19_360p i32  104c93 qp40  NE>NE 29.2285 dB  worst drift 36.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[89/160] 01 19:48 p4r2b1e19_360p i32  1e8830 qp16  NE>NE 34.0022 dB  worst drift 51.8 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[90/160] 01 19:48 p4r2b1e19_360p i32  1e8830 qp24  NE>NE 32.888 dB  worst drift 51.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[91/160] 01 19:49 p4r2b1e19_360p i32  1e8830 qp32  NE>NE 30.1836 dB  worst drift 51.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[92/160] 01 19:49 p4r2b1e19_360p i32  1e8830 qp40  NE>NE 26.3272 dB  worst drift 49.8 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[93/160] 01 19:49 p4r2b1e19_360p i32  38a418 qp16  NE>NE 39.1587 dB  worst drift 35.8 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[94/160] 01 19:49 p4r2b1e19_360p i32  38a418 qp24  NE>NE 37.2735 dB  worst drift 34.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[95/160] 01 19:50 p4r2b1e19_360p i32  38a418 qp32  NE>NE 33.8201 dB  worst drift 51.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[96/160] 01 19:50 p4r2b1e19_360p i32  38a418 qp40  NE>NE 29.5445 dB  worst drift 49.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[97/160] 01 19:50 p4r2b1e19_360p i32  40fe4d qp16  NE>NE 35.6392 dB  worst drift 41.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[98/160] 01 19:50 p4r2b1e19_360p i32  40fe4d qp24  NE>NE 34.2736 dB  worst drift 43.2 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[99/160] 01 19:50 p4r2b1e19_360p i32  40fe4d qp32  NE>NE 31.2889 dB  worst drift 39.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[100/160] 01 19:51 p4r2b1e19_360p i32  40fe4d qp40  NE>NE 27.2327 dB  worst drift 44.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[101/160] 01 19:51 p4r2b1e19_360p i32  45bb89 qp16  NE>NE 39.761 dB  worst drift 48.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[102/160] 01 19:51 p4r2b1e19_360p i32  45bb89 qp24  NE>NE 37.8372 dB  worst drift 49.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[103/160] 01 19:51 p4r2b1e19_360p i32  45bb89 qp32  NE>NE 34.3574 dB  worst drift 47.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[104/160] 01 19:52 p4r2b1e19_360p i32  45bb89 qp40  NE>NE 29.9842 dB  worst drift 47.3 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[105/160] 01 19:52 p4r2b1e19_360p i32  4d8ffe qp16  NE>NE 32.3441 dB  worst drift 26.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[106/160] 01 19:52 p4r2b1e19_360p i32  4d8ffe qp24  NE>NE 31.2305 dB  worst drift 30.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[107/160] 01 19:52 p4r2b1e19_360p i32  4d8ffe qp32  NE>NE 28.5104 dB  worst drift 42.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[108/160] 01 19:53 p4r2b1e19_360p i32  4d8ffe qp40  NE>NE 25.0821 dB  worst drift 41.8 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[109/160] 01 19:53 p4r2b1e19_360p i32  6aa9cf qp16  NE>NE 42.6141 dB  worst drift 40.2 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[110/160] 01 19:53 p4r2b1e19_360p i32  6aa9cf qp24  NE>NE 40.3172 dB  worst drift 37.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[111/160] 01 19:53 p4r2b1e19_360p i32  6aa9cf qp32  NE>NE 36.5203 dB  worst drift 36.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[112/160] 01 19:54 p4r2b1e19_360p i32  6aa9cf qp40  NE>NE 31.9786 dB  worst drift 39.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[113/160] 01 19:54 p4r2b1e19_360p i32  6eb39d qp16  NE>NE 40.1732 dB  worst drift 49.9 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[114/160] 01 19:54 p4r2b1e19_360p i32  6eb39d qp24  NE>NE 37.7894 dB  worst drift 49.1 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[115/160] 01 19:54 p4r2b1e19_360p i32  6eb39d qp32  NE>NE 33.8719 dB  worst drift 44.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[116/160] 01 19:55 p4r2b1e19_360p i32  6eb39d qp40  NE>NE 29.7265 dB  worst drift 44.5 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[117/160] 01 19:55 p4r2b1e19_360p i32  73f232 qp16  NE>NE 40.1621 dB  worst drift 45.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[118/160] 01 19:55 p4r2b1e19_360p i32  73f232 qp24  NE>NE 38.0352 dB  worst drift 37.9 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[119/160] 01 19:55 p4r2b1e19_360p i32  73f232 qp32  NE>NE 34.2436 dB  worst drift 35.6 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[120/160] 01 19:55 p4r2b1e19_360p i32  73f232 qp40  NE>NE 29.8689 dB  worst drift 39.9 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[121/160] 01 19:56 p4r2b1e19_360p i32  99b38e qp16  NE>NE 43.0323 dB  worst drift 39.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[122/160] 01 19:56 p4r2b1e19_360p i32  99b38e qp24  NE>NE 40.7977 dB  worst drift 30.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[123/160] 01 19:56 p4r2b1e19_360p i32  99b38e qp32  NE>NE 37.1891 dB  worst drift 25.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[124/160] 01 19:56 p4r2b1e19_360p i32  99b38e qp40  NE>NE 33.3587 dB  worst drift 44.9 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[125/160] 01 19:57 p4r2b1e19_360p i32  a17620 qp16  NE>NE 39.8786 dB  worst drift 53.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[126/160] 01 19:57 p4r2b1e19_360p i32  a17620 qp24  NE>NE 38.1224 dB  worst drift 53.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[127/160] 01 19:57 p4r2b1e19_360p i32  a17620 qp32  NE>NE 34.8896 dB  worst drift 53.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[128/160] 01 19:57 p4r2b1e19_360p i32  a17620 qp40  NE>NE 30.8852 dB  worst drift 52.9 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[129/160] 01 19:58 p4r2b1e19_360p i32  b2d792 qp16  NE>NE 40.3704 dB  worst drift 35.6 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[130/160] 01 19:58 p4r2b1e19_360p i32  b2d792 qp24  NE>NE 38.5718 dB  worst drift 35.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[131/160] 01 19:58 p4r2b1e19_360p i32  b2d792 qp32  NE>NE 35.5563 dB  worst drift 38.1 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[132/160] 01 19:58 p4r2b1e19_360p i32  b2d792 qp40  NE>NE 31.8474 dB  worst drift 45.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[133/160] 01 19:59 p4r2b1e19_360p i32  b8893c qp16  NE>NE 40.9163 dB  worst drift 50.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[134/160] 01 19:59 p4r2b1e19_360p i32  b8893c qp24  NE>NE 39.1015 dB  worst drift 49.4 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[135/160] 01 19:59 p4r2b1e19_360p i32  b8893c qp32  NE>NE 35.6012 dB  worst drift 48.5 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[136/160] 01 19:59 p4r2b1e19_360p i32  b8893c qp40  NE>NE 31.3387 dB  worst drift 47.3 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[137/160] 01 19:59 p4r2b1e19_360p i32  b91038 qp16  NE>NE 38.0431 dB  worst drift 42.3 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[138/160] 01 20:00 p4r2b1e19_360p i32  b91038 qp24  NE>NE 36.4063 dB  worst drift 45.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[139/160] 01 20:00 p4r2b1e19_360p i32  b91038 qp32  NE>NE 32.9555 dB  worst drift 50.3 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[140/160] 01 20:00 p4r2b1e19_360p i32  b91038 qp40  NE>NE 28.9146 dB  worst drift 53.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[141/160] 01 20:00 p4r2b1e19_360p i32  c33648 qp16  NE>NE 39.4572 dB  worst drift 52.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[142/160] 01 20:01 p4r2b1e19_360p i32  c33648 qp24  NE>NE 37.7384 dB  worst drift 52.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[143/160] 01 20:01 p4r2b1e19_360p i32  c33648 qp32  NE>NE 34.5989 dB  worst drift 52.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[144/160] 01 20:01 p4r2b1e19_360p i32  c33648 qp40  NE>NE 30.5679 dB  worst drift 52.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[145/160] 01 20:01 p4r2b1e19_360p i32  c52d75 qp16  NE>NE 37.4028 dB  worst drift 48.4 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[146/160] 01 20:02 p4r2b1e19_360p i32  c52d75 qp24  NE>NE 35.8771 dB  worst drift 44.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[147/160] 01 20:02 p4r2b1e19_360p i32  c52d75 qp32  NE>NE 32.9862 dB  worst drift 41.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[148/160] 01 20:02 p4r2b1e19_360p i32  c52d75 qp40  NE>NE 29.096 dB  worst drift 40.6 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[149/160] 01 20:02 p4r2b1e19_360p i32  cd6bc1 qp16  NE>NE 37.2501 dB  worst drift 36.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[150/160] 01 20:03 p4r2b1e19_360p i32  cd6bc1 qp24  NE>NE 35.6721 dB  worst drift 34.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[151/160] 01 20:03 p4r2b1e19_360p i32  cd6bc1 qp32  NE>NE 32.2903 dB  worst drift 35.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[152/160] 01 20:03 p4r2b1e19_360p i32  cd6bc1 qp40  NE>NE 27.6998 dB  worst drift 46.4 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[153/160] 01 20:03 p4r2b1e19_360p i32  db623c qp16  NE>NE 37.4618 dB  worst drift 52.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[154/160] 01 20:04 p4r2b1e19_360p i32  db623c qp24  NE>NE 36.2018 dB  worst drift 52.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[155/160] 01 20:04 p4r2b1e19_360p i32  db623c qp32  NE>NE 33.2051 dB  worst drift 52.6 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[156/160] 01 20:04 p4r2b1e19_360p i32  db623c qp40  NE>NE 28.9258 dB  worst drift 52.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[157/160] 01 20:04 p4r2b1e19_360p i32  fda953 qp16  NE>NE 39.271 dB  worst drift 43.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[158/160] 01 20:04 p4r2b1e19_360p i32  fda953 qp24  NE>NE 36.8411 dB  worst drift 47.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[159/160] 01 20:05 p4r2b1e19_360p i32  fda953 qp32  NE>NE 33.2773 dB  worst drift 46.4 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[160/160] 01 20:05 p4r2b1e19_360p i32  fda953 qp40  NE>NE 29.654 dB  worst drift 47.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+== pass finished: 160 jobs attempted, 0.6 h
+
+== model r2_b1_e19  (08:05 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_r2_b1_e19
+PHASE=all  settings=p4r2b1e19_360p
+160 jobs (setting x variant x clip x QP, 9 pairs each), 160 done, 0 to do
+== pass finished: 0 jobs attempted, 0.0 h
+== analysis after r2_b1_e19  08:05 PM
+
+==== I-frame every 64 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 384.12 kbps 41.054 dB  QP24 205.52 kbps 39.307 dB  QP32 92.52 kbps 36.115 dB  QP40 39.66 kbps 32.0 dB
+  r2_b1_e19            clips 20  QP16 287.21 kbps 38.274 dB  QP24 147.82 kbps 36.315 dB  QP32 61.54 kbps 32.81 dB  QP40 25.28 kbps 28.437 dB
+                       vs released: BD-rate 47.68 %, BD-PSNR -1.647 dB
+  r2_b1_f32_e19        clips 20  QP16 366.08 kbps 39.369 dB  QP24 192.72 kbps 37.762 dB  QP32 82.02 kbps 34.609 dB  QP40 33.44 kbps 30.569 dB
+                       vs released: BD-rate 31.1 %, BD-PSNR -1.118 dB
+                       vs control: BD-rate -13.7 %, BD-PSNR 0.518 dB
+  r2_control_f32_e19   clips 20  QP16 402.31 kbps 40.064 dB  QP24 219.25 kbps 38.191 dB  QP32 103.61 kbps 34.753 dB  QP40 42.55 kbps 30.433 dB
+                       vs released: BD-rate 48.68 %, BD-PSNR -1.64 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  51.42 dB  worst frame   30.0 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  51.29 dB  worst frame   29.7 dB  (80 jobs, 0 failures)
+  r2_b1_e19            npu>gpu  mean  42.94 dB  worst frame   19.8 dB  (80 jobs, 0 failures)
+  r2_b1_e19            gpu>npu  mean  44.04 dB  worst frame  19.72 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        npu>gpu  mean  47.25 dB  worst frame  23.49 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        gpu>npu  mean  47.62 dB  worst frame  22.12 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  34.72 dB  worst frame  11.37 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  36.89 dB  worst frame   18.0 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+  r2_b1_f32_e19 vs r2_control_f32_e19 npu>gpu: drift gain +12.53 dB, noise not measured yet; BD-PSNR vs control 0.518 dB (cost OK)
+  r2_b1_f32_e19 vs r2_control_f32_e19 gpu>npu: drift gain +10.73 dB, noise not measured yet; BD-PSNR vs control 0.518 dB (cost OK)
+
+==== I-frame every 32 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 535.65 kbps 41.069 dB  QP24 307.57 kbps 39.365 dB  QP32 145.2 kbps 36.199 dB  QP40 62.32 kbps 32.085 dB
+  r2_b1_e19            clips 20  QP16 402.21 kbps 38.796 dB  QP24 219.19 kbps 36.999 dB  QP32 93.73 kbps 33.639 dB  QP40 37.4 kbps 29.538 dB
+                       vs released: BD-rate 20.21 %, BD-PSNR -0.831 dB
+  r2_b1_f32_e19        clips 20  QP16 492.51 kbps 39.455 dB  QP24 279.2 kbps 37.94 dB  QP32 124.52 kbps 34.851 dB  QP40 50.29 kbps 30.841 dB
+                       vs released: BD-rate 20.39 %, BD-PSNR -0.817 dB
+                       vs control: BD-rate 26.27 %, BD-PSNR -1.016 dB
+  r2_control_f32_e19   clips 20  QP16 480.64 kbps 40.929 dB  QP24 266.36 kbps 39.053 dB  QP32 119.22 kbps 35.557 dB  QP40 49.29 kbps 31.252 dB
+                       vs released: BD-rate -5.84 %, BD-PSNR 0.254 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  54.86 dB  worst frame   39.3 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  54.87 dB  worst frame  40.09 dB  (80 jobs, 0 failures)
+  r2_b1_e19            npu>gpu  mean  52.81 dB  worst frame  25.16 dB  (80 jobs, 0 failures)
+  r2_b1_e19            gpu>npu  mean  53.25 dB  worst frame   32.3 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        npu>gpu  mean  52.89 dB  worst frame   27.9 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        gpu>npu  mean  53.17 dB  worst frame  32.82 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  55.21 dB  worst frame  40.08 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  55.17 dB  worst frame  38.04 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+  r2_b1_f32_e19 vs r2_control_f32_e19 npu>gpu: drift gain -2.31 dB, noise not measured yet; BD-PSNR vs control -1.016 dB (cost too high)
+  r2_b1_f32_e19 vs r2_control_f32_e19 gpu>npu: drift gain -2.00 dB, noise not measured yet; BD-PSNR vs control -1.016 dB (cost too high)
+
+== written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/p4/results/summary.txt, quality.csv, drift.csv
+
+== model r2_control_e19  (08:05 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_r2_control_e19
+PHASE=all  settings=p4r2controle19_360p
+160 jobs (setting x variant x clip x QP, 9 pairs each), 0 done, 160 to do
+[1/160] 01 20:05 p4r2controle19_360p main 08ee5e qp16  NE>NE 37.5667 dB  worst drift 11.8 dB  all 9 ok  det 1111  29 s  elapsed 0.0 h  left ~1.3 h
+[2/160] 01 20:06 p4r2controle19_360p main 08ee5e qp24  NE>NE 35.6662 dB  worst drift 25.4 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[3/160] 01 20:06 p4r2controle19_360p main 08ee5e qp32  NE>NE 32.8369 dB  worst drift 25.6 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[4/160] 01 20:07 p4r2controle19_360p main 08ee5e qp40  NE>NE 29.3869 dB  worst drift 16.7 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[5/160] 01 20:07 p4r2controle19_360p main 104c93 qp16  NE>NE 37.7765 dB  worst drift 8.3 dB  all 9 ok  14 s  elapsed 0.0 h  left ~1.0 h
+[6/160] 01 20:07 p4r2controle19_360p main 104c93 qp24  NE>NE 35.856 dB  worst drift 14.4 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.9 h
+[7/160] 01 20:07 p4r2controle19_360p main 104c93 qp32  NE>NE 32.7889 dB  worst drift 21.8 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.9 h
+[8/160] 01 20:08 p4r2controle19_360p main 104c93 qp40  NE>NE 29.19 dB  worst drift 17.6 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.8 h
+[9/160] 01 20:08 p4r2controle19_360p main 1e8830 qp16  NE>NE 33.7377 dB  worst drift 7.7 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.8 h
+[10/160] 01 20:08 p4r2controle19_360p main 1e8830 qp24  NE>NE 32.2427 dB  worst drift 14.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.8 h
+[11/160] 01 20:08 p4r2controle19_360p main 1e8830 qp32  NE>NE 29.4784 dB  worst drift 19.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[12/160] 01 20:09 p4r2controle19_360p main 1e8830 qp40  NE>NE 26.1591 dB  worst drift 12.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[13/160] 01 20:09 p4r2controle19_360p main 38a418 qp16  NE>NE 38.2662 dB  worst drift 10.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[14/160] 01 20:09 p4r2controle19_360p main 38a418 qp24  NE>NE 36.3342 dB  worst drift 14.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[15/160] 01 20:09 p4r2controle19_360p main 38a418 qp32  NE>NE 33.3134 dB  worst drift 22.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[16/160] 01 20:09 p4r2controle19_360p main 38a418 qp40  NE>NE 29.5435 dB  worst drift 14.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[17/160] 01 20:10 p4r2controle19_360p main 40fe4d qp16  NE>NE 35.0731 dB  worst drift 7.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[18/160] 01 20:10 p4r2controle19_360p main 40fe4d qp24  NE>NE 33.3688 dB  worst drift 13.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[19/160] 01 20:10 p4r2controle19_360p main 40fe4d qp32  NE>NE 30.5039 dB  worst drift 21.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[20/160] 01 20:10 p4r2controle19_360p main 40fe4d qp40  NE>NE 26.9142 dB  worst drift 11.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[21/160] 01 20:11 p4r2controle19_360p main 45bb89 qp16  NE>NE 38.0811 dB  worst drift 9.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[22/160] 01 20:11 p4r2controle19_360p main 45bb89 qp24  NE>NE 36.1844 dB  worst drift 15.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[23/160] 01 20:11 p4r2controle19_360p main 45bb89 qp32  NE>NE 33.2671 dB  worst drift 21.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[24/160] 01 20:11 p4r2controle19_360p main 45bb89 qp40  NE>NE 29.6179 dB  worst drift 15.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[25/160] 01 20:12 p4r2controle19_360p main 4d8ffe qp16  NE>NE 31.6471 dB  worst drift 21.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[26/160] 01 20:12 p4r2controle19_360p main 4d8ffe qp24  NE>NE 30.3995 dB  worst drift 25.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[27/160] 01 20:12 p4r2controle19_360p main 4d8ffe qp32  NE>NE 28.0099 dB  worst drift 21.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[28/160] 01 20:12 p4r2controle19_360p main 4d8ffe qp40  NE>NE 25.3097 dB  worst drift 14.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[29/160] 01 20:13 p4r2controle19_360p main 6aa9cf qp16  NE>NE 41.146 dB  worst drift 9.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[30/160] 01 20:13 p4r2controle19_360p main 6aa9cf qp24  NE>NE 39.1558 dB  worst drift 14.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[31/160] 01 20:13 p4r2controle19_360p main 6aa9cf qp32  NE>NE 36.2392 dB  worst drift 19.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[32/160] 01 20:13 p4r2controle19_360p main 6aa9cf qp40  NE>NE 32.2317 dB  worst drift 15.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[33/160] 01 20:14 p4r2controle19_360p main 6eb39d qp16  NE>NE 39.356 dB  worst drift 8.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[34/160] 01 20:14 p4r2controle19_360p main 6eb39d qp24  NE>NE 37.1643 dB  worst drift 16.3 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[35/160] 01 20:14 p4r2controle19_360p main 6eb39d qp32  NE>NE 33.7564 dB  worst drift 27.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[36/160] 01 20:14 p4r2controle19_360p main 6eb39d qp40  NE>NE 29.9559 dB  worst drift 22.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[37/160] 01 20:14 p4r2controle19_360p main 73f232 qp16  NE>NE 39.0597 dB  worst drift 9.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[38/160] 01 20:15 p4r2controle19_360p main 73f232 qp24  NE>NE 37.0544 dB  worst drift 16.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[39/160] 01 20:15 p4r2controle19_360p main 73f232 qp32  NE>NE 33.8856 dB  worst drift 18.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[40/160] 01 20:15 p4r2controle19_360p main 73f232 qp40  NE>NE 30.2447 dB  worst drift 13.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[41/160] 01 20:15 p4r2controle19_360p main 99b38e qp16  NE>NE 41.1692 dB  worst drift 17.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[42/160] 01 20:16 p4r2controle19_360p main 99b38e qp24  NE>NE 39.3241 dB  worst drift 24.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[43/160] 01 20:16 p4r2controle19_360p main 99b38e qp32  NE>NE 36.6188 dB  worst drift 23.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[44/160] 01 20:16 p4r2controle19_360p main 99b38e qp40  NE>NE 33.2148 dB  worst drift 14.1 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[45/160] 01 20:16 p4r2controle19_360p main a17620 qp16  NE>NE 38.6726 dB  worst drift 12.2 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[46/160] 01 20:17 p4r2controle19_360p main a17620 qp24  NE>NE 36.8171 dB  worst drift 20.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[47/160] 01 20:17 p4r2controle19_360p main a17620 qp32  NE>NE 33.961 dB  worst drift 21.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[48/160] 01 20:17 p4r2controle19_360p main a17620 qp40  NE>NE 30.6018 dB  worst drift 18.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[49/160] 01 20:17 p4r2controle19_360p main b2d792 qp16  NE>NE 39.6007 dB  worst drift 12.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[50/160] 01 20:18 p4r2controle19_360p main b2d792 qp24  NE>NE 37.9688 dB  worst drift 16.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[51/160] 01 20:18 p4r2controle19_360p main b2d792 qp32  NE>NE 35.4195 dB  worst drift 22.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[52/160] 01 20:18 p4r2controle19_360p main b2d792 qp40  NE>NE 32.1557 dB  worst drift 15.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[53/160] 01 20:18 p4r2controle19_360p main b8893c qp16  NE>NE 39.2997 dB  worst drift 11.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[54/160] 01 20:19 p4r2controle19_360p main b8893c qp24  NE>NE 37.5084 dB  worst drift 16.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[55/160] 01 20:19 p4r2controle19_360p main b8893c qp32  NE>NE 34.7296 dB  worst drift 18.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[56/160] 01 20:19 p4r2controle19_360p main b8893c qp40  NE>NE 31.0703 dB  worst drift 15.1 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[57/160] 01 20:19 p4r2controle19_360p main b91038 qp16  NE>NE 36.1542 dB  worst drift 12.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[58/160] 01 20:19 p4r2controle19_360p main b91038 qp24  NE>NE 34.4643 dB  worst drift 21.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[59/160] 01 20:20 p4r2controle19_360p main b91038 qp32  NE>NE 31.7395 dB  worst drift 19.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[60/160] 01 20:20 p4r2controle19_360p main b91038 qp40  NE>NE 28.5664 dB  worst drift 13.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[61/160] 01 20:20 p4r2controle19_360p main c33648 qp16  NE>NE 38.4306 dB  worst drift 9.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[62/160] 01 20:20 p4r2controle19_360p main c33648 qp24  NE>NE 36.6757 dB  worst drift 18.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[63/160] 01 20:21 p4r2controle19_360p main c33648 qp32  NE>NE 33.8628 dB  worst drift 17.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[64/160] 01 20:21 p4r2controle19_360p main c33648 qp40  NE>NE 30.3423 dB  worst drift 13.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[65/160] 01 20:21 p4r2controle19_360p main c52d75 qp16  NE>NE 36.9388 dB  worst drift 11.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[66/160] 01 20:21 p4r2controle19_360p main c52d75 qp24  NE>NE 35.2392 dB  worst drift 16.1 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[67/160] 01 20:22 p4r2controle19_360p main c52d75 qp32  NE>NE 32.1922 dB  worst drift 14.1 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[68/160] 01 20:22 p4r2controle19_360p main c52d75 qp40  NE>NE 28.4987 dB  worst drift 11.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[69/160] 01 20:22 p4r2controle19_360p main cd6bc1 qp16  NE>NE 35.5397 dB  worst drift 11.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[70/160] 01 20:22 p4r2controle19_360p main cd6bc1 qp24  NE>NE 33.7746 dB  worst drift 19.1 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[71/160] 01 20:23 p4r2controle19_360p main cd6bc1 qp32  NE>NE 30.835 dB  worst drift 21.2 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[72/160] 01 20:23 p4r2controle19_360p main cd6bc1 qp40  NE>NE 27.2158 dB  worst drift 14.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[73/160] 01 20:23 p4r2controle19_360p main db623c qp16  NE>NE 36.1881 dB  worst drift 12.2 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[74/160] 01 20:23 p4r2controle19_360p main db623c qp24  NE>NE 34.7762 dB  worst drift 16.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[75/160] 01 20:24 p4r2controle19_360p main db623c qp32  NE>NE 32.055 dB  worst drift 18.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[76/160] 01 20:24 p4r2controle19_360p main db623c qp40  NE>NE 28.6789 dB  worst drift 13.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[77/160] 01 20:24 p4r2controle19_360p main fda953 qp16  NE>NE 38.0901 dB  worst drift 11.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[78/160] 01 20:24 p4r2controle19_360p main fda953 qp24  NE>NE 36.0612 dB  worst drift 17.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[79/160] 01 20:24 p4r2controle19_360p main fda953 qp32  NE>NE 33.0697 dB  worst drift 23.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[80/160] 01 20:25 p4r2controle19_360p main fda953 qp40  NE>NE 29.7989 dB  worst drift 14.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[81/160] 01 20:25 p4r2controle19_360p i32  08ee5e qp16  NE>NE 40.0566 dB  worst drift 28.8 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[82/160] 01 20:25 p4r2controle19_360p i32  08ee5e qp24  NE>NE 37.8732 dB  worst drift 33.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[83/160] 01 20:25 p4r2controle19_360p i32  08ee5e qp32  NE>NE 34.1359 dB  worst drift 33.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[84/160] 01 20:26 p4r2controle19_360p i32  08ee5e qp40  NE>NE 30.0062 dB  worst drift 23.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[85/160] 01 20:26 p4r2controle19_360p i32  104c93 qp16  NE>NE 40.0073 dB  worst drift 16.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[86/160] 01 20:26 p4r2controle19_360p i32  104c93 qp24  NE>NE 37.7725 dB  worst drift 22.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[87/160] 01 20:26 p4r2controle19_360p i32  104c93 qp32  NE>NE 34.0921 dB  worst drift 30.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[88/160] 01 20:27 p4r2controle19_360p i32  104c93 qp40  NE>NE 29.8762 dB  worst drift 23.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[89/160] 01 20:27 p4r2controle19_360p i32  1e8830 qp16  NE>NE 35.8482 dB  worst drift 27.2 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[90/160] 01 20:27 p4r2controle19_360p i32  1e8830 qp24  NE>NE 34.3239 dB  worst drift 33.8 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[91/160] 01 20:27 p4r2controle19_360p i32  1e8830 qp32  NE>NE 31.0274 dB  worst drift 29.3 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[92/160] 01 20:28 p4r2controle19_360p i32  1e8830 qp40  NE>NE 26.9588 dB  worst drift 18.6 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[93/160] 01 20:28 p4r2controle19_360p i32  38a418 qp16  NE>NE 40.5379 dB  worst drift 27.3 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[94/160] 01 20:28 p4r2controle19_360p i32  38a418 qp24  NE>NE 38.4216 dB  worst drift 30.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[95/160] 01 20:28 p4r2controle19_360p i32  38a418 qp32  NE>NE 34.8858 dB  worst drift 31.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[96/160] 01 20:28 p4r2controle19_360p i32  38a418 qp40  NE>NE 30.5234 dB  worst drift 25.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[97/160] 01 20:29 p4r2controle19_360p i32  40fe4d qp16  NE>NE 37.322 dB  worst drift 23.3 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[98/160] 01 20:29 p4r2controle19_360p i32  40fe4d qp24  NE>NE 35.5429 dB  worst drift 29.6 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[99/160] 01 20:29 p4r2controle19_360p i32  40fe4d qp32  NE>NE 32.1566 dB  worst drift 33.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[100/160] 01 20:29 p4r2controle19_360p i32  40fe4d qp40  NE>NE 27.8656 dB  worst drift 18.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[101/160] 01 20:30 p4r2controle19_360p i32  45bb89 qp16  NE>NE 40.3105 dB  worst drift 22.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[102/160] 01 20:30 p4r2controle19_360p i32  45bb89 qp24  NE>NE 38.2288 dB  worst drift 29.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[103/160] 01 20:30 p4r2controle19_360p i32  45bb89 qp32  NE>NE 34.7893 dB  worst drift 30.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[104/160] 01 20:30 p4r2controle19_360p i32  45bb89 qp40  NE>NE 30.6095 dB  worst drift 23.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[105/160] 01 20:31 p4r2controle19_360p i32  4d8ffe qp16  NE>NE 33.1601 dB  worst drift 30.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[106/160] 01 20:31 p4r2controle19_360p i32  4d8ffe qp24  NE>NE 31.8027 dB  worst drift 36.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[107/160] 01 20:31 p4r2controle19_360p i32  4d8ffe qp32  NE>NE 28.9478 dB  worst drift 31.3 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[108/160] 01 20:31 p4r2controle19_360p i32  4d8ffe qp40  NE>NE 25.579 dB  worst drift 19.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[109/160] 01 20:32 p4r2controle19_360p i32  6aa9cf qp16  NE>NE 42.9746 dB  worst drift 22.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[110/160] 01 20:32 p4r2controle19_360p i32  6aa9cf qp24  NE>NE 40.8031 dB  worst drift 27.6 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[111/160] 01 20:32 p4r2controle19_360p i32  6aa9cf qp32  NE>NE 37.3432 dB  worst drift 29.0 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[112/160] 01 20:32 p4r2controle19_360p i32  6aa9cf qp40  NE>NE 32.8452 dB  worst drift 24.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[113/160] 01 20:33 p4r2controle19_360p i32  6eb39d qp16  NE>NE 40.2079 dB  worst drift 38.5 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[114/160] 01 20:33 p4r2controle19_360p i32  6eb39d qp24  NE>NE 37.7964 dB  worst drift 40.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[115/160] 01 20:33 p4r2controle19_360p i32  6eb39d qp32  NE>NE 34.0862 dB  worst drift 37.4 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[116/160] 01 20:33 p4r2controle19_360p i32  6eb39d qp40  NE>NE 30.0227 dB  worst drift 24.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[117/160] 01 20:34 p4r2controle19_360p i32  73f232 qp16  NE>NE 40.8465 dB  worst drift 26.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[118/160] 01 20:34 p4r2controle19_360p i32  73f232 qp24  NE>NE 38.564 dB  worst drift 33.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[119/160] 01 20:34 p4r2controle19_360p i32  73f232 qp32  NE>NE 34.8615 dB  worst drift 31.4 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[120/160] 01 20:34 p4r2controle19_360p i32  73f232 qp40  NE>NE 30.5677 dB  worst drift 24.0 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[121/160] 01 20:34 p4r2controle19_360p i32  99b38e qp16  NE>NE 43.1395 dB  worst drift 30.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[122/160] 01 20:35 p4r2controle19_360p i32  99b38e qp24  NE>NE 40.9343 dB  worst drift 33.1 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[123/160] 01 20:35 p4r2controle19_360p i32  99b38e qp32  NE>NE 37.6206 dB  worst drift 30.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[124/160] 01 20:35 p4r2controle19_360p i32  99b38e qp40  NE>NE 33.8579 dB  worst drift 28.5 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[125/160] 01 20:35 p4r2controle19_360p i32  a17620 qp16  NE>NE 41.2133 dB  worst drift 32.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[126/160] 01 20:36 p4r2controle19_360p i32  a17620 qp24  NE>NE 39.0739 dB  worst drift 35.9 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[127/160] 01 20:36 p4r2controle19_360p i32  a17620 qp32  NE>NE 35.4933 dB  worst drift 33.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[128/160] 01 20:36 p4r2controle19_360p i32  a17620 qp40  NE>NE 31.4476 dB  worst drift 25.4 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[129/160] 01 20:36 p4r2controle19_360p i32  b2d792 qp16  NE>NE 41.1778 dB  worst drift 24.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[130/160] 01 20:37 p4r2controle19_360p i32  b2d792 qp24  NE>NE 39.3239 dB  worst drift 24.0 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[131/160] 01 20:37 p4r2controle19_360p i32  b2d792 qp32  NE>NE 36.3977 dB  worst drift 30.6 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[132/160] 01 20:37 p4r2controle19_360p i32  b2d792 qp40  NE>NE 32.7513 dB  worst drift 24.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[133/160] 01 20:37 p4r2controle19_360p i32  b8893c qp16  NE>NE 41.357 dB  worst drift 29.0 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[134/160] 01 20:38 p4r2controle19_360p i32  b8893c qp24  NE>NE 39.3364 dB  worst drift 33.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[135/160] 01 20:38 p4r2controle19_360p i32  b8893c qp32  NE>NE 35.9707 dB  worst drift 30.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[136/160] 01 20:38 p4r2controle19_360p i32  b8893c qp40  NE>NE 31.7779 dB  worst drift 23.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[137/160] 01 20:38 p4r2controle19_360p i32  b91038 qp16  NE>NE 38.6508 dB  worst drift 32.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[138/160] 01 20:38 p4r2controle19_360p i32  b91038 qp24  NE>NE 36.7369 dB  worst drift 41.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[139/160] 01 20:39 p4r2controle19_360p i32  b91038 qp32  NE>NE 33.261 dB  worst drift 29.4 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[140/160] 01 20:39 p4r2controle19_360p i32  b91038 qp40  NE>NE 29.4174 dB  worst drift 20.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[141/160] 01 20:39 p4r2controle19_360p i32  c33648 qp16  NE>NE 40.2199 dB  worst drift 28.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[142/160] 01 20:39 p4r2controle19_360p i32  c33648 qp24  NE>NE 38.2911 dB  worst drift 33.8 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[143/160] 01 20:40 p4r2controle19_360p i32  c33648 qp32  NE>NE 35.0069 dB  worst drift 32.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[144/160] 01 20:40 p4r2controle19_360p i32  c33648 qp40  NE>NE 30.9892 dB  worst drift 22.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[145/160] 01 20:40 p4r2controle19_360p i32  c52d75 qp16  NE>NE 38.7441 dB  worst drift 31.6 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[146/160] 01 20:40 p4r2controle19_360p i32  c52d75 qp24  NE>NE 36.9537 dB  worst drift 33.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[147/160] 01 20:41 p4r2controle19_360p i32  c52d75 qp32  NE>NE 33.7991 dB  worst drift 29.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[148/160] 01 20:41 p4r2controle19_360p i32  c52d75 qp40  NE>NE 29.626 dB  worst drift 23.4 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[149/160] 01 20:41 p4r2controle19_360p i32  cd6bc1 qp16  NE>NE 38.1823 dB  worst drift 31.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[150/160] 01 20:41 p4r2controle19_360p i32  cd6bc1 qp24  NE>NE 36.2847 dB  worst drift 35.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[151/160] 01 20:42 p4r2controle19_360p i32  cd6bc1 qp32  NE>NE 32.7842 dB  worst drift 31.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[152/160] 01 20:42 p4r2controle19_360p i32  cd6bc1 qp40  NE>NE 28.3513 dB  worst drift 19.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[153/160] 01 20:42 p4r2controle19_360p i32  db623c qp16  NE>NE 38.5432 dB  worst drift 26.6 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[154/160] 01 20:42 p4r2controle19_360p i32  db623c qp24  NE>NE 37.0105 dB  worst drift 36.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[155/160] 01 20:43 p4r2controle19_360p i32  db623c qp32  NE>NE 33.6592 dB  worst drift 33.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[156/160] 01 20:43 p4r2controle19_360p i32  db623c qp40  NE>NE 29.4387 dB  worst drift 19.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[157/160] 01 20:43 p4r2controle19_360p i32  fda953 qp16  NE>NE 39.6844 dB  worst drift 28.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[158/160] 01 20:43 p4r2controle19_360p i32  fda953 qp24  NE>NE 37.3605 dB  worst drift 32.8 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[159/160] 01 20:43 p4r2controle19_360p i32  fda953 qp32  NE>NE 33.9145 dB  worst drift 31.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[160/160] 01 20:44 p4r2controle19_360p i32  fda953 qp40  NE>NE 30.275 dB  worst drift 25.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+== pass finished: 160 jobs attempted, 0.6 h
+
+== model r2_control_e19  (08:44 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_r2_control_e19
+PHASE=all  settings=p4r2controle19_360p
+160 jobs (setting x variant x clip x QP, 9 pairs each), 160 done, 0 to do
+== pass finished: 0 jobs attempted, 0.0 h
+== analysis after r2_control_e19  08:44 PM
+
+==== I-frame every 64 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 384.12 kbps 41.054 dB  QP24 205.52 kbps 39.307 dB  QP32 92.52 kbps 36.115 dB  QP40 39.66 kbps 32.0 dB
+  r2_b1_e19            clips 20  QP16 287.21 kbps 38.274 dB  QP24 147.82 kbps 36.315 dB  QP32 61.54 kbps 32.81 dB  QP40 25.28 kbps 28.437 dB
+                       vs released: BD-rate 47.68 %, BD-PSNR -1.647 dB
+                       vs control: BD-rate -77.63 %, BD-PSNR 6.78 dB
+  r2_b1_f32_e19        clips 20  QP16 366.08 kbps 39.369 dB  QP24 192.72 kbps 37.762 dB  QP32 82.02 kbps 34.609 dB  QP40 33.44 kbps 30.569 dB
+                       vs released: BD-rate 31.1 %, BD-PSNR -1.118 dB
+                       vs control: BD-rate -13.7 %, BD-PSNR 0.518 dB
+  r2_control_e19       clips 20  QP16 708.82 kbps 37.59 dB  QP24 445.24 kbps 35.802 dB  QP32 302.54 kbps 32.928 dB  QP40 198.49 kbps 29.435 dB
+                       vs released: BD-rate 468.91 %, BD-PSNR -7.998 dB
+  r2_control_f32_e19   clips 20  QP16 402.31 kbps 40.064 dB  QP24 219.25 kbps 38.191 dB  QP32 103.61 kbps 34.753 dB  QP40 42.55 kbps 30.433 dB
+                       vs released: BD-rate 48.68 %, BD-PSNR -1.64 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  51.42 dB  worst frame   30.0 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  51.29 dB  worst frame   29.7 dB  (80 jobs, 0 failures)
+  r2_b1_e19            npu>gpu  mean  42.94 dB  worst frame   19.8 dB  (80 jobs, 0 failures)
+  r2_b1_e19            gpu>npu  mean  44.04 dB  worst frame  19.72 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        npu>gpu  mean  47.25 dB  worst frame  23.49 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        gpu>npu  mean  47.62 dB  worst frame  22.12 dB  (80 jobs, 0 failures)
+  r2_control_e19       npu>gpu  mean  25.31 dB  worst frame   7.82 dB  (80 jobs, 0 failures)
+  r2_control_e19       gpu>npu  mean   27.4 dB  worst frame   7.56 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  34.72 dB  worst frame  11.37 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  36.89 dB  worst frame   18.0 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+  r2_b1_f32_e19 vs r2_control_f32_e19 npu>gpu: drift gain +12.53 dB, noise not measured yet; BD-PSNR vs control 0.518 dB (cost OK)
+  r2_b1_f32_e19 vs r2_control_f32_e19 gpu>npu: drift gain +10.73 dB, noise not measured yet; BD-PSNR vs control 0.518 dB (cost OK)
+  r2_b1_e19 vs r2_control_e19 npu>gpu: drift gain +17.62 dB, noise not measured yet; BD-PSNR vs control 6.78 dB (cost OK)
+  r2_b1_e19 vs r2_control_e19 gpu>npu: drift gain +16.64 dB, noise not measured yet; BD-PSNR vs control 6.78 dB (cost OK)
+
+==== I-frame every 32 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 535.65 kbps 41.069 dB  QP24 307.57 kbps 39.365 dB  QP32 145.2 kbps 36.199 dB  QP40 62.32 kbps 32.085 dB
+  r2_b1_e19            clips 20  QP16 402.21 kbps 38.796 dB  QP24 219.19 kbps 36.999 dB  QP32 93.73 kbps 33.639 dB  QP40 37.4 kbps 29.538 dB
+                       vs released: BD-rate 20.21 %, BD-PSNR -0.831 dB
+                       vs control: BD-rate -43.54 %, BD-PSNR 2.045 dB
+  r2_b1_f32_e19        clips 20  QP16 492.51 kbps 39.455 dB  QP24 279.2 kbps 37.94 dB  QP32 124.52 kbps 34.851 dB  QP40 50.29 kbps 30.841 dB
+                       vs released: BD-rate 20.39 %, BD-PSNR -0.817 dB
+                       vs control: BD-rate 26.27 %, BD-PSNR -1.016 dB
+  r2_control_e19       clips 20  QP16 504.43 kbps 39.609 dB  QP24 305.5 kbps 37.622 dB  QP32 203.53 kbps 34.212 dB  QP40 123.17 kbps 30.139 dB
+                       vs released: BD-rate 85.01 %, BD-PSNR -2.799 dB
+  r2_control_f32_e19   clips 20  QP16 480.64 kbps 40.929 dB  QP24 266.36 kbps 39.053 dB  QP32 119.22 kbps 35.557 dB  QP40 49.29 kbps 31.252 dB
+                       vs released: BD-rate -5.84 %, BD-PSNR 0.254 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  54.86 dB  worst frame   39.3 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  54.87 dB  worst frame  40.09 dB  (80 jobs, 0 failures)
+  r2_b1_e19            npu>gpu  mean  52.81 dB  worst frame  25.16 dB  (80 jobs, 0 failures)
+  r2_b1_e19            gpu>npu  mean  53.25 dB  worst frame   32.3 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        npu>gpu  mean  52.89 dB  worst frame   27.9 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        gpu>npu  mean  53.17 dB  worst frame  32.82 dB  (80 jobs, 0 failures)
+  r2_control_e19       npu>gpu  mean  39.99 dB  worst frame  16.29 dB  (80 jobs, 0 failures)
+  r2_control_e19       gpu>npu  mean  43.87 dB  worst frame  16.78 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  55.21 dB  worst frame  40.08 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  55.17 dB  worst frame  38.04 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+  r2_b1_f32_e19 vs r2_control_f32_e19 npu>gpu: drift gain -2.31 dB, noise not measured yet; BD-PSNR vs control -1.016 dB (cost too high)
+  r2_b1_f32_e19 vs r2_control_f32_e19 gpu>npu: drift gain -2.00 dB, noise not measured yet; BD-PSNR vs control -1.016 dB (cost too high)
+  r2_b1_e19 vs r2_control_e19 npu>gpu: drift gain +12.82 dB, noise not measured yet; BD-PSNR vs control 2.045 dB (cost OK)
+  r2_b1_e19 vs r2_control_e19 gpu>npu: drift gain +9.38 dB, noise not measured yet; BD-PSNR vs control 2.045 dB (cost OK)
+
+== written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/p4/results/summary.txt, quality.csv, drift.csv
+
+== model r2_control_s2_e19  (08:44 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_r2_control_s2_e19
+PHASE=all  settings=p4r2controls2e19_360p
+160 jobs (setting x variant x clip x QP, 9 pairs each), 0 done, 160 to do
+[1/160] 01 20:44 p4r2controls2e19_360p main 08ee5e qp16  NE>NE 37.5431 dB  worst drift 13.7 dB  all 9 ok  det 1111  29 s  elapsed 0.0 h  left ~1.3 h
+[2/160] 01 20:45 p4r2controls2e19_360p main 08ee5e qp24  NE>NE 35.617 dB  worst drift 27.2 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[3/160] 01 20:45 p4r2controls2e19_360p main 08ee5e qp32  NE>NE 32.6781 dB  worst drift 26.0 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[4/160] 01 20:45 p4r2controls2e19_360p main 08ee5e qp40  NE>NE 29.1277 dB  worst drift 17.9 dB  all 9 ok  det 1111  23 s  elapsed 0.0 h  left ~1.1 h
+[5/160] 01 20:46 p4r2controls2e19_360p main 104c93 qp16  NE>NE 37.7308 dB  worst drift 8.6 dB  all 9 ok  14 s  elapsed 0.0 h  left ~1.0 h
+[6/160] 01 20:46 p4r2controls2e19_360p main 104c93 qp24  NE>NE 35.7707 dB  worst drift 15.9 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.9 h
+[7/160] 01 20:46 p4r2controls2e19_360p main 104c93 qp32  NE>NE 32.6406 dB  worst drift 21.8 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.9 h
+[8/160] 01 20:46 p4r2controls2e19_360p main 104c93 qp40  NE>NE 28.9693 dB  worst drift 16.7 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.8 h
+[9/160] 01 20:47 p4r2controls2e19_360p main 1e8830 qp16  NE>NE 33.7223 dB  worst drift 8.5 dB  all 9 ok  14 s  elapsed 0.0 h  left ~0.8 h
+[10/160] 01 20:47 p4r2controls2e19_360p main 1e8830 qp24  NE>NE 32.1858 dB  worst drift 14.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.8 h
+[11/160] 01 20:47 p4r2controls2e19_360p main 1e8830 qp32  NE>NE 29.3855 dB  worst drift 18.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[12/160] 01 20:47 p4r2controls2e19_360p main 1e8830 qp40  NE>NE 25.9921 dB  worst drift 12.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[13/160] 01 20:48 p4r2controls2e19_360p main 38a418 qp16  NE>NE 38.231 dB  worst drift 9.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[14/160] 01 20:48 p4r2controls2e19_360p main 38a418 qp24  NE>NE 36.2479 dB  worst drift 15.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[15/160] 01 20:48 p4r2controls2e19_360p main 38a418 qp32  NE>NE 33.1865 dB  worst drift 24.5 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[16/160] 01 20:48 p4r2controls2e19_360p main 38a418 qp40  NE>NE 29.284 dB  worst drift 16.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[17/160] 01 20:48 p4r2controls2e19_360p main 40fe4d qp16  NE>NE 35.0617 dB  worst drift 7.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[18/160] 01 20:49 p4r2controls2e19_360p main 40fe4d qp24  NE>NE 33.3304 dB  worst drift 15.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.7 h
+[19/160] 01 20:49 p4r2controls2e19_360p main 40fe4d qp32  NE>NE 30.4398 dB  worst drift 21.1 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[20/160] 01 20:49 p4r2controls2e19_360p main 40fe4d qp40  NE>NE 26.7777 dB  worst drift 11.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[21/160] 01 20:49 p4r2controls2e19_360p main 45bb89 qp16  NE>NE 38.0269 dB  worst drift 9.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[22/160] 01 20:50 p4r2controls2e19_360p main 45bb89 qp24  NE>NE 36.0936 dB  worst drift 17.7 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[23/160] 01 20:50 p4r2controls2e19_360p main 45bb89 qp32  NE>NE 33.1278 dB  worst drift 22.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[24/160] 01 20:50 p4r2controls2e19_360p main 45bb89 qp40  NE>NE 29.4008 dB  worst drift 16.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[25/160] 01 20:50 p4r2controls2e19_360p main 4d8ffe qp16  NE>NE 31.6314 dB  worst drift 21.6 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[26/160] 01 20:51 p4r2controls2e19_360p main 4d8ffe qp24  NE>NE 30.3512 dB  worst drift 25.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[27/160] 01 20:51 p4r2controls2e19_360p main 4d8ffe qp32  NE>NE 27.9304 dB  worst drift 22.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[28/160] 01 20:51 p4r2controls2e19_360p main 4d8ffe qp40  NE>NE 25.1807 dB  worst drift 15.2 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[29/160] 01 20:51 p4r2controls2e19_360p main 6aa9cf qp16  NE>NE 41.1098 dB  worst drift 10.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[30/160] 01 20:52 p4r2controls2e19_360p main 6aa9cf qp24  NE>NE 39.091 dB  worst drift 14.4 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[31/160] 01 20:52 p4r2controls2e19_360p main 6aa9cf qp32  NE>NE 36.1119 dB  worst drift 19.7 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[32/160] 01 20:52 p4r2controls2e19_360p main 6aa9cf qp40  NE>NE 31.9647 dB  worst drift 17.8 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.6 h
+[33/160] 01 20:52 p4r2controls2e19_360p main 6eb39d qp16  NE>NE 39.3261 dB  worst drift 9.0 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[34/160] 01 20:53 p4r2controls2e19_360p main 6eb39d qp24  NE>NE 37.113 dB  worst drift 17.9 dB  all 9 ok  14 s  elapsed 0.1 h  left ~0.5 h
+[35/160] 01 20:53 p4r2controls2e19_360p main 6eb39d qp32  NE>NE 33.6842 dB  worst drift 29.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[36/160] 01 20:53 p4r2controls2e19_360p main 6eb39d qp40  NE>NE 29.8298 dB  worst drift 24.1 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[37/160] 01 20:53 p4r2controls2e19_360p main 73f232 qp16  NE>NE 39.0023 dB  worst drift 9.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[38/160] 01 20:53 p4r2controls2e19_360p main 73f232 qp24  NE>NE 36.989 dB  worst drift 19.1 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[39/160] 01 20:54 p4r2controls2e19_360p main 73f232 qp32  NE>NE 33.7713 dB  worst drift 17.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[40/160] 01 20:54 p4r2controls2e19_360p main 73f232 qp40  NE>NE 30.0713 dB  worst drift 17.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[41/160] 01 20:54 p4r2controls2e19_360p main 99b38e qp16  NE>NE 41.091 dB  worst drift 18.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[42/160] 01 20:54 p4r2controls2e19_360p main 99b38e qp24  NE>NE 39.2289 dB  worst drift 25.6 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[43/160] 01 20:55 p4r2controls2e19_360p main 99b38e qp32  NE>NE 36.4646 dB  worst drift 25.9 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[44/160] 01 20:55 p4r2controls2e19_360p main 99b38e qp40  NE>NE 32.9722 dB  worst drift 21.5 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[45/160] 01 20:55 p4r2controls2e19_360p main a17620 qp16  NE>NE 38.6228 dB  worst drift 13.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[46/160] 01 20:55 p4r2controls2e19_360p main a17620 qp24  NE>NE 36.7522 dB  worst drift 22.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[47/160] 01 20:56 p4r2controls2e19_360p main a17620 qp32  NE>NE 33.8311 dB  worst drift 24.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[48/160] 01 20:56 p4r2controls2e19_360p main a17620 qp40  NE>NE 30.3586 dB  worst drift 19.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[49/160] 01 20:56 p4r2controls2e19_360p main b2d792 qp16  NE>NE 39.5559 dB  worst drift 13.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[50/160] 01 20:56 p4r2controls2e19_360p main b2d792 qp24  NE>NE 37.8951 dB  worst drift 17.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[51/160] 01 20:57 p4r2controls2e19_360p main b2d792 qp32  NE>NE 35.2797 dB  worst drift 25.3 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[52/160] 01 20:57 p4r2controls2e19_360p main b2d792 qp40  NE>NE 31.9261 dB  worst drift 18.7 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.5 h
+[53/160] 01 20:57 p4r2controls2e19_360p main b8893c qp16  NE>NE 39.2862 dB  worst drift 13.0 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[54/160] 01 20:57 p4r2controls2e19_360p main b8893c qp24  NE>NE 37.4634 dB  worst drift 18.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[55/160] 01 20:58 p4r2controls2e19_360p main b8893c qp32  NE>NE 34.6049 dB  worst drift 22.1 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[56/160] 01 20:58 p4r2controls2e19_360p main b8893c qp40  NE>NE 30.8918 dB  worst drift 15.1 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[57/160] 01 20:58 p4r2controls2e19_360p main b91038 qp16  NE>NE 36.1209 dB  worst drift 12.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[58/160] 01 20:58 p4r2controls2e19_360p main b91038 qp24  NE>NE 34.4154 dB  worst drift 23.4 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[59/160] 01 20:58 p4r2controls2e19_360p main b91038 qp32  NE>NE 31.6215 dB  worst drift 20.1 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[60/160] 01 20:59 p4r2controls2e19_360p main b91038 qp40  NE>NE 28.3848 dB  worst drift 15.8 dB  all 9 ok  14 s  elapsed 0.2 h  left ~0.4 h
+[61/160] 01 20:59 p4r2controls2e19_360p main c33648 qp16  NE>NE 38.3937 dB  worst drift 10.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[62/160] 01 20:59 p4r2controls2e19_360p main c33648 qp24  NE>NE 36.6237 dB  worst drift 18.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[63/160] 01 20:59 p4r2controls2e19_360p main c33648 qp32  NE>NE 33.7577 dB  worst drift 20.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[64/160] 01 21:00 p4r2controls2e19_360p main c33648 qp40  NE>NE 30.1583 dB  worst drift 16.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[65/160] 01 21:00 p4r2controls2e19_360p main c52d75 qp16  NE>NE 36.9257 dB  worst drift 11.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[66/160] 01 21:00 p4r2controls2e19_360p main c52d75 qp24  NE>NE 35.1527 dB  worst drift 18.0 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[67/160] 01 21:00 p4r2controls2e19_360p main c52d75 qp32  NE>NE 32.0519 dB  worst drift 19.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[68/160] 01 21:01 p4r2controls2e19_360p main c52d75 qp40  NE>NE 28.2714 dB  worst drift 12.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[69/160] 01 21:01 p4r2controls2e19_360p main cd6bc1 qp16  NE>NE 35.5035 dB  worst drift 10.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[70/160] 01 21:01 p4r2controls2e19_360p main cd6bc1 qp24  NE>NE 33.7076 dB  worst drift 19.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[71/160] 01 21:01 p4r2controls2e19_360p main cd6bc1 qp32  NE>NE 30.7228 dB  worst drift 21.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[72/160] 01 21:02 p4r2controls2e19_360p main cd6bc1 qp40  NE>NE 27.027 dB  worst drift 15.4 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[73/160] 01 21:02 p4r2controls2e19_360p main db623c qp16  NE>NE 36.1779 dB  worst drift 12.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[74/160] 01 21:02 p4r2controls2e19_360p main db623c qp24  NE>NE 34.7215 dB  worst drift 18.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[75/160] 01 21:02 p4r2controls2e19_360p main db623c qp32  NE>NE 31.9625 dB  worst drift 21.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.4 h
+[76/160] 01 21:03 p4r2controls2e19_360p main db623c qp40  NE>NE 28.4889 dB  worst drift 15.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[77/160] 01 21:03 p4r2controls2e19_360p main fda953 qp16  NE>NE 38.0434 dB  worst drift 11.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[78/160] 01 21:03 p4r2controls2e19_360p main fda953 qp24  NE>NE 35.9805 dB  worst drift 17.6 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[79/160] 01 21:03 p4r2controls2e19_360p main fda953 qp32  NE>NE 32.9325 dB  worst drift 23.3 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[80/160] 01 21:03 p4r2controls2e19_360p main fda953 qp40  NE>NE 29.6147 dB  worst drift 17.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[81/160] 01 21:04 p4r2controls2e19_360p i32  08ee5e qp16  NE>NE 40.0524 dB  worst drift 29.8 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[82/160] 01 21:04 p4r2controls2e19_360p i32  08ee5e qp24  NE>NE 37.8244 dB  worst drift 34.8 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[83/160] 01 21:04 p4r2controls2e19_360p i32  08ee5e qp32  NE>NE 34.0075 dB  worst drift 33.9 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[84/160] 01 21:04 p4r2controls2e19_360p i32  08ee5e qp40  NE>NE 29.9076 dB  worst drift 23.7 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[85/160] 01 21:05 p4r2controls2e19_360p i32  104c93 qp16  NE>NE 39.9824 dB  worst drift 16.5 dB  all 9 ok  14 s  elapsed 0.3 h  left ~0.3 h
+[86/160] 01 21:05 p4r2controls2e19_360p i32  104c93 qp24  NE>NE 37.702 dB  worst drift 25.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[87/160] 01 21:05 p4r2controls2e19_360p i32  104c93 qp32  NE>NE 33.9564 dB  worst drift 30.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[88/160] 01 21:05 p4r2controls2e19_360p i32  104c93 qp40  NE>NE 29.7829 dB  worst drift 23.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[89/160] 01 21:06 p4r2controls2e19_360p i32  1e8830 qp16  NE>NE 35.8233 dB  worst drift 26.2 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[90/160] 01 21:06 p4r2controls2e19_360p i32  1e8830 qp24  NE>NE 34.2706 dB  worst drift 36.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[91/160] 01 21:06 p4r2controls2e19_360p i32  1e8830 qp32  NE>NE 30.9413 dB  worst drift 32.8 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[92/160] 01 21:06 p4r2controls2e19_360p i32  1e8830 qp40  NE>NE 26.8631 dB  worst drift 19.8 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[93/160] 01 21:07 p4r2controls2e19_360p i32  38a418 qp16  NE>NE 40.513 dB  worst drift 28.6 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[94/160] 01 21:07 p4r2controls2e19_360p i32  38a418 qp24  NE>NE 38.3435 dB  worst drift 28.1 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[95/160] 01 21:07 p4r2controls2e19_360p i32  38a418 qp32  NE>NE 34.7854 dB  worst drift 33.1 dB  all 9 ok  15 s  elapsed 0.4 h  left ~0.3 h
+[96/160] 01 21:07 p4r2controls2e19_360p i32  38a418 qp40  NE>NE 30.4165 dB  worst drift 25.3 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[97/160] 01 21:08 p4r2controls2e19_360p i32  40fe4d qp16  NE>NE 37.303 dB  worst drift 24.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[98/160] 01 21:08 p4r2controls2e19_360p i32  40fe4d qp24  NE>NE 35.4988 dB  worst drift 29.7 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.3 h
+[99/160] 01 21:08 p4r2controls2e19_360p i32  40fe4d qp32  NE>NE 32.0891 dB  worst drift 32.6 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[100/160] 01 21:08 p4r2controls2e19_360p i32  40fe4d qp40  NE>NE 27.7838 dB  worst drift 19.2 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[101/160] 01 21:08 p4r2controls2e19_360p i32  45bb89 qp16  NE>NE 40.277 dB  worst drift 23.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[102/160] 01 21:09 p4r2controls2e19_360p i32  45bb89 qp24  NE>NE 38.155 dB  worst drift 29.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[103/160] 01 21:09 p4r2controls2e19_360p i32  45bb89 qp32  NE>NE 34.6721 dB  worst drift 30.6 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[104/160] 01 21:09 p4r2controls2e19_360p i32  45bb89 qp40  NE>NE 30.4964 dB  worst drift 23.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[105/160] 01 21:09 p4r2controls2e19_360p i32  4d8ffe qp16  NE>NE 33.1492 dB  worst drift 37.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[106/160] 01 21:10 p4r2controls2e19_360p i32  4d8ffe qp24  NE>NE 31.7711 dB  worst drift 37.0 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[107/160] 01 21:10 p4r2controls2e19_360p i32  4d8ffe qp32  NE>NE 28.8868 dB  worst drift 32.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[108/160] 01 21:10 p4r2controls2e19_360p i32  4d8ffe qp40  NE>NE 25.5165 dB  worst drift 20.9 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[109/160] 01 21:10 p4r2controls2e19_360p i32  6aa9cf qp16  NE>NE 42.9653 dB  worst drift 22.4 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[110/160] 01 21:11 p4r2controls2e19_360p i32  6aa9cf qp24  NE>NE 40.7513 dB  worst drift 28.5 dB  all 9 ok  14 s  elapsed 0.4 h  left ~0.2 h
+[111/160] 01 21:11 p4r2controls2e19_360p i32  6aa9cf qp32  NE>NE 37.222 dB  worst drift 30.0 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[112/160] 01 21:11 p4r2controls2e19_360p i32  6aa9cf qp40  NE>NE 32.7536 dB  worst drift 23.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[113/160] 01 21:11 p4r2controls2e19_360p i32  6eb39d qp16  NE>NE 40.1842 dB  worst drift 39.5 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[114/160] 01 21:12 p4r2controls2e19_360p i32  6eb39d qp24  NE>NE 37.7529 dB  worst drift 40.0 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[115/160] 01 21:12 p4r2controls2e19_360p i32  6eb39d qp32  NE>NE 34.0208 dB  worst drift 37.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[116/160] 01 21:12 p4r2controls2e19_360p i32  6eb39d qp40  NE>NE 29.9889 dB  worst drift 25.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[117/160] 01 21:12 p4r2controls2e19_360p i32  73f232 qp16  NE>NE 40.7916 dB  worst drift 29.9 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[118/160] 01 21:13 p4r2controls2e19_360p i32  73f232 qp24  NE>NE 38.5161 dB  worst drift 35.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[119/160] 01 21:13 p4r2controls2e19_360p i32  73f232 qp32  NE>NE 34.7613 dB  worst drift 31.5 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[120/160] 01 21:13 p4r2controls2e19_360p i32  73f232 qp40  NE>NE 30.4921 dB  worst drift 23.4 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[121/160] 01 21:13 p4r2controls2e19_360p i32  99b38e qp16  NE>NE 43.0986 dB  worst drift 33.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[122/160] 01 21:13 p4r2controls2e19_360p i32  99b38e qp24  NE>NE 40.8423 dB  worst drift 34.5 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[123/160] 01 21:14 p4r2controls2e19_360p i32  99b38e qp32  NE>NE 37.5 dB  worst drift 33.1 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.2 h
+[124/160] 01 21:14 p4r2controls2e19_360p i32  99b38e qp40  NE>NE 33.7918 dB  worst drift 29.4 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[125/160] 01 21:14 p4r2controls2e19_360p i32  a17620 qp16  NE>NE 41.1692 dB  worst drift 30.9 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[126/160] 01 21:14 p4r2controls2e19_360p i32  a17620 qp24  NE>NE 38.9919 dB  worst drift 38.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[127/160] 01 21:15 p4r2controls2e19_360p i32  a17620 qp32  NE>NE 35.3892 dB  worst drift 33.2 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[128/160] 01 21:15 p4r2controls2e19_360p i32  a17620 qp40  NE>NE 31.3334 dB  worst drift 26.1 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[129/160] 01 21:15 p4r2controls2e19_360p i32  b2d792 qp16  NE>NE 41.1583 dB  worst drift 24.3 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[130/160] 01 21:15 p4r2controls2e19_360p i32  b2d792 qp24  NE>NE 39.2745 dB  worst drift 25.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[131/160] 01 21:16 p4r2controls2e19_360p i32  b2d792 qp32  NE>NE 36.2983 dB  worst drift 31.8 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[132/160] 01 21:16 p4r2controls2e19_360p i32  b2d792 qp40  NE>NE 32.6948 dB  worst drift 24.0 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[133/160] 01 21:16 p4r2controls2e19_360p i32  b8893c qp16  NE>NE 41.3404 dB  worst drift 29.5 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[134/160] 01 21:16 p4r2controls2e19_360p i32  b8893c qp24  NE>NE 39.2901 dB  worst drift 34.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[135/160] 01 21:17 p4r2controls2e19_360p i32  b8893c qp32  NE>NE 35.8663 dB  worst drift 32.7 dB  all 9 ok  14 s  elapsed 0.5 h  left ~0.1 h
+[136/160] 01 21:17 p4r2controls2e19_360p i32  b8893c qp40  NE>NE 31.7197 dB  worst drift 25.3 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[137/160] 01 21:17 p4r2controls2e19_360p i32  b91038 qp16  NE>NE 38.6185 dB  worst drift 31.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[138/160] 01 21:17 p4r2controls2e19_360p i32  b91038 qp24  NE>NE 36.6967 dB  worst drift 41.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[139/160] 01 21:18 p4r2controls2e19_360p i32  b91038 qp32  NE>NE 33.1613 dB  worst drift 29.3 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[140/160] 01 21:18 p4r2controls2e19_360p i32  b91038 qp40  NE>NE 29.3267 dB  worst drift 21.3 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[141/160] 01 21:18 p4r2controls2e19_360p i32  c33648 qp16  NE>NE 40.1952 dB  worst drift 29.3 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[142/160] 01 21:18 p4r2controls2e19_360p i32  c33648 qp24  NE>NE 38.2408 dB  worst drift 33.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[143/160] 01 21:18 p4r2controls2e19_360p i32  c33648 qp32  NE>NE 34.8872 dB  worst drift 32.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[144/160] 01 21:19 p4r2controls2e19_360p i32  c33648 qp40  NE>NE 30.9007 dB  worst drift 22.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[145/160] 01 21:19 p4r2controls2e19_360p i32  c52d75 qp16  NE>NE 38.7228 dB  worst drift 32.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[146/160] 01 21:19 p4r2controls2e19_360p i32  c52d75 qp24  NE>NE 36.9078 dB  worst drift 35.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[147/160] 01 21:19 p4r2controls2e19_360p i32  c52d75 qp32  NE>NE 33.7212 dB  worst drift 31.5 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.1 h
+[148/160] 01 21:20 p4r2controls2e19_360p i32  c52d75 qp40  NE>NE 29.5571 dB  worst drift 24.6 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[149/160] 01 21:20 p4r2controls2e19_360p i32  cd6bc1 qp16  NE>NE 38.1389 dB  worst drift 32.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[150/160] 01 21:20 p4r2controls2e19_360p i32  cd6bc1 qp24  NE>NE 36.2136 dB  worst drift 35.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[151/160] 01 21:20 p4r2controls2e19_360p i32  cd6bc1 qp32  NE>NE 32.6839 dB  worst drift 32.2 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[152/160] 01 21:21 p4r2controls2e19_360p i32  cd6bc1 qp40  NE>NE 28.2296 dB  worst drift 18.7 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[153/160] 01 21:21 p4r2controls2e19_360p i32  db623c qp16  NE>NE 38.5236 dB  worst drift 28.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[154/160] 01 21:21 p4r2controls2e19_360p i32  db623c qp24  NE>NE 36.9505 dB  worst drift 36.8 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[155/160] 01 21:21 p4r2controls2e19_360p i32  db623c qp32  NE>NE 33.594 dB  worst drift 34.1 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[156/160] 01 21:22 p4r2controls2e19_360p i32  db623c qp40  NE>NE 29.3541 dB  worst drift 20.9 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[157/160] 01 21:22 p4r2controls2e19_360p i32  fda953 qp16  NE>NE 39.6756 dB  worst drift 28.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[158/160] 01 21:22 p4r2controls2e19_360p i32  fda953 qp24  NE>NE 37.3078 dB  worst drift 33.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[159/160] 01 21:22 p4r2controls2e19_360p i32  fda953 qp32  NE>NE 33.8135 dB  worst drift 32.4 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+[160/160] 01 21:22 p4r2controls2e19_360p i32  fda953 qp40  NE>NE 30.2362 dB  worst drift 26.0 dB  all 9 ok  14 s  elapsed 0.6 h  left ~0.0 h
+== pass finished: 160 jobs attempted, 0.6 h
+
+== model r2_control_s2_e19  (09:23 PM)  bundle /Users/shamsalani/Downloads/duplexnvc-baseline/bundles/tb_r2_control_s2_e19
+PHASE=all  settings=p4r2controls2e19_360p
+160 jobs (setting x variant x clip x QP, 9 pairs each), 160 done, 0 to do
+== pass finished: 0 jobs attempted, 0.0 h
+== analysis after r2_control_s2_e19  09:23 PM
+
+==== I-frame every 64 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 384.12 kbps 41.054 dB  QP24 205.52 kbps 39.307 dB  QP32 92.52 kbps 36.115 dB  QP40 39.66 kbps 32.0 dB
+  r2_b1_e19            clips 20  QP16 287.21 kbps 38.274 dB  QP24 147.82 kbps 36.315 dB  QP32 61.54 kbps 32.81 dB  QP40 25.28 kbps 28.437 dB
+                       vs released: BD-rate 47.68 %, BD-PSNR -1.647 dB
+                       vs control: BD-rate -77.63 %, BD-PSNR 6.78 dB
+  r2_b1_f32_e19        clips 20  QP16 366.08 kbps 39.369 dB  QP24 192.72 kbps 37.762 dB  QP32 82.02 kbps 34.609 dB  QP40 33.44 kbps 30.569 dB
+                       vs released: BD-rate 31.1 %, BD-PSNR -1.118 dB
+                       vs control: BD-rate -13.7 %, BD-PSNR 0.518 dB
+  r2_control_e19       clips 20  QP16 708.82 kbps 37.59 dB  QP24 445.24 kbps 35.802 dB  QP32 302.54 kbps 32.928 dB  QP40 198.49 kbps 29.435 dB
+                       vs released: BD-rate 468.91 %, BD-PSNR -7.998 dB
+  r2_control_f32_e19   clips 20  QP16 402.31 kbps 40.064 dB  QP24 219.25 kbps 38.191 dB  QP32 103.61 kbps 34.753 dB  QP40 42.55 kbps 30.433 dB
+                       vs released: BD-rate 48.68 %, BD-PSNR -1.64 dB
+  r2_control_s2_e19    clips 20  QP16 699.29 kbps 37.555 dB  QP24 434.71 kbps 35.737 dB  QP32 280.63 kbps 32.809 dB  QP40 174.85 kbps 29.235 dB
+                       vs released: BD-rate 451.9 %, BD-PSNR -7.778 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  51.42 dB  worst frame   30.0 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  51.29 dB  worst frame   29.7 dB  (80 jobs, 0 failures)
+  r2_b1_e19            npu>gpu  mean  42.94 dB  worst frame   19.8 dB  (80 jobs, 0 failures)
+  r2_b1_e19            gpu>npu  mean  44.04 dB  worst frame  19.72 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        npu>gpu  mean  47.25 dB  worst frame  23.49 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        gpu>npu  mean  47.62 dB  worst frame  22.12 dB  (80 jobs, 0 failures)
+  r2_control_e19       npu>gpu  mean  25.31 dB  worst frame   7.82 dB  (80 jobs, 0 failures)
+  r2_control_e19       gpu>npu  mean   27.4 dB  worst frame   7.56 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  34.72 dB  worst frame  11.37 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  36.89 dB  worst frame   18.0 dB  (80 jobs, 0 failures)
+  r2_control_s2_e19    npu>gpu  mean  26.36 dB  worst frame   8.01 dB  (80 jobs, 0 failures)
+  r2_control_s2_e19    gpu>npu  mean  28.45 dB  worst frame   7.82 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+  r2_b1_f32_e19 vs r2_control_f32_e19 npu>gpu: drift gain +12.53 dB, noise 1.05 dB -> ABOVE noise; BD-PSNR vs control 0.518 dB (cost OK)
+  r2_b1_f32_e19 vs r2_control_f32_e19 gpu>npu: drift gain +10.73 dB, noise 1.05 dB -> ABOVE noise; BD-PSNR vs control 0.518 dB (cost OK)
+  r2_b1_e19 vs r2_control_e19 npu>gpu: drift gain +17.62 dB, noise 1.05 dB -> ABOVE noise; BD-PSNR vs control 6.78 dB (cost OK)
+  r2_b1_e19 vs r2_control_e19 gpu>npu: drift gain +16.64 dB, noise 1.05 dB -> ABOVE noise; BD-PSNR vs control 6.78 dB (cost OK)
+
+==== I-frame every 32 ====
+Quality, NE -> NE (mean over clips)
+  released             clips 20  QP16 535.65 kbps 41.069 dB  QP24 307.57 kbps 39.365 dB  QP32 145.2 kbps 36.199 dB  QP40 62.32 kbps 32.085 dB
+  r2_b1_e19            clips 20  QP16 402.21 kbps 38.796 dB  QP24 219.19 kbps 36.999 dB  QP32 93.73 kbps 33.639 dB  QP40 37.4 kbps 29.538 dB
+                       vs released: BD-rate 20.21 %, BD-PSNR -0.831 dB
+                       vs control: BD-rate -43.54 %, BD-PSNR 2.045 dB
+  r2_b1_f32_e19        clips 20  QP16 492.51 kbps 39.455 dB  QP24 279.2 kbps 37.94 dB  QP32 124.52 kbps 34.851 dB  QP40 50.29 kbps 30.841 dB
+                       vs released: BD-rate 20.39 %, BD-PSNR -0.817 dB
+                       vs control: BD-rate 26.27 %, BD-PSNR -1.016 dB
+  r2_control_e19       clips 20  QP16 504.43 kbps 39.609 dB  QP24 305.5 kbps 37.622 dB  QP32 203.53 kbps 34.212 dB  QP40 123.17 kbps 30.139 dB
+                       vs released: BD-rate 85.01 %, BD-PSNR -2.799 dB
+  r2_control_f32_e19   clips 20  QP16 480.64 kbps 40.929 dB  QP24 266.36 kbps 39.053 dB  QP32 119.22 kbps 35.557 dB  QP40 49.29 kbps 31.252 dB
+                       vs released: BD-rate -5.84 %, BD-PSNR 0.254 dB
+  r2_control_s2_e19    clips 20  QP16 501.74 kbps 39.584 dB  QP24 300.09 kbps 37.565 dB  QP32 191.55 kbps 34.113 dB  QP40 120.62 kbps 30.057 dB
+                       vs released: BD-rate 80.06 %, BD-PSNR -2.663 dB
+Drift (PSNR-Y of the other processor's decode vs the encoder's reconstruction; higher = less drift)
+  released             npu>gpu  mean  54.86 dB  worst frame   39.3 dB  (80 jobs, 0 failures)
+  released             gpu>npu  mean  54.87 dB  worst frame  40.09 dB  (80 jobs, 0 failures)
+  r2_b1_e19            npu>gpu  mean  52.81 dB  worst frame  25.16 dB  (80 jobs, 0 failures)
+  r2_b1_e19            gpu>npu  mean  53.25 dB  worst frame   32.3 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        npu>gpu  mean  52.89 dB  worst frame   27.9 dB  (80 jobs, 0 failures)
+  r2_b1_f32_e19        gpu>npu  mean  53.17 dB  worst frame  32.82 dB  (80 jobs, 0 failures)
+  r2_control_e19       npu>gpu  mean  39.99 dB  worst frame  16.29 dB  (80 jobs, 0 failures)
+  r2_control_e19       gpu>npu  mean  43.87 dB  worst frame  16.78 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   npu>gpu  mean  55.21 dB  worst frame  40.08 dB  (80 jobs, 0 failures)
+  r2_control_f32_e19   gpu>npu  mean  55.17 dB  worst frame  38.04 dB  (80 jobs, 0 failures)
+  r2_control_s2_e19    npu>gpu  mean  40.47 dB  worst frame  16.52 dB  (80 jobs, 0 failures)
+  r2_control_s2_e19    gpu>npu  mean   44.5 dB  worst frame  17.29 dB  (80 jobs, 0 failures)
+Decision: B1's drift gain over its control > |r2_control_s2 - r2_control|, BD-PSNR vs the control > -0.2 dB
+  r2_b1_f32_e19 vs r2_control_f32_e19 npu>gpu: drift gain -2.31 dB, noise 0.48 dB -> within noise; BD-PSNR vs control -1.016 dB (cost too high)
+  r2_b1_f32_e19 vs r2_control_f32_e19 gpu>npu: drift gain -2.00 dB, noise 0.63 dB -> within noise; BD-PSNR vs control -1.016 dB (cost too high)
+  r2_b1_e19 vs r2_control_e19 npu>gpu: drift gain +12.82 dB, noise 0.48 dB -> ABOVE noise; BD-PSNR vs control 2.045 dB (cost OK)
+  r2_b1_e19 vs r2_control_e19 gpu>npu: drift gain +9.38 dB, noise 0.63 dB -> ABOVE noise; BD-PSNR vs control 2.045 dB (cost OK)
+
+== written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/p4/results/summary.txt, quality.csv, drift.csv
+== PART 4 END  Tue 01 Dec 09:23 PM
