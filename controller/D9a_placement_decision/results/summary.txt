@@ -1,0 +1,43 @@
+30 fps placements per setting: mlvc_540p 2, mlvcs_720p 3, mlvc_360p 9, mlvcs_540p 9
+Settings with no 30 fps placement: mlvc_1080p, mlvc_720p, mlvcs_1080p
+Bit costs within 0.4 pp are treated as equal (largest GPU>GPU difference from NE>NE, rounded up); GPU>GPU against NE>NE (main structure): mlvc_360p -0.31, mlvc_540p -0.39, mlvcs_540p -0.07, mlvcs_720p -0.15
+
+== peer runs both networks on the NE; no bound
+  mlvc_540p: choice 1 GPU>NE (635.1 mJ, +2.20 % bits); no other placement on the front has fewer bits
+  mlvcs_720p: choice 1 GPU>NE (333.4 mJ, +1.99 % bits); no other placement on the front has fewer bits
+  mlvc_360p: choice 1 NE>NE (65.3 mJ, +0.00 % bits); no other placement on the front has fewer bits
+  mlvcs_540p: choice 1 NE>NE (45.0 mJ, +0.00 % bits); no other placement on the front has fewer bits
+
+== peer runs both networks on the NE; A2 bound when mismatched
+  mlvc_540p: choice 1 GPU>NE (635.1 mJ, +17.43 % bits); no other placement on the front has fewer bits
+  mlvcs_720p: choice 1 GPU>NE (333.4 mJ, +5.68 % bits); no other placement on the front has fewer bits
+  mlvc_360p: choice 1 NE>NE (65.3 mJ, +0.00 % bits); no other placement on the front has fewer bits
+  mlvcs_540p: choice 1 NE>NE (45.0 mJ, +0.00 % bits); no other placement on the front has fewer bits
+
+== peer runs both networks on the GPU; no bound
+  mlvc_540p: choice 1 GPU>NE (635.1 mJ, +2.01 % bits); no other placement on the front has fewer bits
+  mlvcs_720p: choice 1 GPU>NE (333.4 mJ, +1.92 % bits) -> GPU>GPU (835.1 mJ, -0.15 % bits): -2.07 pp bits for 2.5x energy
+  mlvc_360p: choice 1 NE>NE (65.3 mJ, +3.69 % bits) -> GPU>GPU (431.6 mJ, -0.31 % bits): -4.00 pp bits for 6.6x energy
+  mlvc_360p: choice 1 NE>NE (65.3 mJ, +3.69 % bits) -> NE>GPU (212.3 mJ, +1.71 % bits): -1.98 pp bits for 3.2x energy
+  mlvcs_540p: choice 1 NE>NE (45.0 mJ, +3.02 % bits) -> GPU>GPU (340.0 mJ, -0.07 % bits): -3.09 pp bits for 7.6x energy
+  mlvcs_540p: choice 1 NE>NE (45.0 mJ, +3.02 % bits) -> NE>GPU (125.2 mJ, +1.44 % bits): -1.58 pp bits for 2.8x energy
+
+== peer runs both networks on the GPU; A2 bound when mismatched
+  mlvc_540p: choice 1 GPU>NE (635.1 mJ, +17.23 % bits); no other placement on the front has fewer bits
+  mlvcs_720p: choice 1 GPU>NE (333.4 mJ, +5.61 % bits) -> GPU>GPU (835.1 mJ, -0.15 % bits): -5.76 pp bits for 2.5x energy
+  mlvc_360p: choice 1 NE>NE (65.3 mJ, +38.21 % bits) -> GPU>GPU (431.6 mJ, -0.31 % bits): -38.52 pp bits for 6.6x energy
+  mlvc_360p: choice 1 NE>NE (65.3 mJ, +38.21 % bits) -> NE>GPU (212.3 mJ, +19.00 % bits): -19.21 pp bits for 3.2x energy
+  mlvcs_540p: choice 1 NE>NE (45.0 mJ, +10.95 % bits) -> GPU>GPU (340.0 mJ, -0.07 % bits): -11.02 pp bits for 7.6x energy
+  mlvcs_540p: choice 1 NE>NE (45.0 mJ, +10.95 % bits) -> NE>GPU (125.2 mJ, +5.42 % bits): -5.53 pp bits for 2.8x energy
+
+== both ends use the same placement; no bound
+  mlvc_540p: choice 1 GPU>NE (635.1 mJ, +4.41 % bits); no other placement on the front has fewer bits
+  mlvcs_720p: choice 1 GPU>NE (333.4 mJ, +3.98 % bits) -> GPU>GPU (835.1 mJ, -0.15 % bits): -4.13 pp bits for 2.5x energy
+  mlvc_360p: choice 1 NE>NE (65.3 mJ, +0.00 % bits); no other placement on the front has fewer bits
+  mlvcs_540p: choice 1 NE>NE (45.0 mJ, +0.00 % bits); no other placement on the front has fewer bits
+
+== both ends use the same placement; A2 bound when mismatched
+  mlvc_540p: choice 1 GPU>NE (635.1 mJ, +34.85 % bits); no other placement on the front has fewer bits
+  mlvcs_720p: choice 1 GPU>NE (333.4 mJ, +11.37 % bits) -> GPU>GPU (835.1 mJ, -0.15 % bits): -11.52 pp bits for 2.5x energy
+  mlvc_360p: choice 1 NE>NE (65.3 mJ, +0.00 % bits); no other placement on the front has fewer bits
+  mlvcs_540p: choice 1 NE>NE (45.0 mJ, +0.00 % bits); no other placement on the front has fewer bits
