@@ -1,0 +1,32 @@
+
+== D10 START  Tue 01 Dec 09:53 PM   Apple M4 Max, Mac16,5; macOS 26.3
+STOPPED: turn Wi-Fi off (and Bluetooth), then run again.
+== CHECKS FAILED: nothing was run
+
+== D10 START  Tue 01 Dec 09:53 PM   Apple M4 Max, Mac16,5; macOS 26.3
+== building R0 (a few minutes)
+== BUILD FAILED (log: /Users/warda/Downloads/duplexnvc-baseline/d10/r0/build.log)
+CMake Error at /Users/warda/Downloads/duplexnvc-baseline/d10/r0/build/CMakeFiles/fc-stamp/boost/download-boost.cmake:163 (message):
+    error: downloading 'https://github.com/boostorg/boost/releases/download/boost-1.91.0-1/boost-1.91.0-1-cmake.tar.xz' failed
+          error: downloading 'https://github.com/boostorg/boost/releases/download/boost-1.91.0-1/boost-1.91.0-1-cmake.tar.xz' failed
+          error: downloading 'https://github.com/boostorg/boost/releases/download/boost-1.91.0-1/boost-1.91.0-1-cmake.tar.xz' failed
+          error: downloading 'https://github.com/boostorg/boost/releases/download/boost-1.91.0-1/boost-1.91.0-1-cmake.tar.xz' failed
+          error: downloading 'https://github.com/boostorg/boost/releases/download/boost-1.91.0-1/boost-1.91.0-1-cmake.tar.xz' failed
+          error: downloading 'https://github.com/boostorg/boost/releases/download/boost-1.91.0-1/boost-1.91.0-1-cmake.tar.xz' failed
+-- Configuring incomplete, errors occurred!
+
+== D10 START  Tue 01 Dec 10:10 PM   Apple M4 Max, Mac16,5; macOS 26.3
+== R0 built: /Users/warda/Downloads/duplexnvc-baseline/d10/r0/build/r0
+   10:10:06 idle 120 s
+   10:12:58 R0 B* run 1 of 5
+done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   10:15:37 R0 B* run 2 of 5
+done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   10:18:19 R0 B* run 3 of 5
+done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   10:20:59 R0 B* run 4 of 5
+done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   10:23:40 R0 B* run 5 of 5
+done: sent 1802, received/decoded 1801, decode failures 0, dropped 0, switches 0, decisions 0
+   SHA-256 r0=a3ab4471622647d91f09e7751b0fb3b2528ada5f77e04902f4c6cfae078eb5af
+   SHA-256 duplex_bench=a3ab4471622647d91f09e7751b0fb3b2528ada5f77e04902f4c6cfae078eb5af

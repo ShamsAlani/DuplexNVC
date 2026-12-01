@@ -1,0 +1,11 @@
+metric,R0,B*_this_chip,R0_over_B*,runs
+"Frame rate, send (fps)",30.012,30.004,1.0,5
+"Frame rate, receive (fps)",30.01,30.008,1.0,5
+"Late or dropped, send (%)",0.0,0.0,,5
+"Late or dropped, receive (%)",0.0,0.0,,5
+"p99 latency, send (ms)",27.366,30.211,0.906,5
+"p99 latency, receive (ms)",27.593,29.171,0.946,5
+"Bitrate, send (kbps)",120.457,120.457,1.0,5
+"Bitrate, receive (kbps)",287.085,287.085,1.0,5
+"Energy per frame pair, NE (mJ)",78.622,62.773,1.252,5
+"Energy per frame pair, total (mJ)",72.715,64.675,1.124,5
