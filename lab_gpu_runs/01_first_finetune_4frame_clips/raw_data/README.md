@@ -5,6 +5,7 @@ Everything here was recorded on the lab PC by [`../scripts/lab.ps1`](../scripts/
 | Folder | Contents |
 |---|---|
 | [`logs/`](logs/) | Pipeline, data-preparation and training logs |
+| [`ft.yaml`](ft.yaml) | The settings file `lab.ps1` wrote for every part-1 run (4-frame clips, 2,000 samples per epoch, learning rate 1·10⁻⁵, I-frame dropout 0.5), passed to MLVC's `train_video.py` with `--overrides_file`; the run-specific changes (B1's activations, the seed per chunk) were added on the command line |
 
 **What is not here, and why.** Model checkpoints (about 73 MB each, one per epoch and run) are too large for a repository; epochs 10, 25, 50, 100, 150 and 200 of every run (and 300, 400 of B1) are published as GitHub releases of the lab repository by `lab.ps1 upload`: `models-20261122-1813` (v1), `models-20261123-2054` (Queue A: control, B1), `models-20261127-1347` (Queue B+C and Run 6, with the complete logs as `logs_full.zip`). All of these files are also in this repository's release [`lab-gpu-models`](https://github.com/ShamsAlani/DuplexNVC/releases/tag/lab-gpu-models), under the same names. The training logs here are **complete** (every epoch from 0), compressed with gzip; [`logs/README.md`](logs/README.md) explains each file.
 

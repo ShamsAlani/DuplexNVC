@@ -45,7 +45,7 @@ Before training, 200 steps at each clip length, longest first ([`raw_data/logs/m
 
 The time per step grows in proportion to the clip length. All three fit, so all three are trained, shortest first so that complete results arrive soonest.
 
-## Results so far
+## Results
 
 ![64-frame checks](results/chain_checks.png)
 
@@ -61,11 +61,13 @@ All 64-frame checks: [`results/chain_checks.csv`](results/chain_checks.csv) (raw
 | `r2_b1` | 35.28 dB, 157 kbps, growth 0.76, stable | 35.98 dB, 99 kbps, growth 0.65 | **36.04 dB, 96 kbps (−22 %), growth 0.62** |
 
 - **H1 is refuted for 16-frame clips.** The control is `UNSTABLE` at every one of its 10 checks, already after the first 2,000 steps, and so is the second control. It is 2.3 dB below released MLVC on the 64-frame chains at almost three times the bitrate.
-- **Its training loss barely moves.** On the 16-frame training clips, `r2_control`'s loss goes from 0.1448 (epoch 0) to 0.1429 (epochs 15–19), PSNR from 31.4 to 31.5 dB ([`results/training_per_epoch.csv`](results/training_per_epoch.csv)). The model was already as good as it gets on 16-frame clips, yet its behaviour over 64 frames changed completely in 2,000 steps.
+![Training against the 64-frame check](results/training_vs_chain.png)
+
+- **Its training loss barely moves** (figure above: left and middle against right). On the 16-frame training clips, `r2_control`'s loss goes from 0.1448 (epoch 0) to 0.1429 (epochs 15–19), PSNR from 31.4 to 31.5 dB ([`results/training_per_epoch.csv`](results/training_per_epoch.csv)). The model was already as good as it gets on 16-frame clips, yet its behaviour over 64 frames changed completely in 2,000 steps.
 - **The two controls agree closely** (36.02 against 35.96 dB, 340 against 331 kbps, growth 2.51 against 2.47 at the end): the instability is systematic, not bad luck with samples. On the training clips they differ by at most ±0.2 dB per 2 epochs ([`results/training_pairs.csv`](results/training_pairs.csv)).
 - **B1 is stable at every check**, its memory at exactly ±1.0, its growth at released MLVC's level (0.62–0.76).
 - **Against the control trained on the same samples, B1 wins clearly on long chains:** the same PSNR (36.04 against 36.02 dB) with **72 % fewer bits** (96 against 340 kbps). On the 16-frame training clips it is still behind (−0.84 dB, +3.5 % bits at epochs 18–19), as it was after 20 epochs in part 1: it is still adapting to its new functions at this low learning rate.
-- **Against released MLVC, B1 is 2.28 dB lower at 22 % fewer bits** on the 64-frame check. Along released MLVC's own RD curve (QP 24 → 32 on VCD: about 4 dB per factor e of bitrate), 22 % fewer bits are worth about 1 dB, so B1 is roughly 1.3 dB behind at equal rate. This is a rough estimate at one QP; the Mac's BD-rate on VCD will measure it properly.
+- **Against released MLVC, B1 is 2.28 dB lower at 22 % fewer bits** on the 64-frame check. Along released MLVC's own RD curve (QP 24 → 32 on VCD: about 4 dB per factor e of bitrate), 22 % fewer bits are worth about 1 dB, so B1 is roughly 1.3 dB behind at equal rate. This is a rough estimate at one QP. Measured on the Mac on VCD ([part 4](../04_mac_tests_of_second_finetune/)): B1 at 16 frames is 1.65 dB below released MLVC (BD-PSNR) with an I-frame every 64 frames and 0.83 dB with one every 32.
 
 ### 2. 32-frame clips: much closer to released MLVC
 
@@ -100,7 +102,7 @@ At the end of training (20 epochs), on the 64-frame check against released MLVC 
 
 - **H1′ holds:** every number of the control improves steadily with the clip length. Extrapolating, a control trained on 64-frame clips, as MLVC's last stage is, would match released MLVC; our 8 GB GPU fits at most 32.
 - **B1's advantage over the control shrinks as the control becomes stable** (72 % → 33 % → 5 % fewer bits): B1's gain on long chains is its stability, not better compression.
-- **The cost of fine-tuning itself, separate from B1,** is about 1 dB on the 64-frame check even at 32 frames: B1 and the control lose about the same against released MLVC.
+- **The cost of fine-tuning itself, separate from B1,** is about 1 dB on the 64-frame check even at 32 frames: B1 and the control lose about the same against released MLVC. On VCD with an I-frame every 32 frames, inside the control's training length, this cost disappears: the 32-frame control is 0.25 dB above released MLVC run the same way ([part 4](../04_mac_tests_of_second_finetune/)).
 
 ## Why the control breaks even with 16-frame clips
 
@@ -110,25 +112,25 @@ What the data shows: the long-chain behaviour changes completely in the first 2,
 2. **Every step moves the weights, even when there is nothing to learn.** The model is already at the optimum of the 16-frame task (flat loss), so the gradients are mostly noise. MLVC trains with AdamW, which scales every step to roughly the learning rate per weight regardless of the gradient's size: 2,000 steps at 5·10⁻⁶ can move weights by up to about 0.01 in a direction the 16-frame loss does not care about.
 3. **MLVC's long-chain stability sits on a knife edge.** With an unbounded memory (`memory_activation: identity`), whether it stays bounded over 64 frames depends on a balance the network learned in its 64-frame stages. Small random changes are enough to tip it. `hard_tanh` removes the possibility: however the weights move, the memory cannot leave ±1.
 
-Point 1 is supported by the clip-length comparison; points 2 and 3 are our explanation, not yet tested directly. One run would test them: the control trained for 2 epochs at learning rate **0** (the same pipeline, the same check). If it stays stable, the change comes from the weight updates (points 2 and 3); if not, from something else in our pipeline. See next steps.
+Point 1 is supported by the clip-length comparison. Points 2 and 3 were tested afterwards ([part 5](../05_learning_rate_check/)): the control trained for 2 epochs on the same samples at learning rate **0** is identical to released MLVC (38.32 dB, 123 kbps, growth 0.64), so nothing in our pipeline causes the breakdown, the weight updates do. At **5·10⁻⁷**, 10× smaller steps, the same 2,000 steps leave it stable (growth 0.57), with about the same training loss as the broken run. This supports point 2: the size of the steps, not only the clip length, decides whether the memory tips over.
 
 Other differences from MLVC's last stage that could add to the effect, not tested: MLVC trained it at 540p with 384 × 384 patches and batch 8; we train at 360p with 256 × 256 patches and batch 1 (8 GB).
 
 ## What this means
 
-- **For the write-up:** MLVC as released cannot be safely fine-tuned on clips shorter than the I-frame period it is used with. The damage is fast (2,000 steps), invisible in the training loss, and grows as the clips get shorter (4 frames: total collapse; 16: +175 % bitrate on 64 frames; 24: +48 %; 32: +18 %). A bounded memory (B1) removes this failure mode entirely; with 32-frame clips B1 and the control end level on 64-frame chains.
+- **For the write-up:** MLVC as released cannot be safely fine-tuned on clips shorter than the I-frame period it is used with, at least not at learning rates of 5·10⁻⁶ or more (at 5·10⁻⁷ the first 2,000 steps are safe, [part 5](../05_learning_rate_check/)). The damage is fast (2,000 steps), invisible in the training loss, and grows as the clips get shorter (4 frames: total collapse; 16: +175 % bitrate on 64 frames; 24: +48 %; 32: +18 %). A bounded memory (B1) removes this failure mode entirely; with 32-frame clips B1 and the control end level on 64-frame chains.
 - **For the drift question (H2):** the 32-frame pair (`r2_control_f32`, `r2_b1_f32`) is the closest to a fair comparison: both within about 1 dB of released MLVC, trained on the same samples, the control only mildly unstable. With an I-frame every 32 frames the control stays inside the chain length it was trained on. These are the models to test on the Mac.
 
 **What the Mac tests found ([part 4](../04_mac_tests_of_second_finetune/)):** with an I-frame every 32 frames, the 32-frame control is as good as released MLVC on VCD (BD-PSNR +0.25 dB) and drifts no more (55.2 against 54.9 dB), and B1 drifts about 2 dB more than it. With an I-frame every 64 frames, past what the control was trained on, the control drifts much more and B1 limits that. So the 64-frame check's verdicts carry over to the Mac: what makes the difference is stability over the chain, and B1 only helps where the control is unstable.
 
-## Next steps
+## What followed
 
 | Step | Where | When | Status |
 |---|---|---|---|
 | 24-frame group finishes and uploads itself | Lab PC | 30 Nov, 10:41 pm | Done (`models-20261130-2238`) |
 | Copy every lab model into the release `lab-gpu-models` | Mac (`mirror`) | 1 Dec | Done |
 | Mac tests of the 16- and 32-frame models with an I-frame every 64 and every 32 frames | Mac | 1 Dec | Done: [part 4](../04_mac_tests_of_second_finetune/) |
-| Learning rate 0 and 5·10⁻⁷ controls (2 epochs each): does the instability come from the weight updates? | Lab PC, about 65 min | 2 Dec | Planned |
+| Learning rate 0 and 5·10⁻⁷ controls (2 epochs each): does the instability come from the weight updates? | Lab PC, 64 min | 2 Dec | Done: [part 5](../05_learning_rate_check/). Learning rate 0 is identical to released MLVC; 5·10⁻⁷ stays stable on the same samples that broke `r2_control` |
 
 ## Folder contents
 

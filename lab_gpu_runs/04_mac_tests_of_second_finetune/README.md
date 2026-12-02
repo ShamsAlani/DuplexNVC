@@ -87,6 +87,11 @@ Mean drift in dB, higher = less drift; in brackets the worst single frame of 80 
 | `r2_control_s2` | 26.4 (8.0) | 28.5 (7.8) | 40.5 (16.5) | 44.5 (17.3) |
 | `r2_b1` | 42.9 (19.8) | 44.0 (19.7) | 52.8 (25.2) | 53.3 (32.3) |
 
+![Drift per QP](results/drift_by_qp.png)
+
+- **The ranking holds at every QP.** With an I-frame every 32 frames, the 32-frame control drifts as little as released MLVC or less at all four QPs (NE → GPU: 55.7 / 55.8 / 55.2 / 54.1 dB against 55.5 / 55.6 / 54.3 / 54.0 dB at QP 16 / 24 / 32 / 40), and B1 is 1.5–3 dB below both at every QP. With an I-frame every 64 frames the control's drift gets worse as the QP rises (36.5 dB at QP 16, 31.3 dB at QP 40, NE → GPU): coarser coding gives the runaway memory more to amplify. B1 and released MLVC are almost flat across QPs.
+- **The two directions differ only where a model runs past its training length** (by 2–4 dB, GPU → NE drifting less; 16-frame control with an I-frame every 32: 40.0 against 43.9 dB). For released MLVC, the 32-frame control with an I-frame every 32 and the 32-frame B1 they agree within 0.4 dB ([`results/drift.csv`](results/drift.csv)).
+
 ### 4. Drift along the chain
 
 ![Drift along the chain](results/drift_along_chain.png)

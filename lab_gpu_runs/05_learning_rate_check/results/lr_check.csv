@@ -1,0 +1,5 @@
+run,learning_rate,epochs,psnr_db,psnr_vs_released_db,kbps,kbps_vs_released_pct,growth,max_abs_memory,verdict,train_loss_2nd_epoch
+released,,,38.32,0.0,123.0,0,0.64,7.0,reference,
+r2_control_lr0,0.0,2,38.32,0.0,123.0,0,0.64,7.0,stable,0.1577
+r2_control_lr5e7,5e-07,2,37.45,-0.87,94.0,-24,0.57,6.9,stable,0.1473
+r2_control,5e-06,2,35.72,-2.59,316.0,156,4.01,7.1,UNSTABLE,0.1452

@@ -180,7 +180,7 @@ The decision as printed by the analysis, with released MLVC as the reference bec
 1. **A real finding about MLVC:** fine-tuning on short clips destabilises MLVC's unbounded memory on long videos, and the damage grows with training. B1's bounded memory prevents it at every epoch tested.
 2. **The cause is the recipe, not the Mac:** shown three ways (PyTorch without conversion, released weights through the same conversion, every processor).
 3. **The lesson for any fine-tune of MLVC:** validate on long chains against released MLVC during training. Training loss on short clips cannot see this failure.
-4. **What it led to:** the second fine-tune with long clips and a lower learning rate, checked against released MLVC on 64-frame chains every 2 epochs ([`../03_second_finetune_long_clips/`](../03_second_finetune_long_clips/)), and a backup drift test with the epoch-9 checkpoints and an I-frame every 32 frames, prepared but not yet run.
+4. **What it led to:** the second fine-tune with long clips and a lower learning rate, checked against released MLVC on 64-frame chains every 2 epochs ([`../03_second_finetune_long_clips/`](../03_second_finetune_long_clips/)), and a backup drift test with the epoch-9 checkpoints and an I-frame every 32 frames, prepared in case the second fine-tune failed. It was not needed and not run: the second fine-tune gave stable controls, tested on the Mac in [`../04_mac_tests_of_second_finetune/`](../04_mac_tests_of_second_finetune/).
 
 ## Folder contents
 

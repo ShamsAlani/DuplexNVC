@@ -12,6 +12,8 @@ python3 analyze_recipe2.py                  # 64-frame checks, training tables, 
 python3 analyze_training.py /path/to/logs   # or another log folder, e.g. the full logs from the release
 cd ../../04_mac_tests_of_second_finetune/scripts
 python3 analyze_part4.py                    # Mac tests of the second fine-tune: quality, drift, decision, figures
+cd ../../05_learning_rate_check/scripts
+python3 analyze_lr_check.py                 # learning-rate check: 64-frame checks and training loss
 ```
 
 Part 2's tables are rebuilt by its own scripts (section 3). Needs Python 3.9+ and matplotlib (part 4 also numpy and scipy; `pip install matplotlib numpy scipy`); without matplotlib only the CSV files are written.
@@ -99,6 +101,16 @@ powershell -ExecutionPolicy Bypass -File .\lab3_recipe2.ps1 recipe2
 ```
 
 It trains the 16-, 32- and 24-frame groups with the 64-frame check after every 2 epochs and uploads each group when it finishes; details in [`03_second_finetune_long_clips/scripts/README.md`](03_second_finetune_long_clips/scripts/README.md). Follow it with `lab3_recipe2.ps1 status` or `Get-Content $HOME\mlvc\logs\chain.txt`.
+
+### Learning-rate check (part 5)
+
+After part 3's setup, with [`05_learning_rate_check/scripts/lab4_final.ps1`](05_learning_rate_check/scripts/) (it contains every command of `lab3_recipe2.ps1`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\lab4_final.ps1 final      # about 65 min: 2 runs x 2 epochs, 64-frame checks
+```
+
+The results are the last lines of `$HOME\mlvc\logs\chain.txt`; details in [`05_learning_rate_check/scripts/README.md`](05_learning_rate_check/scripts/README.md).
 
 ## 3. Test the models (Mac)
 

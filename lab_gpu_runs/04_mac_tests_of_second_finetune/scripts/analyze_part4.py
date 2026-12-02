@@ -9,7 +9,7 @@ and the figures.
 Inputs : ../raw_data/mac/<model>/r.csv and frames/, ../raw_data/out_p4 sanity lines,
          released MLVC from baseline experiment 11 (../../../baseline/11_correctness_drift_experiment/raw_data/r.csv)
 Outputs: ../results/{quality.csv, drift.csv, drift_by_qp.csv, decision.csv, drift_along_chain.csv,
-         sanity.csv, summary.txt, rd_curves.png, drift.png, drift_along_chain.png}
+         sanity.csv, summary.txt, rd_curves.png, drift.png, drift_by_qp.png, drift_along_chain.png}
 Run    : python3 analyze_part4.py   (Python 3.9+, numpy, scipy, matplotlib)
 """
 import csv, glob, math, os, re, statistics as st
@@ -171,11 +171,11 @@ def main():
         x = per[("main", m, "npu", "gpu")]
         say(f"  {LABEL[m]:<22} " + "  ".join(f"{st.mean(x[a:b + 1]):6.1f}" for a, b in BINS))
     open(os.path.join(OUT, "summary.txt"), "w").write("\n".join(lines) + "\n")
-    figures(pts_all, dm_all, per, rel_bins)
+    figures(pts_all, dm_all, per, rel_bins, DQ)
     print(f"\nwritten to {os.path.abspath(OUT)}")
 
 
-def figures(pts_all, dm_all, per, rel_bins):
+def figures(pts_all, dm_all, per, rel_bins, dq):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt, matplotlib.ticker
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
     for a, (v, label) in zip(ax, STRUCT):
@@ -209,6 +209,15 @@ def figures(pts_all, dm_all, per, rel_bins):
                 a.hlines(rel_bins[k], lo - .5, hi + .5, color=COL["released"], lw=2, label=LABEL["released"] + " (exp. 11, means per range)" if k == 0 else None)
     ax[0].set_ylabel("drift (dB), mean of 20 clips × 4 QPs"); ax[0].legend(fontsize=8)
     fig.tight_layout(); fig.savefig(os.path.join(OUT, "drift_along_chain.png"), dpi=150); plt.close(fig)
+
+    fig, ax = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
+    for a, (v, label) in zip(ax, STRUCT):
+        for m in MODELS:
+            ys = [st.mean(r["drift_mean_db"] for r in dq if r["structure"] == v and r["model"] == m and r["qp"] == q) for q in QPS]
+            a.plot(QPS, ys, "o-", color=COL[m], lw=2.2 if m in ("released", "r2_control_f32_e19", "r2_b1_f32_e19") else 1.2, label=LABEL[m])
+        a.set_title(f"{label}, mean of NE→GPU and GPU→NE"); a.set_xlabel("QP"); a.set_xticks(QPS); a.grid(alpha=.3)
+    ax[0].set_ylabel("drift (dB), higher = less"); ax[1].legend(fontsize=8)
+    fig.tight_layout(); fig.savefig(os.path.join(OUT, "drift_by_qp.png"), dpi=150); plt.close(fig)
 
 
 if __name__ == "__main__":

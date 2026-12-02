@@ -9,6 +9,7 @@ Built from the logs in [`../raw_data/logs/`](../raw_data/logs/) by [`../scripts/
 | [`training_pairs.csv`](training_pairs.csv) | B1 against the control of its group (same samples) and the two 16-frame controls against each other (different samples), per 2 epochs | `run`, `compared_with`, `same_samples`, `epochs`, `loss_minus`, `psnr_minus_db`, `bpp_vs_pct` |
 | [`cost.csv`](cost.csv) | Seconds per step, minutes per epoch and hours per 20-epoch run, per clip length, from the memory test and from training | `clip_frames`, `source`, `seconds_per_step`, `minutes_per_epoch_wall`, `hours_per_20_epoch_run`, `note` |
 | [`chain_checks.png`](chain_checks.png) | Growth, PSNR-Y and kbps of every check against the epochs trained, released MLVC as a black line | — |
+| [`training_vs_chain.png`](training_vs_chain.png) | Training loss and PSNR on the training clips per epoch, next to the 64-frame growth, for every run: the training numbers stay flat (controls) or recover smoothly (B1) while the controls' growth stays far above released MLVC's | — |
 
 ## Cost
 

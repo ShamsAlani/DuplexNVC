@@ -4,7 +4,8 @@ Everything here was recorded on the lab PC by [`../scripts/lab3_recipe2.ps1`](..
 
 | File | What it records |
 |---|---|
-| [`logs/chain.txt`](logs/chain.txt) | Every 64-frame check: first released MLVC (the reference), then one line per run after every 2 epochs (format in [`../scripts/README.md`](../scripts/README.md)) |
+| [`logs/chain.txt`](logs/chain.txt) | Every 64-frame check: first released MLVC (the reference), then one line per run after every 2 epochs (format in [`../scripts/README.md`](../scripts/README.md)). Part 5's two checks were appended to the same file on the lab PC ([`../../05_learning_rate_check/raw_data/`](../../05_learning_rate_check/raw_data/)) |
+| [`logs/chain_err.txt`](logs/chain_err.txt) | Everything `chain_check.py` printed on the console, kept in case a check failed. It holds the same 72 result lines as `chain.txt` (parts 3 and 5, without the released line, which was cached) and **no errors**: every check ran |
 | [`logs/r2_control.txt.gz`](logs/), `r2_b1`, `r2_control_s2` | Complete training logs of the 16-frame group, epochs 0–19 |
 | `logs/r2_control_f32.txt.gz`, `r2_b1_f32` | Complete training logs of the 32-frame group, epochs 0–19 |
 | `logs/r2_control_f24.txt.gz`, `r2_b1_f24` | Complete training logs of the 24-frame group, epochs 0–19 |

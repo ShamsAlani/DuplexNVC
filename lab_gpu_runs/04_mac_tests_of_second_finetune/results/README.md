@@ -13,6 +13,7 @@ Built from [`../raw_data/mac/`](../raw_data/mac/) by [`../scripts/analyze_part4.
 | [`decision.csv`](decision.csv) | The criterion fixed beforehand, per B1 model, structure and pair | `drift_gain_db` (B1 − control), `noise_db` (\|`r2_control_s2` − `r2_control`\|), `drift_verdict`, `bdpsnr_vs_control_db`, `cost` (OK if > −0.2 dB), `helps` |
 | [`rd_curves.png`](rd_curves.png) | NE → NE rate–distortion curves, both structures | — |
 | [`drift.png`](drift.png) | Mean drift per model and pair, both structures | — |
+| [`drift_by_qp.png`](drift_by_qp.png) | Drift against QP per model (mean of both pairs), both structures | — |
 | [`drift_along_chain.png`](drift_along_chain.png) | Drift against the frame position after the I-frame, NE → GPU; released MLVC as range means from experiment 11 | — |
 
 Two drift measures are used and give different numbers for the same runs: `drift.csv` averages each job's `drift_db` (the dB of the mean squared difference over the clip, so it is dominated by the worst frames), `drift_along_chain.csv` averages per-frame dB values (as experiment 11's position table). Compare models only within one measure.

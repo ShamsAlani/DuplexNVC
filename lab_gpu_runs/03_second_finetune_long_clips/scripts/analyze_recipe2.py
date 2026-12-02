@@ -12,6 +12,7 @@ Writes ../results:
   training_pairs.csv        B1 against the control trained on the same samples, and the two 16-frame controls, per 2 epochs
   cost.csv                  seconds per step, minutes per epoch and hours per 20-epoch run, per clip length
   chain_checks.png          growth, PSNR-Y and kbps of every check against epoch, released MLVC as a line
+  training_vs_chain.png     training loss and PSNR per epoch next to the 64-frame growth, per run
 Usage:  python3 analyze_recipe2.py      (Python 3.9+; matplotlib for the figure)
 """
 import csv
@@ -158,6 +159,26 @@ def main():
     ax[0].legend(fontsize=7)
     fig.suptitle("Second fine-tune: 64-frame check against released MLVC after every 2 epochs (4 training sequences, QP 26)")
     fig.tight_layout(); fig.savefig(os.path.join(OUT, "chain_checks.png"), dpi=150)
+
+    # training on the clips against the 64-frame check: the loss does not see what breaks
+    fig, ax = plt.subplots(1, 3, figsize=(16, 4.6))
+    for run in RUNS:
+        if run not in data:
+            continue
+        c, ls = style[run]
+        es = sorted(data[run])
+        lab = f"{run} ({RUNS[run]}-frame clips)"
+        ax[0].plot(es, [data[run][e][0] for e in es], color=c, ls=ls, marker="o", ms=2, label=lab)
+        ax[1].plot(es, [data[run][e][2] for e in es], color=c, ls=ls, marker="o", ms=2, label=lab)
+        rs = [r for r in checks if r["run"] == run]
+        ax[2].plot([r["epochs"] - 1 for r in rs], [r["growth"] for r in rs], color=c, ls=ls, marker="o", ms=3, label=lab)
+    ax[2].axhline(rel["growth"], color="k", lw=1.2, label="released MLVC")
+    ax[2].axhline(1.5 * rel["growth"], color="r", lw=0.8, ls="--", label="UNSTABLE above")
+    for a, t in zip(ax, ("training loss (mean per epoch)", "PSNR on the training clips (dB)", "64-frame check: bitrate growth")):
+        a.set_title(t, fontsize=10); a.set_xlabel("epoch (from 0)"); a.grid(alpha=0.3)
+    ax[0].legend(fontsize=7); ax[2].legend(fontsize=7)
+    fig.suptitle("Second fine-tune: the training numbers stay flat while the long-chain behaviour breaks (control) or holds (B1)")
+    fig.tight_layout(); fig.savefig(os.path.join(OUT, "training_vs_chain.png"), dpi=150)
     print("written to", os.path.abspath(OUT))
 
 
