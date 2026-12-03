@@ -1,0 +1,3 @@
+arm,runs,send_late_pct,send_late_pct_max,recv_late_pct_max,recv_late_pct,send_p99_ms,recv_p99_ms,pm_mJ,pm_mJ_min,pm_mJ_max,chip_mJ,chip_mJ_min,chip_mJ_max,chip_call_mJ,J_per_min,switches_per_min,sent_720p_pct,chip_GPU_mJ,pm_gpu_mJ,gpu_mhz,gpu_active_pct,dropped
+r0_a1,5,0.0,0.0,0.115,0.0,21.086,30.335,44.978,44.73,45.0,52.376,52.096,52.416,52.372,94.269,0.0,0.0,0.003,0.0,0.0,0.0,0
+r0_noa1,5,0.0,0.0,0.0,0.0,20.572,30.33,44.902,44.713,44.967,52.286,52.139,52.389,52.268,94.083,0.0,0.0,0.002,-0.001,0.0,0.0,0

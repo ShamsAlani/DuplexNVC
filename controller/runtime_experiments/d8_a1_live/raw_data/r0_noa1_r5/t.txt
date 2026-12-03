@@ -1,0 +1,6 @@
+t_start=1796254242.684
+power=ac 100
+lpm=0
+t_end=1796254303.440
+rc=0
+power_end=ac 100

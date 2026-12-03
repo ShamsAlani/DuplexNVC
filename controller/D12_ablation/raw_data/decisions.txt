@@ -1,0 +1,146 @@
+clip    rule state    segments (frames: setting)
+ce4peo  a    ac       0-19:s540  20-299:s720n
+ce4peo  a    battery720 0-19:s540  20-299:s720n
+ce4peo  a    battery540 0-299:s540*280
+ce4peo  a    lpm      0-299:s540*280
+ce4peo  b    ac       0-19:s540  20-299:s720n
+ce4peo  b    battery720 0-19:s540  20-299:s720n
+ce4peo  b    battery540 0-299:s540*280
+ce4peo  b    lpm      0-299:s540*280
+cejohn  a    ac       0-299:s540
+cejohn  a    battery720 0-299:s540
+cejohn  a    battery540 0-299:s540
+cejohn  a    lpm      0-299:s540
+cejohn  b    ac       0-299:s540
+cejohn  b    battery720 0-299:s540
+cejohn  b    battery540 0-299:s540
+cejohn  b    lpm      0-299:s540
+cekris  a    ac       0-299:s540
+cekris  a    battery720 0-299:s540
+cekris  a    battery540 0-299:s540
+cekris  a    lpm      0-299:s540
+cekris  b    ac       0-19:s540  20-89:s720n  90-139:s540  140-169:s720n  170-299:s540
+cekris  b    battery720 0-19:s540  20-89:s720n  90-139:s540  140-169:s720n  170-299:s540
+cekris  b    battery540 0-299:s540*100
+cekris  b    lpm      0-299:s540*100
+px2ent  a    ac       0-269:s540  270-299:s720n*30
+px2ent  a    battery720 0-269:s540  270-299:s720n*30
+px2ent  a    battery540 0-299:s540*30
+px2ent  a    lpm      0-299:s540*30
+px2ent  b    ac       0-269:s540  270-299:s720n*30
+px2ent  b    battery720 0-269:s540  270-299:s720n*30
+px2ent  b    battery540 0-299:s540*30
+px2ent  b    lpm      0-299:s540*30
+px4ppl  a    ac       0-109:s540  110-299:s720n*190
+px4ppl  a    battery720 0-109:s540  110-299:s720n*190
+px4ppl  a    battery540 0-299:s540*190
+px4ppl  a    lpm      0-299:s540*190
+px4ppl  b    ac       0-109:s540  110-299:s720n*190
+px4ppl  b    battery720 0-109:s540  110-299:s720n*190
+px4ppl  b    battery540 0-299:s540*190
+px4ppl  b    lpm      0-299:s540*190
+px5ppl  a    ac       0-19:s540  20-299:s720n*280
+px5ppl  a    battery720 0-19:s540  20-299:s720n*280
+px5ppl  a    battery540 0-299:s540*280
+px5ppl  a    lpm      0-299:s540*280
+px5ppl  b    ac       0-19:s540  20-299:s720n*280
+px5ppl  b    battery720 0-19:s540  20-299:s720n*280
+px5ppl  b    battery540 0-299:s540*280
+px5ppl  b    lpm      0-299:s540*280
+px7ppl  a    ac       0-19:s540  20-299:s720n*280
+px7ppl  a    battery720 0-19:s540  20-299:s720n*280
+px7ppl  a    battery540 0-299:s540*280
+px7ppl  a    lpm      0-299:s540*280
+px7ppl  b    ac       0-19:s540  20-299:s720n*280
+px7ppl  b    battery720 0-19:s540  20-299:s720n*280
+px7ppl  b    battery540 0-299:s540*280
+px7ppl  b    lpm      0-299:s540*280
+pxcrwd  a    ac       0-239:s540  240-264:s720n*25
+pxcrwd  a    battery720 0-239:s540  240-264:s720n*25
+pxcrwd  a    battery540 0-264:s540*25
+pxcrwd  a    lpm      0-264:s540*25
+pxcrwd  b    ac       0-239:s540  240-264:s720n*25
+pxcrwd  b    battery720 0-239:s540  240-264:s720n*25
+pxcrwd  b    battery540 0-264:s540*25
+pxcrwd  b    lpm      0-264:s540*25
+pxdown  a    ac       0-129:s540  130-181:s720n*52
+pxdown  a    battery720 0-129:s540  130-181:s720n*52
+pxdown  a    battery540 0-181:s540*52
+pxdown  a    lpm      0-181:s540*52
+pxdown  b    ac       0-129:s540  130-181:s720n*52
+pxdown  b    battery720 0-129:s540  130-181:s720n*52
+pxdown  b    battery540 0-181:s540*52
+pxdown  b    lpm      0-181:s540*52
+pxentr  a    ac       0-209:s540  210-299:s720n*90
+pxentr  a    battery720 0-209:s540  210-299:s720n*90
+pxentr  a    battery540 0-299:s540*90
+pxentr  a    lpm      0-299:s540*90
+pxentr  b    ac       0-209:s540  210-299:s720n*90
+pxentr  b    battery720 0-209:s540  210-299:s720n*90
+pxentr  b    battery540 0-299:s540*90
+pxentr  b    lpm      0-299:s540*90
+pxleav  a    ac       0-147:s540
+pxleav  a    battery720 0-147:s540
+pxleav  a    battery540 0-147:s540
+pxleav  a    lpm      0-147:s540
+pxleav  b    ac       0-147:s540
+pxleav  b    battery720 0-147:s540
+pxleav  b    battery540 0-147:s540
+pxleav  b    lpm      0-147:s540
+rc2to1  a    ac       0-299:s540
+rc2to1  a    battery720 0-299:s540
+rc2to1  a    battery540 0-299:s540
+rc2to1  a    lpm      0-299:s540
+rc2to1  b    ac       0-299:s540
+rc2to1  b    battery720 0-299:s540
+rc2to1  b    battery540 0-299:s540
+rc2to1  b    lpm      0-299:s540
+rcbck1  a    ac       0-299:s540
+rcbck1  a    battery720 0-299:s540
+rcbck1  a    battery540 0-299:s540
+rcbck1  a    lpm      0-299:s540
+rcbck1  b    ac       0-299:s540
+rcbck1  b    battery720 0-299:s540
+rcbck1  b    battery540 0-299:s540
+rcbck1  b    lpm      0-299:s540
+rcbck2  a    ac       0-293:s540
+rcbck2  a    battery720 0-293:s540
+rcbck2  a    battery540 0-293:s540
+rcbck2  a    lpm      0-293:s540
+rcbck2  b    ac       0-293:s540
+rcbck2  b    battery720 0-293:s540
+rcbck2  b    battery540 0-293:s540
+rcbck2  b    lpm      0-293:s540
+rcjoin  a    ac       0-299:s540
+rcjoin  a    battery720 0-299:s540
+rcjoin  a    battery540 0-299:s540
+rcjoin  a    lpm      0-299:s540
+rcjoin  b    ac       0-299:s540
+rcjoin  b    battery720 0-299:s540
+rcjoin  b    battery540 0-299:s540
+rcjoin  b    lpm      0-299:s540
+rcleav  a    ac       0-299:s540
+rcleav  a    battery720 0-299:s540
+rcleav  a    battery540 0-299:s540
+rcleav  a    lpm      0-299:s540
+rcleav  b    ac       0-299:s540
+rcleav  b    battery720 0-299:s540
+rcleav  b    battery540 0-299:s540
+rcleav  b    lpm      0-299:s540
+rclook  a    ac       0-299:s540
+rclook  a    battery720 0-299:s540
+rclook  a    battery540 0-299:s540
+rclook  a    lpm      0-299:s540
+rclook  b    ac       0-299:s540
+rclook  b    battery720 0-299:s540
+rclook  b    battery540 0-299:s540
+rclook  b    lpm      0-299:s540
+rcwalk  a    ac       0-299:s540
+rcwalk  a    battery720 0-299:s540
+rcwalk  a    battery540 0-299:s540
+rcwalk  a    lpm      0-299:s540
+rcwalk  b    ac       0-299:s540
+rcwalk  b    battery720 0-299:s540
+rcwalk  b    battery540 0-299:s540
+rcwalk  b    lpm      0-299:s540
+(*n = n frames are threshold misses: the furthest face needs more than any allowed 30 fps setting gives)

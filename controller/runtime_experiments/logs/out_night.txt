@@ -1,0 +1,212 @@
+
+== NIGHT (check)  Thu 03 Dec 01:48 AM
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+ -InternalBattery-0 (id=34668643)	100%; charged; 0:00 remaining present: true
+   free disk: 478 GB
+-- password (powermetrics and Low Power Mode), asked once:
+-- R0 (with long inputs read from disk)
+   R0 OK: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/night/r0build/r0
+-- the scripted call (E1's 18 windows; about 13 GB at 360p + 540p + 720p)
+   640x360: 5089 frames, 1.76 GB
+   960x540: 5089 frames, 3.96 GB
+   1280x720: 5089 frames, 7.04 GB
+   call: 18 windows, 5089 frames (169.6 s); map and face labels written
+-- HEVC incoming streams of the call (hardware encoder, 9000 frames = 5 min, 30 fps timestamps)
+   360p: 30/1,9000
+   720p: 30/1,9000
+-- D12's decisions without the seat rule
+   with the seat rule (E1b)   switches  10, 720p on 21.4 % of frames
+   without the seat rule      switches   8, 720p on 24.1 % of frames
+-- Low Power Mode: on, then off again
+   on: OK
+   off: OK
+-- every arm for a few seconds (not measured)
+   bstar: done: sent 242, received/decoded 242, decode failures 0, dropped 0, switches 0, decisions 0 input_mmap=on
+   s540: done: sent 242, received/decoded 242, decode failures 0, dropped 0, switches 0, decisions 0 input_mmap=on
+   energyonly: done: sent 242, received/decoded 242, decode failures 0, dropped 0, switches 0, decisions 0 input_mmap=on
+   duplexnvc: done: sent 242, received/decoded 242, decode failures 0, dropped 0, switches 0, decisions 25 input_mmap=on
+   contentonly: done: sent 242, received/decoded 242, decode failures 0, dropped 0, switches 0, decisions 25 input_mmap=on
+   detauto: done: sent 242, received/decoded 242, decode failures 0, dropped 0, switches 0, decisions 25 input_mmap=on
+   hevc360p: done: hevc 360p, 309 kbps sent
+   hevc720p: done: hevc 720p, 903 kbps sent
+   db_none: ran (resolved=gpu resolved=npu )
+   r0_a1a2: ran ()
+   d8: done: sent 242, received/decoded 242, decode failures 0, dropped 0, switches 0, decisions 0
+== CHECK OK. Quiet mode on (Wi-Fi and Bluetooth off, brightness max, other apps closed), charger in, then: ./night
+
+== NIGHT (night)  Thu 03 Dec 01:55 AM
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+ -InternalBattery-0 (id=34668643)	100%; charged; 0:00 remaining present: true
+   WARNING: Wi-Fi is on (quiet mode wants it off)
+-- password (powermetrics and Low Power Mode), asked once:
+   parts: gap d8 d11ac d11lpm d12
+
+== GPU-gap rerun: s720g, 5 arms x 5 runs  01:58 AM
+   01:58:54 idle 120 s
+   [gap r1] 02:04:05 db_none
+   [gap r1] 02:06:37 db_a1
+   [gap r1] 02:09:10 db_a1a2
+   [gap r1] 02:11:40 r0_none
+   [gap r1] 02:14:11 r0_a1a2
+   [gap r2] 02:16:44 db_a1a2
+   [gap r2] 02:19:14 r0_none
+   [gap r2] 02:21:45 r0_a1a2
+   [gap r2] 02:24:18 db_none
+   [gap r2] 02:26:50 db_a1
+   [gap r3] 02:29:21 r0_a1a2
+   [gap r3] 02:31:53 db_none
+   [gap r3] 02:34:26 db_a1
+   [gap r3] 02:36:58 db_a1a2
+   [gap r3] 02:39:29 r0_none
+   [gap r4] 02:42:01 db_a1
+   [gap r4] 02:44:34 db_a1a2
+   [gap r4] 02:47:04 r0_none
+   [gap r4] 02:49:35 r0_a1a2
+   [gap r4] 02:52:08 db_none
+   [gap r5] 02:54:38 r0_none
+   [gap r5] 02:57:09 r0_a1a2
+   [gap r5] 02:59:42 db_none
+   [gap r5] 03:02:14 db_a1
+   [gap r5] 03:04:46 db_a1a2
+   r0_none_r2  431.7    454.1      368.4        369.1   1560.0            52.1            0.0
+   r0_none_r3  434.8    457.4      371.0        371.4   1560.0            52.2            0.0
+   r0_none_r4  297.7    318.9      234.8        234.8   1560.0            52.1            0.1
+   r0_none_r5  328.2    348.6      265.5        265.3   1560.0            52.1            0.0
+
+per arm: median (min-max) over runs
+       arm  runs  pm_mJ  pm_mJ_min  pm_mJ_max  chip_mJ  chip_mJ_min  chip_mJ_max  gpu_mhz  gpu_active_pct
+     db_a1     5  292.7      290.7      406.4    318.9        317.7        434.8   1558.0            52.2
+   db_a1a2     5  356.1      314.0      414.3    391.1        341.7        440.9   1558.0            52.2
+   db_none     5  308.5      296.1      374.2    336.1        324.0        407.4   1558.0            52.3
+   r0_a1a2     5  333.6      299.5      430.0    355.7        320.6        452.5   1560.0            52.2
+   r0_none     5  328.2      297.7      434.8    348.6        318.9        457.4   1560.0            52.1
+
+== D8 (A1 live): R0, MLVC-S 540p NE-NE, A1 on / off x 5  03:04 AM
+   03:04:56 idle 120 s
+   [D8 r1] 03:10:10 r0_a1  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 0, decisions 0
+   [D8 r1] 03:12:43 r0_noa1  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 0, decisions 0
+   [D8 r2] 03:15:17 r0_noa1  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 0, decisions 0
+   [D8 r2] 03:17:50 r0_a1  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 0, decisions 0
+   [D8 r3] 03:20:23 r0_a1  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 0, decisions 0
+   [D8 r3] 03:22:57 r0_noa1  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 0, decisions 0
+   [D8 r4] 03:25:30 r0_noa1  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 0, decisions 0
+   [D8 r4] 03:28:04 r0_a1  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 0, decisions 0
+   [D8 r5] 03:30:37 r0_a1  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 0, decisions 0
+   [D8 r5] 03:33:11 r0_noa1  done: sent 1802, received/decoded 1802, decode failures 0, dropped 0, switches 0, decisions 0
+
+D8: A1 live (R0, s540 NE-NE, self loopback), median over runs
+       arm  runs  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  pm_mJ  chip_mJ
+     r0_a1     5            0.0            0.0         21.1         30.3   45.0     52.4
+   r0_noa1     5            0.0            0.0         20.6         30.3   44.9     52.3
+
+   bitstreams, same input and QP:
+      r0_a1                        3a40e99634cea657
+      db_a1                        3a40e99634cea657
+      r0_noa1                      35d7fcb641c08ade
+      db_noa1                      35d7fcb641c08ade
+      r0_a1 vs db_a1: identical
+      r0_noa1 vs db_noa1: identical
+
+== D11 on AC: the scripted call, 5-min calls, 7 arms x 3  03:33 AM
+   03:33:34 idle 120 s
+   [D11 ac r1] 03:43:43 bstar  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 ac r1] 03:51:12 s540  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 ac r1] 03:58:42 energyonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 ac r1] 04:06:10 duplexnvc  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 ac r1] 04:13:39 detauto  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 ac r1] 04:21:09 hevc360  done: hevc 360p, 294 kbps sent
+   [D11 ac r1] 04:28:40 hevc720  done: hevc 720p, 860 kbps sent
+   [D11 ac r2] 04:36:09 duplexnvc  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 ac r2] 04:43:37 detauto  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 ac r2] 04:51:08 hevc360  done: hevc 360p, 294 kbps sent
+   [D11 ac r2] 04:58:39 hevc720  done: hevc 720p, 860 kbps sent
+   [D11 ac r2] 05:06:08 bstar  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 ac r2] 05:13:37 s540  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 ac r2] 05:21:07 energyonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 ac r3] 05:28:38 hevc720  done: hevc 720p, 860 kbps sent
+   [D11 ac r3] 05:36:06 bstar  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 ac r3] 05:43:36 s540  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 ac r3] 05:51:05 energyonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 ac r3] 05:58:34 duplexnvc  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 ac r3] 06:06:03 detauto  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 ac r3] 06:13:33 hevc360  done: hevc 360p, 294 kbps sent
+
+== D11 in Low Power Mode (on the charger): 7 arms x 3  06:13 AM
+   Low Power Mode on
+   06:13:36 idle 120 s
+   [D11 lpm r1] 06:23:47 bstar  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 lpm r1] 06:31:17 s540  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 lpm r1] 06:38:47 energyonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 lpm r1] 06:46:17 duplexnvc  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 901
+   [D11 lpm r1] 06:53:46 contentonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 lpm r1] 07:01:17 hevc360  done: hevc 360p, 294 kbps sent
+   [D11 lpm r1] 07:08:48 hevc720  done: hevc 720p, 860 kbps sent
+   [D11 lpm r2] 07:16:17 duplexnvc  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 901
+   [D11 lpm r2] 07:23:46 contentonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 lpm r2] 07:31:17 hevc360  done: hevc 360p, 294 kbps sent
+   [D11 lpm r2] 07:38:48 hevc720  done: hevc 720p, 860 kbps sent
+   [D11 lpm r2] 07:46:18 bstar  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 lpm r2] 07:53:48 s540  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 lpm r2] 08:01:18 energyonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 lpm r3] 08:08:49 hevc720  done: hevc 720p, 860 kbps sent
+   [D11 lpm r3] 08:16:19 bstar  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 lpm r3] 08:23:49 s540  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 lpm r3] 08:31:19 energyonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 lpm r3] 08:38:48 duplexnvc  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 901
+   [D11 lpm r3] 08:46:17 contentonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 lpm r3] 08:53:48 hevc360  done: hevc 360p, 294 kbps sent
+   Low Power Mode off again
+
+D11, block ac: 5-min scripted call, median of 3 runs
+          arm  runs  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  pm_mJ  chip_mJ  chip_call_mJ  J_per_min  laptop_J_per_min  switches_per_min  sent_720p_pct  decision_delay_ms_med
+        bstar     3            0.0            0.0         22.0         31.3   64.2     76.5          76.9      138.4                                 0.0            0.0                       
+      detauto     3            0.0            1.9         23.5         34.2   69.4     79.8          77.3      139.2                                 7.3           34.2                    9.1
+    duplexnvc     3            0.0            3.3         24.7         35.1   69.5     79.8          77.5      139.5                                 7.3           34.2                    9.0
+   energyonly     3            0.0            0.0         21.2         30.5   45.1     52.3          52.5       94.5                                 0.0            0.0                       
+      hevc360     3                                                            0.7      1.6           1.7        3.1                                                                          
+      hevc720     3                                                            0.9      2.8           2.9        5.2                                                                          
+         s540     3            0.0            0.0         21.5         30.5   45.3     52.4          52.9       95.2                                 0.0            0.0                       
+
+D11, block lpm: 5-min scripted call, median of 3 runs
+           arm  runs  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  pm_mJ  chip_mJ  chip_call_mJ  J_per_min  laptop_J_per_min  switches_per_min  sent_720p_pct  decision_delay_ms_med
+         bstar     3            0.0            0.0         21.6         30.7   61.5     73.9          74.2      133.5                                 0.0            0.0                       
+   contentonly     3            0.0            4.8         22.5         35.1   62.5     71.5          70.1      126.2                                 7.3           34.2                    9.2
+     duplexnvc     3            0.0            0.0         21.5         30.4   46.5     53.7          53.9       97.0                                 0.0            0.0                    9.2
+    energyonly     3            0.0            0.0         21.2         30.5   45.1     52.1          52.4       94.2                                 0.0            0.0                       
+       hevc360     3                                                            0.8      1.6           1.7        3.1                                                                          
+       hevc720     3                                                            1.0      2.8           2.8        5.0                                                                          
+          s540     3            0.0            0.0         21.5         30.5   45.3     52.2          52.7       94.8                                 0.0            0.0                       
+
+   offline (E1b, face labels, AC): 720p on 21.4 % of the call's frames, 10 switches over 2.83 min
+
+   written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/d11/results/
+
+== D12 offline quality: without A1, without the seat rule, 18 windows x 4 QPs  08:54 AM
+   [138/144] noA1           qp24    277.1 kbps  disp 39.31  face 34.81 / 0.178  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+   [139/144] noA1           qp32     89.8 kbps  disp 37.21  face 31.97 / 0.221  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+   [140/144] noA1           qp40     38.7 kbps  disp 34.06  face 28.41 / 0.300  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+   [141/144] noseat         qp16    623.9 kbps  disp 40.39  face 36.38 / 0.156  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+   [142/144] noseat         qp24    289.8 kbps  disp 39.38  face 34.88 / 0.178  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+   [143/144] noseat         qp32     96.9 kbps  disp 37.43  face 32.18 / 0.215  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+   [144/144] noseat         qp40     43.1 kbps  disp 34.66  face 28.96 / 0.272  segments 1  I 5  720p 0  miss 0  4 s  left ~0.0 h
+== 144 runs, 0 failed, 10.9 min
+   noseat  vs full    our call clips  display PSNR-Y   +0.0 %   face PSNR-Y   +0.0 %   face LPIPS   +0.0 %
+   noseat  vs full    stock clips     display PSNR-Y   -3.7 %   face PSNR-Y   -4.3 %   face LPIPS   -4.0 %
+   noseat  vs full    all             display PSNR-Y   -2.6 %   face PSNR-Y   -3.0 %   face LPIPS   -3.1 %
+   noseat  vs bstar   all             display PSNR-Y   -6.6 %   face PSNR-Y  +16.1 %   face LPIPS  -23.4 %
+   noseat  vs s540a1  all             display PSNR-Y   -4.4 %   face PSNR-Y   -2.2 %   face LPIPS   -9.2 %
+   full    vs bstar   all             display PSNR-Y   -4.2 %   face PSNR-Y  +19.8 %   face LPIPS  -21.5 %
+   full    vs s540a1  all             display PSNR-Y   -2.0 %   face PSNR-Y   +0.8 %   face LPIPS   -6.4 %
+
+   decisions on AC (all 18 windows): switches, share of frames at 720p, chip energy (frame-weighted, E1b's AC energy)
+   full    switches  10   720p  21.4 % of frames   chip   65.6 mJ per frame pair
+   noseat  switches   8   720p  24.1 % of frames   chip   67.3 mJ per frame pair
+   noA1 uses the full controller's decisions; A1's own time and energy cost is D8 (A1 on/off in R0)
+
+   written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/d12/results/bd.csv, decisions_summary.csv, summary.txt
+
+== NIGHT DONE  Thu 03 Dec 09:05 AM  (took 427 min). Results: phase2/gpugap2, d8, d11, d12
+./night: line 266: 52440 Terminated: 15          ( while true; do
+    sudo -n -v 2> /dev/null; sleep 50;
+done )
+./night: line 266: 52443 Terminated: 15          "$TOOLS/thermal_log" >> "$P2/night/thermal.csv"

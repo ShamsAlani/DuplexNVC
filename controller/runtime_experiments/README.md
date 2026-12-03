@@ -1,6 +1,6 @@
 # Runtime experiments with R0 (1 Dec 2026)
 
-Seven experiments run with R0 ([`../R0_live_runtime/`](../R0_live_runtime/)) in one unattended batch on the MacBook Pro M4 Pro (macOS 26.6.2, on AC, quiet mode): 299 timed calls, **0 decode failures in every run**. They measure the choices the controller leaves open: how the encoder and decoder share the Neural Engine, the controller thread's priority, where and how often faces are detected, which models stay loaded, and the time each task takes on every placement that reaches 30 fps.
+Seven experiments run with R0 ([`../R0_live_runtime/`](../R0_live_runtime/)) in one unattended batch on the MacBook Pro M4 Pro (macOS 26.6.2, on AC, quiet mode): 299 timed calls, **0 decode failures in every run**. They measure the choices the controller leaves open: how the encoder and decoder share the Neural Engine, the controller thread's priority, where and how often faces are detected, which models stay loaded, and the time each task takes on every placement that reaches 30 fps. Two more were run with the final R0 in the night of 3 Dec: the GPU-gap rerun and D8 (A1 inside the live runtime); D11, the end-to-end call of the same night, is in [`../D11_end_to_end_call/`](../D11_end_to_end_call/).
 
 **Method (every timed run):** paced 30 fps duplex call of 60 s, then 60 s rest. 3 runs per arm (5 for D0), arms interleaved in rounds, first 64 frames of each direction discarded. Each experiment records its own 120 s idle. Energy is measured two ways at once, both above idle, per frame pair:
 
@@ -41,7 +41,34 @@ E1 measured the GPU-encoder 720p setting (s720g) at 741 mJ with the chip counter
 - **The `GPU` channel stays at 376–382 mJ in all nine runs, while the GPU's work varies:** powermetrics' GPU energy ranges from 244 to 357 mJ between runs, at the same GPU clock (1558–1559 MHz) and the same active time (52.0–52.3 %), and `GPU Energy` follows it in every run. So the `GPU` channel follows clock and active time rather than the work done. Over all 99 runs here with the GPU active (D2, D5 and this check), clock and active time explain 95 % of the `GPU` channel's variation and 91 % of `GPU Energy`'s.
 - **Which channel is "right" cannot be settled from the chip alone.** The whole laptop on battery (E1, battery V × I) is not affected by the bug and gives the total: s720g 972.6 mJ per frame pair against 137.4 for B\*. It is larger than the chip total with either channel (366.7 or 439.8 mJ), because it also includes the fabric, the memory controller, power conversion and the fans, so it bounds the GPU's cost rather than isolating it. An external power meter would measure the same whole-laptop total.
 - The NE-only 720p step (s720n) is cheaper by either method: 2.8× by powermetrics (110.6 vs 309.2 mJ) and 2.9× by the counters (118.8 vs 338.6), with the same flags (D6, shared).
-- **The runs vary more than the arms differ.** Within each arm (these runs use `duplex_bench`, as E1 did), the GPU-encoder runs came out at two levels, about 290–340 and 370–430 mJ per frame pair on the chip, at the same clock and active time. R0's GPU–NE runs in D2 the same night spread as widely (340–452 mJ). With 3 runs per arm, the effect of A1 and A2 on the GPU encoder's energy is therefore not resolved here. Earlier sessions of the same setting stayed within 351–381 mJ (E1 on 29 Nov, Step 9).
+- **The runs vary more than the arms differ.** Within each arm (these runs use `duplex_bench`, as E1 did), the GPU-encoder runs came out at two levels, about 290–340 and 370–430 mJ per frame pair on the chip, at the same clock and active time. R0's GPU–NE runs in D2 the same night spread as widely (340–452 mJ). With 3 runs per arm, the effect of A1 and A2 on the GPU encoder's energy is therefore not resolved here. Earlier sessions of the same setting stayed within 351–381 mJ (E1 on 29 Nov, Step 9). The rerun of 3 Dec (below) has 5 runs per arm in both programs.
+
+## GPU-gap rerun, 3 Dec ([`gpu_energy_gap_rerun/`](gpu_energy_gap_rerun/))
+
+The same setting (s720g: MLVC-S 720p, encoder on the GPU, decoder on the NE) with 5 runs per arm, in both programs side by side: duplex_bench with no flags / A1 / A1 + A2, and R0 with no flags / A1 + A2 (R0 decoding the stored incoming stream, as duplex_bench). 60 s per run, arms in a different order each round, the GPU counted once. Run in the night of 3 Dec (quiet mode, on AC; log [`logs/out_night.txt`](logs/out_night.txt)).
+
+| Arm | Runs | `pm_mJ` median (min–max) | `chip_mJ` median (min–max) | Late send / receive |
+|---|---|---|---|---|
+| duplex_bench, no flags | 5 | 308.5 (296.1–374.2) | 336.1 (324.0–407.4) | 0.06 / 0.0 % |
+| duplex_bench, A1 | 5 | 292.7 (290.7–406.4) | 318.9 (317.7–434.8) | 0.0 / 0.0 % |
+| duplex_bench, A1 + A2 | 5 | 356.1 (314.0–414.3) | 391.1 (341.7–440.9) | 0.06 / 0.0 % |
+| R0, no flags | 5 | 328.2 (297.7–434.8) | 348.6 (318.9–457.4) | 0.0 / 0.0 % |
+| R0, A1 + A2 | 5 | 333.6 (299.5–430.0) | 355.7 (320.6–452.5) | 0.06 / 0.0 % |
+
+- **The spread is in the GPU.** Across the 25 runs the GPU's energy per frame pair ranges from 235 to 371 mJ, at the same GPU clock (1558–1561 MHz) and active time (51.9–52.4 %). powermetrics' GPU and the `GPU Energy` channel agree within 2.5 % in every run.
+- **Both programs show it.** The spread within an arm (up to 137 mJ) is larger than the differences between the arms' medians (up to 63 mJ), so the effect of A1 and A2 on this setting's energy is **not resolved** by 5 runs either. Every arm ran at 30 fps with no late received frames (p99 21–26 ms).
+
+## D8: A1 inside the live runtime, 3 Dec ([`d8_a1_live/`](d8_a1_live/))
+
+Does A1 (−8 QP on I-frames) cost time or energy inside R0, and does R0 produce the same bitstream as the offline A1 experiment? R0, MLVC-S 540p NE–NE, self loopback, A1 on / off, 5 runs of 60 s each, alternating.
+
+| Arm | `pm_mJ` median (min–max) | `chip_mJ` | Late send / receive | p99 send / receive |
+|---|---|---|---|---|
+| A1 on | 45.0 (44.7–45.0) | 52.4 | 0.0 / 0.0 % | 21.1 / 30.3 ms |
+| A1 off | 44.9 (44.7–45.0) | 52.3 | 0.0 / 0.0 % | 20.6 / 30.3 ms |
+
+- A1 adds 0.1 mJ per frame pair (within the runs' spread) and 0.5 ms to the send p99, with no late frames.
+- **Same bitstream as offline:** on the same clip and QP, R0 (offline mode) and duplex_bench (`prepare`) give byte-identical bitstreams with A1 on (SHA-256 `3a40e996…3e105c`) and with A1 off (`35d7fcb6…a9da130`) ([`d8_a1_live/raw_data/sha.txt`](d8_a1_live/raw_data/sha.txt)).
 
 ## D6: how the encoder and decoder share the Neural Engine ([`d6_ne_scheduling/`](d6_ne_scheduling/))
 
@@ -157,3 +184,6 @@ The other 16 placements are in `placements.csv`.
 | `scripts/n1_tables.py` | Every table here. It reads `phase2/<experiment>/`; gunzip the `.csv.gz` files first |
 | `logs/out_n1_runs.txt` | The console log of the whole batch |
 | `logs/thermal.csv` | Thermal state through the batch |
+| `scripts/night/` | The night of 3 Dec (GPU-gap rerun, D8, D11, D12) and the battery block: `night` (the runs), `night_tables.py` (the tables of the GPU-gap rerun, D8 and D11), `d11_call.py` (the scripted call), `night_bat.py` (battery logger), `d12_*.py` (D12). On the Mac they ran from one folder that also held `n1_tables.py` (`../n1_tables.py` here) and E1b's `e1b_decide.py` |
+| `logs/out_night.txt` | The console log of the night of 3 Dec (its check, then every run) |
+| `energy_traces/gpugap2_*`, `energy_traces/d8_*` | The traces of the GPU-gap rerun and D8 (inside: `gpugap2/raw_data/<run>/`, `d8/raw_data/<run>/`)  |

@@ -1,0 +1,18 @@
+D12 (ablation): the controller (E1b, rule a, AC) with one part removed, against the full controller and the fixed settings
+   noA1    vs full    our call clips  display PSNR-Y   +0.8 %   face PSNR-Y   +0.5 %   face LPIPS   +5.1 %
+   noA1    vs full    stock clips     display PSNR-Y   +3.6 %   face PSNR-Y   -2.4 %   face LPIPS   +0.2 %
+   noA1    vs full    all             display PSNR-Y   +2.7 %   face PSNR-Y   -1.5 %   face LPIPS   +1.6 %
+   noA1    vs bstar   all             display PSNR-Y   +5.4 %   face PSNR-Y  +20.8 %   face LPIPS  -14.8 %
+   noA1    vs s540a1  all             display PSNR-Y   +1.4 %   face PSNR-Y   -0.4 %   face LPIPS   -3.9 %
+   noseat  vs full    our call clips  display PSNR-Y   +0.0 %   face PSNR-Y   +0.0 %   face LPIPS   +0.0 %
+   noseat  vs full    stock clips     display PSNR-Y   -3.7 %   face PSNR-Y   -4.3 %   face LPIPS   -4.0 %
+   noseat  vs full    all             display PSNR-Y   -2.6 %   face PSNR-Y   -3.0 %   face LPIPS   -3.1 %
+   noseat  vs bstar   all             display PSNR-Y   -6.6 %   face PSNR-Y  +16.1 %   face LPIPS  -23.4 %
+   noseat  vs s540a1  all             display PSNR-Y   -4.4 %   face PSNR-Y   -2.2 %   face LPIPS   -9.2 %
+   full    vs bstar   all             display PSNR-Y   -4.2 %   face PSNR-Y  +19.8 %   face LPIPS  -21.5 %
+   full    vs s540a1  all             display PSNR-Y   -2.0 %   face PSNR-Y   +0.8 %   face LPIPS   -6.4 %
+
+   decisions on AC (all 18 windows): switches, share of frames at 720p, chip energy (frame-weighted, E1b's AC energy)
+   full    switches  10   720p  21.4 % of frames   chip   65.6 mJ per frame pair
+   noseat  switches   8   720p  24.1 % of frames   chip   67.3 mJ per frame pair
+   noA1 uses the full controller's decisions; A1's own time and energy cost is D8 (A1 on/off in R0)

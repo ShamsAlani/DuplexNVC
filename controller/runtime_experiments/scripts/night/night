@@ -1,0 +1,265 @@
+#!/bin/bash
+# The night of 3 Dec, and the afternoon battery block. Everything runs on the M4 Pro.
+#   ./night check     about 15 min, with you there: builds R0 (long inputs read from disk), makes the scripted call
+#                     (E1's 18 windows, 2 min 50 s, looped), the HEVC incoming streams and D12's decisions, checks disk,
+#                     switching Low Power Mode, and runs every arm for a few seconds. Ends with CHECK OK or what to fix.
+#   ./night           the night, about 7 h, quiet mode, charger in, do not touch the Mac:
+#                       gap     GPU-gap rerun: s720g (GPU encoder, NE decoder) with no flags / A1 / A1 + A2 in duplex_bench,
+#                               no flags / A1 + A2 in R0, 5 runs each, 60 s                                    (~55 min)
+#                       d8      D8, A1 live: R0, MLVC-S 540p NE-NE, A1 on / off, 5 runs each, 60 s; and the bitstreams
+#                               of R0 and duplex_bench with A1 compared                                        (~25 min)
+#                       d11ac   D11 on AC: the scripted call, 5-min calls, 3 rounds of B*, MLVC-S 540p, energy-only
+#                               (540p + A1), DuplexNVC, DuplexNVC with Vision choosing its own unit (D12), HEVC 360p, 720p (~2 h)
+#                       d11lpm  D11 in Low Power Mode (switched on here, on the charger): the same arms with content-only
+#                               instead of the D12 arm; Low Power Mode is switched off again at the end      (~2 h)
+#                       d12     D12 offline: the controller without A1 and without the seat rule, 18 windows x 4 QPs (~1.5 h)
+#   ./night battery   the afternoon, about 2 h 45: D11 on battery (asks you to unplug), the same arms as Low Power Mode,
+#                     then one 30-min DuplexNVC call. Battery at 70 % or more to start; stops itself below 15 %.
+# RESUMABLE: run the same command again and finished runs are skipped. Only some parts: PARTS="d11ac d12" ./night
+# Every timed run: paced 30 fps, 60 s rest after it, arms in a different order each round, first 64 frames per
+# direction discarded; energy by powermetrics and by the chip's counters at once, above a 120 s idle of the same block.
+# Output: phase2/gpugap2, phase2/d8, phase2/d11, phase2/d12 (raw_data/, results/). Log: out_night.txt
+D=$(cd "$(dirname "$0")" && pwd); P=$(dirname "$D"); . "$P/settings.sh"; . "$P/settings_phase2.sh"
+MODE=${1:-night}
+exec > >(tee -a "$D/out_night.txt") 2>&1
+eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null)"
+P2="$WORK/phase2"; NB="$P2/night/r0build"; R0="$NB/r0"; HB="$WORK/harness_a1/build/ninja-release/libmlvc_example"
+E1D="$P/e1"; N1D="$P/n1"; CALL="$P2/d11/call"; REST=${REST:-60}
+now () { "$PY" -c 'import time; print(f"{time.time():.3f}")'; }
+onac () { pmset -g batt | head -1 | grep -q "AC Power"; }
+pct () { pmset -g batt | grep -oE '[0-9]+%' | head -1 | tr -d %; }
+lpm_on () { pmset -g | grep -qiE "^ *(low)?powermode +1( |$)"; }
+lpm () { sudo -n pmset -a lowpowermode $1 >/dev/null 2>&1 || sudo -n pmset -a powermode $1 >/dev/null 2>&1; sleep 3; }
+srcsha () { shasum -a 256 "$D"/src/*.cpp "$D"/src/*.mm "$D"/src/*.h | sed "s#$D/src/##"; }
+SB="bstar|$(bund mlvc_360p)|640x360|npu|npu|$CALL/call_640x360.nv12"
+S5="s540|$(bund mlvcs_540p)|960x540|npu|npu|$CALL/call_960x540.nv12"
+S7="s720|$(bund mlvcs_720p)|1280x720|npu|npu|$CALL/call_1280x720.nv12"
+echo; echo "== NIGHT ($MODE)  $(date '+%a %d %b %I:%M %p')"; sw_vers | tr '\n' ' '; echo; pmset -g batt | head -2 | tail -1
+
+# ---------------------------------------------------------------- the arms
+r0call () {  # out dir, seconds, arm: the scripted call in R0, self loopback, inputs read from disk
+  local R=$1 S=$2 a=$3 x
+  case $a in
+    bstar)       x=(--setting "$SB" --fixed bstar --qp-i-offset 0);;
+    s540)        x=(--setting "$S5" --fixed s540 --qp-i-offset 0);;
+    energyonly)  x=(--setting "$S5" --fixed s540);;
+    duplexnvc)   x=(--setting "$S5" --setting "$S7" --controller on --ctl-settings s540,s720 --faces vision);;
+    contentonly) x=(--setting "$S5" --setting "$S7" --controller on --ctl-settings s540,s720 --faces vision --energy-state ac);;
+    detauto)     x=(--setting "$S5" --setting "$S7" --controller on --ctl-settings s540,s720 --faces vision --det-unit auto);;
+  esac
+  "$R0" --mode loopback --loop-source self --qp 26 --iframe-period 64 --fps 30 --seconds "$S" --warmup-frames 64 \
+    --save-frames none --a2 off --input-mmap on --out-dir "$R" "${x[@]}"
+}
+hevccall () {  # out dir, seconds, 360p|720p: hardware HEVC encode of the scripted call + hardware decode of an incoming HEVC stream
+  local R=$1 S=$2 r=$3 sz k
+  [ $r = 360p ] && { sz=640x360; k=287; } || { sz=1280x720; k=847; }
+  local VT="-c:v hevc_videotoolbox -allow_sw 0 -realtime 1 -bf 0 -g 64"
+  printf "mode=hevc\nresolution=%s\nkbps=%s\nseconds=%s\n" $r $k "$S" > "$R/run.txt"
+  ffmpeg -v error -stats -y -re -f rawvideo -pix_fmt nv12 -s $sz -framerate 30 -stream_loop -1 -i "$CALL/call_$sz.nv12" -t "$S" \
+    $VT -b:v ${k}000 -f hevc "$R/outgoing.hevc" 2> "$R/enc.log" & local EN=$!
+  ffmpeg -v error -stats -y -re -hwaccel videotoolbox -stream_loop -1 -i "$CALL/hevc_in_$r.mp4" -t "$S" -f null - 2> "$R/dec.log" & local DE=$!
+  wait $EN; local e1=$?; wait $DE; local e2=$?
+  [ $e1 = 0 ] && [ $e2 = 0 ] || { echo "HEVC FAILED ($e1/$e2): $(tail -c 200 "$R/enc.log" "$R/dec.log" | tr '\n' ' ')"; return 1; }
+  echo "done: hevc $r, $(( $(stat -f %z "$R/outgoing.hevc" 2>/dev/null || echo 0) * 8 / ${S%.*} / 1000 )) kbps sent"
+}
+gaprun () {  # out dir, arm[, seconds]: s720g, 60 s (duplex_bench as Task 2, or R0 with the stored incoming stream)
+  local R=$1 a=$2 S=${3:-60} f=()
+  case $a in *a1a2) f=(--qp-i-offset -8 --ltr-period 16 --ltr-recovery-period 2);; *a1) f=(--qp-i-offset -8);; esac
+  case $a in
+    db_*) "$HB" duplex --input "$(camf mlvcs_720p)" --size 1280x720 --qp 26 --iframe-period 64 --bundles "$(bund mlvcs_720p)" \
+            --incoming "$(incf mlvcs_720p)" --enc-cu gpu --dec-cu npu "${f[@]}" --fps 30 --seconds $S --warmup-frames 64 --out-dir "$R";;
+    r0_none) "$R0" --mode loopback --loop-source file --incoming "$(incf mlvcs_720p)" --fixed x \
+            --setting "x|$(bund mlvcs_720p)|1280x720|gpu|npu|$(camf mlvcs_720p)" --qp 26 --iframe-period 64 --qp-i-offset 0 --a2 off \
+            --fps 30 --seconds $S --warmup-frames 64 --save-frames none --out-dir "$R";;
+    r0_a1a2) "$R0" --mode loopback --loop-source file --incoming "$(incf mlvcs_720p)" --fixed x \
+            --setting "x|$(bund mlvcs_720p)|1280x720|gpu|npu|$(camf mlvcs_720p)" --qp 26 --iframe-period 64 --qp-i-offset -8 --a2 on \
+            --fps 30 --seconds $S --warmup-frames 64 --save-frames none --out-dir "$R";;
+  esac
+}
+d8run () {  # out dir, a1|noa1[, seconds]: R0, MLVC-S 540p NE-NE, self loopback, 60 s
+  local R=$1 o=-8 S=${3:-60}; [ $2 = noa1 ] && o=0
+  "$R0" --mode loopback --loop-source self --fixed x --setting "x|$(bund mlvcs_540p)|960x540|npu|npu|$(camf mlvcs_540p)" \
+    --qp 26 --iframe-period 64 --qp-i-offset $o --a2 off --fps 30 --seconds $S --warmup-frames 64 --save-frames none --out-dir "$R"
+}
+
+# ---------------------------------------------------------------- measuring
+done_run () { [ -s "$1/power.txt" ] && [ -s "$1/run.txt" ] && grep -q "^t_end=" "$1/t.txt" 2>/dev/null; }
+measured () {  # dir, seconds, command...: powermetrics + chip counters around the command, then rest
+  local R=$1 S=$2; shift 2
+  rm -rf "$R"; mkdir -p "$R"
+  sudo -n powermetrics --samplers cpu_power,gpu_power -i 100 -n $(( (S + 15) * 10 )) -o "$R/power.txt" >/dev/null 2>&1 & local PM=$!
+  "$TOOLS/ioe" 100 $(( (S + 15) * 10 )) "$R/ioe.csv" & local IO=$!
+  sleep 5
+  { echo "t_start=$(now)"; echo "power=$(onac && echo ac || echo battery) $(pct)"; echo "lpm=$(lpm_on && echo 1 || echo 0)"; } > "$R/t.txt"
+  "$@" > "$R/console.log" 2>&1; local rc=$?
+  { echo "t_end=$(now)"; echo "rc=$rc"; echo "power_end=$(onac && echo ac || echo battery) $(pct)"; } >> "$R/t.txt"
+  wait $PM $IO 2>/dev/null
+  mkdir -p "$R/bench"; [ -f "$R/bench_frames.csv" ] && ln -sf ../bench_frames.csv "$R/bench/frames.csv" && ln -sf ../run.txt "$R/bench/run.txt"
+  [ $rc = 0 ] || echo "      (exit $rc: $(tail -2 "$R/console.log" | tr '\n' ' '))"
+  sleep $REST
+}
+idle () {  # dir: 120 s of nothing, both methods
+  [ -s "$1/power.txt" ] && grep -q t_end "$1/t.txt" 2>/dev/null && return; mkdir -p "$1"; echo "   $(date +%I:%M:%S) idle 120 s"
+  { echo "t_start=$(now)"; echo "power=$(onac && echo ac || echo battery) $(pct)"; echo "lpm=$(lpm_on && echo 1 || echo 0)"; } > "$1/t.txt"
+  sudo -n powermetrics --samplers cpu_power,gpu_power -i 100 -n 1200 -o "$1/power.txt" >/dev/null 2>&1 & local PM=$!
+  "$TOOLS/ioe" 100 1200 "$1/ioe.csv"; wait $PM
+  echo "t_end=$(now)" >> "$1/t.txt"; sleep 10
+}
+line () { echo "   [$1] $(date +%I:%M:%S) $2  $(grep -E "^done:" "$3/console.log" 2>/dev/null | sed 's/ -> .*//' | cut -c1-110)"; }
+block () {  # block name, seconds, arms...: 3 rounds, a different order each round
+  local blk=$1 S=$2; shift 2; local arms=("$@") n=$#; local O="$P2/d11/raw_data/$blk"; mkdir -p "$O"
+  idle "$O/idle"
+  for r in 1 2 3; do for i in $(seq 0 $((n - 1))); do a=${arms[$(( (i + (r - 1) * 3) % n ))]}; R="$O/${a}_r$r"
+    done_run "$R" && continue
+    if [ "$blk" = battery ]; then b=$(pct); [ "$b" -ge 15 ] || { echo "== battery at $b %: stopping the battery block. Plug the charger in."; return 1; }; fi
+    case $a in hevc*) measured "$R" "$S" hevccall "$R" "$S" "${a#hevc}p";; *) measured "$R" "$S" r0call "$R" "$S" $a;; esac
+    line "D11 $blk r$r" "$a" "$R"
+  done; done
+}
+
+# ---------------------------------------------------------------- check
+preflight_files () {
+  local bad=0
+  for f in "$HB" "$TOOLS/ioe" "$TOOLS/analyze_run.py" "$TOOLS/thermal_log" "$(camf mlvcs_540p)" "$(camf mlvcs_720p)" "$(incf mlvcs_720p)" \
+           "$(bund mlvc_360p)" "$(bund mlvcs_540p)" "$(bund mlvcs_720p)" "$E1D/e1_tables.py" "$E1D/quality_runner.py" "$E1D/data/meta.json" \
+           "$N1D/e1b_quality.py" "$P2/e1b/decisions.csv" "$P2/e1b/q.csv" "$P2/e1b/results/energy.csv" "$P2/e1/m1080" "$P2/e1/masters"; do
+    [ -e "$f" ] || { echo "   MISSING $f"; bad=1; }; done
+  for t in ffmpeg ffprobe cmake ninja; do command -v $t >/dev/null || { echo "   MISSING $t (brew install $t)"; bad=1; }; done
+  return $bad
+}
+if [ "$MODE" = check ]; then
+  bad=0; preflight_files || bad=1
+  free=$(df -g "$WORK" | tail -1 | awk '{print $4}'); echo "   free disk: ${free} GB"; [ "$free" -ge 25 ] || { echo "   need 25 GB free"; bad=1; }
+  [ $bad = 0 ] || { echo "== CHECK FAILED: fix the above and run ./night check again"; exit 1; }
+  echo "-- password (powermetrics and Low Power Mode), asked once:"; sudo -v || exit 1
+  echo "-- R0 (with long inputs read from disk)"
+  if [ "$(srcsha)" != "$(cat "$P2/night/build_sources.sha256" 2>/dev/null)" ] || [ ! -x "$R0" ]; then
+    mkdir -p "$P2/night"
+    ( cmake -S "$D/src" -B "$NB" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DBUILD_SHARED_LIBS=OFF \
+        -DFETCHCONTENT_SOURCE_DIR_LIBMLVC="$WORK/libmlvc" > "$P2/night/build.log" 2>&1 && cmake --build "$NB" >> "$P2/night/build.log" 2>&1 ) \
+      || { echo "== BUILD FAILED (log: $P2/night/build.log)"; grep -E "error" "$P2/night/build.log" | head -20; exit 1; }
+    srcsha > "$P2/night/build_sources.sha256"
+  fi
+  "$R0" --help 2>&1 | grep -q -- "--input-mmap" && echo "   R0 OK: $R0" || { echo "== R0 does not run"; exit 1; }
+  echo "-- the scripted call (E1's 18 windows; about 13 GB at 360p + 540p + 720p)"
+  "$PY" "$D/d11_call.py" "$CALL" "$P2/e1b/decisions.csv" "$P2/e1/m1080" "$E1D/data" || { echo "== CHECK FAILED: the scripted call"; exit 1; }
+  echo "-- HEVC incoming streams of the call (hardware encoder, 9000 frames = 5 min, 30 fps timestamps)"
+  VT="-c:v hevc_videotoolbox -allow_sw 0 -realtime 1 -bf 0 -g 64"
+  for x in 360p:640x360:287 720p:1280x720:847; do IFS=: read r sz k <<< "$x"; o="$CALL/hevc_in_$r.mp4"
+    [ -s "$o" ] || ffmpeg -v error -y -f rawvideo -pix_fmt nv12 -s $sz -framerate 30 -stream_loop 2 -i "$CALL/call_$sz.nv12" -frames:v 9000 \
+      $VT -b:v ${k}000 -tag:v hvc1 "$o.part.mp4" && mv -f "$o.part.mp4" "$o" 2>/dev/null
+    n=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=r_frame_rate,nb_read_frames -of csv=p=0 "$o" 2>/dev/null)
+    echo "   $r: $n"; [ "$n" = "30/1,9000" ] || { echo "== CHECK FAILED: HEVC incoming $r ($n)"; rm -f "$o"; exit 1; }
+  done
+  echo "-- D12's decisions without the seat rule"
+  mkdir -p "$P2/d12"; "$PY" "$D/d12_decide.py" "$E1D/data" "$P2/d12" > "$P2/d12/decisions.txt" || { echo "== CHECK FAILED: D12 decisions"; exit 1; }
+  "$PY" - "$P2/e1b/decisions.csv" "$P2/d12/decisions.csv" <<'EOF'
+import csv, sys
+for nm, p in (("with the seat rule (E1b)", sys.argv[1]), ("without the seat rule", sys.argv[2])):
+    s = [r for r in csv.DictReader(open(p)) if r["rule"] == "a" and r["state"] == "ac"]
+    n = sum(int(r["frames"]) for r in s); n7 = sum(int(r["frames"]) for r in s if r["key"] == "s720n")
+    print(f"   {nm:<26} switches {sum(r['seg'] != '0' for r in s):3d}, 720p on {100 * n7 / n:4.1f} % of frames")
+EOF
+  echo "-- Low Power Mode: on, then off again"
+  lpm 1; lpm_on && echo "   on: OK" || { echo "== CHECK FAILED: Low Power Mode could not be switched on with pmset"; bad=1; }
+  lpm 0; lpm_on && { echo "== Low Power Mode is still on: turn it off in System Settings"; bad=1; } || echo "   off: OK"
+  echo "-- every arm for a few seconds (not measured)"
+  C="$P2/night/check"; rm -rf "${C:?}"; mkdir -p "$C"
+  for a in bstar s540 energyonly duplexnvc contentonly detauto; do mkdir -p "$C/$a"; r0call "$C/$a" 8 $a > "$C/$a.log" 2>&1
+    echo "   $a: $(grep -E '^done:' "$C/$a.log" | sed 's/ -> .*//' | cut -c1-100) $(grep -E '^input_mmap=' "$C/$a/run.txt" 2>/dev/null)"
+    grep -q '^done:' "$C/$a.log" || { echo "      FAILED: $(tail -2 "$C/$a.log" | tr '\n' ' ')"; bad=1; }; done
+  for r in 360p 720p; do mkdir -p "$C/hevc$r"; hevccall "$C/hevc$r" 5 $r > "$C/hevc$r.log" 2>&1 && echo "   hevc$r: $(tail -1 "$C/hevc$r.log")" \
+    || { echo "   hevc$r FAILED: $(tail -2 "$C/hevc$r.log" | tr '\n' ' ')"; bad=1; }; done
+  for a in db_none r0_a1a2; do mkdir -p "$C/$a"; gaprun "$C/$a" $a 8 > "$C/$a.log" 2>&1 && echo "   $a: ran ($(grep -oE "resolved=[a-z]+" "$C/$a.log" | sort -u | tr '\n' ' '))" \
+    || { echo "   $a FAILED: $(tail -2 "$C/$a.log" | tr '\n' ' ')"; bad=1; }; done
+  mkdir -p "$C/d8"; d8run "$C/d8" a1 8 > "$C/d8.log" 2>&1 && echo "   d8: $(grep -E '^done:' "$C/d8.log" | sed 's/ -> .*//' | cut -c1-100)" \
+    || { echo "   d8 FAILED: $(tail -2 "$C/d8.log" | tr '\n' ' ')"; bad=1; }
+  [ $bad = 0 ] && echo "== CHECK OK. Quiet mode on (Wi-Fi and Bluetooth off, brightness max, other apps closed), charger in, then: ./night" \
+              || echo "== CHECK FAILED: see above"
+  exit $bad
+fi
+
+# ---------------------------------------------------------------- the night / the battery block: pre-flight
+bad=0; preflight_files || bad=1
+[ "$(srcsha)" = "$(cat "$P2/night/build_sources.sha256" 2>/dev/null)" ] && [ -x "$R0" ] || { echo "   run ./night check first (R0)"; bad=1; }
+for s in 640x360 960x540 1280x720; do [ -s "$CALL/call_$s.nv12" ] || { echo "   run ./night check first (the scripted call)"; bad=1; }; done
+[ -s "$CALL/hevc_in_720p.mp4" ] || { echo "   run ./night check first (HEVC streams)"; bad=1; }
+pgrep -f "e2_calls|n1_runs|e1_runs.sh" >/dev/null && { echo "   another measurement is running"; bad=1; }
+if [ "$MODE" = battery ]; then
+  b=$(pct); [ "$b" -ge 70 ] || { echo "   battery at $b %: charge to 70 % or more first"; bad=1; }
+  lpm_on && { echo "   Low Power Mode is on: turn it off"; bad=1; }
+else
+  onac || { echo "   the charger is not connected"; bad=1; }
+  lpm_on && { echo "   Low Power Mode is on: turn it off"; bad=1; }
+  networksetup -getairportpower en0 2>/dev/null | grep -q " On" && echo "   WARNING: Wi-Fi is on (quiet mode wants it off)"
+fi
+[ $bad = 0 ] || { echo "== PRE-FLIGHT FAILED: nothing was run"; exit 1; }
+echo "-- password (powermetrics and Low Power Mode), asked once:"; sudo -v || exit 1
+( while true; do sudo -n -v 2>/dev/null; sleep 50; done ) & KEEP=$!
+caffeinate -dims -w $$ &
+"$TOOLS/thermal_log" >> "$P2/night/thermal.csv" & THERM=$!
+BATP=
+trap 'kill $KEEP $THERM $BATP 2>/dev/null; lpm 0; sudo -n pkill -f "powermetrics.*phase2/(gpugap2|d8|d11)" 2>/dev/null; echo "== stopped $(date) - run ./night $MODE again to continue (Low Power Mode switched off)"; exit 1' INT TERM
+
+if [ "$MODE" = battery ]; then
+  O="$P2/d11/raw_data/battery"; mkdir -p "$O"
+  echo "== D11 on battery: UNPLUG THE CHARGER NOW (waiting up to 10 min)"; ( say "Unplug the charger now" >/dev/null 2>&1 & )
+  for i in $(seq 1 120); do onac || break; sleep 5; done
+  onac && { echo "== still on the charger after 10 min: nothing was run"; kill $KEEP $THERM; exit 1; }
+  echo "   on battery, $(pct) %"; "$PY" "$D/night_bat.py" "$O/battery.csv" & BATP=$!
+  block battery ${D11_SECS:-300} bstar s540 energyonly duplexnvc contentonly hevc360 hevc720 && {
+    R="$O/long30min"; if ! done_run "$R"; then
+      b=$(pct); if [ "$b" -ge 25 ]; then echo "   $(date +%I:%M:%S) the 30-min DuplexNVC call ($b %)"
+        measured "$R" 1800 r0call "$R" 1800 duplexnvc; line "D11 battery" "30-min DuplexNVC" "$R"
+      else echo "   battery at $b %: the 30-min call is skipped"; fi; fi; }
+  kill $BATP 2>/dev/null
+  "$PY" "$D/night_tables.py" d11 "$P2/d11" | tail -30
+  kill $KEEP $THERM 2>/dev/null; echo "== BATTERY BLOCK DONE  $(date '+%I:%M %p'): plug the charger back in"; ( say "Battery block done. Plug the charger in." >/dev/null 2>&1 & )
+  exit 0
+fi
+
+PARTS=${PARTS:-"gap d8 d11ac d11lpm d12"}; START=$(date +%s)
+echo "   parts: $PARTS"
+if [[ " $PARTS " == *" gap "* ]]; then
+  O="$P2/gpugap2/raw_data"; mkdir -p "$O"; echo; echo "== GPU-gap rerun: s720g, 5 arms x 5 runs  $(date +%I:%M\ %p)"
+  idle "$O/idle"; arms=(db_none db_a1 db_a1a2 r0_none r0_a1a2)
+  for r in 1 2 3 4 5; do for i in 0 1 2 3 4; do a=${arms[$(( (i + (r - 1) * 2) % 5 ))]}; R="$O/${a}_r$r"; done_run "$R" && continue
+    measured "$R" 60 gaprun "$R" $a; echo "   [gap r$r] $(date +%I:%M:%S) $a"; done; done
+  "$PY" "$D/night_tables.py" gap "$P2/gpugap2" | tail -12
+fi
+if [[ " $PARTS " == *" d8 "* ]]; then
+  O="$P2/d8/raw_data"; mkdir -p "$O"; echo; echo "== D8 (A1 live): R0, MLVC-S 540p NE-NE, A1 on / off x 5  $(date +%I:%M\ %p)"
+  idle "$O/idle"
+  for r in 1 2 3 4 5; do for a in $([ $((r % 2)) = 1 ] && echo "r0_a1 r0_noa1" || echo "r0_noa1 r0_a1"); do R="$O/${a}_r$r"; done_run "$R" && continue
+    measured "$R" 60 d8run "$R" ${a#r0_}; line "D8 r$r" "$a" "$R"; done; done
+  if [ ! -s "$O/sha.txt" ]; then   # same clip, same QP: R0 (offline) and duplex_bench (prepare), A1 on and off
+    for o in -8 0; do t=$([ $o = -8 ] && echo a1 || echo noa1); rm -rf "$O/sha_r0_$t" "$O/sha_db_$t"; mkdir -p "$O/sha_db_$t"
+      "$R0" --mode offline --fixed x --setting "x|$(bund mlvcs_540p)|960x540|npu|npu|$(camf mlvcs_540p)" --qp 26 --iframe-period 64 \
+        --qp-i-offset $o --a2 off --save-frames none --out-dir "$O/sha_r0_$t" > "$O/sha_r0_$t.log" 2>&1
+      "$HB" prepare --input "$(camf mlvcs_540p)" --size 960x540 --qp 26 --iframe-period 64 --bundles "$(bund mlvcs_540p)" --enc-cu npu \
+        --qp-i-offset $o --out-dir "$O/sha_db_$t" > "$O/sha_db_$t.log" 2>&1; done
+    h () { [ -f "$1" ] && shasum -a 256 "$1" | cut -d' ' -f1 || echo missing; }
+    { for t in a1 noa1; do echo "r0_$t=$(h "$O/sha_r0_$t/outgoing.aus")"; echo "db_$t=$(h "$O/sha_db_$t/incoming.aus")"; done; } > "$O/sha.txt"
+  fi
+  "$PY" "$D/night_tables.py" d8 "$P2/d8" | tail -14
+fi
+if [[ " $PARTS " == *" d11ac "* ]]; then
+  echo; echo "== D11 on AC: the scripted call, 5-min calls, 7 arms x 3  $(date +%I:%M\ %p)"
+  block ac ${D11_SECS:-300} bstar s540 energyonly duplexnvc detauto hevc360 hevc720
+fi
+if [[ " $PARTS " == *" d11lpm "* ]]; then
+  echo; echo "== D11 in Low Power Mode (on the charger): 7 arms x 3  $(date +%I:%M\ %p)"
+  lpm 1; if lpm_on; then echo "   Low Power Mode on"
+    block lpm ${D11_SECS:-300} bstar s540 energyonly duplexnvc contentonly hevc360 hevc720
+    lpm 0; lpm_on && echo "   WARNING: Low Power Mode is still on: turn it off" || echo "   Low Power Mode off again"
+  else echo "   Low Power Mode could not be switched on: block skipped"; fi
+fi
+[[ " $PARTS " == *" d11ac "* || " $PARTS " == *" d11lpm "* ]] && "$PY" "$D/night_tables.py" d11 "$P2/d11" | tail -40
+if [[ " $PARTS " == *" d12 "* ]]; then
+  echo; echo "== D12 offline quality: without A1, without the seat rule, 18 windows x 4 QPs  $(date +%I:%M\ %p)"
+  [ -s "$P2/d12/decisions.csv" ] || "$PY" "$D/d12_decide.py" "$E1D/data" "$P2/d12" > "$P2/d12/decisions.txt"
+  caffeinate -ims "$PY" -u "$D/d12_quality.py" "$P2/e1/masters" 2>&1 | grep -v "Warning\|warnings.warn\|weights" | tail -8
+  "$PY" "$D/d12_tables.py" | tail -14
+fi
+kill $KEEP $THERM 2>/dev/null; trap - INT TERM
+echo; echo "== NIGHT DONE  $(date '+%a %d %b %I:%M %p')  (took $(( ($(date +%s) - ${START:-$(date +%s)}) / 60 )) min). Results: phase2/gpugap2, d8, d11, d12"

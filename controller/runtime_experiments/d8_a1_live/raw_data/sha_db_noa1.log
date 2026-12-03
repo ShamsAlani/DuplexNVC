@@ -1,0 +1,35 @@
+2026-12-03 03:33:26.894 [T#40717696][ INFO][manager.cpp:216]: Initializing MlvcManager from bundles dir: compute_unit=npu, enable_model_cache=1, session_preload_mode=at-init, versions=[v0.1]
+2026-12-03 03:33:26.895 [T#40717696][ INFO][platform_info.cpp:644]: Build: libmlvc 0.1.0 (eb5d60a, HEAD)
+2026-12-03 03:33:26.895 [T#40717696][ INFO][platform_info.cpp:646]: Platform: OS=macOS 26.6, HW=Apple Mac16,8
+2026-12-03 03:33:26.895 [T#40717696][ INFO][platform_info.cpp:654]: Platform: CPU=Apple M4 Pro (Apple M4, arm64), FP16=yes, DotProd=yes
+2026-12-03 03:33:26.895 [T#40717696][ INFO][platform_info.cpp:666]: Platform: enumeration time: 0.0 ms
+2026-12-03 03:33:26.895 [T#40717696][ INFO][engine.mm:630]: CoreML initialized: compute_unit=npu, os_ver=26, os_build=25G83, env_hash=2aeaf3ba
+2026-12-03 03:33:26.895 [T#40717696][ INFO][bundle.cpp:160]: Discovering model bundles...
+2026-12-03 03:33:26.895 [T#40717696][ INFO][bundle.cpp:211]: Found model bundle: dmc61sbr_mini_reglu-psnr_v1-coreml-apple-v0.1.tar
+2026-12-03 03:33:26.897 [T#40717696][ INFO][manager.cpp:519]: Loading model bundle 1/1 (11.3 MB)...
+2026-12-03 03:33:26.898 [T#40717696][ INFO][bundle.cpp:680]: Preparing model cache for bundle v0.1...
+2026-12-03 03:33:26.898 [T#40717696][ INFO][bundle.cpp:711]: Preloading inference sessions for bundle v0.1...
+2026-12-03 03:33:26.898 [T#40717696][ INFO][bundle.cpp:838]: Creating inference session for model 960x544, part=MLVCEncoder, registry_id=dmc61sbr_mini_reglu-psnr_v1-coreml-apple-v0.1 func=MLVCEncoder_960x544
+2026-12-03 03:33:26.934 [T#40717696][ INFO][bundle.cpp:838]: Creating inference session for model 960x544, part=MLVCDecoder, registry_id=dmc61sbr_mini_reglu-psnr_v1-coreml-apple-v0.1 func=MLVCDecoder_960x544
+2026-12-03 03:33:26.962 [T#40717696][ INFO][bundle.cpp:732]: Preloaded 2 inference sessions
+2026-12-03 03:33:26.962 [T#40717696][ INFO][bundle.cpp:608]: Loaded bundle: v0.1, dmc61sbr_mini_reglu-psnr_v1, coreml, apple, ts: 2026-11-12T20:37:32.565957+00:00, registry: 1, models: 1
+2026-12-03 03:33:26.962 [T#40717696][ INFO][manager.cpp:545]: Loading model bundle 1/1 completed
+2026-12-03 03:33:26.963 [T#40717696][ INFO][manager.cpp:571]: MLVC Manager initialized with 1 bundle(s)
+manager: requested=npu resolved=npu
+model v0.1 default iframe_period=1024 -> using 64
+ltr: start=8 period=16 slots=4 recovery=4  qp offsets: I 0, LTR 0
+2026-12-03 03:33:26.964 [T#40717696][ INFO][codec.cpp:469]: [Enc#0] Configuring encoder: version=v0.1, size=960x540, iframe_period=64, num_temporal_layers=1, ltr_mode=internal, ltr_start_idx=8, ltr_period=16, ltr_num_slots=4, ltr_recovery_period=4
+2026-12-03 03:33:26.966 [T#40717696][ INFO][codec.cpp:534]: [Enc#0] Configured encoder in 2.35 ms
+2026-12-03 03:33:27.587 [T#40717696][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 207.7, kbps: 1044.9 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-03 03:33:27.587 [T#40717696][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 4.87/0.67/4.78/12.46 (n=128), reconfigure: 2.35/0.00 (n=1), preprocess: 0.06/0.01, inference: 4.55/0.44, scale_decoder: 0.04/0.00, entropy_coding: 0.20/0.01, interval: 4.81/0.04 (mean/std/min/max)
+2026-12-03 03:33:28.202 [T#40717696][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 208.2, kbps: 1159.0 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-03 03:33:28.202 [T#40717696][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 4.80/0.02/4.78/4.90 (n=128), reconfigure: n/a, preprocess: 0.05/0.00, inference: 4.50/0.01, scale_decoder: 0.04/0.00, entropy_coding: 0.20/0.01, interval: 4.80/0.02 (mean/std/min/max)
+2026-12-03 03:33:28.818 [T#40717696][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 208.0, kbps: 1435.0 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-03 03:33:28.818 [T#40717696][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 4.81/0.03/4.78/5.07 (n=128), reconfigure: n/a, preprocess: 0.05/0.00, inference: 4.51/0.02, scale_decoder: 0.04/0.01, entropy_coding: 0.20/0.01, interval: 4.81/0.03 (mean/std/min/max)
+2026-12-03 03:33:29.434 [T#40717696][ INFO][codec.cpp:136]: [Enc#0] Encoder frames: 128/128 (128/0), fps: 207.8, kbps: 2090.6 (1.00/0.00), idr: 0/2 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-03 03:33:29.434 [T#40717696][ INFO][codec.cpp:143]: [Enc#0] Encoder total: 4.81/0.02/4.78/4.91 (n=128), reconfigure: n/a, preprocess: 0.05/0.00, inference: 4.51/0.01, scale_decoder: 0.04/0.01, entropy_coding: 0.20/0.01, interval: 4.81/0.02 (mean/std/min/max)
+frames: 600  I-frames: 10  other LTR frames: 37
+wrote 600 access units to /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/d8/raw_data/sha_db_noa1/incoming.{aus,mlvc}
+2026-12-03 03:33:29.860 [T#40717696][ INFO][core.cpp:112]: ~Encoder core: preprocess: 0.05/0.01 (n=600), inference: 4.52/0.20 (n=600), scale_decoder: 0.04/0.00 (n=600), entropy_coding: 0.20/0.01 (n=600) (mean/std)
+2026-12-03 03:33:29.861 [T#40717696][ INFO][codec.cpp:199]: [Enc#0] ~Encoder frames: 600/600 (600/0), fps: 207.9, kbps: 1664.5 (1.00/0.00), idr: 0/10 (forced/total), ltr_recoveries: 0/0 (forced/total)
+2026-12-03 03:33:29.861 [T#40717696][ INFO][codec.cpp:206]: [Enc#0] ~Encoder total: 4.82/0.31/4.78/12.46 (n=600), reconfigure: 2.35/0.00 (n=1), preprocess: 0.05/0.01, inference: 4.52/0.20, scale_decoder: 0.04/0.00, entropy_coding: 0.20/0.01, interval: 4.81/0.03 (mean/std/min/max)
