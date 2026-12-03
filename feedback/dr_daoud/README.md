@@ -117,7 +117,7 @@ For each point: what he said, what he asked us to do, and how we have addressed 
 **Phase 1 feedback:** by the end of Phase 3, compare the joint content-and-energy controller with fixed MLVC, a content-only controller and an energy-only controller, on the same clips. Extensions only after this core works.
 
 **How we addressed it** 🟡
-- Done offline in E1, all on the same 18 windows: B\*, fixed MLVC-S 540p, energy-only, content-only and the joint controller, on AC, battery and Low Power Mode. In Low Power Mode, following the energy state uses 2.3–2.6× less energy than the same content rule ignoring it.
+- Done offline in E1, all on the same 18 windows: B\*, fixed MLVC-S 540p, energy-only, content-only and the joint controller, on AC, battery and Low Power Mode. In Low Power Mode, following the energy state uses 1.4–1.5× less energy than the same content rule ignoring it.
 - _[To add: the same comparison live, in a scripted 5-minute call (with a 30-minute call on battery).]_
 
 ## 11. A core path, extensions optional

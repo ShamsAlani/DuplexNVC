@@ -2,7 +2,7 @@
 """Step 9 energy analysis: energy per frame pair (mJ) per condition from the chip's energy counters (IOReport).
 Power of a run = energy / time over its last 49 s (steady state, after model loading and warm-up), minus the idle
 power (mean of the 120 s idle recordings at the start and the end), divided by 30 frame pairs per second; median of
-the runs. Channels are grouped as monitoring tools do (macmon): CPU = names ending 'CPU Energy', GPU = 'GPU Energy',
+the runs. Channels are grouped as monitoring tools do (macmon): CPU = names ending "CPU Energy", GPU = one GPU channel (GPU_CHANNEL, default "GPU Energy"),
 ANE = starting 'ANE', DRAM = starting 'DRAM', media = video encoder/decoder blocks (AVE, AVD, VENC, VDEC, ProRes, MSR);
 every channel that changes by more than 5 mW is also listed, so the grouping can be checked.
 usage: heana.py   reads phase2/he/, writes phase2/he/results/
@@ -17,9 +17,14 @@ DESC = {"hevc_360p": "HW HEVC 360p, 287 kbps", "mlvc_360p": "B* (full MLVC 360p,
 MEDIA = re.compile(r"AVE|AVD|VENC|VDEC|ProRes|PRORES|MSR|JPG|AV1", re.I)
 
 
+# The chip reports the GPU on two channels, "GPU Energy" (the same as powermetrics' GPU power, within 0.2 %)
+# and "GPU". They measure the same GPU, so only one is counted: GPU_CHANNEL (default "GPU Energy").
+GPU_CH = os.environ.get("GPU_CHANNEL", "GPU Energy")
+
+
 def group(ch):
     if ch.endswith("CPU Energy"): return "CPU"
-    if ch == "GPU Energy" or ch == "GPU": return "GPU"
+    if ch == GPU_CH: return "GPU"
     if ch.startswith("ANE"): return "ANE"
     if ch.startswith("DRAM"): return "DRAM"
     if MEDIA.search(ch): return "media"

@@ -151,7 +151,7 @@ One close face gives low resolution and energy; many or distant faces need highe
 - **Data:** 11 stock clips and 6 call clips we recorded; every face-size group is covered (246 faces under 32 px and 236 at 32–63 px at 360p from the stock clips, 129 at ≥ 128 px from our call clips) ([`controller_data/`](../../controller_data/)).
 - **Both scenarios, measured (E1):**
   - Our call clips (close, large faces): the controller stays on MLVC-S 540p + A1 throughout, **52.3 mJ per frame pair**, with 16.5 % fewer bits for the same face LPIPS than B\*.
-  - Stock group clips (small, distant faces): the controller moves to 720p for 36.4 % of the frames, which with a GPU encoder costs **about 740 mJ per frame pair**; the gain is −2.5 % display PSNR-Y and −1.7 % face LPIPS against staying at 540p.
+  - Stock group clips (small, distant faces): the controller moves to 720p for 36.4 % of the frames, which with a GPU encoder costs **about 369 mJ per frame pair**; the gain is −2.5 % display PSNR-Y and −1.7 % face LPIPS against staying at 540p.
 - What sets the resolution in our rule is the **furthest** participant's face size, not the number of faces: one person far from the camera needs the same resolution as a group.
 - _[To add: face quality per face-size group (Step 8, Day 8) as one table: face PSNR-Y and LPIPS for each group at each setting.]_
 - _[To add: the same two scenarios with MLVC-S 720p on the NE (about 109 mJ per frame pair, experiment 09), the next controller version (E1b).]_
@@ -172,7 +172,7 @@ Detection must cost less energy than it saves.
 
 **How we addressed it** 🟡
 - **Cost measured inside a live call (Step 7):** Apple Vision face and body detection every 15 frames costs **0.63 ms and +0.75 mJ per frame pair (+1 %)**, with no late frames and no change in the slowest frames ([`system_measurements/step7_scene_analyzer_cost/`](../../system_measurements/step7_scene_analyzer_cost/)).
-- **Against his alternative (everything at the highest 30 fps resolution):** MLVC-S 720p with a GPU encoder costs about 740 mJ per frame pair; the controller averages 52.3 mJ on our call clips and 199.9 mJ over all 18 windows (E1). The detector's 0.75 mJ is under 1 % of that saving.
+- **Against his alternative (everything at the highest 30 fps resolution):** MLVC-S 720p with a GPU encoder costs about 369 mJ per frame pair; the controller averages 52.3 mJ on our call clips and 120.1 mJ over all 18 windows (E1). The detector's 0.75 mJ is under 1 % of that saving.
 - **Detectors compared:** faces catch 5 of 5 events on our call clips; bodies 4 of 5 with 9 false events, so body detection was dropped and the controller uses faces only.
 - _[To add: the detector's cost re-measured as the controller now uses it (faces only, every 10th frame), and on each processor (NE, GPU, CPU, automatic).]_
 

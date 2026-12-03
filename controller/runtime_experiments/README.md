@@ -5,7 +5,7 @@ Seven experiments run with R0 ([`../R0_live_runtime/`](../R0_live_runtime/)) in 
 **Method (every timed run):** paced 30 fps duplex call of 60 s, then 60 s rest. 3 runs per arm (5 for D0), arms interleaved in rounds, first 64 frames of each direction discarded. Each experiment records its own 120 s idle. Energy is measured two ways at once, both above idle, per frame pair:
 
 - `pm_mJ`: the baseline's method (exp 06), powermetrics CPU + GPU + ANE over the steady window.
-- `chip_mJ`: E1's method, the chip's energy counters (CPU + GPU + ANE + DRAM) over the last 49 s.
+- `chip_mJ`: E1's method, the chip's energy counters (CPU + GPU + ANE + DRAM) over the last 49 s. The GPU is counted once, from the `GPU Energy` channel (corrected 2 Dec 2026, see the GPU energy gap).
 
 All values below are medians over runs. Measured values only, no targets.
 
@@ -27,15 +27,21 @@ The bitstream of R0 (offline) and of duplex_bench (`prepare`) on the same clip a
 
 E1 measured the GPU-encoder 720p setting (s720g) at 741 mJ with the chip counters, while exp 09/10 measured 333–339 mJ with powermetrics. Here both methods ran **on the same runs at the same time**: s720g with no flags, A1, and A1 + A2, 3 runs each.
 
-| Arm | `pm_mJ` | `chip_mJ` | GPU by powermetrics | GPU by the chip counters | GPU clock / active |
-|---|---|---|---|---|---|
-| no flags | 309.2 | 714.1 | 264.7 | 644.3 | 1558 MHz / 52.1 % |
-| A1 | 294.1 | 698.2 | 249.6 | 628.5 | 1558 MHz / 52.1 % |
-| A1 + A2 | 389.2 | 798.1 | 344.9 | 728.2 | 1558 MHz / 52.2 % |
+**Cause: the GPU was counted twice.** The chip's counters report the GPU on two channels, `GPU Energy` and `GPU`, and the first version of the table scripts (E1's `e1_tables.py`, this folder's `n1_tables.py`, Step 9's `heana.py`) added both. The scripts now count one channel, `GPU Energy` by default (`GPU_CHANNEL=GPU` counts the other one instead). Counted once, the two methods agree:
 
-- **The gap is between the two methods, not between the runs:** powermetrics reports about 2.4× less GPU energy than the chip's counters for the same work. The other parts barely change between arms (ANE 38.6–38.7 mJ, DRAM 25 mJ by the counters).
-- The NE-only 720p step (s720n) is cheaper by either method: 2.8× by powermetrics (110.6 vs 309.2 mJ) and 6.0× by the counters (118.8 vs 714.1), with the same flags (D6, shared).
-- A2 adds about 95 mJ on the GPU encoder, and A1 saves about 15.
+| Arm | `pm_mJ` | `chip_mJ` | GPU by powermetrics | `GPU Energy` channel | `GPU` channel | GPU clock / active |
+|---|---|---|---|---|---|---|
+| no flags | 309.2 | 338.6 | 264.7 | 268.9 | 377.7 | 1558 MHz / 52.1 % |
+| A1 | 294.1 | 319.7 | 249.6 | 250.1 | 378.4 | 1558 MHz / 52.1 % |
+| A1 + A2 | 389.2 | 420.3 | 344.9 | 350.4 | 377.9 | 1558 MHz / 52.2 % |
+
+(`chip_mJ` counts `GPU Energy`. The first version of this table showed `chip_mJ` 714.1 / 698.2 / 798.1, the sum of both channels.)
+
+- **`GPU Energy` matches powermetrics** within 2 % in every run. `chip_mJ` is 8–10 % above `pm_mJ` because it also counts DRAM (25 mJ).
+- **The `GPU` channel stays at 376–382 mJ in all nine runs, while the GPU's work varies:** powermetrics' GPU energy ranges from 244 to 357 mJ between runs, at the same GPU clock (1558–1559 MHz) and the same active time (52.0–52.3 %), and `GPU Energy` follows it in every run. So the `GPU` channel follows clock and active time rather than the work done. Over all 99 runs here with the GPU active (D2, D5 and this check), clock and active time explain 95 % of the `GPU` channel's variation and 91 % of `GPU Energy`'s.
+- **Which channel is "right" cannot be settled from the chip alone.** The whole laptop on battery (E1, battery V × I) is not affected by the bug and gives the total: s720g 972.6 mJ per frame pair against 137.4 for B\*. It is larger than the chip total with either channel (366.7 or 439.8 mJ), because it also includes the fabric, the memory controller, power conversion and the fans, so it bounds the GPU's cost rather than isolating it. An external power meter would measure the same whole-laptop total.
+- The NE-only 720p step (s720n) is cheaper by either method: 2.8× by powermetrics (110.6 vs 309.2 mJ) and 2.9× by the counters (118.8 vs 338.6), with the same flags (D6, shared).
+- **The runs vary more than the arms differ.** Within each arm (these runs use `duplex_bench`, as E1 did), the GPU-encoder runs came out at two levels, about 290–340 and 370–430 mJ per frame pair on the chip, at the same clock and active time. R0's GPU–NE runs in D2 the same night spread as widely (340–452 mJ). With 3 runs per arm, the effect of A1 and A2 on the GPU encoder's energy is therefore not resolved here. Earlier sessions of the same setting stayed within 351–381 mJ (E1 on 29 Nov, Step 9).
 
 ## D6: how the encoder and decoder share the Neural Engine ([`d6_ne_scheduling/`](d6_ne_scheduling/))
 
@@ -84,11 +90,11 @@ Vision's compute unit (NE, GPU, CPU, auto) × every 10 / 15 / 30 frames × B\* a
 |---|---|---|---|---|
 | B\* | NE | 8.4 / 14.2 ms | 81.0 / 80.3 / 79.8 | 100 % |
 | | auto | 8.3 / 14.2 | 81.1 / 80.4 / 79.8 | 100 % |
-| | GPU | 18.3 / 23.9 | 84.2 / 82.6 / 81.0 | 100 % |
+| | GPU | 18.3 / 23.9 | 82.3 / 81.3 / 80.4 | 100 % |
 | | CPU | 26.4 / 35.0 | 84.6 / 82.3 / 80.5 | 100 % |
 | MLVC-S 540p | NE | 9.0 / 15.1 | 54.8 / 54.6 / 53.9 | 100 % |
 | | auto | 8.9 / 17.6 | 55.0 / 54.5 / 53.8 | 100 % |
-| | GPU | 19.4 / 25.9 | 57.9 / 56.4 / 55.0 | 100 % |
+| | GPU | 19.4 / 25.9 | 56.0 / 55.2 / 54.3 | 100 % |
 | | CPU | 27.6 / 36.1 | 62.0 / 59.0 / 56.2 | 100 % |
 
 - The NE (and auto, which measures the same) is the fastest and cheapest unit.

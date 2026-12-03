@@ -91,7 +91,7 @@ Energy at 287 kbps from experiment 10 (re-measured at five QPs; B\* 63 mJ, 3 % b
 ### On-device HEVC anchor (Step 9, [`system_measurements/`](system_measurements/))
 
 - **The Mac's real-time hardware HEVC needs +69 % more bits than B\*** (coded PSNR-Y) and more than twice full MLVC 720p's; only on face LPIPS does it match MLVC-S 720p.
-- **But it costs almost nothing to run:** a two-way call on the Mac's video blocks takes 1.6 mJ per frame pair at 360p and 2.6 mJ at 720p (50–80 mW), against 76.7 mJ for B\* (48×), 52.5 mJ for MLVC-S 540p (33×) and 739 mJ for MLVC-S 720p with its GPU encoder (284×), all measured with the chip's own energy counters.
+- **But it costs almost nothing to run:** a two-way call on the Mac's video blocks takes 1.6 mJ per frame pair at 360p and 2.6 mJ at 720p (50–80 mW), against 76.7 mJ for B\* (48×), 52.5 mJ for MLVC-S 540p (33×) and 366 mJ for MLVC-S 720p with its GPU encoder (138×), all measured with the chip's own energy counters.
 
 ### Energy on battery and in Low Power Mode, and the scene analyzer's cost (Steps 6 and 7, [`system_measurements/`](system_measurements/))
 
@@ -112,7 +112,7 @@ Energy at 287 kbps from experiment 10 (re-measured at five QPs; B\* 63 mJ, 3 % b
 
 - **Energy saved:** MLVC-S 540p with A1 uses **32 % less chip energy than B\*** on AC and on battery (52 against 77 mJ per frame pair), and the controller in Low Power Mode **28 % less** (52 against 72), with no late frames.
 - **Better perceived quality:** against B\*, MLVC-S 540p with A1 needs 17 % fewer bits for the same face LPIPS and 5 % fewer for the same display PSNR-Y; B\* keeps a higher face PSNR-Y at equal bitrate (a trade-off between pixel accuracy and visible detail).
-- **The energy state matters:** in Low Power Mode, following it uses 2.3–2.6× less energy than the same content rule ignoring it. **The GPU encoder is not worth it:** MLVC-S 720p with the encoder on the GPU costs ≈ 740 mJ per frame pair and cancels the savings, so the next controller keeps every network on the NE.
+- **The energy state matters:** in Low Power Mode, following it uses 1.4–1.5× less energy than the same content rule ignoring it. **The GPU encoder is not worth it:** MLVC-S 720p with the encoder on the GPU costs ≈ 367–369 mJ per frame pair on the chip (7× MLVC-S 540p) and cancels the savings, so the next controller keeps every network on the NE.
 
 ### Lab GPU Runs: changes to the MLVC network
 

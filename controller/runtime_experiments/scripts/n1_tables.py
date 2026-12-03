@@ -81,9 +81,14 @@ def bench_dir(R):
     return f"{R}/bench" if os.path.exists(f"{R}/bench/frames.csv") else R
 
 
+# The chip reports the GPU on two channels, "GPU Energy" (the same as powermetrics' GPU power, within 0.2 %)
+# and "GPU". They measure the same GPU, so only one is counted: GPU_CHANNEL (default "GPU Energy").
+GPU_CH = os.environ.get("GPU_CHANNEL", "GPU Energy")
+
+
 def ch_group(ch):
     if ch.endswith("CPU Energy"): return "CPU"
-    if ch in ("GPU Energy", "GPU"): return "GPU"
+    if ch == GPU_CH: return "GPU"
     if ch.startswith("ANE"): return "ANE"
     if ch.startswith("DRAM"): return "DRAM"
     return None

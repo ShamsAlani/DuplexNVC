@@ -31,9 +31,11 @@ On our call clips every face is large enough for 540p, so the controller stays o
 
 | State | B\* | MLVC-S 540p + A1 | MLVC-S 720p, GPU encoder (A1 + A2) |
 |---|---|---|---|
-| AC | 77.0 (76.7–77.0) | 52.3 (52.3–52.7) | 741.4 (730.0–755.4) |
-| Battery | 76.7 (76.3–77.0) | 52.4 (52.4–52.6) | 738.9 (724.4–755.0) |
-| Low Power Mode (battery) | 71.7 (71.7–71.8) | 51.9 (51.9–52.0) | 366.8 (344.7–376.1) |
+| AC | 77.0 (76.7–77.0) | 52.3 (52.3–52.7) | 368.6 (356.0–380.8) |
+| Battery | 76.7 (76.3–77.0) | 52.4 (52.4–52.6) | 366.7 (351.1–380.8) |
+| Low Power Mode (battery) | 71.7 (71.7–71.8) | 51.9 (51.9–52.0) | 151.9 (150.2–158.4) |
+
+**Correction (2 Dec 2026).** The chip reports the GPU on two channels, `GPU Energy` and `GPU`, and the first version of `e1_tables.py` added both, so the GPU 720p setting was counted twice (741.4 / 738.9 / 366.8 mJ). The table now counts `GPU Energy` only, which matches powermetrics' GPU power (see the GPU energy gap in [`../runtime_experiments/`](../runtime_experiments/)). Counting the `GPU` channel instead gives 441.4 / 439.8 / 281.7 mJ. The NE settings and the whole-laptop (battery) values do not change.
 
 Whole laptop on battery: B\* 137.4, MLVC-S 540p 92.8, MLVC-S 720p (GPU) 972.6 mJ per frame pair (Low Power Mode: 106.7, 73.8, 571.2). Late frames: 0.00 % for B\* and MLVC-S 540p in every state; 0.06 % for the GPU 720p setting (0.12 % sent in Low Power Mode).
 
@@ -43,9 +45,9 @@ Whole laptop on battery: B\* 137.4, MLVC-S 540p 92.8, MLVC-S 720p (GPU) 972.6 mJ
 |---|---|---|---|
 | B\* | 77.0 | 76.7 | 71.7 |
 | MLVC-S 540p + A1 (energy-only) | **52.3 (−32 %)** | **52.4 (−32 %)** | **51.9 (−28 %)** |
-| Controller, rule a | 199.9 | 199.5 | **51.9 (−28 %)** |
-| Controller, rule b | 233.8 | 199.5 | 51.9 (−28 %) |
-| Content-only, rule a / b (ignores the energy state) | 199.9 / 233.8 | 199.5 / 233.2 | 119.4 / 134.8 |
+| Controller, rule a | 120.1 | 119.7 | **51.9 (−28 %)** |
+| Controller, rule b | 135.6 | 119.7 | 51.9 (−28 %) |
+| Content-only, rule a / b (ignores the energy state) | 120.1 / 135.6 | 119.7 / 135.2 | 73.3 / 78.2 |
 
 ### Quality: BD-rate against B\* (negative = fewer bits for the same quality), all 18 windows
 
@@ -64,10 +66,10 @@ On frames with three or more participants, the controller's face PSNR-Y at equal
 
 1. **Energy saved.** MLVC-S 540p + A1 uses **32 % less chip energy than B\*** on AC and on battery (52 against 77 mJ per frame pair), and the controller in Low Power Mode **28 % less** (52 against 72), with no late frames. The whole laptop on battery: 93 against 137 mJ per frame pair.
 2. **Better perceived quality at the same time.** Against B\*, MLVC-S 540p + A1 needs 17 % fewer bits for the same face LPIPS and 5 % fewer for the same display PSNR-Y. The trade-off: at equal bitrate B\* keeps a higher face PSNR-Y (BD-rate +17 %); the larger network at 360p preserves pixel accuracy, the smaller one at 540p the detail people see.
-3. **Following the energy state matters.** In Low Power Mode, the controller that follows the energy state uses 2.3–2.6× less energy than the same content rule ignoring it (52 against 119–135 mJ), and has no late frames.
-4. **The GPU encoder is not worth it for the controller.** Moving to MLVC-S 720p with the encoder on the GPU gives the sharpest faces in group scenes, but at ≈ 740 mJ per frame pair (14× MLVC-S 540p) it cancels the savings, and its quality gain per bit over 540p is small (−1.7 % face LPIPS). The next version of the controller (E1b) keeps every network on the NE, where MLVC-S 720p costs about 109 mJ per frame pair (experiment 09).
+3. **Following the energy state matters.** In Low Power Mode, the controller that follows the energy state uses 1.4–1.5× less energy than the same content rule ignoring it (52 against 73–78 mJ), and has no late frames.
+4. **The GPU encoder is not worth it for the controller.** Moving to MLVC-S 720p with the encoder on the GPU gives the sharpest faces in group scenes, but at ≈ 367–369 mJ per frame pair (7× MLVC-S 540p; 10.5× on the whole laptop on battery, 973 against 93 mJ) it cancels the savings, and its quality gain per bit over 540p is small (−1.7 % face LPIPS). The next version of the controller (E1b) keeps every network on the NE, where MLVC-S 720p costs about 109 mJ per frame pair (experiment 09).
 5. **Rules a and b behave almost the same;** rule b uses 720p on two more stock clips (`cekris`, part of `px7ppl`) for more energy and no clear quality gain.
-6. **Open point:** the GPU 720p setting measured 741 mJ here and 333–339 mJ in experiments 09 and 10 (without A1 and A2). The cause (the flags, the method or GPU clocks) is checked separately.
+6. **Resolved:** the GPU 720p setting first measured 741 mJ here against 333–339 mJ in experiments 09 and 10. The GPU had been counted twice (see the correction under the energy table); counted once it is 368.6 mJ.
 
 ## Files
 

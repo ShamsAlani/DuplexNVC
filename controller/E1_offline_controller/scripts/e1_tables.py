@@ -49,9 +49,14 @@ def bd(ref, test, lower_better=False):
 
 
 # ---------------------------------------------------------------- energy
+# The chip reports the GPU on two channels, "GPU Energy" (the same as powermetrics' GPU power, within 0.2 %)
+# and "GPU". They measure the same GPU, so only one is counted: GPU_CHANNEL (default "GPU Energy").
+GPU_CH = os.environ.get("GPU_CHANNEL", "GPU Energy")
+
+
 def group(ch):
     if ch.endswith("CPU Energy"): return "CPU"
-    if ch in ("GPU Energy", "GPU"): return "GPU"
+    if ch == GPU_CH: return "GPU"
     if ch.startswith("ANE"): return "ANE"
     if ch.startswith("DRAM"): return "DRAM"
     return None

@@ -123,8 +123,8 @@ The controllers from E1 and E1b are scored on the 18 Step 8 windows with the sam
 | Energy-only (MLVC-S 540p + A1) | 52.3 | −5.1 % | +17.3 % | −16.6 % | −2.3 % | +2.3 % | −0.2 % |
 | E1b controller, rule a | 65.6 | −4.2 % | +19.8 % | −21.5 % | −4.1 % | +3.2 % | −6.5 % |
 | E1b controller, rule b | 68.7 | −5.6 % | +19.0 % | −21.8 % | −5.8 % | +2.5 % | −6.6 % |
-| E1 controller, rule a (720p on GPU) | 199.9 | −0.3 % | +24.1 % | −17.8 % | −0.0 % | +7.2 % | −2.5 % |
+| E1 controller, rule a (720p on GPU) | 120.1 | −0.3 % | +24.1 % | −17.8 % | −0.0 % | +7.2 % | −2.5 % |
 
 - **E1b.** With the 720p step on the Neural Engine, the controller uses 15 % less energy than B\* and needs 4–6 % fewer bits on display PSNR-Y and 22 % fewer on face LPIPS.
-- **E1.** With the 720p step on the GPU, the controller costs 2.6× B\*'s energy for no gain on display PSNR-Y.
+- **E1.** With the 720p step on the GPU, the controller costs 1.6× B\*'s energy for no gain on display PSNR-Y (corrected 2 Dec 2026: E1's first tables counted the GPU twice and gave 199.9 mJ, 2.6×).
 - **Low Power Mode and battery with 540p only.** Both controllers reduce to the energy-only policy (51.9–52.4 mJ).

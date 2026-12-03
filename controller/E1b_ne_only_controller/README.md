@@ -16,13 +16,15 @@ E1's rows, measured the same way (from [`../E1_offline_controller/`](../E1_offli
 
 | State | B\* | s540 (MLVC-S 540p, NE–NE) | s720g (MLVC-S 720p, GPU–NE) |
 |---|---|---|---|
-| AC, chip | 77.0 | 52.3 | 741.4 |
-| Battery, chip / laptop | 76.7 / 137.4 | 52.4 / 92.8 | 738.9 / 972.6 |
-| Low Power Mode, chip / laptop | 71.7 / 106.7 | 51.9 / 73.8 | 366.8 / 571.2 |
+| AC, chip | 77.0 | 52.3 | 368.6 |
+| Battery, chip / laptop | 76.7 / 137.4 | 52.4 / 92.8 | 366.7 / 972.6 |
+| Low Power Mode, chip / laptop | 71.7 / 106.7 | 51.9 / 73.8 | 151.9 / 571.2 |
+
+s720g's chip values were corrected on 2 Dec 2026: the first version counted the GPU twice (741.4 / 738.9 / 366.8 mJ); see E1's README. The laptop values were not affected.
 
 ### What it shows
 
-- **Moving the 720p step from the GPU to the Neural Engine saves most of its energy.** Chip energy is 6.5× lower on AC and on battery (114 vs 741 mJ) and 3.8× lower in Low Power Mode (96 vs 367 mJ). On battery the whole laptop uses 170 mJ per frame pair instead of 973.
+- **Moving the 720p step from the GPU to the Neural Engine saves most of its energy.** Chip energy is 3.2× lower on AC and on battery (114 vs 367–369 mJ) and 1.6× lower in Low Power Mode (96 vs 152 mJ). On battery the whole laptop uses 170 mJ per frame pair instead of 973 (5.7× lower).
 - **The 720p step costs more than the lower steps,** with 1.78× the pixels of 540p: 2.2× s540 and 1.5× B\* on the chip. The controller uses it only while the furthest participant needs it.
 - **It keeps up at 30 fps.** On AC and battery, 0.92 % of sent frames were late, with the sender's p99 at the 33.3 ms deadline (experiment 09 measured 3.3 % for this setting). In Low Power Mode it used 16 % less energy and 0.06 % of sent frames were late.
 - **The battery choice** (allow 720p on battery, or 540p only) is now a trade between these energy numbers and the quality numbers of Task 3.
@@ -90,13 +92,13 @@ With 540p only, the frames whose faces would need 1080p rise to 21.4 % and 26.3 
 
 | | E1 (GPU 720p) | E1b (NE 720p) |
 |---|---|---|
-| Chip energy | 199.9 mJ | **65.6 mJ (−67 %)** |
+| Chip energy | 120.1 mJ | **65.6 mJ (−45 %)** |
 | Display PSNR-Y BD-rate vs B\* | −0.3 % | **−4.2 %** |
 | Face PSNR-Y BD-rate vs B\* | +24.1 % | **+19.8 %** |
 | Face LPIPS BD-rate vs B\* | −17.8 % | **−21.5 %** |
 | Group scenes, face PSNR-Y vs B\* | −0.45 dB | **−0.10 dB** |
 
-Moving the 720p step to the Neural Engine cuts the controller's energy by two thirds and improves every quality measure against B\*.
+Moving the 720p step to the Neural Engine cuts the controller's chip energy by 45 % and improves every quality measure against B\*.
 
 The tables come from [`results/summary.txt`](results/summary.txt), `bd.csv` (every policy, metric and clip group, against B\* and against MLVC-S 540p), `policy.csv` and `decisions_summary.csv`.
 

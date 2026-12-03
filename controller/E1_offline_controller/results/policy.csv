@@ -1,7 +1,7 @@
 state,policy,group,mJ,late_max
-ac,B*,our call clips,76.98,0.0
-ac,B*,stock clips,76.98,0.0
-ac,B*,all,76.98,0.0
+ac,B*,our call clips,76.97,0.0
+ac,B*,stock clips,76.97,0.0
+ac,B*,all,76.97,0.0
 ac,MLVC-S 540p,our call clips,52.34,0.0
 ac,MLVC-S 540p,stock clips,52.34,0.0
 ac,MLVC-S 540p,all,52.34,0.0
@@ -9,17 +9,17 @@ ac,energy-only (MLVC-S 540p + A1),our call clips,52.34,0.0
 ac,energy-only (MLVC-S 540p + A1),stock clips,52.34,0.0
 ac,energy-only (MLVC-S 540p + A1),all,52.34,0.0
 ac,controller rule a,our call clips,52.34,0.0
-ac,controller rule a,stock clips,303.11,0.057570523891767415
-ac,controller rule a,all,199.92,0.057570523891767415
+ac,controller rule a,stock clips,167.45,0.057570523891767415
+ac,controller rule a,all,120.09,0.057570523891767415
 ac,controller rule b,our call clips,52.34,0.0
-ac,controller rule b,stock clips,360.62,0.057570523891767415
-ac,controller rule b,all,233.77,0.057570523891767415
+ac,controller rule b,stock clips,193.85,0.057570523891767415
+ac,controller rule b,all,135.62,0.057570523891767415
 ac,content-only rule a (ignores the energy state),our call clips,52.34,0.0
-ac,content-only rule a (ignores the energy state),stock clips,303.11,0.057570523891767415
-ac,content-only rule a (ignores the energy state),all,199.92,0.057570523891767415
+ac,content-only rule a (ignores the energy state),stock clips,167.45,0.057570523891767415
+ac,content-only rule a (ignores the energy state),all,120.09,0.057570523891767415
 ac,content-only rule b (ignores the energy state),our call clips,52.34,0.0
-ac,content-only rule b (ignores the energy state),stock clips,360.62,0.057570523891767415
-ac,content-only rule b (ignores the energy state),all,233.77,0.057570523891767415
+ac,content-only rule b (ignores the energy state),stock clips,193.85,0.057570523891767415
+ac,content-only rule b (ignores the energy state),all,135.62,0.057570523891767415
 battery,B*,our call clips,76.74,0.0
 battery,B*,stock clips,76.74,0.0
 battery,B*,all,76.74,0.0
@@ -30,17 +30,17 @@ battery,energy-only (MLVC-S 540p + A1),our call clips,52.43,0.0
 battery,energy-only (MLVC-S 540p + A1),stock clips,52.43,0.0
 battery,energy-only (MLVC-S 540p + A1),all,52.43,0.0
 battery,controller rule a,our call clips,52.43,0.0
-battery,controller rule a,stock clips,302.25,0.057570523891767415
-battery,controller rule a,all,199.45,0.057570523891767415
+battery,controller rule a,stock clips,166.79,0.057570523891767415
+battery,controller rule a,all,119.73,0.057570523891767415
 battery,controller rule b,our call clips,52.43,0.0
-battery,controller rule b,stock clips,302.25,0.057570523891767415
-battery,controller rule b,all,199.45,0.057570523891767415
+battery,controller rule b,stock clips,166.79,0.057570523891767415
+battery,controller rule b,all,119.73,0.057570523891767415
 battery,content-only rule a (ignores the energy state),our call clips,52.43,0.0
-battery,content-only rule a (ignores the energy state),stock clips,302.25,0.057570523891767415
-battery,content-only rule a (ignores the energy state),all,199.45,0.057570523891767415
+battery,content-only rule a (ignores the energy state),stock clips,166.79,0.057570523891767415
+battery,content-only rule a (ignores the energy state),all,119.73,0.057570523891767415
 battery,content-only rule b (ignores the energy state),our call clips,52.43,0.0
-battery,content-only rule b (ignores the energy state),stock clips,359.55,0.057570523891767415
-battery,content-only rule b (ignores the energy state),all,233.17,0.057570523891767415
+battery,content-only rule b (ignores the energy state),stock clips,193.02,0.057570523891767415
+battery,content-only rule b (ignores the energy state),all,135.17,0.057570523891767415
 lpm,B*,our call clips,71.72,0.0
 lpm,B*,stock clips,71.72,0.0
 lpm,B*,all,71.72,0.0
@@ -57,8 +57,8 @@ lpm,controller rule b,our call clips,51.92,0.0
 lpm,controller rule b,stock clips,51.92,0.0
 lpm,controller rule b,all,51.92,0.0
 lpm,content-only rule a (ignores the energy state),our call clips,51.92,0.0
-lpm,content-only rule a (ignores the energy state),stock clips,166.51,0.11514104778353483
-lpm,content-only rule a (ignores the energy state),all,119.36,0.11514104778353483
+lpm,content-only rule a (ignores the energy state),stock clips,88.29,0.11514104778353483
+lpm,content-only rule a (ignores the energy state),all,73.32,0.11514104778353483
 lpm,content-only rule b (ignores the energy state),our call clips,51.92,0.0
-lpm,content-only rule b (ignores the energy state),stock clips,192.8,0.11514104778353483
-lpm,content-only rule b (ignores the energy state),all,134.83,0.11514104778353483
+lpm,content-only rule b (ignores the energy state),stock clips,96.63,0.11514104778353483
+lpm,content-only rule b (ignores the energy state),all,78.23,0.11514104778353483

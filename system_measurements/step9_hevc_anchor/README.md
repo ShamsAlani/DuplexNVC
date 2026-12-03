@@ -82,9 +82,11 @@ At B\*'s QP 26 rate (170 kbps target) HEVC delivers 204 kbps at 37.20 dB coded P
 | B\* (full MLVC 360p, NE–NE) | **76.7** (76.6–76.8) | 1.0 | 0.0 | 62.9 | 12.8 | 0.0 | ≤ 0.03 % |
 | MLVC-S 540p (NE–NE) | **52.5** (52.3–52.8) | 1.1 | 0.0 | 43.6 | 7.8 | 0.0 | 0 |
 | Hardware HEVC 720p, 847 kbps | **2.6** (2.6–2.8) | 0.5 | 0.0 | 0.0 | 1.3 | 0.8 | 0 (1800 of 1800 decoded) |
-| MLVC-S 720p (GPU–NE) | **739.2** (731.6–743.6) | 2.8 | 672.3 | 37.3 | 25.0 | 0.1 | ≤ 0.03 % |
+| MLVC-S 720p (GPU–NE) | **365.9** (358.7–372.6) | 2.8 | 299.4 | 37.3 | 25.0 | 0.1 | ≤ 0.03 % |
 
-- **B\* uses 48× the energy of hardware HEVC at 360p; MLVC-S 720p uses 284× hardware HEVC at 720p.** MLVC-S 540p, which beats B\* in quality (baseline experiment 10), uses 33× hardware HEVC at 360p.
+**Correction (2 Dec 2026).** The chip reports the GPU on two channels, `GPU Energy` and `GPU`; the first version of `heana.py` added both, so the GPU setting was counted twice. The tables now count `GPU Energy` only, which matches powermetrics' GPU power (see the GPU energy gap in `controller/runtime_experiments/`). Counting the `GPU` channel instead gives about 20 % more for the GPU setting. NE and hardware-HEVC rows do not change. The first version showed 739.2 mJ (284×).
+
+- **B\* uses 48× the energy of hardware HEVC at 360p; MLVC-S 720p uses 138× hardware HEVC at 720p.** MLVC-S 540p, which beats B\* in quality (baseline experiment 10), uses 33× hardware HEVC at 360p.
 - The runs are very repeatable (every range within 1 % for MLVC, 0.3 mJ for HEVC).
 - **The meters agree with the baseline.** B\*'s NE energy here (62.9 mJ) matches the 63–65 mJ of baseline experiments 06 and 10, measured with `powermetrics`; the IOReport total is higher because it also counts the memory (12.8 mJ), which `powermetrics` does not report. On battery (Step 6, same counters) B\* used 76.8 mJ, the same as here.
 
@@ -93,4 +95,4 @@ At B\*'s QP 26 rate (170 kbps target) HEVC delivers 204 kbps at 37.20 dB coded P
 1. **In a real-time call setting, MLVC needs far fewer bits than the Mac's hardware HEVC**: B\* saves about 40 % of the bits on coded PSNR (HEVC +69 %) and about half on display and face PSNR. Full MLVC 720p needs less than half of HEVC's bits. This is a larger margin than baseline experiment 05's −31 % against Intel's offline hardware HEVC, most likely because a call needs the real-time mode without B-frames, the least efficient way to run a hardware encoder.
 2. **On perceptual face quality the gap closes for MLVC-S:** at 720p hardware HEVC matches MLVC-S on face LPIPS (−1.2 %, 11 of 20 clips), while full MLVC 720p keeps a 19 % lead.
 3. **Hardware HEVC cannot go as low as MLVC:** below about 115 kbps (360p) it overshoots its target, so for very low-bitrate calls MLVC is the only option of the two.
-4. **The bit saving costs 33 to 284 times the energy.** The Mac's video blocks run a call for 1.6 mJ (360p) to 2.6 mJ (720p) per frame pair, about 50–80 mW; B\* needs 76.7 mJ (2.3 W) and MLVC-S 720p with its GPU encoder 739 mJ (22 W). MLVC-S 540p on the NE, the cheapest learned setting at 30 fps, still needs 52.5 mJ (1.6 W). On a laptop the learned codec is worth it only where bits matter far more than power: on a poor link, or below the roughly 115 kbps the hardware encoder cannot reach.
+4. **The bit saving costs 33 to 138 times the energy.** The Mac's video blocks run a call for 1.6 mJ (360p) to 2.6 mJ (720p) per frame pair, about 50–80 mW; B\* needs 76.7 mJ (2.3 W) and MLVC-S 720p with its GPU encoder 366 mJ (11 W). MLVC-S 540p on the NE, the cheapest learned setting at 30 fps, still needs 52.5 mJ (1.6 W). On a laptop the learned codec is worth it only where bits matter far more than power: on a poor link, or below the roughly 115 kbps the hardware encoder cannot reach.

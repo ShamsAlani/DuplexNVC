@@ -84,24 +84,24 @@
    ac         B*                                                77.0       -          - /        - /        -
    ac         MLVC-S 540p                                       52.3       -     +2.6 % /  +16.5 % /  -11.8 %
    ac         energy-only (MLVC-S 540p + A1)                    52.3       -     -5.1 % /  +17.3 % /  -16.6 %
-   ac         controller rule a                                199.9       -     -0.3 % /  +24.1 % /  -17.8 %
-   ac         controller rule b                                233.8       -     -0.6 % /  +24.5 % /  -17.2 %
-   ac         content-only rule a (ignores the energy state)   199.9       -     -0.3 % /  +24.1 % /  -17.8 %
-   ac         content-only rule b (ignores the energy state)   233.8       -     -0.6 % /  +24.5 % /  -17.2 %
+   ac         controller rule a                                120.1       -     -0.3 % /  +24.1 % /  -17.8 %
+   ac         controller rule b                                135.6       -     -0.6 % /  +24.5 % /  -17.2 %
+   ac         content-only rule a (ignores the energy state)   120.1       -     -0.3 % /  +24.1 % /  -17.8 %
+   ac         content-only rule b (ignores the energy state)   135.6       -     -0.6 % /  +24.5 % /  -17.2 %
    battery    B*                                                76.7       -          - /        - /        -
    battery    MLVC-S 540p                                       52.4       -     +2.6 % /  +16.5 % /  -11.8 %
    battery    energy-only (MLVC-S 540p + A1)                    52.4       -     -5.1 % /  +17.3 % /  -16.6 %
-   battery    controller rule a                                199.4       -     -0.3 % /  +24.1 % /  -17.8 %
-   battery    controller rule b                                199.4       -     -0.3 % /  +24.1 % /  -17.8 %
-   battery    content-only rule a (ignores the energy state)   199.4       -     -0.3 % /  +24.1 % /  -17.8 %
-   battery    content-only rule b (ignores the energy state)   233.2       -     -0.6 % /  +24.5 % /  -17.2 %
+   battery    controller rule a                                119.7       -     -0.3 % /  +24.1 % /  -17.8 %
+   battery    controller rule b                                119.7       -     -0.3 % /  +24.1 % /  -17.8 %
+   battery    content-only rule a (ignores the energy state)   119.7       -     -0.3 % /  +24.1 % /  -17.8 %
+   battery    content-only rule b (ignores the energy state)   135.2       -     -0.6 % /  +24.5 % /  -17.2 %
    lpm        B*                                                71.7       -          - /        - /        -
    lpm        MLVC-S 540p                                       51.9       -     +2.6 % /  +16.5 % /  -11.8 %
    lpm        energy-only (MLVC-S 540p + A1)                    51.9       -     -5.1 % /  +17.3 % /  -16.6 %
    lpm        controller rule a                                 51.9       -     -5.1 % /  +17.3 % /  -16.6 %
    lpm        controller rule b                                 51.9       -     -5.1 % /  +17.3 % /  -16.6 %
-   lpm        content-only rule a (ignores the energy state)   119.4       -     -0.3 % /  +24.1 % /  -17.8 %
-   lpm        content-only rule b (ignores the energy state)   134.8       -     -0.6 % /  +24.5 % /  -17.2 %
+   lpm        content-only rule a (ignores the energy state)    73.3       -     -0.3 % /  +24.1 % /  -17.8 %
+   lpm        content-only rule b (ignores the energy state)    78.2       -     -0.6 % /  +24.5 % /  -17.2 %
 
 == E1b controllers (720p step: MLVC-S 720p on the NE with A1 (s720n)); 18 Step 8 windows
    state      policy                                         chip mJ  laptop   BD-rate vs B* (all windows): display / face Y / LPIPS

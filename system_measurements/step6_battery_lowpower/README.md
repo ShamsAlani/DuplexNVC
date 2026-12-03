@@ -83,12 +83,14 @@ The 100 ms energy-counter samples (`ioe.csv`, ≈ 700 MB) and the outgoing bitst
 
 | Block | B\* | (min–max) | MLVC-S 720p | (min–max) | Late frames, MLVC-S 720p encoder |
 |---|---|---|---|---|---|
-| AC | 76.8 | 76.6–76.9 | 741.6 | 728.8–768.5 | 0.06 % |
-| Battery, high (80–74 %) | 76.8 | 76.3–77.0 | 756.0 | 726.2–764.4 | 0.06 % |
-| Battery, low (28–20 %) | 76.9 | 76.8–77.2 | 739.7 | 733.5–765.3 | 0.00 % |
-| **AC, Low Power Mode** | **71.9** | 71.8–72.0 | **346.4** | 339.0–354.9 | **19.7 %** |
-| **Battery high, Low Power Mode** | **71.7** | 71.7–71.9 | **346.1** | 340.4–357.3 | **18.0 %** |
-| **Battery low, Low Power Mode** | **71.6** | 71.6–71.7 | **346.9** | 342.4–347.5 | 1.3 % |
+| AC | 76.8 | 76.6–76.9 | 366.6 | 353.3–389.1 | 0.06 % |
+| Battery, high (80–74 %) | 76.8 | 76.3–77.0 | 383.0 | 353.3–389.7 | 0.06 % |
+| Battery, low (28–20 %) | 76.9 | 76.8–77.2 | 363.1 | 358.2–390.5 | 0.00 % |
+| **AC, Low Power Mode** | **71.9** | 71.8–72.0 | **160.2** | 152.0–167.1 | **19.7 %** |
+| **Battery high, Low Power Mode** | **71.7** | 71.7–71.9 | **160.9** | 151.7–173.8 | **18.0 %** |
+| **Battery low, Low Power Mode** | **71.6** | 71.6–71.7 | **153.7** | 151.4–165.3 | 1.3 % |
+
+**Correction (2 Dec 2026).** The chip reports the GPU on two channels, `GPU Energy` and `GPU`; the first version of the analysis (`heana.py`, used by `btana.py`) added both, so MLVC-S 720p was counted twice (741.6, 756.0, 739.7 mJ; 346.4, 346.1, 346.9 mJ in Low Power Mode). The table now counts `GPU Energy` only, which matches powermetrics' GPU power (see the GPU energy gap in `controller/runtime_experiments/`). B\* and the battery-side (whole-laptop) values do not change.
 
 B\* had no late frames in any block (at most 0.06 %, one frame), and its p99 latency stayed at 29.1–29.9 ms (encoder) and 28.8–29.4 ms (decoder) of 33.3 ms. Chip idle power was 371–379 mW in every block.
 
@@ -97,10 +99,10 @@ B\* had no late frames in any block (at most 0.06 %, one frame), and its p99 lat
 | Call | Battery power | Above idle (4.3 W) | Per frame pair | Battery use | Call time from full |
 |---|---|---|---|---|---|
 | B\*, 60-min call (steady, after 5 min) | **7.76 W** | 3.46 W | **115 mJ** (chip: 76.8) | **10 % per hour** | **≈ 10 h** |
-| MLVC-S 720p, 5-min calls (steady, after 1 min) | **36.7 W** | 32.4 W | **1,080 mJ** (chip: 756) | **60 % per hour** | **≈ 1.7 h** |
+| MLVC-S 720p, 5-min calls (steady, after 1 min) | **36.7 W** | 32.4 W | **1,080 mJ** (chip: 383) | **60 % per hour** | **≈ 1.7 h** |
 
 - **Idle on battery** (screen at maximum brightness, Wi-Fi off) is 4.3 W, of which the chip is only 0.37 W: the screen and the rest of the laptop take the remaining 3.9 W.
-- **The laptop pays 1.4–1.5× the chip's energy** for a call (115 vs 76.8 mJ for B\*, 1,080 vs 756 mJ for MLVC-S 720p): power conversion and the parts outside the chip's counters.
+- **The laptop pays 1.5× the chip's energy for B\*** (115 vs 76.8 mJ) **and 2.8× for MLVC-S 720p with its GPU encoder** (1,080 vs 383 mJ): power conversion and the parts outside the chip's counters, which grow with the GPU's load.
 - The 60 s calls in the blocks read lower on the battery side (B\* 6.3–7.9 W over their last 30 s) because the battery gauge averages its current over tens of seconds and a 60 s call never reaches the steady value. They are kept in `battery_side.csv` as indicative only; the steady values above come from the long calls. Low Power Mode lowers the battery-side power in the same direction as the chip energy (MLVC-S 720p: 19–21 W instead of 34–35 W).
 
 ### Long calls
@@ -114,7 +116,7 @@ Chip power changed by less than 1 % over an hour; the thermal state stayed nomin
 
 ## Conclusion
 
-1. **Battery or AC, high or low charge: the same chip energy.** B\* costs 76.8–76.9 mJ per frame pair in every normal block; MLVC-S 720p 740–756 mJ. Every energy result of baseline experiments 06–14 holds off the charger.
-2. **Low Power Mode is free for B\* and fatal for the GPU encoder.** It saves 6.6 % of B\*'s chip energy (76.8 → 71.6–71.9 mJ) with no late frames and an unchanged p99. It halves MLVC-S 720p's energy (about 740–756 → 346 mJ) but makes up to 18–20 % of the GPU encoder's frames late: the setting no longer meets 30 fps. A controller that sees Low Power Mode should keep NE settings and move a GPU encoder back to the NE or lower the resolution.
-3. **A B\* call lasts about 10 hours on battery** (7.8 W for the whole laptop, 10 % per hour at maximum brightness); MLVC-S 720p with its GPU encoder about 1.7 hours (36.7 W, 60 % per hour). The laptop as a whole pays 1.4–1.5× what the chip counters show.
+1. **Battery or AC, high or low charge: the same chip energy.** B\* costs 76.8–76.9 mJ per frame pair in every normal block; MLVC-S 720p 363–383 mJ. Every energy result of baseline experiments 06–14 holds off the charger.
+2. **Low Power Mode is free for B\* and fatal for the GPU encoder.** It saves 6.6 % of B\*'s chip energy (76.8 → 71.6–71.9 mJ) with no late frames and an unchanged p99. It cuts MLVC-S 720p's chip energy by about 58 % (363–383 → 154–161 mJ) but makes up to 18–20 % of the GPU encoder's frames late: the setting no longer meets 30 fps. A controller that sees Low Power Mode should keep NE settings and move a GPU encoder back to the NE or lower the resolution.
+3. **A B\* call lasts about 10 hours on battery** (7.8 W for the whole laptop, 10 % per hour at maximum brightness); MLVC-S 720p with its GPU encoder about 1.7 hours (36.7 W, 60 % per hour). The laptop as a whole pays 1.5× what the chip counters show for B\* and 2.8× for the GPU encoder.
 4. **No thermal drift:** an hour-long B\* call keeps the same chip power (within 1 %) and no late frames; long calls do not change the baseline.

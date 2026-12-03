@@ -19,7 +19,7 @@ In total about **7.8 hours** of measurement that the results come from, plus abo
 | Question | Answer | Where |
 |---|---|---|
 | Mac's real-time hardware HEVC vs B\* | **HEVC needs +69 % more bits** (coded PSNR-Y); matches MLVC-S 720p only on face LPIPS | [Step 9](step9_hevc_anchor/) |
-| Energy of a call: hardware HEVC vs MLVC (Step 9) | **HEVC costs 1.6 mJ per frame pair at 360p and 2.6 mJ at 720p; B\* 76.7 mJ (48×), MLVC-S 540p 52.5 mJ (33×), MLVC-S 720p 739 mJ (284×)**. MLVC's bit saving is paid for in energy | [Step 9](step9_hevc_anchor/) |
+| Energy of a call: hardware HEVC vs MLVC (Step 9) | **HEVC costs 1.6 mJ per frame pair at 360p and 2.6 mJ at 720p; B\* 76.7 mJ (48×), MLVC-S 540p 52.5 mJ (33×), MLVC-S 720p 366 mJ (138×)**. MLVC's bit saving is paid for in energy | [Step 9](step9_hevc_anchor/) |
 | Battery, Low Power Mode (Step 6) | **Same chip energy on battery and AC**, at high and low charge (B\* 76.8 mJ); Low Power Mode saves 6.6 % for B\* with no late frames but makes 18–20 % of a GPU encoder's frames late; a B\* call lasts ≈ 10 h on battery (7.8 W for the whole laptop), MLVC-S 720p ≈ 1.7 h; no thermal drift in 60 min | [Step 6](step6_battery_lowpower/) |
 | Scene-analyzer cost (Step 7) | **Fits**: Vision every 15 frames on its default processors costs 0.63 ms and +0.75 mJ (+1 %) per frame pair, no late frames; pinning it to the CPU is slower and dearer | [Step 7](step7_scene_analyzer_cost/) |
 

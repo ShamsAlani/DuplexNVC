@@ -23,13 +23,13 @@ E1: the controller against fixed B* and fixed MLVC-S 540p (Step 8 windows: 7 fro
 == energy per frame pair of each setting (chip, mJ, median of runs; min-max), late frames send/receive (%), laptop mJ on battery
    AC                         B* (full MLVC 360p, NE-NE)          77.0 (76.7-77.0)  late 0.00/0.00
    AC                         MLVC-S 540p (NE-NE)                 52.3 (52.3-52.7)  late 0.00/0.00
-   AC                         MLVC-S 720p (GPU-NE, A2 bound)     741.4 (730.0-755.4)  late 0.06/0.06
+   AC                         MLVC-S 720p (GPU-NE, A2 bound)     368.6 (356.0-380.8)  late 0.06/0.06
    battery                    B* (full MLVC 360p, NE-NE)          76.7 (76.3-77.0)  late 0.00/0.00  laptop 137.4
    battery                    MLVC-S 540p (NE-NE)                 52.4 (52.4-52.6)  late 0.00/0.00  laptop 92.8
-   battery                    MLVC-S 720p (GPU-NE, A2 bound)     738.9 (724.4-755.0)  late 0.06/0.06  laptop 972.6
+   battery                    MLVC-S 720p (GPU-NE, A2 bound)     366.7 (351.1-380.8)  late 0.06/0.06  laptop 972.6
    Low Power Mode (battery)   B* (full MLVC 360p, NE-NE)          71.7 (71.7-71.8)  late 0.00/0.00  laptop 106.7
    Low Power Mode (battery)   MLVC-S 540p (NE-NE)                 51.9 (51.9-52.0)  late 0.00/0.00  laptop 73.8
-   Low Power Mode (battery)   MLVC-S 720p (GPU-NE, A2 bound)     366.8 (344.7-376.1)  late 0.12/0.00  laptop 571.2
+   Low Power Mode (battery)   MLVC-S 720p (GPU-NE, A2 bound)     151.9 (150.2-158.4)  late 0.12/0.00  laptop 571.2
 
 == quality: BD-rate against B* (negative = fewer bits for the same quality); BD-quality in brackets
    our call clips
@@ -88,33 +88,33 @@ E1: the controller against fixed B* and fixed MLVC-S 540p (Step 8 windows: 7 fro
 
 == against B*: group scenes, energy and smoothness (measured; no targets)
    rule a, group scenes (>= 3 participants): face PSNR-Y against B* at equal bitrate -0.45 dB
-   rule a, ac       energy  199.9 vs B*  77.0 mJ per frame pair (+159.7 %), worst late 0.06 %, 10 switches
-   rule a, battery  energy  199.5 vs B*  76.7 mJ per frame pair (+159.9 %), worst late 0.06 %, 10 switches
+   rule a, ac       energy  120.1 vs B*  77.0 mJ per frame pair (+56.0 %), worst late 0.06 %, 10 switches
+   rule a, battery  energy  119.7 vs B*  76.7 mJ per frame pair (+56.0 %), worst late 0.06 %, 10 switches
    rule a, lpm      energy   51.9 vs B*  71.7 mJ per frame pair (-27.6 %), worst late 0.00 %, 0 switches
    rule b, group scenes (>= 3 participants): face PSNR-Y against B* at equal bitrate -0.45 dB
-   rule b, ac       energy  233.8 vs B*  77.0 mJ per frame pair (+203.7 %), worst late 0.06 %, 11 switches
-   rule b, battery  energy  199.5 vs B*  76.7 mJ per frame pair (+159.9 %), worst late 0.06 %, 10 switches
+   rule b, ac       energy  135.6 vs B*  77.0 mJ per frame pair (+76.2 %), worst late 0.06 %, 11 switches
+   rule b, battery  energy  119.7 vs B*  76.7 mJ per frame pair (+56.0 %), worst late 0.06 %, 10 switches
    rule b, lpm      energy   51.9 vs B*  71.7 mJ per frame pair (-27.6 %), worst late 0.00 %, 0 switches
 
 == energy per frame pair of each policy in each state (frame-weighted over all 18 windows; worst late %)
    AC                         B*                                                  77.0 mJ   late 0.00 %
    AC                         MLVC-S 540p                                         52.3 mJ   late 0.00 %
    AC                         energy-only (MLVC-S 540p + A1)                      52.3 mJ   late 0.00 %
-   AC                         controller rule a                                  199.9 mJ   late 0.06 %
-   AC                         controller rule b                                  233.8 mJ   late 0.06 %
-   AC                         content-only rule a (ignores the energy state)     199.9 mJ   late 0.06 %
-   AC                         content-only rule b (ignores the energy state)     233.8 mJ   late 0.06 %
+   AC                         controller rule a                                  120.1 mJ   late 0.06 %
+   AC                         controller rule b                                  135.6 mJ   late 0.06 %
+   AC                         content-only rule a (ignores the energy state)     120.1 mJ   late 0.06 %
+   AC                         content-only rule b (ignores the energy state)     135.6 mJ   late 0.06 %
    battery                    B*                                                  76.7 mJ   late 0.00 %
    battery                    MLVC-S 540p                                         52.4 mJ   late 0.00 %
    battery                    energy-only (MLVC-S 540p + A1)                      52.4 mJ   late 0.00 %
-   battery                    controller rule a                                  199.5 mJ   late 0.06 %
-   battery                    controller rule b                                  199.5 mJ   late 0.06 %
-   battery                    content-only rule a (ignores the energy state)     199.5 mJ   late 0.06 %
-   battery                    content-only rule b (ignores the energy state)     233.2 mJ   late 0.06 %
+   battery                    controller rule a                                  119.7 mJ   late 0.06 %
+   battery                    controller rule b                                  119.7 mJ   late 0.06 %
+   battery                    content-only rule a (ignores the energy state)     119.7 mJ   late 0.06 %
+   battery                    content-only rule b (ignores the energy state)     135.2 mJ   late 0.06 %
    Low Power Mode (battery)   B*                                                  71.7 mJ   late 0.00 %
    Low Power Mode (battery)   MLVC-S 540p                                         51.9 mJ   late 0.00 %
    Low Power Mode (battery)   energy-only (MLVC-S 540p + A1)                      51.9 mJ   late 0.00 %
    Low Power Mode (battery)   controller rule a                                   51.9 mJ   late 0.00 %
    Low Power Mode (battery)   controller rule b                                   51.9 mJ   late 0.00 %
-   Low Power Mode (battery)   content-only rule a (ignores the energy state)     119.4 mJ   late 0.12 %
-   Low Power Mode (battery)   content-only rule b (ignores the energy state)     134.8 mJ   late 0.12 %
+   Low Power Mode (battery)   content-only rule a (ignores the energy state)      73.3 mJ   late 0.12 %
+   Low Power Mode (battery)   content-only rule b (ignores the energy state)      78.2 mJ   late 0.12 %
