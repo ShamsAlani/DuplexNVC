@@ -1,4 +1,4 @@
-# D12: what each part of the controller adds (3 Dec 2026)
+# D12 ablation: what each part of the controller adds (3 Dec 2026)
 
 The controller with one part removed at a time: A1, the seat rule, and the detector placement. A2 is measured in E2 (its arms 4–5 and the two arms where the peer decodes on its GPU), because the NE-only controller never turns A2 on. Measured values only, no targets.
 
@@ -6,10 +6,10 @@ The controller with one part removed at a time: A1, the seat rule, and the detec
 |---|---|---|
 | A1 (−8 QP on I-frames) | The full controller's decisions, encoded with MLVC-S 540p and 720p as released (no A1) | Here, offline quality |
 | The seat rule | Decisions from the raw face boxes instead of the seat rule's participants (`d12_decide.py`; rule a, AC) | Here, offline quality |
-| The detector placement (Vision on the NE) | Vision choosing its own unit (`--det-unit auto`) in the live call | D11 ([`../D11_end_to_end_call/`](../D11_end_to_end_call/)) |
-| A1's time and energy in the live runtime | A1 on / off in R0 | D8 ([`../runtime_experiments/`](../runtime_experiments/)) |
+| The detector placement (Vision on the NE) | Vision choosing its own unit (`--det-unit auto`) in the live call | D11 ([`../D11_end_to_end_call_test/`](../D11_end_to_end_call_test/)) |
+| A1's time and energy in the live runtime | A1 on / off in R0 | D8 ([`../runtime_tests/`](../runtime_tests/)) |
 
-**Method (offline quality):** E1b's procedure ([`../E1b_ne_only_controller/`](../E1b_ne_only_controller/)): the NE-only controller (rule a, on AC) on E1's 18 Step 8 windows (7 of our call clips, 11 stock clips), QP 16 / 24 / 32 / 40; every segment a stream of its own, encoded with duplex_bench `prepare` and decoded on the NE; display PSNR-Y, face PSNR-Y and face LPIPS against the 1080p masters (exp 10 metrics). The full controller's rows and the fixed settings' rows are E1b's (identical runs). 144 encodes, 0 failed. Run in the night of 3 Dec on the MacBook Pro M4 Pro (log: [`../runtime_experiments/logs/out_night.txt`](../runtime_experiments/logs/out_night.txt)).
+**Method (offline quality):** E1b's procedure ([`../E1b_offline_controller_evaluation/`](../E1b_offline_controller_evaluation/)): the NE-only controller (rule a, on AC) on E1's 18 Step 8 windows (7 of our call clips, 11 stock clips), QP 16 / 24 / 32 / 40; every segment a stream of its own, encoded with duplex_bench `prepare` and decoded on the NE; display PSNR-Y, face PSNR-Y and face LPIPS against the 1080p masters (exp 10 metrics). The full controller's rows and the fixed settings' rows are E1b's (identical runs). 144 encodes, 0 failed. Run in the night of 3 Dec on the MacBook Pro M4 Pro (log: [`../runtime_tests/logs/out_night.txt`](../runtime_tests/logs/out_night.txt)).
 
 ## Results
 
@@ -57,4 +57,4 @@ The chip energy here is the frame-weighted mean of each setting's measured energ
 | `raw_data/flog/`, `raw_data/frames/` | Per variant, clip and QP: the encoder's frame log per segment (type, QP, bytes) and PSNR-Y per frame |
 | `raw_data/aliases.json` | Setting-name aliases of the quality runner (empty here) |
 
-The scripts: [`../runtime_experiments/scripts/night/`](../runtime_experiments/scripts/night/) (`d12_decide.py`, `d12_quality.py`, `d12_tables.py`; run by `./night` as its part `d12`).
+The scripts: [`../runtime_tests/scripts/night/`](../runtime_tests/scripts/night/) (`d12_decide.py`, `d12_quality.py`, `d12_tables.py`; run by `./night` as its part `d12`).

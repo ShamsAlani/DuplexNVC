@@ -98,7 +98,7 @@ Even at epoch 9 both controls start to climb after about frame 40 (to 600–700 
 
 **Why it happens.** MLVC's P-frame model keeps a memory (the feature it passes from frame to frame) updated as `m = f·m + (1 − f)·s`. In released MLVC the new state `s` goes through `memory_activation: identity` (MLVC's training configuration), so the memory is **not bounded**. Whether it stays small over 64 frames is a learned property, not a guaranteed one. MLVC's own training ends with stages on 8-, 16-, 24-, 32-, 48- and finally **64-frame** clips at learning rates down to 5·10⁻⁷ (MLVC's `configs/train_video-mlvc.yaml`); those stages are what teach the network to keep the memory in check over a full I-frame period. Our fine-tune trained on 4-frame clips at 1·10⁻⁵ for 200,000 steps: the loss only sees 4 frames, so nothing in it penalises a memory that grows slowly over 30 frames, and every step is free to undo what the long-clip stages taught. With B1, `hard_tanh` clips the memory to ±1, so it cannot run away however the weights move.
 
-### 4. Quality of the B1 models on the VCD clips
+### 4. Quality of the B1 bounded-memory variant models on the VCD clips
 
 ![RD curves](results/rd_curves.png)
 

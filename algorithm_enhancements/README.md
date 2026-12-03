@@ -11,11 +11,11 @@ Every enhancement is measured on the same MacBook Pro (M4 Pro) as the baseline, 
 | Folder | Enhancement | Question | Status | Answer so far |
 |---|---|---|---|---|
 | [`A0_libmlvc_check/`](A0_libmlvc_check/) | **A0:** libmlvc check | Do forced key frames, external LTR marking and recovery, and a per-frame QP do exactly what is asked, frame by frame? | Done (25 Nov) | **Yes, all three, on every frame**; the decoder sees the same structure on the NE and the GPU. One rule: recovering from an older LTR invalidates every newer one, so a slot must be re-marked after it |
-| [`A1_keyframe_qp/`](A1_keyframe_qp/) | **A1:** more bits for key frames and LTR frames, **with E4** (A1 inside A2's bound, A1 on MLVC-S) | Does a lower QP on the frames every later frame depends on save bits? | Done (22 and 24 Nov) | **I-frames −8 saves 1.2 % (B\*) to 2.6 % (MLVC-S 540p)** on coded PSNR and ≈ 6 % on face LPIPS; a lower QP on LTR frames never helps; inside A2's bound the I-frame offset wins back a fifth of its cost |
+| [`A1_keyframe_qp/`](A1_keyframe_qp/) | **A1:** more bits for key frames and LTR frames, **with E4 A1 inside the drift bound**: A1 inside A2's bound, A1 on MLVC-S | Does a lower QP on the frames every later frame depends on save bits? | Done (22 and 24 Nov) | **I-frames −8 saves 1.2 % (B\*) to 2.6 % (MLVC-S 540p)** on coded PSNR and ≈ 6 % on face LPIPS; a lower QP on LTR frames never helps; inside A2's bound the I-frame offset wins back a fifth of its cost |
 | [`A2_drift_bounds/`](A2_drift_bounds/) | **A2:** bounding drift for a decoder on another processor | Shorter I-frame period or LTR recovery: which bound limits drift for the fewest bits? | Done (20–22 Nov; the 15 fps settings 23–26 Nov) | **LTR recovery every 32 frames**: the same worst frame (36–41 dB) as an I-frame every 32, at all seven settings, for about a quarter of the bits on MLVC-S (+8.7–9.7 %) |
 | [`A3_forced_keyframe/`](A3_forced_keyframe/) | **A3:** a fresh key frame when people join or leave | Does a key frame forced at a content change save bits or improve the picture? | Done (24 Nov) | **No**: a forced I-frame costs 11–15 P-frames and the picture after the event is no better (+1.6 % with a perfect trigger, +29 % with frame difference) |
 | [`E3_A4_loss_recovery/`](E3_A4_loss_recovery/) | **E3:** recovery from packet loss; **A4:** content-adaptive long-term references | On a loss report: wait for the next I-frame, force one, or recover from an LTR? Mark LTRs when the content settles instead of every 16 frames? | Done (26 Nov) | **Recover from an LTR:** the quality of a forced I-frame (+3–5 dB over waiting at 1 % loss, +10–11 dB at 5 %) for 36–53 % of its extra bits; **A4 does not help** (< 0.2 dB either way), so MLVC's schedule stays |
-| [`E6_all_vcd_clips/`](E6_all_vcd_clips/) | **E6:** A2 on all VCD clips | Does A2's bound cost the same on the whole VCD set (95 % confidence intervals)? | Done (26–28 Nov, all 160 clips) | **LTR recovery every 32 costs +9.0 % on MLVC-S 540p and +25.1 % on B\* over all 160 clips** (20 evaluation clips: +9.7 % and +36.9 %); worst frame per clip 43.9 ± 0.9 → 47.9 ± 0.6 dB on MLVC-S 540p |
+| [`E6_A2_on_all_VCD_clips/`](E6_A2_on_all_VCD_clips/) | **E6:** A2 on all VCD clips | Does A2's bound cost the same on the whole VCD set (95 % confidence intervals)? | Done (26–28 Nov, all 160 clips) | **LTR recovery every 32 costs +9.0 % on MLVC-S 540p and +25.1 % on B\* over all 160 clips** (20 evaluation clips: +9.7 % and +36.9 %); worst frame per clip 43.9 ± 0.9 → 47.9 ± 0.6 dB on MLVC-S 540p |
 
 ## What this means for the controller so far
 
@@ -35,7 +35,7 @@ cp <repo>/algorithm_enhancements/A1_keyframe_qp/scripts/* ~/Downloads/d/a1/
 cp <repo>/algorithm_enhancements/A3_forced_keyframe/scripts/* ~/Downloads/d/a3/
 cp <repo>/algorithm_enhancements/A3_forced_keyframe/raw_data/data/* ~/Downloads/d/a3/data/
 cp <repo>/algorithm_enhancements/E3_A4_loss_recovery/scripts/* ~/Downloads/d/e3/
-cp <repo>/algorithm_enhancements/E6_all_vcd_clips/scripts/* ~/Downloads/d/e6/
+cp <repo>/algorithm_enhancements/E6_A2_on_all_VCD_clips/scripts/* ~/Downloads/d/e6/
 chmod +x ~/Downloads/d/{a0,a1,a3,e3,e6}/*.sh
 cd ~/Downloads/d/a0 && ./a0_runs.sh       # A0 (1 min; 3 min more for the first build)
 cd ../a1 && ./a1_round1_runs.sh              # A1 round 1 (50 min)

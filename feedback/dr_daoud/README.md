@@ -69,8 +69,8 @@ For each point: what he said, what he asked us to do, and how we have addressed 
 **What he asked us to do:** Build the controller (P9) and run it inside the C++ program `duplex_bench`.
 
 **How we addressed it** 🟡
-- **Offline controller done (E1, [`controller/E1_offline_controller/`](../../controller/E1_offline_controller/)):** on the 18 Step 8 windows, 32 % less chip energy than B\* on AC and battery, 28 % less in Low Power Mode, no late frames.
-- **Two-laptop call package ready (E2, [`crosschip/e2_real_call/`](../../crosschip/e2_real_call/)):** C++ on libmlvc, the controller's switches travel in every packet; tested end to end with a stand-in codec.
+- **Offline controller done (E1, [`controller/E1_offline_evaluation_720p_on_GPU/`](../../controller/E1_offline_evaluation_720p_on_GPU/)):** on the 18 Step 8 windows, 32 % less chip energy than B\* on AC and battery, 28 % less in Low Power Mode, no late frames.
+- **Two-laptop call package ready (E2, [`E2_real_call_test/package/`](../../E2_real_call_test/package/)):** C++ on libmlvc, the controller's switches travel in every packet; tested end to end with a stand-in codec.
 - _[To add: the controller running live inside the C++ call program, with its correctness check against B\* and the switch test.]_
 
 ## 5. Batching frames

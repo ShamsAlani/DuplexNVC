@@ -1,4 +1,4 @@
-# E3 and A4 — Recovering from packet loss, and long-term references chosen from the content
+# E3 loss recovery and A4 — Recovering from packet loss, and long-term references chosen from the content
 
 **Questions.**
 - **E3:** when the network loses part of a frame, MLVC's decoder cannot decode the following frames (each is predicted from the one before), so the picture freezes. What should the sender do when the receiver reports the loss: **wait** for the next scheduled I-frame, send a **forced I-frame** at once (the usual "picture loss" answer), or send a **recovery frame** predicted from a long-term reference (LTR) the receiver still holds?

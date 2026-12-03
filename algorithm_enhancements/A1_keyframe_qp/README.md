@@ -1,4 +1,4 @@
-# A1 — More bits for key frames (QP offset on I-frames and LTR frames), with E4
+# A1 — More bits for key frames (QP offset on I-frames and LTR frames), with E4 A1 inside the drift bound
 
 **Question.** Every later frame is predicted from the I-frame (and, where they are used, from long-term reference frames, LTRs), so their quality carries forward. Classical codecs give these frames a lower QP. MLVC has a fixed built-in QP pattern that does not know which frames are I-frames or LTRs, and our own proposal assumed "the key frame is coded at full quality" without testing it. **Does a lower QP on I-frames and LTR frames save bits at the same quality?** This is the first codec-level mechanism (A1); it changes how MLVC spends bits, with no retraining and no change to the decoder (each frame header carries its QP).
 

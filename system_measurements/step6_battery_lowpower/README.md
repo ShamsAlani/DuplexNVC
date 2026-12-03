@@ -90,7 +90,7 @@ The 100 ms energy-counter samples (`ioe.csv`, ≈ 700 MB) and the outgoing bitst
 | **Battery high, Low Power Mode** | **71.7** | 71.7–71.9 | **160.9** | 151.7–173.8 | **18.0 %** |
 | **Battery low, Low Power Mode** | **71.6** | 71.6–71.7 | **153.7** | 151.4–165.3 | 1.3 % |
 
-**Correction (2 Dec 2026).** The chip reports the GPU on two channels, `GPU Energy` and `GPU`; the first version of the analysis (`heana.py`, used by `btana.py`) added both, so MLVC-S 720p was counted twice (741.6, 756.0, 739.7 mJ; 346.4, 346.1, 346.9 mJ in Low Power Mode). The table now counts `GPU Energy` only, which matches powermetrics' GPU power (see the GPU energy gap in `controller/runtime_experiments/`). B\* and the battery-side (whole-laptop) values do not change.
+**Correction (2 Dec 2026).** The chip reports the GPU on two channels, `GPU Energy` and `GPU`; the first version of the analysis (`heana.py`, used by `btana.py`) added both, so MLVC-S 720p was counted twice (741.6, 756.0, 739.7 mJ; 346.4, 346.1, 346.9 mJ in Low Power Mode). The table now counts `GPU Energy` only, which matches powermetrics' GPU power (see the GPU energy gap in `controller/runtime_tests/`). B\* and the battery-side (whole-laptop) values do not change.
 
 B\* had no late frames in any block (at most 0.06 %, one frame), and its p99 latency stayed at 29.1–29.9 ms (encoder) and 28.8–29.4 ms (decoder) of 33.3 ms. Chip idle power was 371–379 mW in every block.
 

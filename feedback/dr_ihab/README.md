@@ -42,7 +42,7 @@ Every experiment answers one question: where and how to run MLVC in a two-way ca
 **How we addressed it** 🟡
 - The thread is now one system: **DuplexNVC = send pipeline + receive pipeline + controller**, with resource allocation (which processor runs each task, and when) as the main thread (see [Dr. Daoud's feedback](../dr_daoud/README.md)).
 - Processor placement is one of the controller's outputs, and the chip, the faces and the energy state are its inputs, so placement and faces are one study ([`controller/`](../../controller/)).
-- The baseline measurements give the table of feasible settings; the table differs from chip to chip ([`crosschip/`](../../crosschip/)); the controller reads it ([`controller/E1_offline_controller/`](../../controller/E1_offline_controller/)).
+- The baseline measurements give the table of feasible settings; the table differs from chip to chip ([`crosschip/`](../../crosschip/)); the controller reads it ([`controller/E1_offline_evaluation_720p_on_GPU/`](../../controller/E1_offline_evaluation_720p_on_GPU/)).
 - The scalability study (resolution as problem size, multi-party calls) was removed so it does not pull the story apart.
 - _[To add: team decision on where the Lab GPU Runs (network fine-tuning) and E3 (packet loss) sit in the final paper: main results, discussion or future work.]_
 
@@ -112,7 +112,7 @@ The measurements carry the work, and the controller is a light layer on top.
 
 **How we addressed it** ✅
 - About 74 hours of baseline measurement in 12 experiments ([`baseline/`](../../baseline/)), plus the system measurements, the Algorithm Enhancements and the cross-chip study.
-- The controller is built on those measurements, and its effect is measured ([E1](../../controller/E1_offline_controller/)): **32 % less chip energy than B\*** on AC and on battery (52.3 vs 77.0 mJ per frame pair), **28 % less in Low Power Mode**, no late frames, and **16.6 % fewer bits for the same face LPIPS** (MLVC-S 540p + A1 against B\*).
+- The controller is built on those measurements, and its effect is measured ([E1](../../controller/E1_offline_evaluation_720p_on_GPU/)): **32 % less chip energy than B\*** on AC and on battery (52.3 vs 77.0 mJ per frame pair), **28 % less in Low Power Mode**, no late frames, and **16.6 % fewer bits for the same face LPIPS** (MLVC-S 540p + A1 against B\*).
 
 ---
 

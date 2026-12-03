@@ -74,7 +74,7 @@ This is the yardstick: a difference between two runs that see different samples 
 
 The first runs restarted every 2 epochs with the same seed, and MLVC does not save its random state, so every chunk drew the same 2 × 2,000 samples. They memorised them: v1's loss kept falling for 200 epochs (0.1649 → 0.1523), while the new control is flat after about 20 epochs (0.1654 → 0.1628). The v1 models are kept for reference only.
 
-### 4. B1: its cost, and Run 6
+### 4. B1 bounded-memory variant: its cost, and Run 6
 
 ![B1 and the input gate against the control](training_gap.png)
 
