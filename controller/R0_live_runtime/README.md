@@ -2,7 +2,37 @@
 
 One process that runs one end of a full-duplex MLVC call, encoder and decoder at the same time, with the controller inside it. Built on libmlvc from the baseline's `duplex_bench.cpp` (pacing, dropped-frame rule, warm-up, `run.txt`) and the E2 call program (`e2_call.cpp`: UDP transport, the setting carried in every packet, switching). Apple Vision, the power state and scaling are in `platform_mac.mm` (Objective-C++).
 
-**Version:** `code/` is the version used for the runtime experiments of 1 Dec ([`../runtime_experiments/`](../runtime_experiments/)). It adds options for those experiments: `--plan` switches by call frame, `--mode idle`, `--save-frames switches`, unloading the previous model with `--preload ondemand`, and face boxes in `decisions.csv`. The self-test below ran on the previous commit's version, whose decision and seat-rule logic is identical.
+**Version:** `code/` is the final controller: the version used for the runs of 3 Dec (GPU-gap rerun, D8, D11 in [`../runtime_experiments/`](../runtime_experiments/) and [`../D11_end_to_end_call/`](../D11_end_to_end_call/)) and the one in the E2 package (e2-4decB). Since the runtime experiments of 1 Dec it has:
+- the defaults chosen from those experiments (below);
+- the timing guard (`--guard on`, below);
+- `--hello-tag`: a label (the package version) exchanged with the peer; a mismatch is warned and logged;
+- `--input-mmap`: inputs read from disk as the call runs instead of loaded into memory (for the 5-min scripted call of D11, 13 GB at three sizes; `auto` = files over 2 GB);
+- `--slow-ms N --slow-setting NAME`: test only, adds N ms after the encode of every frame sent at that setting, to check that the guard fires (logged as task SX).
+
+Decisions, seat rule, switching and peer agreement are unchanged from the 1 Dec version. The self-test below ran on an earlier version with the same decision and seat-rule logic; `./night check` on 3 Dec ran every D11 arm with this version (0 decode failures, 0 dropped).
+
+## The settings chosen (decided 1 Dec 2026): the defaults
+
+| Setting | Chosen (default) | What was measured |
+|---|---|---|
+| How the encoder and decoder share the NE | `--ne-sched offset2` (the receiving side starts half a frame period, 16.7 ms, after the sending side) | D6: the only schedule with no late frames on any setting; the lowest p99 on every setting (21.4 / 20.5 / 22.4 ms for B\* / 540p / 720p, against 30.7 / 26.5 / 34.1 with shared); energy within ±0.6 mJ of shared (2.3 mJ lower on B\*) |
+| The controller thread's priority | `--ctl-qos user-interactive` | D4: detection 8.5–8.9 ms and frame → decision 9 ms, against 23–26 ms at background priority; background saves 0.8–1.1 mJ per frame pair; the call is unaffected at any priority |
+| Where faces are detected | `--det-unit ne` | D5: the NE is the fastest (8.4–9.0 ms) and the cheapest; auto measured the same (it picks the NE); GPU 18–19 ms with 1.2–1.3 mJ more, CPU 26–28 ms with 3.6–7.2 mJ more |
+| How often faces are detected | `--det-every 10` (3 times a second) | D5: every 30 frames saves 0.9–1.3 mJ (about 2 %) but notices a change 3× later (1 s instead of 0.33 s); recall 100 % on `rcjoin` either way |
+| Which models stay loaded | `--preload all` | D1 + D7: 0 dropped frames over 11 switches per call, worst frame at a switch 27.7 ms; loading at each switch dropped 2–3 frames per call (worst 126.7 ms) to save 59 MB; holding the models costs no measurable power |
+| Highest resolution on battery | `--battery-max 540` | E1b: on our call recordings (arm's length) the controller never needed 720p; with 540p only the whole laptop uses 92.8 mJ per frame pair on battery against 137.4 for B\* (109.4 with 720p allowed) |
+| Highest resolution in Low Power Mode | `--lpm-max 540` | E1b |
+| Adapting to the chip | `--guard on` | Below |
+
+## The timing guard
+
+The controller adapts to the faces and the power state; the guard makes it also adapt to what the chip can sustain (MLVC-S 720p does not fit in a frame period on the M1, which is 1.62× slower):
+
+- At every decision it takes the median time of this side's send pipeline (S1–S6) and of its receive pipeline (R1–R5) over the last 30 frames (1 s).
+- If either median exceeds the frame deadline (33.3 ms), that setting is dropped for the rest of the call and the controller steps down one setting.
+- Each event is logged with both medians in `decisions.csv` and `run.txt` (`guard_events`, `guard_log`).
+
+It uses no new threshold: the deadline is the one that defines a late frame, and the window is the controller's 1 s. Tested with a simulated codec whose 720p encode takes 36 ms: the guard dropped 720p after 30 frames and dropped frames fell from 16 to 5; with the 720p encode at 24 ms it never triggered. With the real codec it is tested in E2 (a call with `--slow-ms 25 --slow-setting s720`).
 
 **Folders:** `code/` (the source: `r0.cpp`, `platform_mac.mm`, `platform.h`, `seat_rule.h`, `CMakeLists.txt`), `scripts/` (build and self-test), `raw_data/selftest/` (the self-test's runs), `raw_data/logs/`.
 
@@ -22,7 +52,7 @@ Log: [`raw_data/logs/out_r0_selftest.txt`](raw_data/logs/out_r0_selftest.txt).
 
 | Part | Tasks | Notes |
 |---|---|---|
-| Send pipeline | S1 read the next camera frame of a recorded clip (in memory), paced at 30 fps · S2 downscale to the current setting's size (vImage, Lanczos) or take the prescaled frame · S3 pre-process · S4 encoder network · S5 entropy coding · S6 send (UDP, or the local receive pipeline) | Frames the encoder cannot start on time are dropped, as in `duplex_bench` |
+| Send pipeline | S1 read the next camera frame of a recorded clip (in memory, or mapped from disk with `--input-mmap`), paced at 30 fps · S2 downscale to the current setting's size (vImage, Lanczos) or take the prescaled frame · S3 pre-process · S4 encoder network · S5 entropy coding · S6 send (UDP, or the local receive pipeline) | Frames the encoder cannot start on time are dropped, as in `duplex_bench` |
 | Receive pipeline | R1 receive and reassemble · R2 entropy decoding · R3 decoder network · R4 post-process · R5 "display": FNV-1a 64 hash of the decoded Y plane, and the frame itself with `--save-frames all` | A stored incoming stream is decoded on its own 30 fps schedule, as `duplex_bench`'s duplex mode |
 | Controller thread | C1 Apple Vision face detection on every 10th frame, reading S2's frame · C2 the seat rule (`controller_data/scripts/participant_rule.py`, ported line for line) · C3 energy state (AC/battery, Low Power Mode) · C4 deadline monitor (late frames since the last labelled frame) · C5 decision · C6 peer agreement · C7 switch | Runs at the QoS class `--ctl-qos` |
 | Switching | The new setting takes effect at the next frame: its encoder starts with an I-frame; the setting is in the packet header, so the receiver switches decoder at the same frame | Models kept loaded by `--preload` |
@@ -43,7 +73,8 @@ S3–S5 and R2–R4 are libmlvc's own stage timers (pre-process, inference, scal
 | D4 (controller QoS) | `--ctl-qos user-interactive / utility / background` |
 | D5 (detector) | `--det-unit ne / gpu / cpu / auto`, `--det-every 10 / 15 / 30` |
 | D1 + D7 (switches, preloading) | `--plan "0:s540,90:s720,..."` (switches at fixed frames), `--preload all / neighbors / ondemand` |
-| E2 (real call) | `--mode network --peer <IP> --start-at <epoch>`; `--a2 auto` or `off` |
+| E2 (real call) | `--mode network --peer <IP> --start-at <epoch>`; `--a2 auto` or `off`; `--hello-tag <package version>`; the guard test `--slow-ms 25 --slow-setting s720` |
+| D11 (scripted 5-min call) | `--input-mmap on` with the call's prescaled inputs; `--energy-state ac` for content-only |
 | Quality runs | `--mode offline`: one unpaced pass, decodes every frame (`decoded/<setting>.nv12`, `decoded/index.csv`) |
 
 `r0 --help` lists every option.

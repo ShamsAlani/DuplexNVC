@@ -23,7 +23,10 @@
 
 #include <arpa/inet.h>
 #include <netinet/in.h>
+#include <sys/mman.h>
 #include <sys/resource.h>
+#include <sys/stat.h>
+#include <fcntl.h>
 #include <sys/socket.h>
 #include <sys/time.h>
 #include <unistd.h>
@@ -60,7 +63,7 @@ using Clock = std::chrono::steady_clock;
 namespace fs = std::filesystem;
 using r0::Box;
 
-static const char* USAGE = R"(R0, DuplexNVC's live runtime.
+static const char* USAGE = R"(R0, DuplexNVC's live runtime. Defaults (the first value listed) are the settings chosen from the 1 Dec runtime experiments.
   r0 --mode loopback|network|offline --setting SPEC [--setting SPEC ...] (--fixed NAME | --controller on) [options]
 
 Settings
@@ -78,16 +81,26 @@ Controller
   --ctl-settings "s540,s720"                  the settings it may use, lowest resolution first (resolution = height)
   --ctl-default NAME                          with nobody in view (default: the first of --ctl-settings)
   --rule a|b                                  a: furthest face >= 64 px at the coded resolution; b: one step per group
-  --battery-max 720  --lpm-max 540            highest resolution allowed on battery / in Low Power Mode
+  --battery-max 540  --lpm-max 540            highest resolution allowed on battery / in Low Power Mode
   --energy-state auto|ac|battery|lpm          auto = read the Mac's state at every decision
   --faces vision|FILE.json  --faces-h H       Vision (live) or Step 8 face labels (master frames, height H)
   --faces-min-h360 0                          ignore faces smaller than this at 360p (poster rule, exclude.csv)
-  --det-every 10  --det-unit auto|ne|gpu|cpu  detection interval (frames) and Vision's compute unit
+  --det-every 10  --det-unit ne|auto|gpu|cpu  detection interval (frames) and Vision's compute unit
   --ctl-qos user-interactive|user-initiated|default|utility|background
+  --hello-tag TEXT                            a label exchanged with the peer (e.g. the package version); a mismatch is warned
+                                              and logged as peer_tag in run.txt
+  --guard on|off                              timing guard: when the median time of this side's send pipeline (S1-S6) or
+                                              receive pipeline (R1-R5) over the last 30 frames exceeds the frame
+                                              deadline, the chip cannot sustain the current setting: it is dropped for
+                                              the rest of the call and the controller steps down one setting
+  --input-mmap auto|on|off                    inputs read from disk as the call runs (mmap) instead of loaded into memory;
+                                              auto = for an input file over 2 GB (long clips)
+  --slow-ms 0  --slow-setting NAME           test only: add this many ms to every frame this side sends at setting NAME
+                                              (after the encode), to check that the timing guard fires and steps down
   --preload all|neighbors|ondemand            which models are loaded: all; the current setting and the next one up
                                               and down; only the current one (others loaded when needed)
 Schedule
-  --ne-sched shared|turns|offset4|offset2|keepwarm   shared: both directions at once; turns: encode then decode on
+  --ne-sched offset2|offset4|shared|turns|keepwarm   shared: both directions at once; turns: encode then decode on
                                               one thread; offsetN: the receiver starts T/N after the sender;
                                               keepwarm: shared plus a background memory load (--keepwarm "2,25,64":
                                               threads, duty %, MB per buffer)
@@ -107,19 +120,25 @@ Output
 )";
 
 // ============================================================================================ options
+static std::string Join(const std::vector<std::string>& v, const std::string& sep)
+{
+    std::string o; for (size_t i = 0; i < v.size(); ++i) { if (i) o += sep; o += v[i]; } return o;
+}
+
 struct Args {
     std::string mode = "loopback", loopSource = "file", incoming, peer = "127.0.0.1", outDir = "r0_run";
     int port = 5600, listenPort = -1, mtu = 1200;
     double startAt = 0;
     std::vector<std::string> settingSpecs;
-    std::string source; int sourceW = 0, sourceH = 0;
+    std::string source, inputMmap = "auto"; int sourceW = 0, sourceH = 0;
     std::string fixed, plan; bool controller = false;
     int qp = 26, iframePeriod = 64, qpIOffset = -8, qpLtrOffset = 0;
     std::string a2 = "auto", peerDecCu;
-    std::string ctlSettings, ctlDefault; char rule = 'a'; int batteryMax = 720, lpmMax = 540;
+    std::string ctlSettings, ctlDefault; char rule = 'a'; int batteryMax = 540, lpmMax = 540;
     std::string energyState = "auto", faces = "vision"; double facesH = 0, facesMinH360 = 0;
-    int detEvery = 10; std::string detUnit = "auto", ctlQos = "user-interactive", preload = "all";
-    std::string neSched = "shared", keepwarm = "2,25,64";
+    int detEvery = 10; std::string detUnit = "ne", ctlQos = "user-interactive", preload = "all";
+    std::string neSched = "offset2", keepwarm = "2,25,64", guard = "on", helloTag, slowSetting;
+    double slowMs = 0;
     double fps = 30, deadlineMs = 0; int seconds = 60, warmupFrames = 64, frames = 0;
     std::string saveFrames = "auto";
     std::string cmdline;
@@ -154,6 +173,7 @@ static Args ParseArgs(int argc, char** argv)
         else if (k == "--start-at") a.startAt = std::stod(v);
         else if (k == "--setting") a.settingSpecs.push_back(v);
         else if (k == "--source") a.source = v;
+        else if (k == "--input-mmap") a.inputMmap = v;
         else if (k == "--source-size") { if (std::sscanf(v.c_str(), "%dx%d", &a.sourceW, &a.sourceH) != 2) Die("bad --source-size"); }
         else if (k == "--fixed") a.fixed = v;
         else if (k == "--plan") a.plan = v;
@@ -177,6 +197,10 @@ static Args ParseArgs(int argc, char** argv)
         else if (k == "--det-unit") a.detUnit = v;
         else if (k == "--ctl-qos") a.ctlQos = v;
         else if (k == "--preload") a.preload = v;
+        else if (k == "--guard") a.guard = v;
+        else if (k == "--hello-tag") a.helloTag = v;
+        else if (k == "--slow-ms") a.slowMs = std::stod(v);
+        else if (k == "--slow-setting") a.slowSetting = v;
         else if (k == "--ne-sched") a.neSched = v;
         else if (k == "--keepwarm") a.keepwarm = v;
         else if (k == "--fps") a.fps = std::stod(v);
@@ -200,6 +224,7 @@ static Args ParseArgs(int argc, char** argv)
     static const std::set<std::string> scheds{ "shared", "turns", "offset4", "offset2", "keepwarm" };
     if (!scheds.count(a.neSched)) Die("--ne-sched shared|turns|offset4|offset2|keepwarm");
     if (a.preload != "all" && a.preload != "neighbors" && a.preload != "ondemand") Die("--preload all|neighbors|ondemand");
+    if (a.guard != "on" && a.guard != "off") Die("--guard on|off");
     if (a.a2 != "auto" && a.a2 != "on" && a.a2 != "off") Die("--a2 auto|on|off");
     if (a.rule != 'a' && a.rule != 'b') Die("--rule a|b");
     if (a.faces != "vision" && a.facesH <= 0) Die("--faces FILE needs --faces-h (the master's height)");
@@ -411,6 +436,36 @@ static std::vector<std::vector<uint8_t>> LoadNv12(const std::string& path, int w
     return out;
 }
 
+// one setting's prescaled input: in memory (default) or mapped from the file (--input-mmap, long clips)
+struct Clip {
+    std::vector<std::vector<uint8_t>> mem;
+    const uint8_t* map = nullptr; size_t fb = 0, mapLen = 0; long n = 0;
+    bool empty() const { return n == 0; }
+    long size() const { return n; }
+    bool mapped() const { return map != nullptr; }
+    const uint8_t* at(long i) const { return map ? map + fb * static_cast<size_t>(i) : mem[static_cast<size_t>(i)].data(); }
+};
+
+static Clip LoadClip(const std::string& path, int w, int h, const std::string& mode)
+{
+    Clip c; c.fb = static_cast<size_t>(w) * h * 3 / 2;
+    struct stat st{};
+    if (::stat(path.c_str(), &st) != 0) Die("cannot open " + path);
+    const bool doMap = mode == "on" || (mode == "auto" && static_cast<uint64_t>(st.st_size) > (2ull << 30));
+    if (!doMap) { c.mem = LoadNv12(path, w, h); c.n = static_cast<long>(c.mem.size()); return c; }
+    c.n = static_cast<long>(static_cast<size_t>(st.st_size) / c.fb);
+    if (c.n == 0) Die("no complete " + std::to_string(w) + "x" + std::to_string(h) + " frames in " + path);
+    const int fd = ::open(path.c_str(), O_RDONLY);
+    if (fd < 0) Die("cannot open " + path);
+    c.mapLen = c.fb * static_cast<size_t>(c.n);
+    void* m = ::mmap(nullptr, c.mapLen, PROT_READ, MAP_PRIVATE, fd, 0);
+    ::close(fd);
+    if (m == MAP_FAILED) Die("cannot map " + path);
+    ::madvise(m, c.mapLen, MADV_SEQUENTIAL);
+    c.map = static_cast<const uint8_t*>(m);
+    return c;
+}
+
 static std::vector<std::vector<std::byte>> LoadAus(const std::string& path)
 {
     std::ifstream f(path, std::ios::binary);
@@ -528,12 +583,18 @@ struct Shared {
     std::mutex jobMu; std::condition_variable jobCv; std::deque<Job> jobs; bool stop = false;
     std::atomic<int> want{ -1 };            // C7 -> sender: requested setting
     std::atomic<long> lateSend{ 0 }, sentCount{ 0 }, lateRecv{ 0 }, recvCount{ 0 };
+    // timing guard: (setting, service ms) of the latest steady frames, per direction
+    std::mutex svcMu; std::deque<std::pair<int, double>> sendSvc, recvSvc;
+    void PushSvc(std::deque<std::pair<int, double>>& q, int set, double v) {
+        std::lock_guard<std::mutex> g(svcMu); q.push_back({ set, v }); if (q.size() > 60) q.pop_front();
+    }
 };
 
 struct Decision {
     long slot, src; int64_t timeUs; int faces; int participants; double h360; std::string group;
     r0::PowerState ps; std::string state; double lateSendPct, lateRecvPct; int confirmed; int needRes; std::string decision;
     int miss; std::string current; int requested; long effectiveSlot = -1; double detMs; std::string unit, note, boxes;
+    double sendMedMs = -1, recvMedMs = -1; std::string guard;
 };
 
 int main(int argc, char** argv)
@@ -550,7 +611,7 @@ int main(int argc, char** argv)
     const int64_t periodUs = static_cast<int64_t>(1e6 / a.fps);
 
     // ---- inputs: prescaled clips per setting, or the source clip ----
-    std::vector<std::vector<std::vector<uint8_t>>> pre(nS);
+    std::vector<Clip> pre(nS);
     std::vector<std::vector<uint8_t>> source;
     long clipLen = 0;
     if (!a.source.empty()) {
@@ -559,14 +620,18 @@ int main(int argc, char** argv)
         clipLen = static_cast<long>(source.size());
     }
     for (int i = 0; i < nS; ++i) if (!S[i].input.empty()) {
-        pre[i] = LoadNv12(S[i].input, S[i].w, S[i].h);
+        pre[i] = LoadClip(S[i].input, S[i].w, S[i].h, a.inputMmap);
         if (clipLen == 0) clipLen = static_cast<long>(pre[i].size());
         else if (static_cast<long>(pre[i].size()) != clipLen) Die("setting " + S[i].name + "'s input has " + std::to_string(pre[i].size())
                                                                     + " frames, the clip has " + std::to_string(clipLen));
     }
     if (a.frames > 0) clipLen = std::min<long>(clipLen, a.frames);
     auto frameOf = [&](int si, long src, std::vector<uint8_t>& buf) -> const std::vector<uint8_t>& {
-        if (!pre[si].empty()) return pre[si][src];
+        if (!pre[si].empty()) {
+            if (!pre[si].mapped()) return pre[si].mem[static_cast<size_t>(src)];
+            buf.assign(pre[si].at(src), pre[si].at(src) + pre[si].fb);
+            return buf;
+        }
         buf.resize(static_cast<size_t>(S[si].w) * S[si].h * 3 / 2);
         r0::ScaleNv12(source[src].data(), a.sourceW, a.sourceH, buf.data(), S[si].w, S[si].h);
         return buf;
@@ -613,8 +678,11 @@ int main(int argc, char** argv)
     // ---- C6 peer agreement (before any encoder exists: A2 is part of the encoder's configuration) ----
     std::string peerChip = "-", agreeNote;
     std::map<std::string, std::string> peerDec;  // setting name -> the peer's decoder unit
+    std::vector<std::string> peerOrder;          // the peer's settings, in its order (packets carry the sender's index)
+    std::vector<int> peerMap;                    // the peer's setting index -> this side's index (-1: not in this side's list)
+    std::string mapNote = "same as this side", peerTag = "-";
     if (network) {
-        std::string mine = "chip=" + r0::ChipName() + ";dec=";
+        std::string mine = "chip=" + r0::ChipName() + ";tag=" + a.helloTag + ";dec=";
         for (auto& s : S) mine += s.name + ":" + s.decCu + ",";
         auto hello = [&] {
             PktHdr h{}; h.magic = HELLO; h.len = static_cast<uint32_t>(mine.size()); h.sendUs = NowUs();
@@ -634,17 +702,33 @@ int main(int argc, char** argv)
                 PktHdr r; std::memcpy(&r, pkt.data(), sizeof r);
                 if (r.magic != HELLO) continue;
                 const std::string b(pkt.data() + sizeof r, static_cast<size_t>(n) - sizeof r);
-                gotPeer = true;
+                gotPeer = true; peerOrder.clear();
                 for (const auto& part : Split(b, ';')) {
                     if (part.rfind("chip=", 0) == 0) peerChip = part.substr(5);
+                    else if (part.rfind("tag=", 0) == 0) peerTag = part.substr(4);
                     else if (part.rfind("dec=", 0) == 0)
-                        for (const auto& kv : Split(part.substr(4), ',')) { const auto x = Split(kv, ':'); if (x.size() == 2) peerDec[x[0]] = x[1]; }
+                        for (const auto& kv : Split(part.substr(4), ',')) { const auto x = Split(kv, ':'); if (x.size() == 2) { peerDec[x[0]] = x[1]; peerOrder.push_back(x[0]); } }
                 }
             }
         }
         if (!gotPeer) Die("no hello from the peer in 120 s");
         for (int i = 0; i < 10; ++i) { hello(); std::this_thread::sleep_for(std::chrono::milliseconds(100)); }  // so the peer hears us too
         agreeNote = "hello exchanged with " + peerChip;
+        if (!a.helloTag.empty() && peerTag != a.helloTag)
+            std::fprintf(stderr, "WARNING: the peer runs '%s', this side runs '%s' (different package versions)\n", peerTag.c_str(), a.helloTag.c_str());
+        // map the peer's setting indices to ours by NAME, so the two sides' lists need not have the same order or length
+        bool same = peerOrder.size() == S.size();
+        std::vector<std::string> missing;
+        for (size_t j = 0; j < peerOrder.size(); ++j) {
+            int mi = -1; for (int i = 0; i < nS; ++i) if (S[i].name == peerOrder[j]) mi = i;
+            peerMap.push_back(mi); if (mi != static_cast<int>(j)) same = false; if (mi < 0) missing.push_back(peerOrder[j]);
+        }
+        if (!same) {
+            mapNote.clear();
+            for (size_t j = 0; j < peerOrder.size(); ++j) mapNote += (j ? " " : "") + peerOrder[j] + ":" + std::to_string(j) + "->" + (peerMap[j] < 0 ? std::string("none") : std::to_string(peerMap[j]));
+            std::fprintf(stderr, "note: the peer lists its settings differently (%s); received frames are matched by setting name\n", mapNote.c_str());
+            if (!missing.empty()) std::fprintf(stderr, "WARNING: the peer can send %s, which this side does not list: such frames cannot be decoded\n", Join(missing, ",").c_str());
+        }
     } else {
         for (auto& s : S) peerDec[s.name] = fileLoop && !a.peerDecCu.empty() ? a.peerDecCu : s.decCu;
         agreeNote = fileLoop ? "loopback (stored stream): peer decoder from --peer-dec-cu or this setting's"
@@ -889,7 +973,7 @@ int main(int argc, char** argv)
             rows.push_back({ slot, src, 'R', "R5", e0, e0, "cpu", set, -1, 0, "decode failed" });
         }
         bench.push_back({ 'D', slot, src, schedMs, ms(s), ms(e), st.inference.LatestMs(), st.total.LatestMs(), ft, au.size(), ok, set, res ? res->qp : -1 });
-        if (slot >= a.warmupFrames) { sh.recvCount++; if (ms(e) - schedMs > a.deadlineMs) sh.lateRecv++; }
+        if (slot >= a.warmupFrames) { sh.recvCount++; if (ms(e) - schedMs > a.deadlineMs) sh.lateRecv++; sh.PushSvc(sh.recvSvc, set, ms(e) - ms(s)); }
     };
 
     // ---------------------------------------------------------------- S1-S6 for one frame
@@ -916,13 +1000,17 @@ int main(int argc, char** argv)
         const bool force = !switches.empty() && switches.back().slot == k;
         auto& slot = codecs[cur];
         const auto s1 = Clock::now();
-        const std::vector<uint8_t>* srcFrame = !source.empty() ? &source[src] : &pre[cur][src];
+        const std::vector<uint8_t>* srcFrame = !source.empty() ? &source[src] : nullptr;
+        if (!pre[cur].empty() && pre[cur].mapped()) {  // S1 reads the frame from disk: touch every page of it
+            const uint8_t* p = pre[cur].at(src); volatile uint8_t sink = 0;
+            for (size_t o = 0; o < pre[cur].fb; o += 4096) sink = sink + p[o];
+        }
         const auto s1e = Clock::now();
         sRows.push_back({ k, src, 'S', "S1", us(s1), us(s1e), "cpu", cur, -1, 0, "" });
         // S2: downscale (or the prescaled frame)
         std::shared_ptr<std::vector<uint8_t>> s2buf;
         const uint8_t* in;
-        if (!pre[cur].empty()) { in = pre[cur][src].data(); }
+        if (!pre[cur].empty()) { in = pre[cur].at(src); }
         else {
             s2buf = std::make_shared<std::vector<uint8_t>>(static_cast<size_t>(S[cur].w) * S[cur].h * 3 / 2);
             r0::ScaleNv12(srcFrame->data(), a.sourceW, a.sourceH, s2buf->data(), S[cur].w, S[cur].h);
@@ -932,7 +1020,10 @@ int main(int argc, char** argv)
         sRows.push_back({ k, src, 'S', "S2", us(s1e), us(s2e), "cpu", cur, -1, 0, pre[cur].empty() ? "scaled" : "prescaled" });
         if (a.controller && src % a.detEvery == 0) {  // hand S2's frame to the controller (read only)
             std::lock_guard<std::mutex> g(sh.jobMu);
-            if (!s2buf) s2buf = std::shared_ptr<std::vector<uint8_t>>(&pre[cur][src], [](std::vector<uint8_t>*) {});
+            if (!s2buf) {
+                if (pre[cur].mapped()) s2buf = std::make_shared<std::vector<uint8_t>>(in, in + pre[cur].fb);  // a copy for the controller
+                else s2buf = std::shared_ptr<std::vector<uint8_t>>(&pre[cur].mem[static_cast<size_t>(src)], [](std::vector<uint8_t>*) {});
+            }
             sh.jobs.push_back({ k, src, s2buf, S[cur].w, S[cur].h, cur, us(s2e) });
             sh.jobCv.notify_one();
         }
@@ -953,6 +1044,11 @@ int main(int argc, char** argv)
             b.frameType = static_cast<int>(res->info.frameType); b.bytes = res->bitStream.size();
             outAus.emplace_back(res->bitStream.begin(), res->bitStream.end());
             sRows.push_back({ k, src, 'S', "S5", a2t, a3, "cpu", cur, pl.qp, static_cast<long>(b.bytes), "type " + std::to_string(b.frameType) });
+            if (a.slowMs > 0 && S[cur].name == a.slowSetting) {  // test only (--slow-ms): this setting made too slow
+                const auto z0 = Clock::now();
+                std::this_thread::sleep_for(std::chrono::microseconds(static_cast<int64_t>(a.slowMs * 1000)));
+                sRows.push_back({ k, src, 'S', "SX", us(z0), us(Clock::now()), "cpu", cur, pl.qp, 0, "artificial delay (--slow-ms)" });
+            }
             // S6
             const auto s6 = Clock::now();
             int nfrag = 0;
@@ -971,7 +1067,7 @@ int main(int argc, char** argv)
         }
         b.startMs = ms(e0);
         sB.push_back(b);
-        if (k >= a.warmupFrames) { sh.sentCount++; if (b.endMs - b.schedMs > a.deadlineMs) sh.lateSend++; }
+        if (k >= a.warmupFrames) { sh.sentCount++; if (b.endMs - b.schedMs > a.deadlineMs) sh.lateSend++; sh.PushSvc(sh.sendSvc, cur, b.endMs - b.startMs); }
         sentOk = static_cast<bool>(res);
     };
 
@@ -1115,11 +1211,11 @@ int main(int argc, char** argv)
                 fr = std::move(readyQ.front()); readyQ.pop_front();
             }
             if (offsetUs > 0 && fr.slot >= 0) std::this_thread::sleep_until(t0 + fr.slot * period + std::chrono::microseconds(offsetUs));
-            const int set = fr.set;
+            const int set = peerMap.empty() ? fr.set : (fr.set >= 0 && fr.set < static_cast<int>(peerMap.size()) ? peerMap[fr.set] : -1);
             const int64_t r1s = static_cast<int64_t>(fr.firstUs) - static_cast<int64_t>(t0EpochMs * 1000);
             const int64_t r1e = static_cast<int64_t>(fr.lastUs) - static_cast<int64_t>(t0EpochMs * 1000);
             const double dueMs = static_cast<double>(fr.lastUs) / 1000.0 - t0EpochMs;  // due = complete (as e2_call)
-            if (set >= nS) { ++failures; rRows.push_back({ fr.slot, -1, 'R', "R1", r1s, r1e, "cpu", set, -1, 0, "unknown setting" }); continue; }
+            if (set < 0 || set >= nS) { ++failures; rRows.push_back({ fr.slot, -1, 'R', "R1", r1s, r1e, "cpu", fr.set, -1, 0, "the peer's setting is not in this side's list" }); continue; }
             if (codecs[set].state.load() != 2 || !codecs[set].dec) {
                 const auto t = Clock::now(); std::vector<uint8_t> tmp;
                 codecs.Load(set, frameOf(set, 0, tmp), nullptr, nullptr, nullptr, false, true);
@@ -1136,6 +1232,7 @@ int main(int argc, char** argv)
     std::map<long, std::vector<Box>> facesLab;
     if (a.controller && a.faces != "vision") facesLab = LoadFaces(a.faces, a.facesH, a.facesMinH360);
     long lastSent = 0, lastLateS = 0, lastRecv = 0, lastLateR = 0;
+    std::set<int> blocked; std::vector<std::string> guardLog;
     auto controllerLoop = [&] {
         const bool qosOk = r0::SetThreadQos(a.ctlQos);
         if (!qosOk) std::cerr << "r0: QoS " << a.ctlQos << " not applied\n";
@@ -1181,8 +1278,33 @@ int main(int argc, char** argv)
             d.lateSendPct = ss > lastSent ? 100.0 * (ls - lastLateS) / (ss - lastSent) : 0;
             d.lateRecvPct = rr > lastRecv ? 100.0 * (lr - lastLateR) / (rr - lastRecv) : 0;
             lastSent = ss; lastLateS = ls; lastRecv = rr; lastLateR = lr;
+            // C4 timing guard: can this chip sustain the current setting? (median of the last 30 steady frames)
+            int guardPick = -1;
+            {
+                std::vector<double> vs, vr;
+                {
+                    std::lock_guard<std::mutex> g(sh.svcMu);
+                    for (auto it = sh.sendSvc.rbegin(); it != sh.sendSvc.rend() && vs.size() < 30; ++it) if (it->first == curNow) vs.push_back(it->second);
+                    for (auto it = sh.recvSvc.rbegin(); it != sh.recvSvc.rend() && vr.size() < 30; ++it) vr.push_back(it->second);
+                }
+                auto med = [](std::vector<double> v) { std::nth_element(v.begin(), v.begin() + v.size() / 2, v.end()); return v[v.size() / 2]; };
+                if (vs.size() == 30) d.sendMedMs = med(vs);
+                if (vr.size() == 30) d.recvMedMs = med(vr);
+                const bool over = (d.sendMedMs > a.deadlineMs) || (d.recvMedMs > a.deadlineMs);
+                if (a.guard == "on" && over && (sh.want.load() < 0 || sh.want.load() == curNow)) {
+                    int lower = -1;  // the next allowed setting below the current one
+                    for (int i : ctl) if (S[i].h < S[curNow].h && !blocked.count(i)) lower = i;
+                    if (lower >= 0) {
+                        blocked.insert(curNow); guardPick = lower;
+                        std::ostringstream gs; gs.precision(1); gs << std::fixed << "dropped " << S[curNow].name << " (send median " << d.sendMedMs
+                            << " ms, receive median " << d.recvMedMs << " ms, deadline " << a.deadlineMs << " ms) -> " << S[lower].name;
+                        d.guard = gs.str(); guardLog.push_back("slot " + std::to_string(job.slot) + ": " + d.guard);
+                        std::lock_guard<std::mutex> g(sh.svcMu); sh.recvSvc.clear();
+                    } else d.guard = "over the deadline at the lowest setting (nothing lower)";
+                }
+            }
             const auto c4e = Clock::now();
-            cRows.push_back({ job.slot, job.src, 'C', "C4", us(c3e), us(c4e), "cpu", job.setting, -1, 0, "" });
+            cRows.push_back({ job.slot, job.src, 'C', "C4", us(c3e), us(c4e), "cpu", job.setting, -1, 0, d.guard });
             // C5
             d.confirmed = hold.Push(d.participants, d.group);
             int pick = -1;
@@ -1191,13 +1313,14 @@ int main(int argc, char** argv)
                 if (d.participants == 0) { pick = first; d.needRes = 0; }
                 else {
                     d.needRes = r0::NeedRes(d.h360, a.rule);
-                    std::vector<int> allowed; for (int i : ctl) if (S[i].h <= maxRes) allowed.push_back(i);
+                    std::vector<int> allowed; for (int i : ctl) if (S[i].h <= maxRes && !blocked.count(i)) allowed.push_back(i);
                     if (allowed.empty()) allowed.push_back(ctl.front());
                     for (int i : allowed) if (S[i].h >= d.needRes) { pick = i; break; }
                     if (pick < 0) { pick = allowed.back(); d.miss = 1; }
                 }
                 d.decision = S[pick].name;
             }
+            if (guardPick >= 0) { pick = guardPick; d.decision = S[pick].name; }
             const auto c5e = Clock::now();
             cRows.push_back({ job.slot, job.src, 'C', "C5", us(c4e), us(c5e), "cpu", job.setting, -1, 0, d.decision });
             // C6: agreement for the chosen setting (A2 fixed per setting at the start)
@@ -1325,13 +1448,13 @@ int main(int argc, char** argv)
     {
         std::ofstream f(a.outDir + "/decisions.csv");
         f << "slot,src,time_us,faces,participants,furthest_h360,group,ac,battery_pct,low_power,state,late_send_pct,late_recv_pct,"
-             "confirmed,need_res,decision,miss,current,requested,effective_slot,detect_ms,det_unit,note,boxes_360\n";
+             "confirmed,need_res,decision,miss,current,requested,effective_slot,detect_ms,det_unit,note,boxes_360,send_med_ms,recv_med_ms,guard\n";
         for (const auto& d : decisions)
             f << d.slot << ',' << d.src << ',' << d.timeUs << ',' << d.faces << ',' << d.participants << ','
               << (d.h360 < 0 ? std::string("") : std::to_string(d.h360)) << ',' << d.group << ',' << d.ps.ac << ',' << d.ps.batteryPct << ','
               << d.ps.lowPower << ',' << d.state << ',' << d.lateSendPct << ',' << d.lateRecvPct << ',' << d.confirmed << ',' << d.needRes << ','
               << d.decision << ',' << d.miss << ',' << d.current << ',' << d.requested << ',' << d.effectiveSlot << ',' << d.detMs << ','
-              << d.unit << ",\"" << d.note << "\"," << d.boxes << '\n';
+              << d.unit << ",\"" << d.note << "\"," << d.boxes << ',' << d.sendMedMs << ',' << d.recvMedMs << ",\"" << d.guard << "\"\n";
     }
     {
         std::ofstream f(a.outDir + "/switches.csv");
@@ -1368,7 +1491,7 @@ int main(int argc, char** argv)
          << "\nclip_frames=" << clipLen << "\ncontroller=" << (a.controller ? "on" : "off") << "\nfixed=" << a.fixed << "\nplan=" << a.plan
          << "\nctl_settings=" << a.ctlSettings << "\nrule=" << a.rule << "\nbattery_max=" << a.batteryMax << "\nlpm_max=" << a.lpmMax
          << "\nenergy_state=" << a.energyState << "\nfaces=" << a.faces << "\ndet_every=" << a.detEvery << "\ndet_unit=" << a.detUnit
-         << "\nctl_qos=" << a.ctlQos << "\npreload=" << a.preload << "\nne_sched=" << a.neSched << "\nkeepwarm=" << (kwThreads ? a.keepwarm : "-")
+         << "\nctl_qos=" << a.ctlQos << "\nhello_tag=" << a.helloTag << "\npeer_tag=" << peerTag << "\npeer_settings=" << Join(peerOrder, ",") << "\nsettings_map=" << mapNote << "\nguard=" << a.guard << "\ninput_mmap=" << a.inputMmap << "\nslow_ms=" << a.slowMs << "\nslow_setting=" << a.slowSetting << "\nguard_events=" << guardLog.size() << "\nguard_log=" << Join(guardLog, " | ") << "\npreload=" << a.preload << "\nne_sched=" << a.neSched << "\nkeepwarm=" << (kwThreads ? a.keepwarm : "-")
          << "\na2_mode=" << a.a2 << "\npeer=" << (network ? a.peer + ":" + std::to_string(a.port) : "-") << "\npeer_chip=" << peerChip
          << "\nagreement=" << agreeNote << "\nresolved_units=" << codecs.ResolvedCus() << "\nload_ms=" << loadMs
          << "\nencoder_dropped=" << dropped << "\ndecoder_failures=" << failures << "\nframes_sent=" << outAus.size()
