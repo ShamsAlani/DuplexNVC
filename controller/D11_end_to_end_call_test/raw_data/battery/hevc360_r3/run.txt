@@ -1,0 +1,4 @@
+mode=hevc
+resolution=360p
+kbps=287
+seconds=300

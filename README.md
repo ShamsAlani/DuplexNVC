@@ -136,11 +136,14 @@ A 5-min scripted call (E1's 18 windows: people joining, leaving, walking past), 
 |---|---|---|---|---|---|
 | AC | 76.9 mJ (138 J/min) | 52.9 (95) | **77.5 (140)** | (= DuplexNVC) | 1.7 / 2.9 (3.1 / 5.2) |
 | Low Power Mode | 74.2 (134) | 52.7 (95) | **53.9 (97)** | 70.1 (126) | 1.7 / 2.8 (3.1 / 5.0) |
+| Battery | 77.5 (140) | 53.5 (96) | **54.7 (98)** | 77.9 (140) | 2.0 / 3.2 (3.6 / 5.7) |
+| Battery, whole laptop above idle | 282 J/min | 218 | **230** | 317 | 104 / 110 |
 
 - **On AC, DuplexNVC uses about B\*'s energy**, sending 720p on 34 % of frames; **in Low Power Mode it stays at 540p and uses 27 % less than B\*** (content-only, which ignores the energy state, uses 30 % more than DuplexNVC). 0 dropped frames and 0 decode failures in every R0 call.
 - **The live decisions use 720p more than E1b's offline ones** (34.0 % against 21.4 % of frames, 22 against 10 switches per pass): in the joined call, windows start with the previous window's 720p, and live Vision chose 720p in two stock windows where the Step 8 labels did not.
-- **In the calls that switch, the late frames are received 720p frames only:** 4.4–6.8 % of them on AC with the input in memory (11.0–12.8 % in Low Power Mode); no 540p frame was late (the fixed settings: at most 0.07 % late).
-- The battery block, a 30-min call and the face quality of the live decisions are being added.
+- **In the calls that switch, the late frames are received 720p frames only:** 4.4–6.8 % of them on AC with the input in memory (11.0–12.8 % in Low Power Mode); no 540p frame was late (the fixed settings: at most 0.1 % late).
+- **On battery DuplexNVC stays at 540p:** 29 % less chip energy than B\*, and 18 % less for the whole laptop (230 against 282 J per minute above idle; content-only 317). A 30-min call on battery gave the same energy (54.8 mJ per frame pair) with no late frames over 54,002 frames each way.
+- The face quality of the live decisions is being added.
 
 ### D12 ablation: what each part of the controller adds ([`controller/D12_ablation/`](controller/D12_ablation/))
 
@@ -299,7 +302,7 @@ DuplexNVC/
 │   │   ├── D8_A1_in_the_runtime_test/                D8 A1-in-the-runtime test
 │   │   ├── GPU_energy_check/          GPU energy check: the GPU counted twice, explained
 │   │   └── GPU_energy_check_rerun/    GPU energy check, rerun with 5 runs per arm
-│   ├── D11_end_to_end_call_test/           D11 end-to-end call test: the whole system on a scripted 5-min call (AC, Low Power Mode)
+│   ├── D11_end_to_end_call_test/           D11 end-to-end call test: the whole system on a scripted 5-min call (AC, Low Power Mode, battery)
 │   └── D12_ablation/                  D12 ablation: without A1, without the seat rule, with Vision's own unit
 ├── detection_recall/                  Step 7: smallest face the scene analyzer detects, by face size and call resolution
 │   ├── README.md                      method, results, conclusion
@@ -344,10 +347,10 @@ Full guide: [`baseline/REPRODUCE.md`](baseline/REPRODUCE.md) (summary in [`REPRO
 
 The baseline is complete (twelve experiments). After it, energy on battery and in Low Power Mode (Step 6), the scene analyzer's cost (Step 7) and the HEVC anchor's quality and energy (Step 9) are measured ([`system_measurements/`](system_measurements/)), and of our Algorithm Enhancements, A0 (libmlvc's per-frame controls checked), A1 with E4, A2, A3, E3 with A4, and E6 on all 160 VCD clips ([`algorithm_enhancements/`](algorithm_enhancements/)). The cross-chip study is done on the M1 and the M4 Max ([`crosschip/`](crosschip/)): the NE generation sets MLVC's speed, a bigger chip of the same generation changes only what the GPU can do, and calls between chips do not drift on the NE. The Lab GPU Runs are done ([`lab_gpu_runs/`](lab_gpu_runs/)): a bounded memory (B1) keeps a fine-tuned MLVC stable but does not reduce drift between processors. Multi-person data is done (Step 8, [`controller_data/`](controller_data/)), and so is the detector's recall at the call resolution (Step 7, [`detection_recall/`](detection_recall/)).
 
-DuplexNVC's controller is built and measured ([`controller/`](controller/)): offline (E1, E1b), with rate, distortion and energy together (RDE) and drift-aware placement (D9a), as the final controller in a live full-duplex runtime (R0) with its runtime tests (D0–D8), on a scripted call on AC and in Low Power Mode against B\*, MLVC-S 540p, energy-only, content-only and hardware HEVC (D11), and part by part (D12).
+DuplexNVC's controller is built and measured ([`controller/`](controller/)): offline (E1, E1b), with rate, distortion and energy together (RDE) and drift-aware placement (D9a), as the final controller in a live full-duplex runtime (R0) with its runtime tests (D0–D8), on a scripted call on AC, in Low Power Mode and on battery against B\*, MLVC-S 540p, energy-only, content-only and hardware HEVC (D11), and part by part (D12).
 
 Still to be measured:
 
 - **E2 real-call test, the real call between two laptops,** repeated with the clocks synchronised (the first sessions' delays were affected by a clock offset of 80–258 ms), with the M4 Max and with the M1: every arm on AC, a test of the timing guard, two arms where the other laptop decodes on its GPU (D9(b), with and without A2), and a block on battery.
-- **D11 on battery** and a 30-min call, and the face quality of D11's live decisions.
+- **The face quality of D11's live decisions.**
 - **Drift in the E2 calls** where the two laptops decode on different processors.

@@ -1,0 +1,6 @@
+t_start=1796328304.036
+power=battery 95
+lpm=0
+t_end=1796328604.141
+rc=0
+power_end=battery 94

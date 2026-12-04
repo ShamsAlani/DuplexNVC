@@ -210,3 +210,65 @@ D11, block lpm: 5-min scripted call, median of 3 runs
     sudo -n -v 2> /dev/null; sleep 50;
 done )
 ./night: line 266: 52443 Terminated: 15          "$TOOLS/thermal_log" >> "$P2/night/thermal.csv"
+
+== NIGHT (battery)  Thu 03 Dec 10:47 PM
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+ -InternalBattery-0 (id=34668643)	100%; charged; 0:00 remaining present: true
+-- password (powermetrics and Low Power Mode), asked once:
+== D11 on battery: UNPLUG THE CHARGER NOW (waiting up to 10 min)
+   on battery, 100 %
+   10:47:46 idle 120 s
+   [D11 battery r1] 10:57:50 bstar  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 battery r1] 11:05:17 s540  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 battery r1] 11:12:45 energyonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 battery r1] 11:20:12 duplexnvc  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 901
+   [D11 battery r1] 11:27:38 contentonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 battery r1] 11:35:07 hevc360  done: hevc 360p, 294 kbps sent
+   [D11 battery r1] 11:42:36 hevc720  done: hevc 720p, 860 kbps sent
+   [D11 battery r2] 11:50:03 duplexnvc  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 901
+   [D11 battery r2] 11:57:30 contentonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 battery r2] 12:04:58 hevc360  done: hevc 360p, 294 kbps sent
+   [D11 battery r2] 12:12:26 hevc720  done: hevc 720p, 860 kbps sent
+   [D11 battery r2] 12:19:53 bstar  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 battery r2] 12:27:20 s540  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 battery r2] 12:34:48 energyonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 battery r3] 12:42:17 hevc720  done: hevc 720p, 860 kbps sent
+   [D11 battery r3] 12:49:44 bstar  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 battery r3] 12:57:12 s540  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 battery r3] 01:04:39 energyonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 0
+   [D11 battery r3] 01:12:06 duplexnvc  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 0, decisions 901
+   [D11 battery r3] 01:19:33 contentonly  done: sent 9002, received/decoded 9002, decode failures 0, dropped 0, switches 36, decisions 901
+   [D11 battery r3] 01:27:02 hevc360  done: hevc 360p, 294 kbps sent
+   01:27:02 the 30-min DuplexNVC call (83 %)
+   [D11 battery] 02:05:09 30-min DuplexNVC  done: sent 54002, received/decoded 54002, decode failures 0, dropped 0, switches 0, decisions 5402
+      hevc720     3                                                            0.9      2.8           2.9        5.2                                                                          
+         s540     3            0.0            0.0         21.5         30.5   45.3     52.4          52.9       95.2                                 0.0            0.0                       
+
+D11, block lpm: 5-min scripted call, median of 3 runs
+           arm  runs  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  pm_mJ  chip_mJ  chip_call_mJ  J_per_min  laptop_J_per_min  switches_per_min  sent_720p_pct  decision_delay_ms_med
+         bstar     3            0.0            0.0         21.6         30.7   61.5     73.9          74.2      133.5                                 0.0            0.0                       
+   contentonly     3            0.0            4.8         22.5         35.1   62.5     71.5          70.1      126.2                                 7.3           34.2                    9.2
+     duplexnvc     3            0.0            0.0         21.5         30.4   46.5     53.7          53.9       97.0                                 0.0            0.0                    9.2
+    energyonly     3            0.0            0.0         21.2         30.5   45.1     52.1          52.4       94.2                                 0.0            0.0                       
+       hevc360     3                                                            0.8      1.6           1.7        3.1                                                                          
+       hevc720     3                                                            1.0      2.8           2.8        5.0                                                                          
+          s540     3            0.0            0.0         21.5         30.5   45.3     52.2          52.7       94.8                                 0.0            0.0                       
+
+D11, block battery: 5-min scripted call, median of 3 runs
+           arm  runs  send_late_pct  recv_late_pct  send_p99_ms  recv_p99_ms  pm_mJ  chip_mJ  chip_call_mJ  J_per_min  laptop_J_per_min  switches_per_min  sent_720p_pct  decision_delay_ms_med
+         bstar     3            0.0            0.0         21.8         31.0   64.5     76.7          77.5      139.5             282.4               0.0            0.0                       
+   contentonly     3            0.0            2.6         24.3         34.8   69.9     80.1          77.9      140.1             316.8               7.3           34.2                    8.8
+     duplexnvc     3            0.0            0.0         21.3         30.3   47.1     54.6          54.7       98.4             230.3               0.0            0.0                    8.9
+    energyonly     3            0.0            0.0         20.7         30.2   45.6     53.0          53.0       95.5             225.7               0.0            0.0                       
+       hevc360     3                                                            0.9      1.9           2.0        3.6             104.3                                                        
+       hevc720     3                                                            1.2      3.0           3.2        5.7             109.6                                                        
+          s540     3            0.0            0.0         21.4         30.3   45.9     52.8          53.5       96.3             218.0               0.0            0.0                       
+
+D11, block battery: the 30-min call
+         run  send_late_pct  recv_late_pct  chip_call_mJ  J_per_min  laptop_J_per_min  switches_per_min
+   long30min            0.0            0.0          54.8       98.6             237.0               0.0
+
+   offline (E1b, face labels, AC): 720p on 21.4 % of the call's frames, 10 switches over 2.83 min
+
+   written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/d11/results/
+== BATTERY BLOCK DONE  02:06 AM: plug the charger back in

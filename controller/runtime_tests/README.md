@@ -185,5 +185,5 @@ The other 16 placements are in `placements.csv`.
 | `logs/out_n1_runs.txt` | The console log of the whole batch |
 | `logs/thermal.csv` | Thermal state through the batch |
 | `scripts/night/` | The night of 3 Dec (GPU-gap rerun, D8, D11, D12) and the battery block: `night` (the runs), `night_tables.py` (the tables of the GPU-gap rerun, D8 and D11), `d11_call.py` (the scripted call), `night_bat.py` (battery logger), `d12_*.py` (D12). On the Mac they ran from one folder that also held `n1_tables.py` (`../n1_tables.py` here) and E1b's `e1b_decide.py` |
-| `logs/out_night.txt` | The console log of the night of 3 Dec (its check, then every run) |
+| `logs/out_night.txt` | The console log of the night of 3 Dec (its check, then every run) and of the battery block that followed (3–4 Dec) |
 | `energy_traces/gpugap2_*`, `energy_traces/d8_*` | The traces of the GPU-gap rerun and D8 (inside: `gpugap2/raw_data/<run>/`, `d8/raw_data/<run>/`)  |

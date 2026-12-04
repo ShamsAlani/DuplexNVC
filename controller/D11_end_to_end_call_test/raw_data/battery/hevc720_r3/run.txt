@@ -1,0 +1,4 @@
+mode=hevc
+resolution=720p
+kbps=847
+seconds=300
