@@ -1,6 +1,6 @@
 # Step 7 (cost) — Scene analyzer: what does face and body detection cost inside the call?
 
-**Question.** DuplexNVC's controller reacts to the people in the frame, so a scene analyzer (Apple Vision face and body detection) has to run on the camera frames during the call, on the same chip as the encoder and decoder. If the analyzer slows the codec or costs much energy, adapting is not worth it. The plan sets the limit (C4): **at most 2 ms per frame pair on average and no late frames**. Which way of running the analyzer stays inside it?
+**Question.** DuplexNVC's controller reacts to the people in the frame, so a scene analyzer (Apple Vision face and body detection) has to run on the camera frames during the call, on the same chip as the encoder and decoder. If the analyzer slows the codec or costs much energy, adapting is not worth it. Our limit for it: **at most 2 ms per frame pair on average and no late frames**. Which way of running the analyzer stays inside it?
 
 How small a face the analyzer can find at the call resolution is the other half of Step 7, measured on the Step 8 clips in [`detection_recall/`](../../detection_recall/).
 
@@ -8,7 +8,7 @@ How small a face the analyzer can find at the call resolution is the other half 
 
 **24 Nov 2026, 8:59–10:01 pm (+04)**, MacBook Pro 14-inch M4 Pro, macOS 26.6.2 (25G83), AC power, quiet mode (Wi-Fi and Bluetooth off, screen at maximum brightness, no other apps), as the first block of the run of Step 6.
 
-- **Call:** B\* (full MLVC 360p, encoder and decoder on the NE), paced at 30 fps for 60 s, as in baseline experiments 03 and 14.
+- **Call:** B\* (full MLVC 360p, encoder and decoder on the NE), paced at 30 fps for 60 s, as in baseline experiment 03.
 - **Analyzer** (`scripts/va.swift`, a separate process started with the call): reads the 360p camera frames the encoder gets, at the call's pace, and runs `VNDetectFaceRectanglesRequest` and `VNDetectHumanRectanglesRequest` on every Nth frame. It logs the time of every analysis and the faces and bodies found.
 - **Variants:** V0 no analyzer; V1 every 15 frames (2 per second), Vision's default processors; V2 every 15 frames, pinned to the CPU; V3 every 30 frames, pinned to the CPU.
 - **Rounds:** 120 s of idle, then 5 interleaved rounds of the four variants, 60 s rest after each call.
@@ -30,11 +30,11 @@ The analyzer is built and the variants are run by Step 6's `scripts/battery_lowp
 | Path | Contents |
 |---|---|
 | `raw_data/step7/v0…v3/r1…r5/` | Per run: `t.txt`, `run.txt`, `frames.csv` (the call), `va.csv` (every analysis: frame, ms, faces, bodies), `va.txt` (median and p95 time) |
-| `results/step7.csv`, `summary.txt` | Energy, late frames, p99 and analyzer time per variant; the cost against V0 and the C4 verdict |
+| `results/step7.csv`, `summary.txt` | Energy, late frames, p99 and analyzer time per variant; the cost against V0 and the verdict against the limit |
 
 ## Results
 
-| Variant | Chip energy per frame pair | Extra vs V0 | Analyzer time per analysis | Per frame pair | Late frames | p99 enc / dec | C4 |
+| Variant | Chip energy per frame pair | Extra vs V0 | Analyzer time per analysis | Per frame pair | Late frames | p99 enc / dec | Limit |
 |---|---|---|---|---|---|---|---|
 | V0: no analyzer | 76.8 mJ (76.4–77.1) | — | — | — | 0 % | 29.6 / 29.0 ms | — |
 | **V1: every 15, default** | **77.5 mJ** (77.3–77.7) | **+0.75 mJ (+1.0 %)** | 9.5 ms | **0.63 ms** | 0 % | 29.6 / 29.1 ms | **met** |
@@ -47,6 +47,6 @@ The analyzer is built and the variants are run by Step 6's `scripts/battery_lowp
 
 ## Conclusion
 
-1. **The scene analyzer fits inside the call: C4 is met** with Vision on its default processors at 2 analyses per second (0.63 ms and +0.75 mJ per frame pair, no late frames). Content-adaptive control is affordable on this chip.
+1. **The scene analyzer fits inside the call: the limit is met** with Vision on its default processors at 2 analyses per second (0.63 ms and +0.75 mJ per frame pair, no late frames). Content-adaptive control is affordable on this chip.
 2. **Leave Vision on its default processors.** Moving it to the CPU, to keep it away from the NE, costs more time and more energy and buys nothing, since the NE call is not slowed by it.
 3. With detection recall (100 % of the call-distance faces at 360p, [`detection_recall/`](../../detection_recall/)), the controller can run the analyzer on the 360p frame every 15 frames.

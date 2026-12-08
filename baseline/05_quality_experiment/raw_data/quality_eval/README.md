@@ -1,4 +1,4 @@
-# quality_eval/: E6, rate-distortion, display and face quality
+# quality_eval/: rate-distortion, display and face quality
 
 **Script:** `scripts/quality_rd_faces.sh`, which uses `scripts/rd_points.py`.
 **Log:** `../logs/out_g.txt`.

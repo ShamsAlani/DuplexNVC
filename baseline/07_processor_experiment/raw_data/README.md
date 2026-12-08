@@ -2,7 +2,7 @@
 
 | Path | Contents |
 |---|---|
-| `exp07_per_run_records.zip` (12 MB) | Every run of X1 as it was written on the measurement laptop under `~/Downloads/duplexnvc-baseline/phase2/step1/` |
+| `exp07_per_run_records.zip` (12 MB) | Every run of experiment 07 as it was written on the measurement laptop under `~/Downloads/duplexnvc-baseline/phase2/step1/` |
 | `logs/out_1.txt`, `logs/out_1r.txt` | Console logs of the runs and of the summary (recorded under the scripts' old names, `1` and `1r`) |
 
 Inside the archive (`step1/`):

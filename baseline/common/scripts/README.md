@@ -47,7 +47,7 @@ Every script reads `settings.sh`. Edit it if your folders differ:
 | `show_run_order.sh` | Prints the run order | — | — |
 | `collect_raw_results.sh` | Zips all raw results (no video) into `~/Downloads/DuplexNVC_raw_results.zip` | 1 min | any |
 | `main.cpp` | Same as `../code/duplex_bench.cpp`, the source `build_measurement_program.sh` builds | — | — |
-| `sum.py` | Medians over rounds (E1, T_turns, T_shared, S, κ) and paced statistics; used by `smoke_test_mlvc_360p.sh` and `timing_summary.sh` | — | — |
+| `sum.py` | Medians over rounds (each network alone, T_turns, T_shared, S, κ) and paced statistics; used by `smoke_test_mlvc_360p.sh` and `timing_summary.sh` | — | — |
 | `installers/d5.sh`, `d6.sh`, `d7.sh` | The installers that were used to write the scripts of experiments 07, 08 and 09 into `~/Downloads/d`. Kept as the record of what was installed; they write the **old** short names, so use the copy commands above instead | — | — |
 
 Setup logs (`out_b.txt`, `out_p.txt`, `out_m.txt`, the full setup and conversion terminal log, and the pinned `libmlvc` commit) are in [`../setup/`](../setup/).

@@ -1,33 +1,27 @@
 # Mohammed's M1 steps, 18 November – 3 December
 
-This folder holds everything Mohammed Alawadhi runs on his **M1** Mac for the plan *DuplexNVC: Plan to 3 December*: the cross-chip study (setup, timing, decode drift, contention, energy, Days 1–5) and the real call between two laptops (E2, Days 9, 11 and 15). The scripts are the baseline's own scripts (`baseline/`) with two changes: they read their settings from `vm1` instead of `v`, and **every folder, run and file they write starts with `M1_`**, so nothing on the M1 can be mixed up with Shams's M4 Pro baseline.
+This folder holds everything Mohammed Alawadhi ran on his **M1** Mac: the cross-chip study (setup, timing, decode drift, contention, energy, Days 1–5), the call between two laptops (E2: the loopback test of the first call program, and the M1's side of the real calls with R0) and the D10 runtime reproduction test. The scripts are the baseline's own scripts (`baseline/`) with two changes: they read their settings from `vm1` instead of `settings.sh`, and **every folder, run and file they write starts with `M1_`**, so nothing on the M1 can be mixed up with Shams's M4 Pro baseline.
 
-The one rule of the plan applies: whoever runs a step owns it: codes it, runs it, analyzes it and writes it up the same day.
-
-| Day | Date | Step (Mohammed, his M1) | Result the plan asks for | Script |
+| Day | Planned date | Step (Mohammed, his M1) | Question | Script |
 |---|---|---|---|---|
 | 1 | Wed 18 Nov | Cross-chip setup | MLVC runs on the M1 | `m1_setup`, `m1_trace` |
 | 2 | Thu 19 Nov | Cross-chip timing (night, quiet) | M1 timing table | `m1_timing` → `m1_timing_sum` |
 | 3 | Fri 20 Nov | Decode Shams's bitstreams | Does an M4 → M1 call drift? | `m1_decode` |
 | 4 | Sat 21 Nov | Contention (evening, quiet) | M1 contention curve | `m1_contention` → `m1_contention_sum` |
 | 5 | Sun 22 Nov | Energy (night, quiet) | M1 energy per frame pair | `m1_energy` |
-| 9 | Thu 26 Nov | E2: call test on Wi-Fi | Call works between two laptops | `m1_call_build`, `m1_call loopback`, `m1_call` |
-| 11 | Sat 28 Nov | E2: real call, all three laptops | Delay, lost frames and drift in a real call | `m1_call` |
-| 15 | Wed 2 Dec | E2: extra call, Warda's M4 ↔ M1 | A call between two non-reference chips | `m1_call` |
-
-If the plan falls behind, the drop order is A4, then **the M1 energy run (Day 5)**, then B2 (p = 0.75). Days 1–4 and E2 always run.
+| — | — | E2: the call program | Does a call work between two laptops? (Loopback on the M1; the real calls ran later with R0, in [`E2_real_call_test/`](../../E2_real_call_test/)) | `m1_call_build`, `m1_call loopback` |
 
 ### Progress and headline results
 
 | Step | Status | Headline result | Details |
 |---|---|---|---|
 | Day 1 · Setup | **done** Fri 20 Nov | MLVC runs on the M1's Neural Engine: every network `resolved=npu`, no failure. Full MLVC bundle converted on the M1, 37,048,320 bytes, same size as Shams's | [`01_m1_setup/README.md`](01_m1_setup/README.md) |
-| Day 2 · Timing | **done** Fri 20 Nov, 16:55–18:28 | M1 is **1.62× slower** than the M4 Pro, uniformly; NE sharing identical (**S = 1.11** on both). **B\* misses 30 fps on the M1** (7.1 % late sends, p99 37.2 ms); taking turns meets it. MLVC-S 540p borderline (0–6 % late) | [`02_m1_timing/README.md`](02_m1_timing/README.md) |
+| Day 2 · Timing | **done** Fri 20 Nov, 4:55–6:28 pm | M1 is **1.62× slower** than the M4 Pro, uniformly; NE sharing identical (**S = 1.11** on both). **B\* misses 30 fps on the M1** (7.1 % late sends, p99 37.2 ms); taking turns meets it. MLVC-S 540p borderline (0–6 % late) | [`02_m1_timing/README.md`](02_m1_timing/README.md) |
 | Day 3 · Decode drift | **done** Sun 22 Nov | **No cross-chip drift**: the M1 decodes Shams's M4 Pro stream into bit-identical pictures, and the two chips' encoders produce byte-identical bitstreams. GPU/CPU decoding drifts on the M1 exactly as on the M4 Pro | [`03_m1_decode_drift/README.md`](03_m1_decode_drift/README.md) |
-| Day 4 · Contention | **done** Fri 20 Nov, about 20:18–21:12 | 46 GB/s of memory traffic slows the NE by only **19 %**: the NE itself, not memory, limits sharing. A light background load **removes the pacing penalty**: B\* send call 17.6 → 11.3 ms, late frames 4 % → **0 %** | [`04_m1_contention/README.md`](04_m1_contention/README.md) |
+| Day 4 · Contention | **done** Fri 20 Nov, about 8:18–9:12 pm | 46 GB/s of memory traffic slows the NE by only **19 %**: the NE itself, not memory, limits sharing. A light background load **removes the pacing penalty**: B\* send call 17.6 → 11.3 ms, late frames 4 % → **0 %** | [`04_m1_contention/README.md`](04_m1_contention/README.md) |
 | Day 5 · Energy | **done** Fri 20 Nov, evening | B\* costs **121.2 mJ per frame pair** on the M1 against 65.3 on the M4 Pro (**1.86×**), 99 % on the NE (3.6 W vs 1.9 W) | [`05_m1_energy/README.md`](05_m1_energy/README.md) |
-| E2 · Real call | **done** Wed 2 Dec, 18:00–18:40 | Loopback passed 22 Nov (all frames received, none lost, 2.9 ms round trip). 15 calls of 60 s with the M4 Pro over ZeroTier, with R0: all completed, every arm decoded on the M1, round trip 16–17.5 ms; B\* **0.35 % / 0.17 %** late (send / receive) | [`06_m1_e2_call/README.md`](06_m1_e2_call/README.md), [`E2_real_call_test/m1_mohammed/`](../../E2_real_call_test/m1_mohammed/) |
-| D10 · R0 on the M1 (Task 14) | **done** Tue 1 Dec, 22:37–22:52 | R0 reproduces the M1's B\*: **120.8 vs 121.2 mJ per frame pair (−0.3 %)**, bitstream **byte-identical** to `duplex_bench` and to the M4 Pro's D0; p99 4–6 ms lower. B\* stays borderline at 30 fps on the M1 (2 of 5 runs above 1 % late) | [`D10_runtime_reproduction_test/README.md`](D10_runtime_reproduction_test/README.md) |
+| E2 · Real call | **done** Wed 2 Dec, 6:00–6:40 pm | Loopback passed 22 Nov (all frames received, none lost, 2.9 ms round trip). 15 calls of 60 s with the M4 Pro over ZeroTier, with R0: all completed, every arm decoded on the M1, round trip 16–17.5 ms; B\* **0.35 % / 0.17 %** late (send / receive) | [`06_m1_e2_call/README.md`](06_m1_e2_call/README.md), [`E2_real_call_test/m1_mohammed/`](../../E2_real_call_test/m1_mohammed/) |
+| D10 · R0 on the M1 | **done** Tue 1 Dec, 10:37–10:52 pm | R0 reproduces the M1's B\*: **120.8 vs 121.2 mJ per frame pair (−0.3 %)**, bitstream **byte-identical** to `duplex_bench` and to the M4 Pro's D0; p99 4–6 ms lower. B\* stays borderline at 30 fps on the M1 (2 of 5 runs above 1 % late) | [`D10_runtime_reproduction_test/README.md`](D10_runtime_reproduction_test/README.md) |
 
 Machine: MacBook Air (MacBookAir10,1, fanless), Apple M1, 4 performance + 4 efficiency cores, 8 GB, macOS 27.2.1 (26B131). Reference: Shams's MacBook Pro, M4 Pro, 24 GB, macOS 26.6.
 
@@ -39,10 +33,10 @@ Machine: MacBook Air (MacBookAir10,1, fanless), Apple M1, 4 performance + 4 effi
 |---|---|---|
 | Work folder on the Mac | `~/Downloads/duplexnvc-baseline` | `~/Downloads/duplexnvc-m1` |
 | Scripts folder | `~/Downloads/d` | `~/Downloads/dm1` |
-| Settings file | `v` | `vm1` (`TAG=M1`) |
+| Settings file | `settings.sh` | `vm1` (`TAG=M1`) |
 | Run folders | `runs/bl_bstar/T_duplex30_r1`, `runs/bl_energy/W_r1` | `runs/m1_timing/M1_duplex30_r1`, `runs/m1_energy/M1_energy_r1` |
 | MLVC-S 540p runs | `phase2/step1/mlvcs_540p/…` | `runs/m1_timing/M1S_duplex30_r1` |
-| Console logs | `~/Downloads/d/out_x.txt` | `~/Downloads/dm1/out_m1_timing.txt` |
+| Console logs | `~/Downloads/d/out_timing_runs.txt` | `~/Downloads/dm1/out_m1_timing.txt` |
 | Result tables | `baseline/03_timing_experiment/results/05_Bstar_duplex_paced_30fps.csv` | `crosschip/m1_mohammed/02_m1_timing/results/M1_duplex30.csv` |
 | Repository folder | `baseline/<experiment>/` | `crosschip/m1_mohammed/<step>/` |
 | Files exchanged with Shams | — | in: `~/Downloads/duplexnvc-m1/from_m4/m4_*`; out: `~/Downloads/duplexnvc-m1/to_m4/m1_*` |
@@ -78,7 +72,7 @@ find ~/Downloads/DuplexNVC/crosschip/m1_mohammed \( -path '*/scripts/*' -o -path
 chmod +x ~/Downloads/dm1/*
 ```
 
-If your clone or work folder lives elsewhere, edit the two lines `WORK=` and `REPO=` in `~/Downloads/dm1/vm1`. Every script reads `vm1`; the baseline's `v` is never used.
+If your clone or work folder lives elsewhere, edit the two lines `WORK=` and `REPO=` in `~/Downloads/dm1/vm1`. Every script reads `vm1`; the baseline's `settings.sh` is never used.
 
 ---
 
@@ -146,7 +140,7 @@ cp output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1.tar "$WORK/bund
 
 Either way, compare `shasum -a 256` of the bundle with Shams's line (`m1_setup` records yours in `runs/m1_setup/M1_bundle_sha256.txt`). The `.tar` holds file timestamps, so equal hashes prove identical files but different hashes do not prove different models; then compare the model files inside the archives.
 
-The 360p VCD archive (Step 5 of the baseline) is **not needed** for your steps: the four timing clips ship with libmlvc.
+The 360p VCD archive (§2 Step 5 of [`baseline/REPRODUCE.md`](../../baseline/REPRODUCE.md)) is **not needed** for your steps: the four timing clips ship with libmlvc.
 
 **Then run:**
 ```bash
@@ -178,7 +172,7 @@ cd ~/Downloads/dm1
 
 Run `./m1_status` before starting: it must show `AC Power`, Wi-Fi `Off`, Bluetooth `0`, and only Terminal and Finder as apps. If an app such as Chrome turns out to be open after the run has started, press Ctrl-C, quit the app, and run `./m1_timing` again: the stopped attempt is moved aside as `m1_timing_old_<time>` and not used (this happened on 20 Nov). Follow this chat on a phone, not on the Mac being measured.
 
-What runs: the exact B\* protocol of `baseline/03_timing_experiment/scripts/x` (5 interleaved rounds of turns / encoder alone / decoder alone / duplex unpaced, 5 paced B\* calls, 3 paced turns, 3 `mlvc benchmark` cross-checks), then MLVC-S 540p (3 rounds unpaced, 3 paced calls) for the cross-generation table. Same clips, same QP, same I-frame period, same bundle; only the chip changes.
+What runs: the exact B\* protocol of `baseline/03_timing_experiment/scripts/timing_runs.sh` (5 interleaved rounds of turns / encoder alone / decoder alone / duplex unpaced, 5 paced B\* calls, 3 paced turns, 3 `mlvc benchmark` cross-checks), then MLVC-S 540p (3 rounds unpaced, 3 paced calls) for the cross-generation table. Same clips, same QP, same I-frame period, same bundle; only the chip changes.
 
 **Results pointed to:** `runs/m1_timing/M1_unpaced.csv`, `M1_duplex30.csv`, `M1_turns30.csv`, `M1_cli.csv`, `M1S_unpaced.csv`, `M1S_duplex30.csv` (the baseline's metric names, so the tables join), and **`M1_vs_M4Pro.csv`**: M1 against the M4 Pro baseline and the MLVC paper's M3 Pro, with the M1/M4 ratio per metric. In the repository `02_m1_timing/results/`. Write the numbers into `02_m1_timing/README.md` the same night.
 
@@ -188,7 +182,7 @@ What to look at: is the M1 still real time at 30 fps (late or dropped under 1 % 
 
 ## 4. Day 3 · Decode Shams's bitstreams: does an M4 → M1 call drift?
 
-In a real call Shams's M4 Pro encodes and your M1 decodes. Day 3 does exactly that offline, with the same tool as `baseline/04_correctness_experiment/scripts/c`.
+In a real call Shams's M4 Pro encodes and your M1 decodes. Day 3 does exactly that offline, with the same tool as `baseline/04_correctness_experiment/scripts/correctness_check.sh`.
 
 **Get from Shams** (AirDrop or a USB stick, about 650 MB) into `~/Downloads/duplexnvc-m1/from_m4/`, renamed as shown:
 
@@ -196,7 +190,7 @@ In a real call Shams's M4 Pro encodes and your M1 decodes. Day 3 does exactly th
 |---|---|
 | `outgoing.mlvc` (the B\* bitstream her M4 Pro encoded, 1,802 frames) | `m4_outgoing.mlvc` |
 | `outgoing.aus` (the same, with lengths) | `m4_outgoing.aus` |
-| `dec_npu.nv12` (her NE decode of it, from `./c`; 623 MB) | `m4_dec_npu.nv12` |
+| `dec_npu.nv12` (her NE decode of it, from `correctness_check.sh`; 623 MB) | `m4_dec_npu.nv12` |
 
 ```bash
 cd ~/Downloads/dm1 && ./m1_decode     # ~15 min, any conditions
@@ -206,7 +200,7 @@ What runs: her stream decoded on the M1's NE (twice), GPU and CPU; **drift M4-NE
 
 **Results pointed to:** `runs/m1_decode/M1_drift.csv` (same columns as `07_E5_drift.csv` plus a `pair` column: `M4NE_vs_M1NE`, `M4NE_vs_M1GPU`, `M1stream_M1NE_vs_M1GPU`, …), `runs/m1_decode/M1_encoder_vs_M4.txt`; repository `03_m1_decode_drift/results/`.
 
-**Send to Shams** for the reverse direction (M1 → M4): `~/Downloads/duplexnvc-m1/to_m4/m1_outgoing.mlvc`, `m1_outgoing.aus`, `m1_dec_npu.nv12` (she decodes them with her `./c` logic and compares with `m1_dec_npu.nv12`).
+**Send to Shams** for the reverse direction (M1 → M4): `~/Downloads/duplexnvc-m1/to_m4/m1_outgoing.mlvc`, `m1_outgoing.aus`, `m1_dec_npu.nv12` (she decodes them with her `correctness_check.sh` logic and compares with `m1_dec_npu.nv12`).
 
 M4 Pro reference, same chip: NE vs GPU 52.13 dB mean / 38.46 dB worst frame; NE vs CPU 48.78 / 39.51. If M4-NE vs M1-NE is bit-identical, a cross-chip call needs no drift bound; if it drifts, the controller's table (A2) gets a cross-chip row.
 
@@ -229,7 +223,7 @@ cd ~/Downloads/dm1
 
 ## 6. Day 5 · Energy (night, quiet): M1 energy per frame pair
 
-The same protocol as `baseline/06_energy_experiment/scripts/w`: 120 s idle, then 5 paced B\* calls of 60 s with `powermetrics` every 100 ms, idle subtracted, divided by the frame pairs.
+The same protocol as `baseline/06_energy_experiment/scripts/energy_runs.sh`: 120 s idle, then 5 paced B\* calls of 60 s with `powermetrics` every 100 ms, idle subtracted, divided by the frame pairs.
 
 ```bash
 cd ~/Downloads/dm1
@@ -243,9 +237,9 @@ cd ~/Downloads/dm1
 
 ---
 
-## 7. Days 9, 11, 15 · E2: a real call between two laptops
+## 7. E2: the call program
 
-Everything before this simulates the other side on one laptop. E2 runs the real thing: two laptops on the same Wi-Fi, each encoding its own clip and decoding the other's, bitstreams over UDP. `duplex_call.cpp` (in `06_m1_e2_call/scripts/`) is `duplex_bench.cpp` with the network added: same codec calls, same pacing and dropped-frame rule, same `frames.csv`, plus packet fragmentation, loss counting, and an in-band round-trip and clock-offset measurement so one-way delays can be corrected. It was written without a Mac, so **Day 9 starts with a build and a loopback test**.
+Everything before this simulates the other side on one laptop. E2 runs the real thing: two laptops on the same Wi-Fi, each encoding its own clip and decoding the other's, bitstreams over UDP. `duplex_call.cpp` (in `06_m1_e2_call/scripts/`) is `duplex_bench.cpp` with the network added: same codec calls, same pacing and dropped-frame rule, same `frames.csv`, plus packet fragmentation, loss counting, and an in-band round-trip and clock-offset measurement so one-way delays can be corrected. It was written without a Mac, so **it starts with a build and a loopback test**.
 
 ```bash
 cd ~/Downloads/dm1
@@ -259,7 +253,7 @@ Then the call test with Shams, Wi-Fi on (not quiet mode; energy is not compared 
 ./m1_call shams_m4_r1 <Shams's IP> 60          # on the M1; Shams runs her copy with the M1's IP
 ```
 
-By default the M1 sends the B\* *incoming* clips (6c9c96 + 9c02f6) so Shams's laptop receives exactly what it received in B\*, and her laptop sends the *camera* clips (0380a3 + 6587ae). Three calls of 60 s with B\* on Day 11 (`shams_m4_r1`, `_r2`, `_r3`), the same with Warda's M4 on Day 15 (`warda_m4_r1`, …), and with the controller or the Tier B winner once Shams has them (she passes the setting on her side; label them `shams_ctrl_r1`, `shams_tierb_r1`).
+By default the M1 sends the B\* *incoming* clips (6c9c96 + 9c02f6) so Shams's laptop receives exactly what it received in B\*, and her laptop sends the *camera* clips (0380a3 + 6587ae). The loopback test passed on 22 Nov ([`06_m1_e2_call/`](06_m1_e2_call/)). The real calls between two laptops were run later with the E2 package and R0 instead of this program: see [`E2_real_call_test/`](../../E2_real_call_test/).
 
 **Results pointed to:** `runs/m1_call/M1_call_<label>/` with `frames.csv` (E rows = sent frames, D rows = received and decoded frames), `clock.csv` (round trip and clock offset over time), `received.mlvc` (what arrived, for an offline decode and drift check with the Day 3 method), `outgoing.mlvc`, `run.txt` and `summary.json` (frames sent, received, lost, incomplete, decode failures, round trip, end-to-end delay percentiles from the peer's send to decoded here, late frames, bitrate). Repository `06_m1_e2_call/results/M1_call_<label>_summary.json` and `raw_data/m1_call/`.
 
@@ -269,7 +263,7 @@ Shams needs the same program on her side: she copies `vm1` as `vm4` with `TAG=M4
 
 ## 8. After every step: write up, collect, commit
 
-Each step is written up the day it finishes. Put the numbers and the reading into that step's `README.md` (every one has a *Results* section to fill), then:
+Each step is written up the day it finishes. Put the numbers and the reading into that step's `README.md`, then:
 
 ```bash
 cd ~/Downloads/dm1 && ./m1_collect          # copies runs and tables into the repository (no video)
@@ -288,7 +282,7 @@ Commit on the branch you checked out in §1 (or your own `mohammed/m1-crosschip`
 | Day 1 | `bundles/mlvc/*.tar` (the converted full MLVC bundle, identical bytes) | `runs/m1_setup/M1_bundle_sha256.txt` to confirm |
 | Day 3 | `runs/bl_bstar/T_duplex30_r1/{outgoing.mlvc, outgoing.aus, dec_npu.nv12}` | `to_m4/{m1_outgoing.mlvc, m1_outgoing.aus, m1_dec_npu.nv12}` |
 | Day 4 | — | `memstress.c` and `m1_contention` run the same on her Mac with `TAG=M4` |
-| Day 9 | her Wi-Fi address | your Wi-Fi address; `duplex_call.cpp`, `m1_call_build`, `m1_call`, `call_sum.py` |
+| E2 | her Wi-Fi address | your Wi-Fi address; `duplex_call.cpp`, `m1_call_build`, `m1_call`, `call_sum.py` |
 
 ---
 
@@ -322,8 +316,7 @@ Commit on the branch you checked out in §1 (or your own `mohammed/m1-crosschip`
 | 3 | `m1_decode` | 15 min | any |
 | 4 | `m1_contention` | 55 min | quiet, evening |
 | 5 | `m1_energy` | 15 min | quiet, night, password |
-| 9 | `m1_call_build`, loopback, first call | 30 min | Wi-Fi on |
-| 11, 15 | real calls, 3 × 60 s each pairing | 20 min each | Wi-Fi on |
+| — | `m1_call_build`, loopback | 30 min | any |
 
 ---
 
@@ -333,20 +326,20 @@ Paths are inside the repository (`crosschip/m1_mohammed/`). On the Mac every one
 
 | Day | Step | Script you run | Repository path | Built from (baseline) | Helpers it uses |
 |---|---|---|---|---|---|
-| all | Settings (paths, `TAG=M1`, B\* setting) | — | `common/vm1` | `baseline/common/scripts/v` | — |
-| 1 | Setup, build, streams, smoke tests | `./m1_setup` | `01_m1_setup/scripts/m1_setup` | `common/scripts/b`, `m`; `01_smoke_test_experiment/scripts/t` | `baseline/common/code/duplex_bench.cpp` (the measurement program), `analyze_run.py`, `quality_tools.py` |
-| 1 | Placement trace on the M1 | `./m1_trace` | `01_m1_setup/scripts/m1_trace` | `07_processor_experiment/scripts/1t` | `baseline/common/code/mlplan.swift` |
+| all | Settings (paths, `TAG=M1`, B\* setting) | — | `common/vm1` | `baseline/common/scripts/settings.sh` | — |
+| 1 | Setup, build, streams, smoke tests | `./m1_setup` | `01_m1_setup/scripts/m1_setup` | `common/scripts/build_measurement_program.sh`, `make_baseline_streams.sh`; `01_smoke_test_experiment/scripts/smoke_test_mlvc_360p.sh` | `baseline/common/code/duplex_bench.cpp` (the measurement program), `analyze_run.py`, `quality_tools.py` |
+| 1 | Placement trace on the M1 | `./m1_trace` | `01_m1_setup/scripts/m1_trace` | `07_processor_experiment/scripts/processor_placement_trace.sh` | `baseline/common/code/mlplan.swift` |
 | 2, 4, 5 | Quiet mode by hand (Wi-Fi, Bluetooth, Low Power Mode, brightness, apps) | `./m1_prep on`, `./m1_prep off` | `01_m1_setup/scripts/m1_prep` | new | `blueutil`, `brightness` (Homebrew) |
-| 2, 4, 5 | Quiet mode on / off | `./m1_quiet`, `./m1_unquiet` | `01_m1_setup/scripts/m1_quiet`, `m1_unquiet` | `common/scripts/p`, `u` | — |
-| 2 | Timing (B\* protocol + MLVC-S) | `./m1_timing` | `02_m1_timing/scripts/m1_timing` | `03_timing_experiment/scripts/x` | `baseline/common/code/thermal_log.swift` |
-| 2 | Timing tables and chip comparison | `./m1_timing_sum` | `02_m1_timing/scripts/m1_timing_sum` | `03_timing_experiment/scripts/y`, `common/scripts/sum.py` | `common/sum_m1.py`, `common/compare_chips.py` |
-| 3 | Cross-chip decode and drift | `./m1_decode` | `03_m1_decode_drift/scripts/m1_decode` | `04_correctness_experiment/scripts/c` | `common/drift_csv.py`, `common/au_cmp.py` (new) |
-| 4 | Contention test | `./m1_contention` | `04_m1_contention/scripts/m1_contention` | new (protocol of `09_placement_experiment/scripts/all`) | `common/memstress.c` (new, compiled by `m1_setup` into `$TOOLS/memstress`) |
+| 2, 4, 5 | Quiet mode on / off | `./m1_quiet`, `./m1_unquiet` | `01_m1_setup/scripts/m1_quiet`, `m1_unquiet` | `common/scripts/quiet_mode_on.sh`, `quiet_mode_off.sh` | — |
+| 2 | Timing (B\* protocol + MLVC-S) | `./m1_timing` | `02_m1_timing/scripts/m1_timing` | `03_timing_experiment/scripts/timing_runs.sh` | `baseline/common/code/thermal_log.swift` |
+| 2 | Timing tables and chip comparison | `./m1_timing_sum` | `02_m1_timing/scripts/m1_timing_sum` | `03_timing_experiment/scripts/timing_summary.sh`, `common/scripts/sum.py` | `common/sum_m1.py`, `common/compare_chips.py` |
+| 3 | Cross-chip decode and drift | `./m1_decode` | `03_m1_decode_drift/scripts/m1_decode` | `04_correctness_experiment/scripts/correctness_check.sh` | `common/drift_csv.py`, `common/au_cmp.py` (new) |
+| 4 | Contention test | `./m1_contention` | `04_m1_contention/scripts/m1_contention` | new (protocol of `09_placement_experiment/scripts/placement_runs.sh`) | `common/memstress.c` (new, compiled by `m1_setup` into `$TOOLS/memstress`) |
 | 4 | Contention curve | `./m1_contention_sum` | `04_m1_contention/scripts/m1_contention_sum` | new | `common/contention_sum.py` (new) |
-| 5 | Energy | `./m1_energy` | `05_m1_energy/scripts/m1_energy` | `06_energy_experiment/scripts/w` | `analyze_run.py power` |
-| 9 | Build the call program | `./m1_call_build` | `06_m1_e2_call/scripts/m1_call_build` | the harness build of `baseline/REPRODUCE.md` §2 Step 4 | `06_m1_e2_call/scripts/duplex_call.cpp` (new: `duplex_bench.cpp` + UDP) |
-| 9, 11, 15 | Loopback test and real calls | `./m1_call loopback`, `./m1_call <label> <ip>` | `06_m1_e2_call/scripts/m1_call` | new | `06_m1_e2_call/scripts/call_sum.py` (new) |
+| 5 | Energy | `./m1_energy` | `05_m1_energy/scripts/m1_energy` | `06_energy_experiment/scripts/energy_runs.sh` | `analyze_run.py power` |
+| E2 | Build the call program | `./m1_call_build` | `06_m1_e2_call/scripts/m1_call_build` | the harness build of `baseline/REPRODUCE.md` §2 Step 4 | `06_m1_e2_call/scripts/duplex_call.cpp` (new: `duplex_bench.cpp` + UDP) |
+| E2 | Loopback test and calls between two laptops | `./m1_call loopback`, `./m1_call <label> <ip>` | `06_m1_e2_call/scripts/m1_call` | new | `06_m1_e2_call/scripts/call_sum.py` (new) |
 | before each | Read-only status check (git, power, radios, quiet mode, apps, thermal, memory) | `./m1_status` | `common/m1_status` | new | — |
 | after each | Copy results into the repository | `./m1_collect` | `common/m1_collect` | new | `rsync` |
 
-Each step folder also has a `README.md` with the question, the files it produces and a *Results* table to fill in the day the step finishes.
+Each step folder also has a `README.md` with the question, the files it produces and its results.

@@ -24,7 +24,7 @@
 
 ## Results
 
-**Run:** Fri 20 Nov 2026, about 20:18–21:12 (+04), quiet mode, AC power, MacBook Air M1, 8 GB. memstress with 4 threads (the M1's performance cores) and 128 MB buffers; 3 interleaved rounds × 4 loads × 2 modes = 24 runs, all `requested=npu resolved=npu`. Thermal state `nominal` for all 3,253 logged seconds. memstress alone at 100 %: **58.3 GB/s** (the M1's LPDDR4X peak is about 68 GB/s).
+**Run:** Fri 20 Nov 2026, about 8:18–9:12 pm (+04), quiet mode, AC power, MacBook Air M1, 8 GB. memstress with 4 threads (the M1's performance cores) and 128 MB buffers; 3 interleaved rounds × 4 loads × 2 modes = 24 runs, all `requested=npu resolved=npu`. Thermal state `nominal` for all 3,253 logged seconds. memstress alone at 100 %: **58.3 GB/s** (the M1's LPDDR4X peak is about 68 GB/s).
 
 | Load | memstress GB/s | Encoder alone: call / network / p99 ms | B\* send: mean call / due-to-done p99 ms, late % | B\* receive: mean call / p99 ms, late % |
 |---|---|---|---|---|

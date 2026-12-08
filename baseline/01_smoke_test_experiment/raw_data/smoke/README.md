@@ -1,4 +1,4 @@
-# smoke/: S1 smoke test, MLVC-S 540p
+# smoke/: smoke test, MLVC-S 540p
 
 **Purpose:** check that every mode runs, that the networks are placed on the NE, and that paced runs keep up. This is not data for the report's conclusions.
 **Script:** `scripts/smoke_test_mlvcs_540p.sh`.

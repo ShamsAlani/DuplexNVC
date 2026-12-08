@@ -2,7 +2,7 @@
 
 **Question.** The controller ([`../README.md`](../README.md)) chooses the setting from the content (the seat rule: how many people are in the call and how small the furthest face is) and from the energy state (AC, battery, Low Power Mode). On the 18 Step 8 windows, how much energy and what picture quality does it give, compared with the fixed core baseline B\* (full MLVC 360p, both networks on the Neural Engine) and with the strongest fixed setting, MLVC-S 540p? And how much does each of its two inputs (content, energy state) contribute?
 
-This is the controller **offline**: it decides each window's settings first, each segment is then coded and measured. The controller running inside a call (the live runtime) comes next.
+This is the controller **offline**: it decides each window's settings first, each segment is then coded and measured. The controller running inside a call is R0 ([`../R0_DuplexNVC_runtime/`](../R0_DuplexNVC_runtime/)).
 
 ## What was run
 

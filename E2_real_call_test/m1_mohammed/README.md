@@ -4,9 +4,9 @@ This is a real call between the MacBook Pro M4 Pro and the MacBook Air M1 over Z
 
 - **M1:** MacBookAir10,1, 8 GB, macOS 27.2.1 (26B131).
 - **Package:** `e2-3dec`.
-- **Design, arms and file layout:** see the E2 README installed by `install_e2.sh`.
+- **Design, arms and file layout:** in the package's own README, installed on each laptop by `install_e2.sh`; [`../package/`](../package/) keeps the first version of the package.
 
-**This folder** holds `E2_results_m1_20261202_1800.zip`, the M1's end of the run (start 18:00 +04, end 18:40).
+**This folder** holds `E2_results_m1_20261202_1800.zip`, the M1's end of the run (start 6:00 pm +04, end 6:40 pm).
 
 - **Bitstreams:** `outgoing.*` and `received.*` are not in the zip. They stay on the M1 in `phase2/e2/sessions/20261202_1800/calls`.
 - **Unzipped:**

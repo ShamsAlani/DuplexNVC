@@ -17,7 +17,7 @@ Everything runs on the M4 Pro. Commands, from `~/Downloads/d/night`:
 | `d12` | D12: what each part of the controller adds | Offline quality (E1's procedure, NE): the controller without A1, and without the seat rule (raw face boxes), 18 windows × QP 16/24/32/40; the full controller's rows are E1b's |
 | `battery` | D11 on battery | The `d11lpm` arms on battery (with the whole laptop's energy from the battery), then one 30-min DuplexNVC call |
 
-D12's A2 row comes from E2 (arms 4–5 and the D9(b) arms 11–12): the NE-only controller never turns A2 on.
+D12 has no A2 row: the NE-only controller never turns A2 on, so A2 is measured in the E2 real-call test (arms 4 and 5).
 
 Every timed run: paced 30 fps, 60 s rest after it, arms in a different order each round, the first 64 frames of each direction discarded. Energy is recorded by powermetrics and by the chip's counters (the GPU counted once) at the same time, above a 120 s idle of the same block. Resumable: run the same command again and finished runs are skipped. Only some parts: `PARTS="d11ac d12" ./night`.
 

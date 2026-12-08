@@ -1,8 +1,8 @@
-# 09 — Placement experiment: every setting × every encoder/decoder placement (X3, 22-hour run)
+# 09 — Placement experiment: every setting × every encoder/decoder placement (a 21.4-hour run)
 
 **Question.** For each of the seven model/resolution settings, and each assignment of the encoder and the decoder to the NE, GPU and CPU: does a two-way call meet 30 fps (or at least 15 fps), with how much margin, and at what energy?
 
-**What was run.** One resumable script, **584 runs in 21.4 hours** (1,283 minutes, 13 Nov 01:07–22:31), in quiet mode:
+**What was run.** One resumable script, **584 runs in 21.4 hours** (1,283 minutes, 13 Nov 1:07 am – 10:31 pm), in quiet mode:
 
 | Part | Runs | What |
 |---|---|---|
@@ -38,7 +38,7 @@ The scripts were renamed from short names to descriptive ones after the runs; th
 |---|---|
 | `raw_data/logs/out_all.txt` | Full log: every run with time stamp and `requested=… resolved=…` (844 unit reports, 0 mismatches), the NE sanity and memory table, the CPU-fit decisions, the late share after each placement, and the final table |
 | `raw_data/logs/out_4r.txt` | Table of feasible settings, the 720p question, the feasibility count |
-| `raw_data/exp09_per_run_records_part1.zip`, `part2.zip` | Every run of X3 (`frames.csv`, `run.txt`, `power.txt`, logs, thermal state), in two parts |
+| `raw_data/exp09_per_run_records_part1.zip`, `part2.zip` | Every run of experiment 09 (`frames.csv`, `run.txt`, `power.txt`, logs, thermal state), in two parts |
 | `raw_data/README.md` | Layout of the per-run records and how to pack them |
 | `results/table_feasible.csv` | One row per setting × placement (38 rows, B\* included) |
 | `results/ne_sanity_memory.csv` | NE time per bundle vs survey M3 Pro; peak memory |

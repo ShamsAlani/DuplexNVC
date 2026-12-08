@@ -1,6 +1,6 @@
 # D12 ablation: what each part of the controller adds (3 Dec 2026)
 
-The controller with one part removed at a time: A1, the seat rule, and the detector placement. A2 is measured in E2 (its arms 4–5 and the two arms where the peer decodes on its GPU), because the NE-only controller never turns A2 on. Measured values only, no targets.
+The controller with one part removed at a time: A1, the seat rule, and the detector placement. A2 is measured in the E2 real-call test (its arms 4 and 5), because the NE-only controller never turns A2 on. Measured values only, no targets.
 
 | Part removed | How | Where |
 |---|---|---|

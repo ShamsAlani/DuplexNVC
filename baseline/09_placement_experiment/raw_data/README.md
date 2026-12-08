@@ -1,6 +1,6 @@
 # 09 — raw data
 
-The per-run records of X3 are here as two archives (split so that each stays under GitHub's 100 MB file limit); X1's (experiment 07) are in [`../../07_processor_experiment/raw_data/`](../../07_processor_experiment/raw_data/).
+The per-run records of experiment 09 are here as two archives (split so that each stays under GitHub's 100 MB file limit); experiment 07's are in [`../../07_processor_experiment/raw_data/`](../../07_processor_experiment/raw_data/).
 
 | Path | Contents |
 |---|---|
@@ -8,17 +8,17 @@ The per-run records of X3 are here as two archives (split so that each stays und
 | `exp09_per_run_records_part2.zip` (44 MB) | `step4/mlvcs_<size>_<enc>-<dec>/`: every MLVC-S run |
 | `logs/` | Console logs (recorded under the scripts' old names: `out_all.txt`, `out_4r.txt`) |
 
-Unzip both into the same folder to get the whole `step4/`. Part A of X3 (NE alone per bundle, peak memory; `step2/` on the laptop) is summarised in `logs/out_all.txt` and not archived.
+Unzip both into the same folder to get the whole `step4/`. Part A of experiment 09 (NE alone per bundle, peak memory; `step2/` on the laptop) is summarised in `logs/out_all.txt` and not archived.
 
 Layout on the laptop (`~/Downloads/duplexnvc-baseline/phase2/`):
 
 | Folder | Contents |
 |---|---|
-| `step1/` | X1 runs: `<setting>/<mode>_<unit>_r<n>/` |
-| `step2/sanity/<bundle>/U_alone-<enc|dec>_npu_r<n>/` | X3 part A: NE alone |
-| `step2/memory/<bundle>_<unit>.log` | X3 part A: peak memory (`/usr/bin/time -l`) |
-| `step4/alone/<setting>/U_alone-<enc|dec>_<unit>_r<n>/` | X3 part B: GPU and CPU alone |
-| `step4/<setting>_<enc>-<dec>/U_turns_r<n>`, `U_duplex_r<n>`, `P30_r<n>`, `P15_r<n>` | X3 part C: unpaced, paced 30 fps, paced 15 fps |
+| `step1/` | Experiment 07's runs: `<setting>/<mode>_<unit>_r<n>/` |
+| `step2/sanity/<bundle>/U_alone-<enc|dec>_npu_r<n>/` | Part A: NE alone |
+| `step2/memory/<bundle>_<unit>.log` | Part A: peak memory (`/usr/bin/time -l`) |
+| `step4/alone/<setting>/U_alone-<enc|dec>_<unit>_r<n>/` | Part B: GPU and CPU alone |
+| `step4/<setting>_<enc>-<dec>/U_turns_r<n>`, `U_duplex_r<n>`, `P30_r<n>`, `P15_r<n>` | Part C: unpaced, paced 30 fps, paced 15 fps |
 | `step4/idle/<batch>/power.txt` | 120 s idle recording before each batch |
 | `step4/thermal.csv` | Thermal state and Low Power Mode at 1 Hz |
 

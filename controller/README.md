@@ -1,6 +1,6 @@
 # Participant rule and controller behaviour
 
-This document fixes two things DuplexNVC needs before the controller is built:
+This document sets out the two things the controller is built on:
 
 1. **The participant rule:** which faces the detector reports as **regions of interest (ROI)**, the people in the call, and how far each is from the camera.
 2. **The controller's behaviour:** how resolution, model, placement and schedule follow the content (the participants) and the energy state.
@@ -103,7 +103,7 @@ A change in the number of participants, or in the furthest participant's size gr
    | 1 → 0 (last person leaves) | **Drop to the cheapest setting right away** |
 
 4. **Changes follow the detections, with no fixed timer.** The controller switches, up or down, as soon as the detector confirms the new state: the seat created or emptied, and the change held for 1 s.
-5. **Start from the cheapest good setting.** MLVC-S 540p is the default: it beats B\* at every bitrate where both exist, with 32 % less energy (experiment 10).
+5. **Start from the cheapest good setting.** MLVC-S 540p is the default: it beats B\* from about 120 kbps up, with 32 % less energy (experiment 10 and the [RDE analysis](RDE_rate_distortion_energy_analysis/)).
 6. **Keep both networks on the Neural Engine while they keep up.** It is 3–7× cheaper than any placement that uses the GPU (experiment 09). If a setting does not keep up, move only the **encoder** to the GPU; the **decoder** stays on the Neural Engine, because a decoder anywhere else drifts.
 7. **Energy state limits the choice.**
    - **Low Power Mode:** no GPU encoder; 18–20 % of its frames are late (Step 6). Low Power Mode saves 6.6 % for B\* with no late frames.

@@ -53,9 +53,9 @@ R0, every run: sent 1802 frames, received and decoded 1801, decode failures 0, d
 
 | Date | Experiments | Duration | What |
 |---|---|---|---|
-| 1 Dec | Build of R0 | – | R0 built from `controller/R0_live_runtime/code` with libmlvc commit eb5d60a |
-| 7 Dec | D10, R0 running B\* | 17 min (01:43–01:59) | 120 s idle; five 60 s paced 30 fps runs with `powermetrics` and 60 s rests (file loopback with the baseline's incoming stream, `--a2 off`, `--qp 26`, `--iframe-period 64`); R0 and the baseline program encoding the same clip (SHA-256) |
-| 7 Dec | D10, the baseline program's B\* on the same day | 17 min (01:59–02:16) | 120 s idle; five 60 s paced 30 fps `duplex_bench duplex` runs with `powermetrics` and 60 s rests (experiment 06 protocol) |
+| 1 Dec | Build of R0 | – | R0 built from `controller/R0_DuplexNVC_runtime/code` with libmlvc commit eb5d60a |
+| 7 Dec | D10, R0 running B\* | 17 min (1:43–1:59 am) | 120 s idle; five 60 s paced 30 fps runs with `powermetrics` and 60 s rests (file loopback with the baseline's incoming stream, `--a2 off`, `--qp 26`, `--iframe-period 64`); R0 and the baseline program encoding the same clip (SHA-256) |
+| 7 Dec | D10, the baseline program's B\* on the same day | 17 min (1:59–2:16 am) | 120 s idle; five 60 s paced 30 fps `duplex_bench duplex` runs with `powermetrics` and 60 s rests (experiment 06 protocol) |
 
 Quiet mode: AC power, Low Power Mode off, Energy Mode automatic, maximum brightness, Wi-Fi and Bluetooth off, no other apps.
 

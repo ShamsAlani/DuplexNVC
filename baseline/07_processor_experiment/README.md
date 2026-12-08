@@ -1,4 +1,4 @@
-# 07 — Processor experiment: where the networks run, and each network alone on NE, GPU and CPU (X1)
+# 07 — Processor experiment: where the networks run, and each network alone on NE, GPU and CPU
 
 **Questions.**
 - Does Core ML really run the networks on the processor we ask for, or do some operations silently fall back to the CPU?
@@ -38,7 +38,7 @@ The per-run records of all 72 runs are in [`raw_data/exp07_per_run_records.zip`]
 
 ## Results
 
-**Placement trace.** With the NE requested, full MLVC runs 313 of 316 operations on the NE, carrying **100.0 %** of the estimated cost; MLVC-S runs 214 of 217 (99.9 %). The remaining operations are tiny input/output conversions on the CPU. With the GPU or the CPU requested, every operation runs on that processor. Every run of X1 and X3 also reported `resolved` equal to `requested`.
+**Placement trace.** With the NE requested, full MLVC runs 313 of 316 operations on the NE, carrying **100.0 %** of the estimated cost; MLVC-S runs 214 of 217 (99.9 %). The remaining operations are tiny input/output conversions on the CPU. With the GPU or the CPU requested, every operation runs on that processor. Every run of experiments 07 and 09 also reported `resolved` equal to `requested`.
 
 **Each network alone, median call time in ms (encoder / decoder).** MLVC-S uses the shipped perceptual bundle, as in Phase 1.
 

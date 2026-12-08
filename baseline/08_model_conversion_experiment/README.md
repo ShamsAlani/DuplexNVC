@@ -1,4 +1,4 @@
-# 08 — Model conversion experiment: new models and inputs (X2)
+# 08 — Model conversion experiment: new models and inputs
 
 **Question.** Can full MLVC and MLVC-S be converted for every resolution of the survey, do all their operations run on the NE, and what do their input streams look like?
 

@@ -1,6 +1,6 @@
 # common/
 
-Everything shared by the fourteen experiments.
+Everything shared by the twelve experiments.
 
 | Folder | Contents |
 |---|---|

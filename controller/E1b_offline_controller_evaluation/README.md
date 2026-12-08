@@ -1,8 +1,8 @@
 # E1b offline controller evaluation: the controller with no GPU (720p step on the Neural Engine)
 
-E1 ([`../E1_offline_evaluation_720p_on_GPU/`](../E1_offline_evaluation_720p_on_GPU/)) used MLVC-S 720p with the encoder on the GPU (s720g) as the controller's 720p step. E1b replaces it with **MLVC-S 720p with both networks on the Neural Engine, with A1 (s720n)**, so the controller never uses the GPU. This folder holds E1b's energy measurement (Task 1) and its decisions and quality on E1's 18 Step 8 windows (Task 3), with E1's method throughout.
+E1 ([`../E1_offline_evaluation_720p_on_GPU/`](../E1_offline_evaluation_720p_on_GPU/)) used MLVC-S 720p with the encoder on the GPU (s720g) as the controller's 720p step. E1b replaces it with **MLVC-S 720p with both networks on the Neural Engine, with A1 (s720n)**, so the controller never uses the GPU. This folder holds E1b's energy measurement and its decisions and quality on E1's 18 Step 8 windows, with E1's method throughout.
 
-## Energy (Task 1, 1 Dec 2026)
+## Energy (1 Dec 2026)
 
 **Method:** exactly E1's. Paced 30 fps duplex calls of 60 s with `duplex_bench` (camera stream `cam_720p`, the stored MLVC-S 720p incoming stream, `--enc-cu npu --dec-cu npu --qp-i-offset -8`). There were 5 runs per state, 60 s rest between runs, and a 120 s idle per state. The order was AC, then battery, then Low Power Mode on battery. Chip energy comes from the chip's own counters (CPU + GPU + ANE + DRAM, `ioe`), averaged over the last 49 s of each run, minus idle, per frame pair. Whole-laptop energy comes from the battery (on battery only). MacBook Pro M4 Pro, macOS 26.6.2, quiet mode.
 
@@ -27,16 +27,16 @@ s720g's chip values were corrected on 2 Dec 2026: the first version counted the 
 - **Moving the 720p step from the GPU to the Neural Engine saves most of its energy.** Chip energy is 3.2× lower on AC and on battery (114 vs 367–369 mJ) and 1.6× lower in Low Power Mode (96 vs 152 mJ). On battery the whole laptop uses 170 mJ per frame pair instead of 973 (5.7× lower).
 - **The 720p step costs more than the lower steps,** with 1.78× the pixels of 540p: 2.2× s540 and 1.5× B\* on the chip. The controller uses it only while the furthest participant needs it.
 - **It keeps up at 30 fps.** On AC and battery, 0.92 % of sent frames were late, with the sender's p99 at the 33.3 ms deadline (experiment 09 measured 3.3 % for this setting). In Low Power Mode it used 16 % less energy and 0.06 % of sent frames were late.
-- **The battery choice** (allow 720p on battery, or 540p only) is now a trade between these energy numbers and the quality numbers of Task 3.
+- **The battery choice** (allow 720p on battery, or 540p only) is now a trade between these energy numbers and the quality numbers below.
 
-## Decisions, quality and energy of the controller (Task 3, 1 Dec 2026)
+## Decisions, quality and energy of the controller (1 Dec 2026)
 
 **Method:** exactly E1's.
 
 - The two decision rules (a and b) ran on the 18 Step 8 windows (7 from our call clips, 11 stock clips), with the 720p step now s720n.
 - Every policy was encoded at QP 16/24/32/40.
 - Quality is display PSNR-Y, face PSNR-Y and face LPIPS on the 1080p masters. BD-rate comes from the mean rate-quality curve.
-- A policy's energy is the frame-weighted mean of its settings' measured energy in that state (Task 1 and E1).
+- A policy's energy is the frame-weighted mean of its settings' measured energy in that state (the energy section above and E1).
 
 The four energy states:
 
@@ -111,7 +111,7 @@ The tables come from [`results/summary.txt`](results/summary.txt), `bd.csv` (eve
 | `raw_data/energy/<state>/idle/` | The idle recording of each state |
 | `raw_data/energy/battery.csv`, `thermal.csv` | Battery power and thermal state through the whole session |
 | `raw_data/logs/out_e1b_energy.txt` | The console log |
-| `raw_data/quality/` | Task 3: `q.csv` (bitrate and quality per policy, clip and QP), `faces.csv` (per face), `decisions.csv` / `decisions.txt` (segments per clip, rule and state), `seats.csv`, `aliases.json` (states with identical decisions), `flog/` (encoder logs), `cache/` (faces per clip) |
-| `results/bd.csv`, `policy.csv`, `decisions_summary.csv`, `summary.txt` | Task 3 tables |
-| `scripts/e1b_decide.py`, `e1b_quality.py`, `e1b_tables.py` | Task 3: the decisions, the encodes and quality, the tables (E1's scripts with the 720p step on the NE) |
+| `raw_data/quality/` | Decisions and quality: `q.csv` (bitrate and quality per policy, clip and QP), `faces.csv` (per face), `decisions.csv` / `decisions.txt` (segments per clip, rule and state), `seats.csv`, `aliases.json` (states with identical decisions), `flog/` (encoder logs), `cache/` (faces per clip) |
+| `results/bd.csv`, `policy.csv`, `decisions_summary.csv`, `summary.txt` | The decision and quality tables |
+| `scripts/e1b_decide.py`, `e1b_quality.py`, `e1b_tables.py` | The decisions, the encodes and quality, the tables (E1's scripts with the 720p step on the NE) |
 | `scripts/e1b_energy.sh` | The script. It uses E1's tools (`bat.py`, `ioe`, `e1_tables.py`) from [`../E1_offline_evaluation_720p_on_GPU/scripts/`](../E1_offline_evaluation_720p_on_GPU/scripts/) |

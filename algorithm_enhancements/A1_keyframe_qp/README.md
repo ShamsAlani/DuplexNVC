@@ -105,7 +105,7 @@ The scripts were renamed from short names to descriptive ones after the runs; th
 
 ## Conclusion (round 1)
 
-1. **More bits for the I-frame pay off, a little.** At −6 the same quality needs 1.3 % fewer bits on coded PSNR, 2.2 % on display PSNR and 3.5 % on face LPIPS, and most clips gain. The gain grows with the offset and has not peaked at −6, so larger offsets are worth testing.
+1. **More bits for the I-frame pay off, a little.** At −6 the same quality needs 1.3 % fewer bits on coded PSNR, 2.2 % on display PSNR and 3.5 % on face LPIPS, and most clips gain. The gain grows with the offset and has not peaked at −6, so round 2 tested larger offsets (below).
 2. **The proposal's "key frame coded at full quality" is not what MLVC does,** and spending more on it is a small, real improvement, with no change to the decoder.
 3. **The LTR half of A1 needs a structure that uses LTRs.** B\* has none, and MLVC-S marks LTRs but never predicts from them before the next I-frame (baseline experiment 11). A1 on LTR frames is therefore only meaningful together with LTR recovery (A2's drift bound) or content-adaptive LTRs (A4); that combination was tested in round 2 (E4, below).
 

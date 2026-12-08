@@ -1,11 +1,11 @@
-# 03 — Timing experiment: the core baseline B\* (E1–E4, B\*)
+# 03 — Timing experiment: the core baseline B\*
 
 **The baseline B\*:** full MLVC (`dmc61sbr_reglu`, PSNR weights `psnr_v1`, Core ML fp16) at 640×360, encoder **and** decoder on the Neural Engine (NE), full duplex in one process, paced at 30 fps (33.3 ms deadline), QP 26, an I-frame every 64 frames. Camera stream: VCD clips 0380a3 + 6587ae; incoming stream: 6c9c96 + 9c02f6 (600 frames each, looped over 60 s).
 
 **Questions.**
-- **E1:** how fast is each network alone on the NE?
-- **E2:** does our program agree with `libmlvc`'s own benchmark tool?
-- **E3, E4:** how much faster is sharing the NE (both networks at once) than taking turns, and why?
+- **Each network alone:** how fast is each network alone on the NE?
+- **Against libmlvc's tool:** does our program agree with `libmlvc`'s own benchmark tool?
+- **Sharing against taking turns:** how much faster is sharing the NE (both networks at once) than taking turns, and why?
 - **B\*:** does a real 30 fps two-way call meet every deadline, and with how much margin?
 
 **What was run.** 5 interleaved rounds of the four unpaced modes (60 s each, 60 s rest); 5 paced duplex runs of 60 s (= B\*); 3 paced taking-turns runs for reference; 3 runs of `mlvc benchmark` with one encoder and one decoder stream.
@@ -33,8 +33,8 @@ The scripts were renamed from short names to descriptive ones after the runs; th
 | `raw_data/bl_bstar/` | One folder per run: `T_<mode>_r<round>` (unpaced), `T_duplex30_r<n>` (B\*), `T_turns30_r<n>`, `T_cli_r<n>.log`; each with `frames.csv`, `run.txt`, `.log`, and the outgoing stream for B\* |
 | `raw_data/_superseded/` | Two stopped attempts, **not used** (see its README) |
 | `raw_data/logs/out_x.txt`, `out_x4.txt`, `out_y.txt` | Console output |
-| `results/03_E1_E3_E4_unpaced_full_MLVC_360p.csv` | E1, E3, E4 |
-| `results/04_E2_cli_crosscheck.csv` | E2 |
+| `results/03_E1_E3_E4_unpaced_full_MLVC_360p.csv` | Each network alone, taking turns, sharing |
+| `results/04_E2_cli_crosscheck.csv` | Check against libmlvc's tool |
 | `results/05_Bstar_duplex_paced_30fps.csv` | **B\*** |
 | `results/05b_turns_paced_30fps.csv` | Paced taking turns |
 | `results/fig1_unpaced_times`, `fig2_speedup`, `fig3_paced_latency` (`.png`, `.pdf`) | Unpaced times of both models; measured vs ideal speedup; paced latency against the deadline |
@@ -72,7 +72,7 @@ Each row is prefixed with `send_` (encoder) or `receive_` (decoder).
 
 ## Results
 
-### E1, E3, E4: unpaced
+### Unpaced: each network alone, taking turns and sharing
 
 | Metric | Median (min–max), 5 rounds |
 |---|---|
@@ -94,7 +94,7 @@ Each row is prefixed with `send_` (encoder) or `receive_` (decoder).
 - Running both networks at once gains only 11 % of a possible 99 %, because the NE runs them almost one after the other.
 - **Speedup therefore has to come from other processors, smaller models, or scheduling, not from parallelism on the NE.**
 
-### E2: check against libmlvc's tool
+### Check against libmlvc's tool
 
 | | 3 runs (about 5,600 frames each) |
 |---|---|
@@ -121,7 +121,7 @@ Each row is prefixed with `send_` (encoder) or `receive_` (decoder).
 **Reading.**
 - The baseline meets real time, but the slowest 1 % of frames keep only about 4 ms (12 %) of slack.
 - Two effects use up the 3× unpaced capacity:
-  - **Paced calls take about twice as long as unpaced ones** (12.4 vs 5.9 ms). This is likely because the NE clock drops between frames; we have not measured that directly.
+  - **Paced calls take about twice as long as unpaced ones** (12.4 vs 5.9 ms). The likely cause is that the chip lowers its clocks in the idle gaps between paced frames; experiment 12 tests this and supports it (a background memory load removes most of the penalty).
   - **Both streams are due at the same instant**, so one waits for the other (start delay up to 10 ms).
 - Taking turns also meets 30 fps, but its decoder always waits for the encoder, which pushes the receive p99 to 31.1 ms.
 - The two bitrates differ because the incoming clips have more motion and detail.

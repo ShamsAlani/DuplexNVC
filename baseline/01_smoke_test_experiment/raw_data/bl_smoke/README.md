@@ -1,4 +1,4 @@
-# bl_smoke/: S2 smoke test, full MLVC 360p
+# bl_smoke/: smoke test, full MLVC 360p
 
 **Purpose:** check the baseline pipeline before the long runs.
 **Script:** `scripts/smoke_test_mlvc_360p.sh`.

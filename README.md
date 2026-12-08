@@ -14,14 +14,14 @@ In a video call, every laptop does two jobs at once: it **encodes** its own came
 
 | Folder | Contents |
 |---|---|
-| [`baseline/`](baseline/) | The Phase 2 **baseline**, in the twelve experiments of our submitted baseline report: smoke tests, Phase 1 check, timing of the core baseline B\*, correctness, quality, energy, processor, model conversion, placement, quality and energy per setting, correctness and drift of every encoder/decoder pair, and contention. Each experiment folder has its scripts, raw data, results and a README with what it shows and what we concluded |
+| [`baseline/`](baseline/) | The Phase 2 **baseline**, in twelve experiments (01–09 are in our submitted Phase 2 baseline report; 10–12 followed it): smoke tests, Phase 1 check, timing of the core baseline B\*, correctness, quality, energy, processor, model conversion, placement, quality and energy per setting, correctness and drift of every encoder/decoder pair, and contention. Each experiment folder has its scripts, raw data, results and a README with what it shows and what we concluded |
 | [`system_measurements/`](system_measurements/) | **Our measurements after the baseline report** (MLVC as released): energy on battery and in Low Power Mode (Step 6), the scene analyzer's cost (Step 7) and the on-device HEVC anchor (Step 9), each with its README |
-| [`algorithm_enhancements/`](algorithm_enhancements/) | **Algorithm Enhancements (C5): our changes to how MLVC codes the video**, no retraining, no decoder change: A1 (more bits for key frames, with E4), A2 (drift bounds for a decoder on another processor, the basis of peer-agreed placement), A3 (a forced key frame when people join or leave), A0 (a check that libmlvc's per-frame controls do what is asked), E3 and A4 (recovery from packet loss; content-adaptive long-term references) and E6 A2 on all VCD clips. Each mechanism has its own folder and README |
+| [`algorithm_enhancements/`](algorithm_enhancements/) | **Algorithm Enhancements: our changes to how MLVC codes the video**, no retraining, no decoder change: A1 (more bits for key frames, with E4), A2 (drift bounds for a decoder on another processor, the basis of peer-agreed placement), A3 (a forced key frame when people join or leave), A0 (a check that libmlvc's per-frame controls do what is asked), E3 and A4 (recovery from packet loss; content-adaptive long-term references) and E6 A2 on all VCD clips. Each mechanism has its own folder and README |
 | [`lab_gpu_runs/`](lab_gpu_runs/) | **Lab GPU Runs: changes to the MLVC network**, fine-tuned on a lab GPU and tested on the Mac, in the first fine-tune on 4-frame clips (control, piecewise-linear memory B1, B1 + input gate, I-frame dropout B2, a second control), its Mac tests and diagnosis, a second fine-tune on 16-, 24- and 32-frame clips with a 64-frame check against released MLVC every 2 epochs, its Mac tests (quality and NE/GPU drift with an I-frame every 64 and every 32 frames), and a learning-rate check. Pipelines, complete training logs, cost, results and analysis, each folder with its own README; models in the release [`lab-gpu-models`](https://github.com/ShamsAlani/DuplexNVC/releases/tag/lab-gpu-models) |
 | [`controller_data/`](controller_data/) | **Step 8: controller data.** 11 stock multi-person clips (HEVC Class E, Pexels) and 6 video-call clips we recorded ourselves (people joining, leaving, stepping away, looking away, someone walking past), face labels and face-size groups, real events annotated manually, and a comparison of Apple Vision's face and body detectors (and their combinations) as scene-change triggers, on stock and call clips separately. Scripts, raw data, results, a video wall of the call clips and a README |
 | [`detection_recall/`](detection_recall/) | **Step 7: detection recall.** The smallest face the scene analyzer's face detector (Apple Vision) finds when it runs on the camera frame at the call resolution (360p, 540p, 720p) instead of the full-size original, by face size, on the Step 8 stock clips and our recorded call clips. Scripts, raw data, results, check images and a README |
 | [`controller/`](controller/) | **The participant rule and the controller's behaviour.** Which faces count as people in the call (the seat rule: a face counts once it has settled in one place, so someone walking past never does) and how resolution, model, placement and schedule follow the participants and the energy state, each rule with the measurement it comes from. The seat rule is tested on our call clips in [`controller_data/`](controller_data/). Then the controller itself: run offline (E1, and E1b with every network on the NE), rate, distortion and energy together (RDE), drift-aware placement (D9a), **R0, the final controller inside a live full-duplex runtime**, its runtime tests (D0–D8), experiment 09's placement study repeated with the controller running (the three parallel task placement study), the whole system on a scripted call (D11) and what each part adds (D12) |
-| [`crosschip/`](crosschip/) | **Cross-chip study (C3).** The baseline's key measurements repeated on other Apple Silicon chips and set beside the M4 Pro and the MLVC paper's M3 Pro: Mohammed's M1 (timing, decode drift, contention, energy, and the E2 call program) and Warda's M4 Max (timing, energy, each network on the NE, GPU and CPU at all 7 settings, GPU-encoder 30 fps calls, contention and decoding across chips). One folder and README per chip |
+| [`crosschip/`](crosschip/) | **Cross-chip study.** The baseline's key measurements repeated on other Apple Silicon chips and set beside the M4 Pro and the MLVC paper's M3 Pro: Mohammed's M1 (timing, decode drift, contention, energy, and the E2 call program) and Warda's M4 Max (timing, energy, each network on the NE, GPU and CPU at all 7 settings, GPU-encoder 30 fps calls, contention and decoding across chips). One folder and README per chip |
 | [`E2_real_call_test/`](E2_real_call_test/) | **E2 real-call test.** A real call between two laptops over the internet: the call package, and each laptop's side of the sessions |
 | [`video_course_submissions/`](video_course_submissions/) | **Video coding course submissions**: the survey, presentation 1 (PowerPoint), the final report (PDF) and the final slides (PowerPoint, with the demo videos) |
 | [`parallel_course_submissions/`](parallel_course_submissions/) | **Parallel computing course submissions**: the literature review, the survey, the Phase 2 baseline report, the final report (PDF) and the final slides (PowerPoint, with the demo videos) |
@@ -76,14 +76,14 @@ The baseline took about **74 hours** of measurement (≈ 5.3 h for the core base
 Energy at 287 kbps from experiment 10 (re-measured at five QPs; B\* 63 mJ, 3 % below the 65.3 mJ of experiment 06).
 
 - **Energy does not depend on the bitrate:** on the NE it changes by 1–2 % from QP 16 to QP 40, so each setting's energy is fixed by its model, size and placement.
-- **MLVC-S 540p beats B\*** at screen size at every bitrate where both exist (+0.5 dB at B\*'s 170 kbps, +1.25 dB at 287 kbps; better face LPIPS) **with 32 % less energy**. B\* is dominated.
+- **MLVC-S 540p beats B\*** at screen size from about 120 kbps up (+0.5 dB at B\*'s 170 kbps, +1.25 dB at 287 kbps; better face LPIPS) **with 32 % less energy**; below about 120 kbps B\* is better ([RDE analysis](controller/RDE_rate_distortion_energy_analysis/)).
 - **Full MLVC 540p is not worth its energy:** 14–15× MLVC-S 540p for +0.4–0.6 dB; MLVC-S 720p (encoder on the GPU) matches it at half the energy.
 - The 30 fps energy–quality front is **MLVC-S 540p (NE–NE)** and **MLVC-S 720p (GPU–NE)**. Moving the encoder to the GPU costs about 4 % in bitrate (encoder–decoder drift).
 
 ### Correctness and drift of every encoder → decoder pair (7 settings, 20 clips, 4 QPs; experiment 11)
 
 - **Correct and deterministic everywhere** (19,908 pairs, no failure), **but no two processors decode alike**: drift grows until the next I-frame (worst frames 21–38 dB).
-- **H4 fails for every mismatched pair:** +3–7 % bitrate when GPU and NE are mixed, +7–20 % with the CPU; worse at higher resolution and on moving multi-person clips (about twice the cost).
+- **No mismatched pair stays within 1 BD-rate point** (the cost below which a placement could ignore drift): +3–7 % bitrate when GPU and NE are mixed, +7–20 % with the CPU; worse at higher resolution and on moving multi-person clips (about twice the cost).
 
 ### Contention: memory load against the Neural Engine (B\*, 0–75 % memory load; experiment 12)
 
@@ -101,7 +101,7 @@ Energy at 287 kbps from experiment 10 (re-measured at five QPs; B\* 63 mJ, 3 % b
 - **A B\* call lasts about 10 hours on battery** (the whole laptop draws 7.8 W at maximum brightness, 1.5× the chip's share); MLVC-S 720p with its GPU encoder about 1.7 hours. No thermal drift in a 60-minute call.
 - **The scene analyzer fits inside the call:** Vision face and body detection every 15 frames costs 0.63 ms and +0.75 mJ (+1 %) per frame pair, with no late frames; pinning it to the CPU is slower and dearer.
 
-### Algorithm Enhancements (C5, [`algorithm_enhancements/`](algorithm_enhancements/))
+### Algorithm Enhancements ([`algorithm_enhancements/`](algorithm_enhancements/))
 
 - **A2, drift bounds:** LTR recovery bounds drift as well as an I-frame for far fewer bits: every 32 frames, MLVC-S pays +8.7–9.7 % (an I-frame every 32: +31–44 %) and the worst frame rises from 21–28 dB to 36–38 dB, at every resolution from 540p to 1080p. This is the bound a sender uses when the other laptop decodes on a different processor (peer agreement).
 - **A1, key-frame bits:** **−8 on the I-frame is the best offset**: −1.2 % (B\*) and −2.6 % (MLVC-S 540p) on coded PSNR, about −6 % on face LPIPS. A lower QP on LTR frames never helps. **E4:** inside A2's bound the I-frame offset wins back about a fifth of the bound's cost (+9.7 % → +7.7 %).
@@ -181,12 +181,12 @@ Details, with every result, figure and analysis in five parts (first fine-tune, 
 | Question | Answer |
 |---|---|
 | Data | **11 stock clips**: 3 HEVC Class E (seated, controls) and 8 Pexels (people entering, walking away, groups of 5 and 7, a crowd). **6 call clips we recorded** (MacBook camera at call distance; 7 windows of 10 s): someone leaves, one of two leaves, steps away and comes back, someone joins, looks away (stays), someone walks past behind. 885 faces labelled with Apple Vision on every 10th frame |
-| Face sizes | Every group is covered: the stock clips give the **small faces** (248 under 32 px, 238 at 32–63 px at 360p), our call clips the **large ones** (129 at ≥ 128 px, none in the stock clips) |
+| Face sizes | Every group is covered: the stock clips give the **small faces** (246 under 32 px, 236 at 32–63 px at 360p), our call clips the **large ones** (129 at ≥ 128 px, none in the stock clips) |
 | Faces as a people count | On the stock clips face detection measures **visible faces, not people present**: about half the people in group scenes, plus faces printed on a poster (68, excluded) |
 | Detectors on the stock clips | Faces 3 of 10 real events caught (8 not real), bodies 4 of 10 (9), **max of the two 4 of 10 (7)** |
 | **Detectors on our call clips** | **Faces 5 of 5 caught, 0.2–1.8 s after the event starts, 2 not real**; bodies 4 of 5 (9 not real: bodies of people close to the camera are cut off by the frame and flicker). Looking away causes no false event (the face is still found in profile); on the stock clips head turns caused 5 of the 7 false face events |
-| Someone walking past (rare in calls) | The only false face events in calls. A **participant rule** (a face counts if it is at least 30 % of the largest face, or has stayed in view for 2 s) removes both and changes nothing else; to be confirmed on new recordings |
-| What it means for the controller | In a call: count people with faces plus the participant rule, a change must last 1 s; faces also give face size (the resolution rule). Bodies and a frame-difference trigger only as backup for film-like scenes (faces turned away, crowds) |
+| Someone walking past (rare in calls) | The only false face events in calls. A first **participant rule** (a face counts if it is at least 30 % of the largest face, or has stayed in view for 2 s) removed both and changed nothing else; the final controller uses the seat rule instead ([`controller/`](controller/)) |
+| What it means for the controller | In a call: count people with faces plus the seat rule, a change must last 1 s; faces also give face size (the resolution rule). Bodies and a frame-difference trigger only as backup for film-like scenes (faces turned away, crowds) |
 
 Details: [`controller_data/`](controller_data/).
 
@@ -203,7 +203,7 @@ Details: [`controller_data/`](controller_data/).
 
 Details: [`detection_recall/`](detection_recall/).
 
-### Cross-chip study (C3): M1, M3 Pro, M4 Pro and M4 Max
+### Cross-chip study: M1, M3 Pro, M4 Pro and M4 Max
 
 | Question | Answer |
 |---|---|
@@ -252,28 +252,28 @@ DuplexNVC/
 ├── README.md                          this file
 ├── REPRODUCE.md                       how to rerun everything and rebuild every result
 ├── baseline/
-│   ├── README.md                      overview of the twelve experiments of the baseline report and headline results
+│   ├── README.md                      overview of the twelve baseline experiments and headline results
 │   ├── REPRODUCE.md                   setup, run order, conditions, expected values
 │   ├── common/                        measurement program, analysis tools, shared scripts, rebuild scripts
-│   ├── 01_smoke_test_experiment/      S1, S2: does the pipeline work?
-│   ├── 02_phase1_check_experiment/    E3a: does the new program reproduce Phase 1?
-│   ├── 03_timing_experiment/          E1–E4, B*: speed, sharing the NE, real time at 30 fps
-│   ├── 04_correctness_experiment/     E5: decoding correctness and drift across processors
-│   ├── 05_quality_experiment/         E6: BD-rate, rate–distortion, display and face quality
-│   ├── 06_energy_experiment/          E7: energy of B* per frame pair
-│   ├── 07_processor_experiment/       X1: placement trace; each network alone on NE, GPU, CPU
-│   ├── 08_model_conversion_experiment/ X2: full MLVC and MLVC-S at 540p/720p/1080p
-│   ├── 09_placement_experiment/       X3: every setting × placement, table of feasible settings
+│   ├── 01_smoke_test_experiment/      does the pipeline work?
+│   ├── 02_phase1_check_experiment/    does the new program reproduce Phase 1?
+│   ├── 03_timing_experiment/          the core baseline B*: speed, sharing the NE, real time at 30 fps
+│   ├── 04_correctness_experiment/     decoding correctness and drift across processors
+│   ├── 05_quality_experiment/         BD-rate, rate–distortion, display and face quality
+│   ├── 06_energy_experiment/          energy of B* per frame pair
+│   ├── 07_processor_experiment/       placement trace; each network alone on NE, GPU, CPU
+│   ├── 08_model_conversion_experiment/ full MLVC and MLVC-S at 540p/720p/1080p
+│   ├── 09_placement_experiment/       every setting × placement, table of feasible settings
 │   ├── 10_quality_per_setting_experiment/ quality of all 7 settings, energy at every QP, energy–quality Pareto
-│   ├── 11_correctness_drift_experiment/ Step 5: all 9 encoder→decoder pairs, drift, multi-person
+│   ├── 11_correctness_drift_experiment/ all 9 encoder→decoder pairs, drift, multi-person
 │   └── 12_contention_experiment/       memory load vs the NE: is bandwidth the limit? why are paced calls slow?
 ├── system_measurements/               our measurements after the baseline report (MLVC as released)
 │   ├── README.md                      overview, headline results, how to run, problems met
 │   ├── step6_battery_lowpower/        Step 6: battery, Low Power Mode, 30- and 60-min calls
 │   ├── step7_scene_analyzer_cost/     Step 7: cost of face and body detection inside the call
 │   └── step9_hevc_anchor/             Step 9: the Mac's real-time hardware HEVC at MLVC's bitrates
-├── algorithm_enhancements/                  Algorithm Enhancements (C5): how MLVC codes the video, A0–A4, E3, E6
-│   ├── README.md                      what C5 is, every enhancement, status and answers so far, how to run
+├── algorithm_enhancements/                  Algorithm Enhancements: how MLVC codes the video, A0–A4, E3, E6
+│   ├── README.md                      what they are, every enhancement and its answer, how to run
 │   ├── A0_libmlvc_check/              A0: do forced key frames, external LTRs and per-frame QP do what is asked?
 │   ├── A1_keyframe_qp/                A1: more bits for key frames; E4: A1 inside A2's bound, on MLVC-S
 │   ├── A2_drift_bounds/               A2: I-frame period vs LTR recovery as drift bounds (ran in baseline 11)
@@ -319,7 +319,7 @@ DuplexNVC/
 │   ├── scripts/                       s7_recall.py, s7_run
 │   ├── raw_data/                      face boxes at 360p/540p/720p/1080p, machine
 │   └── results/                       recall by size, recall curve, smallest face, per clip, extra boxes, check images
-├── crosschip/                         cross-chip study (C3): the baseline's key measurements on other chips
+├── crosschip/                         cross-chip study: the baseline's key measurements on other chips
 │   ├── README.md                      chips, owners, status and headline per chip
 │   ├── m1_mohammed/                   M1: setup, timing, decode drift, contention, energy, E2 call program, D10 runtime reproduction test
 │   └── m4max_warda/                   M4 Max: timing, energy, NE/GPU/CPU per setting, GPU 30 fps calls, contention, decoding, D10

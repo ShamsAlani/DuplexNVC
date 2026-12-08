@@ -1,8 +1,8 @@
-# D10 runtime reproduction test on the M1: does the runtime run the same on another chip? (Task 14)
+# D10 runtime reproduction test on the M1: does the runtime run the same on another chip?
 
 **Question.** Does R0, the live runtime, reproduce the M1's own B\* result from the cross-chip study, so that R0's results hold on other chips?
 
-**What is run.** This is Task 6 (D0) exactly, on the M1. The only differences are this Mac's paths and its own baseline as the comparison.
+**What is run.** This is the D0 runtime reproduction test exactly, on the M1. The only differences are this Mac's paths and its own baseline as the comparison.
 
 - **Build.** R0 is built from `controller/R0_DuplexNVC_runtime/code/`, against libmlvc at `eb5d60a`.
 - **Idle.** 120 s of idle is recorded first.
@@ -44,7 +44,7 @@
 
 ## Results
 
-**Run:** Tue 1 Dec 2026, 22:37–22:52, MacBook Air M1, 8 GB, macOS 27.2.1 (26B131), on AC, quiet mode, libmlvc `eb5d60a`. Every run sent 1,802 and received 1,801 frames, with 0 dropped and 0 decode failures. The thermal state was `nominal` for all 877 logged seconds.
+**Run:** Tue 1 Dec 2026, 10:37–10:52 pm, MacBook Air M1, 8 GB, macOS 27.2.1 (26B131), on AC, quiet mode, libmlvc `eb5d60a`. Every run sent 1,802 and received 1,801 frames, with 0 dropped and 0 decode failures. The thermal state was `nominal` for all 877 logged seconds.
 
 | Run | Frame rate send / receive | Late send / receive | p99 send / receive (ms) | mJ per frame pair |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 # Reproducing everything
 
-All baseline measurements are in [`baseline/`](baseline/), in the twelve experiment folders of the baseline report. The measurements made after it are in [`system_measurements/`](system_measurements/) and our Algorithm Enhancements (A1–A4) in [`algorithm_enhancements/`](algorithm_enhancements/); each folder's README says how to run them. The Lab GPU Runs (fine-tuning MLVC on a GPU) have their own guide: **[`lab_gpu_runs/REPRODUCE.md`](lab_gpu_runs/REPRODUCE.md)**. The complete guide — tools, downloads, builds, quiet mode, the run order of every script, expected values and known problems — is **[`baseline/REPRODUCE.md`](baseline/REPRODUCE.md)**.
+All baseline measurements are in [`baseline/`](baseline/), in its twelve experiment folders. The measurements made after it are in [`system_measurements/`](system_measurements/) and our Algorithm Enhancements (A1–A4) in [`algorithm_enhancements/`](algorithm_enhancements/); each folder's README says how to run them. The Lab GPU Runs (fine-tuning MLVC on a GPU) have their own guide: **[`lab_gpu_runs/REPRODUCE.md`](lab_gpu_runs/REPRODUCE.md)**. The complete guide — tools, downloads, builds, quiet mode, the run order of every script, expected values and known problems — is **[`baseline/REPRODUCE.md`](baseline/REPRODUCE.md)**.
 
 ## In short
 

@@ -1,4 +1,4 @@
-# 05 — Quality experiment: compression and viewed quality (E6)
+# 05 — Quality experiment: compression and viewed quality
 
 **Questions.**
 - How many bits does full MLVC at 360p save against the hardware HEVC encoder in today's laptops (BD-rate)?

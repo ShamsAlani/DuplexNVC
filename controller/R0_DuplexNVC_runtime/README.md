@@ -2,7 +2,7 @@
 
 One process that runs one end of a full-duplex MLVC call, encoder and decoder at the same time, with the controller inside it. Built on libmlvc from the baseline's `duplex_bench.cpp` (pacing, dropped-frame rule, warm-up, `run.txt`) and the E2 call program (`e2_call.cpp`: UDP transport, the setting carried in every packet, switching). Apple Vision, the power state and scaling are in `platform_mac.mm` (Objective-C++).
 
-**Version:** `code/` is the final controller: the version used for the runs of 3 Dec (GPU energy check rerun, D8, D11 in [`../runtime_tests/`](../runtime_tests/) and [`../D11_end_to_end_call_test/`](../D11_end_to_end_call_test/)) and the one in the E2 package (e2-4decB). Since the runtime tests of 1 Dec it has:
+**Version:** `code/` is the final controller: the version used for the runs of 3 Dec (GPU energy check rerun, D8, D11 in [`../runtime_tests/`](../runtime_tests/) and [`../D11_end_to_end_call_test/`](../D11_end_to_end_call_test/)). Since the runtime tests of 1 Dec it has:
 - the defaults chosen from those experiments (below);
 - the timing guard (`--guard on`, below);
 - `--hello-tag`: a label (the package version) exchanged with the peer; a mismatch is warned and logged;
@@ -32,7 +32,7 @@ The controller adapts to the faces and the power state; the guard makes it also 
 - If either median exceeds the frame deadline (33.3 ms), that setting is dropped for the rest of the call and the controller steps down one setting.
 - Each event is logged with both medians in `decisions.csv` and `run.txt` (`guard_events`, `guard_log`).
 
-It uses no new threshold: the deadline is the one that defines a late frame, and the window is the controller's 1 s. Tested with a simulated codec whose 720p encode takes 36 ms: the guard dropped 720p after 30 frames and dropped frames fell from 16 to 5; with the 720p encode at 24 ms it never triggered. With the real codec it is tested in E2 (a call with `--slow-ms 25 --slow-setting s720`).
+It uses no new threshold: the deadline is the one that defines a late frame, and the window is the controller's 1 s. Tested with a simulated codec whose 720p encode takes 36 ms: the guard dropped 720p after 30 frames and dropped frames fell from 16 to 5; with the 720p encode at 24 ms it never triggered. In the E2 real calls with the real codec it never fired (0 guard events); the slowed-setting test (`--slow-ms 25 --slow-setting s720`) was not run in a real call.
 
 **Folders:** `code/` (the source: `r0.cpp`, `platform_mac.mm`, `platform.h`, `seat_rule.h`, `CMakeLists.txt`), `scripts/` (build and self-test), `raw_data/selftest/` (the self-test's runs), `raw_data/logs/`.
 

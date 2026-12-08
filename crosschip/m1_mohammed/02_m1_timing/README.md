@@ -1,8 +1,8 @@
 # 02 — M1 timing: the B\* protocol on the M1 (Day 2, night, quiet)
 
-**Questions.** How fast is each network alone on the M1's NE, how much does sharing the NE help (S), and does a 30 fps two-way call meet every deadline on the M1, with how much margin? How does the M1 compare with the M4 Pro baseline and the MLVC paper's M3 Pro (cross-generation, contribution C3)?
+**Questions.** How fast is each network alone on the M1's NE, how much does sharing the NE help (S), and does a 30 fps two-way call meet every deadline on the M1, with how much margin? How does the M1 compare with the M4 Pro baseline and the MLVC paper's M3 Pro (cross-generation)?
 
-**What is run.** Exactly `baseline/03_timing_experiment/scripts/x`, prefixed `M1_`: 5 interleaved rounds of turns / encoder alone / decoder alone / duplex, unpaced, 60 s each with 60 s rest; 5 paced B\* duplex runs; 3 paced turns runs; 3 `mlvc benchmark` cross-checks. Then MLVC-S 540p (`M1S_`): 3 unpaced rounds and 3 paced duplex runs. Thermal state and Low Power Mode logged every second.
+**What is run.** Exactly `baseline/03_timing_experiment/scripts/timing_runs.sh`, prefixed `M1_`: 5 interleaved rounds of turns / encoder alone / decoder alone / duplex, unpaced, 60 s each with 60 s rest; 5 paced B\* duplex runs; 3 paced turns runs; 3 `mlvc benchmark` cross-checks. Then MLVC-S 540p (`M1S_`): 3 unpaced rounds and 3 paced duplex runs. Thermal state and Low Power Mode logged every second.
 
 ## How to run
 
@@ -17,7 +17,7 @@
 |---|---|
 | `raw_data/m1_timing/M1_<mode>_r<n>`, `M1_duplex30_r<n>`, `M1_turns30_r<n>`, `M1_cli_r<n>.log`, `M1S_*` | One folder per run: `frames.csv`, `run.txt`, `.log`, `.therm` |
 | `raw_data/m1_timing/thermal.csv` | Thermal state and Low Power Mode at 1 Hz |
-| `results/M1_unpaced.csv` | E1, E3, E4 on the M1 (same metric names as `03_E1_E3_E4_unpaced_full_MLVC_360p.csv`) |
+| `results/M1_unpaced.csv` | Each network alone, taking turns and sharing, on the M1 (same metric names as `03_E1_E3_E4_unpaced_full_MLVC_360p.csv`) |
 | `results/M1_duplex30.csv`, `M1_turns30.csv` | B\* paced on the M1 (same metric names as `05_Bstar_duplex_paced_30fps.csv`) |
 | `results/M1_cli.csv` | `mlvc benchmark` cross-check |
 | `results/M1S_unpaced.csv`, `M1S_duplex30.csv` | MLVC-S 540p on the M1 |
@@ -26,7 +26,7 @@
 
 ## Results
 
-**Run:** Fri 20 Nov 2026, 16:55–18:28 (+04); a first attempt was stopped after a few minutes because Google Chrome was still open, and the run was restarted after quitting it (the stopped attempt is `m1_timing_old_165545` on the Mac, not used), quiet mode (`m1_prep on`, `m1_quiet`), MacBook Air M1, 8 GB, macOS 27.2.1, AC power. All 46 runs completed (the progress label said "of 61" by mistake, fixed); 5 of 5 unpaced rounds used, round-to-round spread ≤ 0.02 ms. Thermal state `nominal` for all 5,530 logged seconds: the fanless Air did not throttle.
+**Run:** Fri 20 Nov 2026, 4:55–6:28 pm (+04); a first attempt was stopped after a few minutes because Google Chrome was still open, and the run was restarted after quitting it (the stopped attempt is `m1_timing_old_165545` on the Mac, not used), quiet mode (`m1_prep on`, `m1_quiet`), MacBook Air M1, 8 GB, macOS 27.2.1, AC power. All 46 runs completed (the progress label said "of 61" by mistake, fixed); 5 of 5 unpaced rounds used, round-to-round spread ≤ 0.02 ms. Thermal state `nominal` for all 5,530 logged seconds: the fanless Air did not throttle.
 
 ### Full MLVC 360p (B\* setting): M1 against the M4 Pro baseline and the MLVC paper's M3 Pro
 
@@ -62,17 +62,17 @@
 | Metric | M1 | M4 Pro |
 |---|---|---|
 | Encoder / decoder alone, call ms | 7.74 / 8.10 | 4.83 / 4.92 (experiment 09) |
-| T_turns / T_shared ms, S | 15.95 / 13.58, 1.17 | — / —, 1.15 (E3a) |
+| T_turns / T_shared ms, S | 15.95 / 13.58, 1.17 | — / —, 1.15 (experiment 02) |
 | Paced 30 fps: late or dropped, send / receive | 4.95 % / 2.42 % (runs: 0.0, 6.1, 4.95 / 0.0, 3.05, 2.42) | 0 / 0 |
 | Paced 30 fps: due-to-done p99 ms, send / receive | 36.25 / 34.28 | 26.9 / 26.1 |
 
 **Reading.**
 1. **The M1 is 1.62× slower than the M4 Pro, uniformly**: every network alone, taking turns and sharing all scale by 1.61–1.64, and the two tools agree (our program 17.24 ms per pair shared, Microsoft's benchmark 17.5 ms). Against the paper's M3 Pro the M1 is 1.23× slower, so the three chips line up M1 → M3 Pro → M4 Pro at 1.23 : 1 : 0.76 for full MLVC 360p.
 2. **The NE finding transfers exactly.** S = 1.11 on both chips, kappa 1.82 / 1.77 against 1.82 / 1.80: sharing the Neural Engine between the two networks gains 11 % of a possible 97 % on the M1 as on the M4 Pro. The near-serial behaviour of the NE is a property of Core ML's scheduling of the NE, not of one chip.
-3. **B\* is not real time on the M1.** By the feasibility rule (late or dropped < 1 % in both directions) full MLVC 360p NE–NE duplex **fails at 30 fps on the M1**: 7.1 % of sent frames are late and the slowest 1 % finish 3.9 ms after the 33.3 ms deadline. The 10 s smoke test (Day 1) showed 0 % late; only the 60 s runs show it. The paced call takes 1.87× the unpaced time on the M1 (17.7 vs 9.5 ms; M4 Pro 2.1×): the pacing penalty is somewhat smaller, but the M1 starts with half the headroom. The feasibility table is chip-specific (contribution C3).
+3. **B\* is not real time on the M1.** By the feasibility rule (late or dropped < 1 % in both directions) full MLVC 360p NE–NE duplex **fails at 30 fps on the M1**: 7.1 % of sent frames are late and the slowest 1 % finish 3.9 ms after the 33.3 ms deadline. The 10 s smoke test (Day 1) showed 0 % late; only the 60 s runs show it. The paced call takes 1.87× the unpaced time on the M1 (17.7 vs 9.5 ms; M4 Pro 2.1×): the pacing penalty is somewhat smaller, but the M1 starts with half the headroom. The feasibility table is chip-specific.
 4. **Taking turns beats duplex on the M1 at 30 fps.** Serialising encoder and decoder in one thread meets the deadline (0 % late sends, 0.75 % late receives, p99 33.2 ms, just inside), while running them in parallel does not. The two parallel streams are due at the same instant and slow each other by 1.8×, so each takes 17–19 ms with p99 27 ms; in turns each call takes 13–14 ms and the decoder's wait (start delay 15.9 ms) still fits. On the M4 Pro both scheduling choices worked; on a slower chip the serial schedule wins. **A controller on an M1-class chip should choose turns, 15 fps, or a lighter setting, not B\*.**
-5. **MLVC-S 540p is borderline on the M1**: one paced run 0 % late, two runs 5–6 % late (p99 36 ms). The most efficient setting of the M4 Pro table is "sometimes feasible" on the M1 and needs the drift of this decision measured over more runs.
+5. **MLVC-S 540p is borderline on the M1**: one paced run 0 % late, two runs 5–6 % late (p99 36 ms). The most efficient setting of the M4 Pro table is "sometimes feasible" on the M1.
 
 ## Conclusion
 
-The M1 runs every part of MLVC 1.62× slower than the M4 Pro and shares the NE identically (S = 1.11), so the baseline's central finding holds across chips. But the baseline setting B\* itself is no longer real time on the M1 (7 % late frames at 30 fps), while taking turns is: the feasible settings and the right schedule depend on the chip, which is exactly what the controller's hardware input (C3, C4) has to capture. Energy on the M1 (Day 5) and the contention curve (Day 4) complete the picture.
+The M1 runs every part of MLVC 1.62× slower than the M4 Pro and shares the NE identically (S = 1.11), so the baseline's central finding holds across chips. But the baseline setting B\* itself is no longer real time on the M1 (7 % late frames at 30 fps), while taking turns is: the feasible settings and the right schedule depend on the chip, which is exactly what the controller's hardware input has to capture. Energy on the M1 (Day 5) and the contention curve (Day 4) complete the picture.

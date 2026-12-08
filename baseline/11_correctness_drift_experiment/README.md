@@ -1,7 +1,7 @@
-# 11 — Correctness and drift experiment: every encoder → decoder pair (Step 5)
+# 11 — Correctness and drift experiment: every encoder → decoder pair
 
 **Question.**
-1. **Correctness (H4).** When the encoder runs on one processor (NE, GPU or CPU) and the decoder on another, does decoding fail, is it deterministic, how far does the decoder drift from the encoder's own reconstruction, and what does the drift cost in bitrate? H4 holds if every pair stays within 1 BD-rate point of NE → NE.
+1. **Correctness.** When the encoder runs on one processor (NE, GPU or CPU) and the decoder on another, does decoding fail, is it deterministic, how far does the decoder drift from the encoder's own reconstruction, and what does the drift cost in bitrate? If a mismatched pair cost less than 1 BD-rate point against NE → NE, a placement could ignore its drift; this experiment tests whether any pair stays within that limit.
 2. **Content.** Does drift behave the same on moving multi-person content as on the single-person VCD clips?
 
 Experiment 04 tested decoding correctness on one clip at 360p; experiment 10 found that a GPU encoder with an NE decoder costs about 4 % in bitrate. This experiment covers all 9 pairs, all 7 settings, the 20 evaluation clips and 4 QPs.
@@ -16,7 +16,7 @@ MacBook Pro 14-inch M4 Pro, 24 GB, macOS 26.6.2 (25G83), libmlvc `eb5d60a`, norm
 - **Measured per pair:** decode failures and short decodes; PSNR-Y and PSNR-YUV against the encoder input; **drift** = PSNR-Y of the decode against the decode on the encoder's own processor, per frame, also by position after the I-frame; **determinism** = the same bitstream decoded twice on the same processor (main structure, first clip, 4 QPs); BD-rate (coded PSNR-Y, PCHIP) of each pair against NE → NE. The NE and GPU bitstreams of the default structure are compared byte for byte with experiment 10's.
 - **Multi-person check:** the default structure for full MLVC 360p (B\*), MLVC-S 540p and MLVC-S 720p on the 11 multi-person clips of Step 8 (`controller_data/`: 3 HEVC Class E clips at 720p, 8 Pexels clips at 1080p, 148–300 frames, people entering and leaving).
 
-**When:** main structure and A2 for full MLVC 360p / MLVC-S 720p 20 Nov 00:31–23:00 (1,120 jobs); A2 for the 30 fps settings 21 Nov 22:40 – 22 Nov 08:01 (960 jobs); multi-person 22 Nov 18:52–20:14 (132 jobs). Every job has 9 pairs: 2,212 jobs, 19,908 encoder → decoder pairs.
+**When:** main structure and A2 for full MLVC 360p / MLVC-S 720p 20 Nov 12:31 am – 11:00 pm (1,120 jobs); A2 for the 30 fps settings 21 Nov 10:40 pm – 22 Nov, 8:01 am (960 jobs); multi-person 22 Nov 6:52–8:14 pm (132 jobs). Every job has 9 pairs: 2,212 jobs, 19,908 encoder → decoder pairs.
 
 **Interruptions.** The first start (20 Nov, 12:16 am) was stopped after 15 minutes and restarted; the script is resumable, so nothing was lost. The main run (20 Nov, 12:31 am – 11:00 pm, 22.5 h) then ended early: the `l16` structure (LTR period 8) failed on MLVC-S, because libmlvc requires the LTR start index (8 by default for MLVC-S) to be below the LTR period, and after 6 failures in a row the script stops a pass. The jobs already done were kept; `l16` was fixed with `--ltr-start-idx 0` (`raw_data/logs/out_all.txt` shows the failure and the fix), and the remaining A2 jobs ran on the following nights.
 
@@ -76,7 +76,7 @@ The per-frame files (`frames/`, one per job and pair) and the bitstreams stay on
 
 All settings: worst frames 21–38 dB; means 46–52 dB (`results/drift.csv`).
 
-**BD-rate (coded PSNR-Y) of each pair against NE → NE, default structure (H4: |change| < 1 point):**
+**BD-rate (coded PSNR-Y) of each pair against NE → NE, default structure (the limit: |change| < 1 point):**
 
 | Setting | NE→GPU | NE→CPU | GPU→NE | GPU→GPU | GPU→CPU | CPU→NE | CPU→GPU | CPU→CPU |
 |---|---|---|---|---|---|---|---|---|
@@ -88,7 +88,7 @@ All settings: worst frames 21–38 dB; means 46–52 dB (`results/drift.csv`).
 | MLVC-S 1080p | +5.60 | +17.55 | +5.46 | −0.14 | +9.47 | +12.14 | +4.86 | +3.69 |
 | Full MLVC 1080p | +7.50 | +19.63 | +6.37 | −0.56 | +9.30 | +14.28 | +5.17 | +6.39 |
 
-**H4 fails for every mismatched pair of every setting.** GPU → GPU stays within 0.6 points; CPU → CPU costs 2–6 % because the CPU encoder itself codes slightly less efficiently.
+**No mismatched pair of any setting stays within the limit.** GPU → GPU stays within 0.6 points; CPU → CPU costs 2–6 % because the CPU encoder itself codes slightly less efficiently.
 
 **Multi-person clips** (11 clips, default structure; `results/multi_person/`): deterministic and without failures as on VCD, but drift is larger. Mean drift is 2–5 dB lower (worse) from frame 16 on, and the mismatched pairs cost about **twice the bitrate**:
 
@@ -101,6 +101,6 @@ All settings: worst frames 21–38 dB; means 46–52 dB (`results/drift.csv`).
 ## Conclusion
 
 1. **Decoding is correct and deterministic on every processor, but no two processors agree.** Every mismatched pair drifts from the first P-frame on, and the drift grows until the next I-frame (about 59 dB just after it, 42–49 dB at the end of a 64-frame group on VCD).
-2. **H4 fails: running the decoder on a different processor than the encoder always costs bits.** About +3–7 % when GPU and NE are mixed, +7–20 % when the CPU is involved; the cost grows with resolution and model size (full MLVC 1080p worst). The encoder and decoder must run on the same kind of processor, or the codec must bound the drift. A GPU encoder with an NE decoder, the best placement of two 30 fps settings (experiment 09), pays +4.0–4.4 %.
+2. **No mismatched pair stays within the limit: running the decoder on a different processor than the encoder always costs bits.** About +3–7 % when GPU and NE are mixed, +7–20 % when the CPU is involved; the cost grows with resolution and model size (full MLVC 1080p worst). The encoder and decoder must run on the same kind of processor, or the codec must bound the drift. A GPU encoder with an NE decoder, the best placement of two 30 fps settings (experiment 09), pays +4.0–4.4 %.
 3. **Drift depends on the content.** On moving multi-person clips the same pairs cost about twice the bitrate. A controller that places the decoder away from the encoder should therefore use the content as well as the hardware to decide when a drift bound is needed.
 4. **The default structure uses no LTR prediction at all** (full MLVC: no LTRs; MLVC-S: recovery never reached before the next I-frame). The LTR machinery is only used when a bound or a mechanism (A1, A3, A4) switches it on.

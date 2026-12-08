@@ -13,7 +13,7 @@ Both use libmlvc's per-frame controls checked in [`A0_libmlvc_check`](../A0_libm
 - **E3 arms** (what the sender does on a loss report): `wait` (nothing; the picture freezes until the next scheduled I-frame, every 64 frames), `idr` (a forced I-frame), `ltr` (a recovery frame from the newest LTR the receiver is known to hold, including the last I-frame, which libmlvc keeps in slot 0; an I-frame only if it holds none).
 - **A4 marking** (external LTR mode, slots 1–3 in turn): `fixed` (the frame after each I-frame, then every 16 frames, MLVC's schedule) or `adaptive` (the frame after each I-frame, then only once the content has changed, mean absolute luma difference to the newest reference above 6, and settled again, frame-to-frame difference below max(2, 1.5 × its median over the last 64 frames) for 8 frames).
 - **Loss patterns**, identical for every arm and marking of a run (frame 0 is never lost): `none`; `p1` and `p5` (each 1,200-byte packet lost with probability 1 % or 5 %; a frame is lost if any of its packets is); `burst` (a burst starts with probability 0.6 % per frame and loses 3–8 frames in a row).
-- **Content and settings:** the 20 VCD evaluation clips (talking heads, as experiments 10 and 11) and 8 of the 11 multi-person call clips of Step 8 and A3 (`ce4peo`, `cejohn`, `cekris`, `px2ent`, `px4ppl`, `px5ppl`, `px7ppl`, `pxentr`; the inputs of `pxcrwd`, `pxdown` and `pxleav` were missing on the Mac, so they were skipped); 300 frames each; B\* (full MLVC 360p) and MLVC-S 540p; QP 24 and 32. **112 runs** (clip × setting × QP), each trying all **14 combinations** of loss pattern × arm × marking on the same frames: 1,568 combinations.
+- **Content and settings:** the 20 VCD evaluation clips (talking heads, as experiments 10 and 11) and 8 of the 11 multi-person stock clips of Step 8 and A3 (`ce4peo`, `cejohn`, `cekris`, `px2ent`, `px4ppl`, `px5ppl`, `px7ppl`, `pxentr`; the inputs of `pxcrwd`, `pxdown` and `pxleav` were missing on the Mac, so they were skipped); 300 frames each; B\* (full MLVC 360p) and MLVC-S 540p; QP 24 and 32. **112 runs** (clip × setting × QP), each trying all **14 combinations** of loss pattern × arm × marking on the same frames: 1,568 combinations.
 - **Measures:** bitrate; PSNR-Y of the frame **shown** against the current source frame (a frozen frame counts with its stale picture); frames frozen; freeze events and lengths; number and size of I-frames and recovery frames. Arms are compared **pair by pair** over clip × QP (mean difference with a 95 % confidence interval).
 - **Check before the runs:** the program verifies, on every frame, that a recovery frame is coded from exactly the LTR it asked for and that every frame the receiver accepts decodes; **0 structure or decode errors** in all 1,568 combinations.
 - **Repeated run:** the first start (8:34 pm) stopped at that check: the program compared reference indices counted from the start of the clip, while libmlvc counts them from the last I-frame (A0). The comparison was corrected and the runs started at 9:09 pm; nothing had been measured before.
@@ -31,7 +31,7 @@ Both use libmlvc's per-frame controls checked in [`A0_libmlvc_check`](../A0_libm
 | MLVC-S 540p, VCD | 5 % packets | | 293 kbps, 25.19 dB, **81.8 % frozen** | 831 kbps, 35.34 dB, 25.3 % frozen | **526 kbps, 36.21 dB, 23.3 % frozen** |
 | MLVC-S 540p, VCD | bursts | | 293 kbps, 34.75 dB, 18.6 % frozen | 338 kbps, 37.94 dB, 3.6 % frozen | **313 kbps, 37.96 dB, 4.1 % frozen** |
 
-The call clips give the same picture (`results/summary.txt`, `results/table.csv`).
+The multi-person clips give the same picture (`results/summary.txt`, `results/table.csv`).
 
 **Paired differences, all 28 clips** (56 clip × QP pairs; mean ± 95 % CI):
 
@@ -57,7 +57,7 @@ The call clips give the same picture (`results/summary.txt`, `results/table.csv`
 
 1. **Waiting for the next I-frame is not an option for MLVC.** One lost frame freezes the picture until the next I-frame, up to 2 seconds later: with 1 % packet loss a quarter to a third of the frames are frozen, with 5 % three quarters. Answering the loss report gains 3–5 dB of shown quality at 1 % loss and 10–11 dB at 5 %.
 2. **Recovery from an LTR is the right answer: the quality of a forced I-frame for far fewer bits.** A recovery frame costs about a quarter of an I-frame (1.1–3.9 kB against 6–11 kB), so the extra bitrate caused by losses falls to 36–53 % of a forced I-frame's (paired over all clips; at 5 % loss on VCD: +70 % instead of +196 % on B\*, +79 % instead of +184 % on MLVC-S 540p), and at 5 % loss the picture is also 0.5–0.9 dB better: a large I-frame spans more packets, so it is lost more often itself (9.9 % of frames lost against 7.2 % on B\*, VCD). In bursts it freezes 1.5 frames per 300 longer than a forced I-frame, for 17–24 kbps less.
-3. **A4 does not help: MLVC's fixed schedule stays.** Marking LTRs when the content settles changes the shown quality by less than 0.2 dB in every case, costs a few kbps more on the VCD clips and saves a few on the call clips; no difference is large enough to matter. With an LTR every 16 frames, the newest reference is always recent enough.
+3. **A4 does not help: MLVC's fixed schedule stays.** Marking LTRs when the content settles changes the shown quality by less than 0.2 dB in every case, costs a few kbps more on the VCD clips and saves a few on the multi-person clips; no difference is large enough to matter. With an LTR every 16 frames, the newest reference is always recent enough.
 4. **For the controller:** the same mechanism serves two purposes. LTR recovery bounds drift for a decoder on another processor ([`A2_drift_bounds`](../A2_drift_bounds/)) and answers every loss report; marking stays on MLVC's schedule (every 16 frames), and a forced I-frame is sent only when the receiver holds no LTR.
 
 ## Files
@@ -74,7 +74,7 @@ The call clips give the same picture (`results/summary.txt`, `results/table.csv`
 
 ## How to run
 
-After the baseline setup ([`baseline/REPRODUCE.md`](../../baseline/REPRODUCE.md) §1–2) and A3 (whose script prepares the call clips in `phase2/a3/m1080/`):
+After the baseline setup ([`baseline/REPRODUCE.md`](../../baseline/REPRODUCE.md) §1–2) and A3 (whose script prepares the multi-person clips in `phase2/a3/m1080/`):
 
 ```bash
 mkdir -p ~/Downloads/d/e3 && cp <repo>/algorithm_enhancements/E3_A4_loss_recovery/scripts/* ~/Downloads/d/e3/

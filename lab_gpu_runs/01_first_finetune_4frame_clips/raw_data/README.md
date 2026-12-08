@@ -13,11 +13,11 @@ Everything here was recorded on the lab PC by [`../scripts/lab.ps1`](../scripts/
 
 | Period | What happened |
 |---|---|
-| 19 Nov 2026, 20:32 – 21:22 | First pipeline start: data downloaded and unzipped; training failed in every round (setting incompatible with Windows, fixed) |
-| 20 Nov 2026, 13:09 – 13:30 | Three short restarts while fixing the data preparation (missing ffmpeg, removed ffmpeg option) |
-| 20 Nov 2026, 13:30 – 21:21 | Frame extraction of the 5,411 training sequences |
-| 20 Nov 2026, 21:21 – 21 Nov 2026, 23:40 | First control and B1 runs (`v1_control`, `v1_b1`), 200 epochs each |
-| 22 Nov 2026, 18:02 – 18:04 | Restart stopped by a script error (fixed) |
-| 22 Nov 2026, 18:08 – 23 Nov 2026, 20:47 | Queue A: `control`, `b1`, 200 epochs each, a seed per chunk |
-| 23 Nov 2026, 20:47 – 26 Nov 2026, 02:08 | Queue B+C: `b1gate`, `b2p25`, `b2p75`, `control_s2`, 200 epochs each |
-| 26 Nov 2026, 02:08 – 16:10 | Run 6: `b1` continued from epoch 200 to 400; `ALL DONE` at 16:10 |
+| 19 Nov 2026, 8:32–9:22 pm | First pipeline start: data downloaded and unzipped; training failed in every round (setting incompatible with Windows, fixed) |
+| 20 Nov 2026, 1:09–1:30 pm | Three short restarts while fixing the data preparation (missing ffmpeg, removed ffmpeg option) |
+| 20 Nov 2026, 1:30–9:21 pm | Frame extraction of the 5,411 training sequences |
+| 20 Nov 2026, 9:21 pm – 21 Nov 2026, 11:40 pm | First control and B1 runs (`v1_control`, `v1_b1`), 200 epochs each |
+| 22 Nov 2026, 6:02–6:04 pm | Restart stopped by a script error (fixed) |
+| 22 Nov 2026, 6:08 pm – 23 Nov 2026, 8:47 pm | Queue A: `control`, `b1`, 200 epochs each, a seed per chunk |
+| 23 Nov 2026, 8:47 pm – 26 Nov 2026, 2:08 am | Queue B+C: `b1gate`, `b2p25`, `b2p75`, `control_s2`, 200 epochs each |
+| 26 Nov 2026, 2:08 am – 4:10 pm | Run 6: `b1` continued from epoch 200 to 400; `ALL DONE` at 4:10 pm |

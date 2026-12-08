@@ -1,8 +1,8 @@
 # Reproducing the baseline
 
-This guide reruns all fourteen experiments from scratch on an Apple Silicon Mac and rebuilds every result. Paths assume the scripts live in `~/Downloads/d` and the work folder is `~/Downloads/duplexnvc-baseline` (`$WORK`). Change both in `common/scripts/settings.sh` if yours differ.
+This guide reruns all twelve experiments from scratch on an Apple Silicon Mac and rebuilds every result. Paths assume the scripts live in `~/Downloads/d` and the work folder is `~/Downloads/duplexnvc-baseline` (`$WORK`). Change both in `common/scripts/settings.sh` if yours differ.
 
-Total laptop time: about **75 hours** of runs (experiments 01–06 ≈ 5.3 h, 07 ≈ 2.3 h, 08 ≈ 0.5 h, 09 ≈ 21.4 h, 10 ≈ 10.7 h, 11 ≈ 33 h, 12 ≈ 0.9 h, 13 ≈ 0.8 h, 14 ≈ 0.2 h + 1.2 h), plus downloads.
+Total laptop time: about **74 hours** of runs (experiments 01–06 ≈ 5.3 h, 07 ≈ 2.3 h, 08 ≈ 0.5 h, 09 ≈ 21.4 h, 10 ≈ 10.7 h, 11 ≈ 33 h, 12 ≈ 0.9 h), plus downloads.
 
 ---
 
@@ -138,24 +138,24 @@ Run everything from `~/Downloads/d`, in this order. Each script saves its consol
 
 | Order | Command | Experiment folder | What | Time | Conditions |
 |---|---|---|---|---|---|
-| 1 | `./smoke_test_mlvcs_540p.sh` | `01_smoke_test_experiment` | S1: smoke test, MLVC-S 540p | 3 min | any |
+| 1 | `./smoke_test_mlvcs_540p.sh` | `01_smoke_test_experiment` | Smoke test, MLVC-S 540p | 3 min | any |
 | 2 | `./make_baseline_streams.sh` | `common` | 360p camera and incoming streams; incoming at QP 26 | 2 min | any |
-| 3 | `./smoke_test_mlvc_360p.sh` | `01_smoke_test_experiment` | S2: smoke test, full MLVC 360p | 3 min | any |
+| 3 | `./smoke_test_mlvc_360p.sh` | `01_smoke_test_experiment` | Smoke test, full MLVC 360p | 3 min | any |
 | 4 | `./make_1080p_references.sh` | `05_quality_experiment` | Download 40 talking-head clips at 1080p | 10 min | Wi-Fi on |
 | 5 | `./bdrate_vs_hevc.sh` | `05_quality_experiment` | BD-rate vs Intel HW HEVC; R-D on the 4 timing clips | 5 min | any |
 | 6 | `./quality_rd_faces.sh` | `05_quality_experiment` | Split (seed 694); R-D, display and face quality on 20 evaluation clips | 20 min | 360p archive downloaded |
 | 7 | `./quiet_mode_on.sh` | `common` | Quiet mode on | 1 min | see §3 |
-| 8 | `./phase1_check_runs.sh` then `./phase1_check_summary.sh` | `02_phase1_check_experiment` | E3a: MLVC-S 540p, 5 rounds + 3 paced, comparison with Phase 1 | 45 min | **quiet** |
-| 9 | `./energy_runs.sh` | `06_energy_experiment` | E7: 120 s idle + 5 paced B\* runs with `powermetrics` | 15 min | **quiet**, password |
-| 10 | `./timing_runs.sh` | `03_timing_experiment` | E1–E4 and B\*: 5 unpaced rounds, 5 paced duplex, 3 paced turns, 3 CLI; summary `./timing_summary.sh` | 65 min | **quiet** |
-| 11 | `./correctness_check.sh` | `04_correctness_experiment` | E5: decode B\*'s stream on NE (×2), GPU, CPU; drift | 5 min | any |
+| 8 | `./phase1_check_runs.sh` then `./phase1_check_summary.sh` | `02_phase1_check_experiment` | Phase 1 check: MLVC-S 540p, 5 rounds + 3 paced, comparison with Phase 1 | 45 min | **quiet** |
+| 9 | `./energy_runs.sh` | `06_energy_experiment` | Energy: 120 s idle + 5 paced B\* runs with `powermetrics` | 15 min | **quiet**, password |
+| 10 | `./timing_runs.sh` | `03_timing_experiment` | Timing and B\*: 5 unpaced rounds, 5 paced duplex, 3 paced turns, 3 CLI; summary `./timing_summary.sh` | 65 min | **quiet** |
+| 11 | `./correctness_check.sh` | `04_correctness_experiment` | Correctness: decode B\*'s stream on NE (×2), GPU, CPU; drift | 5 min | any |
 | 12 | `./processor_placement_trace.sh` | `07_processor_experiment` | Core ML placement trace | 2 min | any |
-| 13 | `./processor_runs.sh` then `./processor_summary.sh` | `07_processor_experiment` | X1: 72 runs, each network alone on NE, GPU, CPU, unpaced and paced | 2 h 20 min | **quiet**, password |
+| 13 | `./processor_runs.sh` then `./processor_summary.sh` | `07_processor_experiment` | 72 runs, each network alone on NE, GPU, CPU, unpaced and paced | 2 h 20 min | **quiet**, password |
 | 14 | `./quiet_mode_off.sh` | `common` | Quiet mode off (Wi-Fi on for the next step) | 1 min | — |
-| 15 | `./convert_models.sh` | `08_model_conversion_experiment` | X2: convert 6 new bundles + multi-size, trace | 30–45 min | Wi-Fi on |
-| 16 | `./make_streams_per_setting.sh` | `08_model_conversion_experiment` | X2: streams per resolution; incoming at QP 26 | 15 min | any |
+| 15 | `./convert_models.sh` | `08_model_conversion_experiment` | Convert 6 new bundles + multi-size, trace | 30–45 min | Wi-Fi on |
+| 16 | `./make_streams_per_setting.sh` | `08_model_conversion_experiment` | Streams per resolution; incoming at QP 26 | 15 min | any |
 | 17 | `./quiet_mode_on.sh` | `common` | Quiet mode on | 1 min | see §3 |
-| 18 | `./placement_runs.sh` | `09_placement_experiment` | X3: 584 runs, every setting × placement (calls `./conversion_summary.sh`) | 21.4 h | **quiet**, password; **resumable** |
+| 18 | `./placement_runs.sh` | `09_placement_experiment` | 584 runs, every setting × placement (calls `./conversion_summary.sh`) | 21.4 h | **quiet**, password; **resumable** |
 | 19 | `./placement_summary.sh` | `09_placement_experiment` | Table of feasible settings | 1 min | any |
 | 20 | `./quiet_mode_off.sh`, `./collect_raw_results.sh` | `common` | Quiet mode off; collect raw results | 2 min | any |
 | 21 | `cd 4b && ./quality_per_setting_runs.sh` | `10_quality_per_setting_experiment` | Part A: quality of 9 configurations × 20 clips × 5 QPs (900 runs) and analysis | 3.0 h | any (charger in, lid open); **resumable** |

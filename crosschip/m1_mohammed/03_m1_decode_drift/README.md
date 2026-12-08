@@ -22,7 +22,7 @@
 
 ## Results
 
-**Run:** Sun 22 Nov 2026, 16:31–16:39 (+04), MacBook Air M1, 8 GB, macOS 27.2.1; Shams's files from her M4 Pro (macOS 26.6), B\* run `runs/bl_bstar/T_duplex30_r1`: `m4_outgoing.mlvc` (895,964 bytes, 1,802 frames, 119 kbps), `m4_outgoing.aus` (1,802 access units, contents identical to the `.mlvc`) and `m4_hashes.txt` (SHA-256 of her NE decode `dec_npu.nv12` and of her full MLVC bundle). Her 623 MB `dec_npu.nv12` itself was not needed: the fingerprints match (below).
+**Run:** Sun 22 Nov 2026, 4:31–4:39 pm (+04), MacBook Air M1, 8 GB, macOS 27.2.1; Shams's files from her M4 Pro (macOS 26.6), B\* run `runs/bl_bstar/T_duplex30_r1`: `m4_outgoing.mlvc` (895,964 bytes, 1,802 frames, 119 kbps), `m4_outgoing.aus` (1,802 access units, contents identical to the `.mlvc`) and `m4_hashes.txt` (SHA-256 of her NE decode `dec_npu.nv12` and of her full MLVC bundle). Her 623 MB `dec_npu.nv12` itself was not needed: the fingerprints match (below).
 
 **1. Cross-chip NE decode: bit-identical.** Her M4 Pro bitstream decoded on the M1's Neural Engine gives exactly her NE decode:
 

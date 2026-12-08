@@ -1,4 +1,4 @@
-# bl_energy/: E7, energy of B* on AC power
+# bl_energy/: energy of B* on AC power
 
 **Script:** `scripts/energy_runs.sh` (quiet Mac, `sudo` for powermetrics).
 **Log:** `../logs/out_w.txt`.

@@ -1,10 +1,10 @@
-# 01 — Smoke test experiment (S1, S2)
+# 01 — Smoke test experiment
 
 **Question.** Does the whole pipeline work before any data is collected: no call fails, Core ML places both networks on the Neural Engine (NE), every run ends on its own, and paced runs keep 30 fps?
 
 **What was run.** Every mode of the measurement program (`alone-enc`, `alone-dec`, `turns`, `duplex`, unpaced and paced) once for 10 s:
-- **S1:** MLVC-S at 540p, QP 22 (the Phase 1 configuration);
-- **S2:** full MLVC at 360p, QP 26 (the baseline B\* configuration).
+- MLVC-S at 540p, QP 22 (the Phase 1 configuration);
+- full MLVC at 360p, QP 26 (the baseline B\* configuration).
 
 These runs only check the pipeline; they are not used as results.
 
@@ -12,8 +12,8 @@ These runs only check the pipeline; they are not used as results.
 
 | Script | Test | Time | Conditions |
 |---|---|---|---|
-| `scripts/smoke_test_mlvcs_540p.sh` | S1 | 3 min | any |
-| `scripts/smoke_test_mlvc_360p.sh` | S2 (needs the 360p streams from `common/scripts/make_baseline_streams.sh`) | 3 min | any |
+| `scripts/smoke_test_mlvcs_540p.sh` | MLVC-S 540p | 3 min | any |
+| `scripts/smoke_test_mlvc_360p.sh` | Full MLVC 360p (needs the 360p streams from `common/scripts/make_baseline_streams.sh`) | 3 min | any |
 
 Run from `~/Downloads/d` as `./smoke_test_mlvcs_540p.sh` and `./smoke_test_mlvc_360p.sh` (see [`../common/scripts/README.md`](../common/scripts/README.md) for installing).
 
@@ -38,7 +38,7 @@ The scripts were renamed from short names to descriptive ones after the runs; th
 
 These are single 10 s runs per mode and only check that the pipeline works.
 
-| | S1: MLVC-S 540p | S2: full MLVC 360p |
+| | MLVC-S 540p | Full MLVC 360p |
 |---|---|---|
 | Encoder / decoder alone (ms) | 4.86 / 4.92 | 5.90 / 5.96 |
 | T_turns / T_shared (ms) | 9.82 / 8.53 | 11.86 / 10.68 |
@@ -48,7 +48,7 @@ These are single 10 s runs per mode and only check that the pipeline works.
 
 **Reading.**
 - Both pipelines work, every network runs on the NE, and no call fails.
-- In the short S2 run, 1 frame out of about 300 was late. That did not happen in any of the five 60 s B\* runs, so it is a start-up effect.
+- In the short full MLVC 360p run, 1 frame out of about 300 was late. That did not happen in any of the five 60 s B\* runs, so it is a start-up effect.
 
 ## Conclusion
 

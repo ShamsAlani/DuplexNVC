@@ -1,4 +1,4 @@
-# 06 — Energy experiment: B\* on AC power (E7)
+# 06 — Energy experiment: B\* on AC power
 
 **Question.** How much energy does the B\* call cost per frame pair, and on which processor?
 
@@ -48,4 +48,4 @@ Per run, the total was 64.24, 66.34, 65.23, 65.46 and 65.32 mJ. Each run had abo
 
 ## Conclusion
 
-B\* costs 65.3 mJ per frame pair (about 2 W), 97 % of it on the NE, while the GPU is idle. This is the budget every other placement in `09_placement_experiment` is compared against. The values come from `powermetrics`, which reports the chip's internal power estimates; a check against an external power meter is planned if the hardware is provided.
+B\* costs 65.3 mJ per frame pair (about 2 W), 97 % of it on the NE, while the GPU is idle. This is the budget every other placement in `09_placement_experiment` is compared against. The values come from `powermetrics`, which reports the chip's internal power estimates; the whole laptop's power, measured at the battery, is in [`system_measurements/step6_battery_lowpower/`](../../system_measurements/step6_battery_lowpower/).

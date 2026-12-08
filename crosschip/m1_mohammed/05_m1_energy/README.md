@@ -2,7 +2,7 @@
 
 **Question.** How much energy does the B\* call cost per frame pair on the M1, on which processor, and how does that compare with the M4 Pro's 65.3 mJ?
 
-**What is run.** `baseline/06_energy_experiment/scripts/w` with the `M1_` prefix: 120 s idle, then 5 paced B\* runs of 60 s with `powermetrics` (samplers `cpu_power`, `gpu_power`; the latter includes the NE) every 100 ms; run power averaged over the steady window, idle subtracted, divided by frame pairs.
+**What is run.** `baseline/06_energy_experiment/scripts/energy_runs.sh` with the `M1_` prefix: 120 s idle, then 5 paced B\* runs of 60 s with `powermetrics` (samplers `cpu_power`, `gpu_power`; the latter includes the NE) every 100 ms; run power averaged over the steady window, idle subtracted, divided by frame pairs.
 
 ## How to run
 
@@ -37,8 +37,8 @@ Per run, the total was 121.1, 121.6, 121.2, 121.2 and 121.9 mJ per frame pair.
 - The same 30 fps call costs the M1 **1.86× the energy** of the M4 Pro, 99 % of it on the Neural Engine; the GPU stays idle on both chips.
 - The M1's NE draws **3.6 W** during the call against 1.9 W on the M4 Pro: almost twice the power for the same work at the same frame rate, while also being 1.62× slower (Day 2). Energy per frame pair therefore improved about 1.9× from the M1 to the M4 Pro.
 - The M1's CPU share is smaller (1.5 vs 1.9 mJ), within the noise of a quantity this small.
-- Caveat: `powermetrics` reports Apple's internal power estimates; the estimator may differ between chip generations, so the cross-chip ratio carries that uncertainty. A check against an external power meter would remove it.
+- Caveat: `powermetrics` reports Apple's internal power estimates; the estimator may differ between chip generations, so the cross-chip ratio carries that uncertainty.
 
 ## Conclusion
 
-B\* costs **121 mJ per frame pair (about 3.7 W) on the M1** against 65 mJ (2.3 W) on the M4 Pro, nearly all on the Neural Engine. An energy-aware controller therefore needs the chip as an input: the same setting costs almost twice as much on the older chip, on top of not meeting 30 fps there (Day 2).
+B\* costs **121 mJ per frame pair (about 3.7 W) on the M1** against 65 mJ (2.0 W) on the M4 Pro, nearly all on the Neural Engine. An energy-aware controller therefore needs the chip as an input: the same setting costs almost twice as much on the older chip, on top of not meeting 30 fps there (Day 2).

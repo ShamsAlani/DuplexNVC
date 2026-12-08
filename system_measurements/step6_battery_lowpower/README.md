@@ -1,6 +1,6 @@
 # Step 6 — Battery and Low Power Mode: does B\* cost the same off the charger?
 
-**Question.** Every energy figure so far (baseline experiments 06, 09, 10, 13) was measured on AC power. A video call on a laptop often runs on battery, sometimes with Low Power Mode on, and possibly for an hour or more. This experiment asks four things:
+**Question.** Every energy figure so far (baseline experiments 06, 09 and 10) was measured on AC power. A video call on a laptop often runs on battery, sometimes with Low Power Mode on, and possibly for an hour or more. This experiment asks four things:
 
 1. Does a call cost the same chip energy on battery as on AC, and at high and at low charge?
 2. What does Low Power Mode save, and does the call still keep its 33.3 ms deadline?
@@ -116,7 +116,7 @@ Chip power changed by less than 1 % over an hour; the thermal state stayed nomin
 
 ## Conclusion
 
-1. **Battery or AC, high or low charge: the same chip energy.** B\* costs 76.8–76.9 mJ per frame pair in every normal block; MLVC-S 720p 363–383 mJ. Every energy result of baseline experiments 06–14 holds off the charger.
+1. **Battery or AC, high or low charge: the same chip energy.** B\* costs 76.8–76.9 mJ per frame pair in every normal block; MLVC-S 720p 363–383 mJ. Every energy result of baseline experiments 06–12 holds off the charger.
 2. **Low Power Mode is free for B\* and fatal for the GPU encoder.** It saves 6.6 % of B\*'s chip energy (76.8 → 71.6–71.9 mJ) with no late frames and an unchanged p99. It cuts MLVC-S 720p's chip energy by about 58 % (363–383 → 154–161 mJ) but makes up to 18–20 % of the GPU encoder's frames late: the setting no longer meets 30 fps. A controller that sees Low Power Mode should keep NE settings and move a GPU encoder back to the NE or lower the resolution.
 3. **A B\* call lasts about 10 hours on battery** (7.8 W for the whole laptop, 10 % per hour at maximum brightness); MLVC-S 720p with its GPU encoder about 1.7 hours (36.7 W, 60 % per hour). The laptop as a whole pays 1.5× what the chip counters show for B\* and 2.8× for the GPU encoder.
 4. **No thermal drift:** an hour-long B\* call keeps the same chip power (within 1 %) and no late frames; long calls do not change the baseline.

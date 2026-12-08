@@ -9,8 +9,8 @@ The measurement program and the analysis tools shared by every experiment. Durin
 | `quality_tools.py` | Python 3 (NumPy) | PSNR, PSNR-YUV, drift between two decodes, BD-rate |
 | `face_metrics.py` | Python 3 (NumPy, OpenCV, lpips, torch) | Display-scale and face PSNR / LPIPS |
 | `facebox.swift` | Swift (Apple Vision) | Face boxes on the original 1080p frames |
-| `mlplan.swift` | Swift (Core ML) | Placement trace: loads a model's `MLComputePlan` for `cpuAndNeuralEngine`, `cpuAndGPU` and `cpuOnly` and prints, per device, the number of operations and their share of the estimated cost (X1, X2) |
-| `thermal_log.swift` | Swift | Logs `ProcessInfo.thermalState` and Low Power Mode once per second (X3) |
+| `mlplan.swift` | Swift (Core ML) | Placement trace: loads a model's `MLComputePlan` for `cpuAndNeuralEngine`, `cpuAndGPU` and `cpuOnly` and prints, per device, the number of operations and their share of the estimated cost (experiments 07 and 08) |
+| `thermal_log.swift` | Swift | Logs `ProcessInfo.thermalState` and Low Power Mode once per second (experiment 09) |
 
 ## duplex_bench.cpp
 

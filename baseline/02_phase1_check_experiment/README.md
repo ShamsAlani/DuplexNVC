@@ -1,4 +1,4 @@
-# 02 — Phase 1 check experiment: MLVC-S at 540p (E3a)
+# 02 — Phase 1 check experiment: MLVC-S at 540p
 
 **Question.** Phase 1 reported MLVC-S times of which two were estimates (taking turns assumed to cost the sum of both networks, and the speedup of sharing inferred). Does the new measurement program reproduce Phase 1, and are those estimates right?
 

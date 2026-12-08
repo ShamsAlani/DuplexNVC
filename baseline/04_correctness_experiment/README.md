@@ -1,4 +1,4 @@
-# 04 — Correctness experiment: decoding and drift across processors (E5)
+# 04 — Correctness experiment: decoding and drift across processors
 
 **Question.** Is decoding correct and repeatable, and does a decoder on the GPU or CPU give the same pictures as one on the NE? This decides whether the decoder can be moved off the NE.
 

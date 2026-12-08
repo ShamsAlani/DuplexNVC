@@ -91,7 +91,7 @@ The bit costs (experiment 11, A2) are measured per processor pair, and NE decodi
 - **M4 Max:** shown above, with what it measured.
 - **M1:** B\* misses 30 fps with both networks sharing the NE (4–7 % late sends) and needs the networks to take turns, so its NE–NE energy and schedule differ from the M4 Pro's.
 
-A full answer per chip would repeat experiments 09 and 11 on that chip; the script takes the tables as input, so it can be rerun on them.
+The script takes experiments 09 and 11's tables as input, so it runs unchanged on another chip's tables.
 
 ## Files
 

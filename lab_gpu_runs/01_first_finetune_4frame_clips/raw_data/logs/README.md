@@ -30,7 +30,7 @@ One line per event, times in the lab PC's local time (UTC+4):
 | `STOPPED: ...` | The pipeline stopped itself (every run crashed, or no usable data) |
 | `ALL DONE <time>` | Every planned epoch finished |
 
-The `FAILED` lines of 19 Nov (epochs 2–200 in about an hour) are the first start, when every training start was rejected by a setting MLVC does not support without `torch.compile`; nothing was trained then. The first real training (v1) starts after `data ready 11/20/2026 21:21:00`; the `STOPPED` line of 22 Nov 18:04 is a script error, fixed within minutes (a variable named `$r` overwrote `$R`, PowerShell ignores case); Queue A starts at `start 11/22/2026 18:08:14`.
+The `FAILED` lines of 19 Nov (epochs 2–200 in about an hour) are the first start, when every training start was rejected by a setting MLVC does not support without `torch.compile`; nothing was trained then. The first real training (v1) starts after `data ready 11/20/2026 21:21:00`; the `STOPPED` line of 22 Nov 6:04 pm is a script error, fixed within minutes (a variable named `$r` overwrote `$R`, PowerShell ignores case); Queue A starts at `start 11/22/2026 18:08:14`.
 
 ## `prep.txt`
 

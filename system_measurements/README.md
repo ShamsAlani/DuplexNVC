@@ -1,6 +1,6 @@
 # System measurements: what we measured after the baseline report
 
-The [`baseline/`](../baseline/) holds the twelve experiments of our submitted baseline report. This folder holds the measurements of the duplex system that we made after it, following the plan to 3 December. They measure MLVC as released (nothing in the codec is changed here), on the same MacBook Pro (M4 Pro, 24 GB, macOS 26.6.2, libmlvc `eb5d60a`), with the baseline's program, clips, metrics and [quiet mode](../baseline/README.md#quiet-mode). Our changes to MLVC are elsewhere: its coding algorithm in [`algorithm_enhancements/`](../algorithm_enhancements/), its network in [`lab_gpu_runs/`](../lab_gpu_runs/).
+The [`baseline/`](../baseline/) holds the twelve baseline experiments. This folder holds the measurements of the duplex system that we made after them. They measure MLVC as released (nothing in the codec is changed here), on the same MacBook Pro (M4 Pro, 24 GB, macOS 26.6.2, libmlvc `eb5d60a`), with the baseline's program, clips, metrics and [quiet mode](../baseline/README.md#quiet-mode). Our changes to MLVC are elsewhere: its coding algorithm in [`algorithm_enhancements/`](../algorithm_enhancements/), its network in [`lab_gpu_runs/`](../lab_gpu_runs/).
 
 ## Measurements
 

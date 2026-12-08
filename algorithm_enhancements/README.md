@@ -1,4 +1,4 @@
-# Algorithm Enhancements (C5): changing how MLVC codes the video
+# Algorithm Enhancements: changing how MLVC codes the video
 
 The [`baseline/`](../baseline/) measures MLVC as Microsoft released it: which setting runs, where, how fast, at what energy and quality. This folder holds our **changes to MLVC's coding algorithm**: its reference structure (which frames later frames are predicted from), when it restarts from a key frame, and how many bits each frame gets. MLVC fixes all of these as content-blind defaults (an I-frame every 64 frames, LTRs on a fixed schedule or not at all, one QP for every frame) and its paper never compares them with alternatives. Our Algorithm Enhancements make them depend on the content, on the frame's role and on the hardware the other side decodes on.
 
@@ -8,7 +8,7 @@ Every enhancement is measured on the same MacBook Pro (M4 Pro) as the baseline, 
 
 ## The enhancements
 
-| Folder | Enhancement | Question | Status | Answer so far |
+| Folder | Enhancement | Question | Status | Answer |
 |---|---|---|---|---|
 | [`A0_libmlvc_check/`](A0_libmlvc_check/) | **A0:** libmlvc check | Do forced key frames, external LTR marking and recovery, and a per-frame QP do exactly what is asked, frame by frame? | Done (25 Nov) | **Yes, all three, on every frame**; the decoder sees the same structure on the NE and the GPU. One rule: recovering from an older LTR invalidates every newer one, so a slot must be re-marked after it |
 | [`A1_keyframe_qp/`](A1_keyframe_qp/) | **A1:** more bits for key frames and LTR frames, **with E4 A1 inside the drift bound**: A1 inside A2's bound, A1 on MLVC-S | Does a lower QP on the frames every later frame depends on save bits? | Done (22 and 24 Nov) | **I-frames −8 saves 1.2 % (B\*) to 2.6 % (MLVC-S 540p)** on coded PSNR and ≈ 6 % on face LPIPS; a lower QP on LTR frames never helps; inside A2's bound the I-frame offset wins back a fifth of its cost |
@@ -17,7 +17,7 @@ Every enhancement is measured on the same MacBook Pro (M4 Pro) as the baseline, 
 | [`E3_A4_loss_recovery/`](E3_A4_loss_recovery/) | **E3:** recovery from packet loss; **A4:** content-adaptive long-term references | On a loss report: wait for the next I-frame, force one, or recover from an LTR? Mark LTRs when the content settles instead of every 16 frames? | Done (26 Nov) | **Recover from an LTR:** the quality of a forced I-frame (+3–5 dB over waiting at 1 % loss, +10–11 dB at 5 %) for 36–53 % of its extra bits; **A4 does not help** (< 0.2 dB either way), so MLVC's schedule stays |
 | [`E6_A2_on_all_VCD_clips/`](E6_A2_on_all_VCD_clips/) | **E6:** A2 on all VCD clips | Does A2's bound cost the same on the whole VCD set (95 % confidence intervals)? | Done (26–28 Nov, all 160 clips) | **LTR recovery every 32 costs +9.0 % on MLVC-S 540p and +25.1 % on B\* over all 160 clips** (20 evaluation clips: +9.7 % and +36.9 %); worst frame per clip 43.9 ± 0.9 → 47.9 ± 0.6 dB on MLVC-S 540p |
 
-## What this means for the controller so far
+## What this means for the controller
 
 - **A2 is the central enhancement:** a decoder on another processor (or another laptop) needs a bound, and LTR recovery every 32 frames is the cheapest one on MLVC-S. At the start of a call the two laptops exchange their chip and decoder placement, and each sender uses the bound for that pairing (tested in the real calls, E2).
 - **A1 is a free addition:** −8 on every I-frame, also inside the bound.
