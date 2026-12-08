@@ -15,3 +15,5 @@ __pycache__/
 *.synctex.gz
 # the before/after demo videos are kept in the repository
 !demo/before_after/results/*.mp4
+# the two demo videos shown in the final slides
+!demo/*.mp4

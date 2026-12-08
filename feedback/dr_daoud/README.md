@@ -143,7 +143,7 @@ For each point: what he said, what he asked us to do, and how we addressed it. T
 
 **What he asked us to do:** Resource allocation as the main thread, batching set aside, poster faces as a limitation.
 
-**How we addressed it** ✅ The plan was updated on 29 Nov, and the survey ([`reports/DuplexNVC_Survey.pdf`](../../reports/DuplexNVC_Survey.pdf), 8 Dec) and the final report follow it: resource allocation is the main thread (the task graph, placement and scheduling), they explain why the frames of one direction cannot be batched, and the final report lists poster faces among its limitations.
+**How we addressed it** ✅ The plan was updated on 29 Nov, and the survey ([`parallel_course_submissions/DuplexNVC_Survey.pdf`](../../parallel_course_submissions/DuplexNVC_Survey.pdf), 8 Dec) and the final report follow it: resource allocation is the main thread (the task graph, placement and scheduling), they explain why the frames of one direction cannot be batched, and the final report lists poster faces among its limitations.
 
 ## 15. The core path
 

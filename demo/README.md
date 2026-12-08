@@ -1,10 +1,23 @@
 # demo/
 
-Two demos: `demo.mov`, described below, and the before/after demo in [`before_after/`](before_after/), where the same recorded calls are coded by the baseline B\* (full MLVC at 360p) on the left and by DuplexNVC on the right, with the number of participants the controller counts. The final slides use two of its videos.
+Two demos: `demo.mov`, described below, and the before/after demo in [`before_after/`](before_after/), where the same recorded calls are coded by the baseline B\* (full MLVC at 360p) on the left and by DuplexNVC on the right, with the number of participants the controller counts. The final slides use two of its videos, described first.
+
+## The two videos in the final slides
+
+The demo slide of both final presentations plays two videos from the before/after demo, kept in this folder. Each is 10 s (300 frames, 30 fps) of one of our own recorded calls, coded twice and shown side by side at the same size: on the left the baseline B\* (full MLVC at 360p), on the right DuplexNVC, whose controller watches the faces and chooses MLVC-S 540p or 720p. The labels give each side's setting and bitrate, and the top-right label on the right the number of participants the controller counts. Both calls ran with 0 dropped frames and 0 decode failures.
+
+| Video | What happens | What it shows |
+|---|---|---|
+| [`DuplexNVC_demo_someone_joins.mp4`](DuplexNVC_demo_someone_joins.mp4) | One person is talking; a second person sits down next to her and joins the call | The baseline at 94 kbps against DuplexNVC at MLVC-S 540p and 238 kbps. The new face is detected at 5.0 s and counted as a participant at 5.7 s. Both faces are large, so 540p is enough and the setting does not switch |
+| [`DuplexNVC_demo_someone_walks_past.mp4`](DuplexNVC_demo_someone_walks_past.mp4) | Someone walks past behind the speaker | The baseline at 92 kbps against DuplexNVC at MLVC-S 540p and 224 kbps. The passer-by's face is detected from 4.0 to 5.7 s, but the count stays at 1: the seat rule counts only a face that stays in view, so the controller is not fooled |
+
+They are the same files as `rcjoin_before_after.mp4` and `rcwalk_before_after.mp4` in [`before_after/results/`](before_after/results/). How they were made, the third clip (`px7ppl`, a seven-person meeting where the controller switches between 540p and 720p) and the controller's logs are in [`before_after/`](before_after/).
+
+## demo.mov
 
 `demo.mov` (9 s) shows **MLVC-S**, the smaller MLVC model, compressing a talking-head video on the project laptop (MacBook Pro, Apple M4 Pro) and rebuilding it, with the original and the decoded video played side by side.
 
-## What it shows
+### What it shows
 
 | Side | Content |
 |---|---|
@@ -24,7 +37,7 @@ The window title reads `LEFT: original (222 MB) | RIGHT: MLVC-S decoded (543 KB)
 
 Most of the clip codes at high quality. The lowest-scoring frames fall in a fast-motion segment near the end of the clip, where the perceptual model blurs motion slightly; this is expected of a model trained to look good to people rather than to maximise PSNR.
 
-## Setup
+### Setup
 
 | Item | Value |
 |---|---|
@@ -37,7 +50,7 @@ Most of the clip codes at high quality. The lowest-scoring frames fall in a fast
 
 This is the Phase 1 MLVC-S configuration (540p, QP 22, perceptual weights). It predates the pinned commit `eb5d60a` used for all measurements in [`../baseline/`](../baseline/), which use QP 26 and PSNR weights.
 
-## How it was made
+### How it was made
 
 All commands run in Terminal from `~/Desktop/PVB`, where `libmlvc` is cloned and built and `mlvc` is on the path.
 
@@ -101,7 +114,7 @@ ffmpeg -loglevel error \
   -c:v rawvideo -f nut - | ffplay -loglevel error -window_title "Difference x8" -
 ```
 
-## How it relates to the measurements
+### How it relates to the measurements
 
 - Here the encode and the decode run **one after the other**. A real call needs both **at the same time** on the same chip, which is exactly what `duplex_bench` measures in [`../baseline/`](../baseline/).
 - With both directions at once, MLVC-S at 540p with both networks on the Neural Engine is the most efficient setting we measured (PSNR weights, QP 26): 30 fps both ways with no late frame, slowest frames within about 27 ms of the 33.3 ms deadline, about 45 mJ per frame pair (see [`../baseline/09_placement_experiment/`](../baseline/09_placement_experiment/)).

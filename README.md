@@ -6,7 +6,7 @@ In a video call, every laptop does two jobs at once: it **encodes** its own came
 
 **Team:** Shams Al-Ani, Warda Ul Hasan, Mohammed Alawadhi — American University of Sharjah.
 
-**Reports:** [Literature review](reports/DuplexNVC_Literature_Review.pdf) · [Survey](reports/DuplexNVC_Survey.pdf) · [Phase 2 baseline report](reports/DuplexNVC_Phase2_Baseline_Report.pdf) · [Video course submissions](video_course_submissions/) · [Parallel course submissions](parallel_course_submissions/) · [Demo videos](demo/) · [How to reproduce](REPRODUCE.md)
+**Reports:** [Video course submissions](video_course_submissions/) · [Parallel course submissions](parallel_course_submissions/) · [Demo videos](demo/) · [How to reproduce](REPRODUCE.md)
 
 ---
 
@@ -23,10 +23,9 @@ In a video call, every laptop does two jobs at once: it **encodes** its own came
 | [`controller/`](controller/) | **The participant rule and the controller's behaviour.** Which faces count as people in the call (the seat rule: a face counts once it has settled in one place, so someone walking past never does) and how resolution, model, placement and schedule follow the participants and the energy state, each rule with the measurement it comes from. The seat rule is tested on our call clips in [`controller_data/`](controller_data/). Then the controller itself: run offline (E1, and E1b with every network on the NE), rate, distortion and energy together (RDE), drift-aware placement (D9a), **R0, the final controller inside a live full-duplex runtime**, its runtime tests (D0–D8), experiment 09's placement study repeated with the controller running (the three parallel task placement study), the whole system on a scripted call (D11) and what each part adds (D12) |
 | [`crosschip/`](crosschip/) | **Cross-chip study (C3).** The baseline's key measurements repeated on other Apple Silicon chips and set beside the M4 Pro and the MLVC paper's M3 Pro: Mohammed's M1 (timing, decode drift, contention, energy, and the E2 call program) and Warda's M4 Max (timing, energy, each network on the NE, GPU and CPU at all 7 settings, GPU-encoder 30 fps calls, contention and decoding across chips). One folder and README per chip |
 | [`E2_real_call_test/`](E2_real_call_test/) | **E2 real-call test.** A real call between two laptops over the internet: the call package, and each laptop's side of the sessions |
-| [`video_course_submissions/`](video_course_submissions/) | **Video coding course submissions**: the survey, presentation 1 (PowerPoint), the final report and the final slides (PDF) |
-| [`parallel_course_submissions/`](parallel_course_submissions/) | **Parallel computing course submissions**: the survey, the final report and the final slides (PDF) |
-| [`reports/`](reports/) | Literature review, survey and Phase 2 baseline report (PDF) |
-| [`demo/`](demo/) | Demo videos: MLVC-S encoding and decoding a talking-head clip, original and decoded side by side; and the before/after demo, the baseline B\* against DuplexNVC on two recorded calls ([`demo/before_after/`](demo/before_after/)) |
+| [`video_course_submissions/`](video_course_submissions/) | **Video coding course submissions**: the survey, presentation 1 (PowerPoint), the final report (PDF) and the final slides (PowerPoint, with the demo videos) |
+| [`parallel_course_submissions/`](parallel_course_submissions/) | **Parallel computing course submissions**: the literature review, the survey, the Phase 2 baseline report, the final report (PDF) and the final slides (PowerPoint, with the demo videos) |
+| [`demo/`](demo/) | Demo videos: MLVC-S encoding and decoding a talking-head clip, original and decoded side by side; and the before/after demo, the baseline B\* against DuplexNVC on recorded calls ([`demo/before_after/`](demo/before_after/)), including the two videos shown in the final slides |
 | [`REPRODUCE.md`](REPRODUCE.md) | How to rerun everything and rebuild every result |
 
 The baseline took about **74 hours** of measurement (≈ 5.3 h for the core baseline B\*, ≈ 24 h for the processor, model conversion and placement experiments, including one run of 21.4 hours, ≈ 10.7 h for quality and energy at every setting and QP, ≈ 33 h for correctness and drift of every encoder/decoder pair together with the A2 drift bounds, and ≈ 1 h for contention), every timed run in the same fixed **quiet mode** (below). The system measurements after it took about 6.6 hours, the other Algorithm Enhancements about 3 hours; runs that were set aside and repeated are described in each experiment's README.
@@ -328,10 +327,11 @@ DuplexNVC/
 │   ├── package/                       the call package (programs, scripts) and its README
 │   ├── m4max_warda/                   the M4 Max side of the first sessions (2 Dec)
 │   └── m1_mohammed/                   the M1 side of the first sessions (2 Dec)
-├── video_course_submissions/          video coding course: survey, presentation 1, final report, final slides (PDF)
-├── parallel_course_submissions/       parallel computing course: survey, final report, final slides (PDF)
-├── reports/                           literature review, survey and Phase 2 baseline report (PDF)
+├── video_course_submissions/          video coding course: survey, presentation 1, final report, final slides (PowerPoint)
+├── parallel_course_submissions/       parallel computing course: literature review, survey, Phase 2 baseline report, final report, final slides
 └── demo/                              demo videos
+    ├── DuplexNVC_demo_someone_joins.mp4       the two demo videos in the final slides: someone joins,
+    ├── DuplexNVC_demo_someone_walks_past.mp4  and someone walks past (B* left, DuplexNVC right)
     ├── demo.mov                       MLVC-S encoding and decoding on the M4 Pro
     └── before_after/                  B* against DuplexNVC on two recorded calls: scripts, videos, the controller's decisions
 ```
