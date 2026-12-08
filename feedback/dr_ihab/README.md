@@ -1,6 +1,6 @@
-# Feedback from Dr. Ihab and Hanan: action items
+# Feedback from Dr. Ihab and Mr. Hannan: action items
 
-**Feedback from:** Dr. Ihab (17 November 2026) and Hanan, who collaborated with us on the research perspective of the project.
+**Feedback from:** Dr. Ihab (17 November 2026) and Mr. Hannan, who collaborated with us on the research perspective of the project.
 **Status updated:** 8 December 2026 (final report v9).
 
 For each point this page gives the feedback and what we did about it, with the results and the folder in this repository that holds them.
@@ -19,7 +19,7 @@ For each point this page gives the feedback and what we did about it, with the r
 | 8 | [Clear answers on how resolution works](#8-clear-answers-on-how-resolution-works) | Dr. Ihab | ✅ |
 | 9 | [A platform section](#9-a-platform-section) | Dr. Ihab | ✅ |
 | 10 | [Ride the novelty](#10-ride-the-novelty) | Dr. Ihab | ✅ |
-| 11 | [Rate–distortion–energy comparison and more than one device](#11-ratedistortionenergy-comparison-and-more-than-one-device) | Hanan | ✅ |
+| 11 | [Rate–distortion–energy comparison and more than one device](#11-ratedistortionenergy-comparison-and-more-than-one-device) | Mr. Hannan | ✅ |
 
 ---
 
@@ -220,7 +220,7 @@ The first study of the new MLVC codec in a two-way call.
 
 ## 11. Rate–distortion–energy comparison and more than one device
 
-Hanan collaborated with us on putting the work into a research perspective. His feedback had three parts.
+Mr. Hannan collaborated with us on putting the work into a research perspective. His feedback had three parts.
 
 ### 11a. A fair rate–distortion–energy comparison
 
