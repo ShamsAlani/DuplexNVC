@@ -26,13 +26,13 @@ This is a real call between the MacBook Pro M4 Pro and the MacBook Air M1 over Z
 
 ## Results (M1 side, median of 3 calls per arm)
 
-| Arm | Send late | Recv late | e2e p50 / p99 (ms) | Lost | kbps out / in | Energy (mJ per frame pair, powermetrics) |
-|---|---|---|---|---|---|---|
-| bstar | 0.35 % | 0.17 % | 17.6 / 32.3 | 0 | 120 / 120 | 110.9 |
-| s540a1 | 0.17 % | 0.00 % | 14.9 / 23.5 | 0 | 428 / 368 | 75.3 |
-| controller | 0.35 % | 0.86 % | 19.2 / 32.3 | 0 | 592 / 528 | 178.2 |
-| s720g_a2on | 0.23 % | 0.86 % | 20.8 / 32.1 | 0 | 428 / 656 | 131.5 |
-| s720g_a2off | 0.12 % | 12.95 % | 21.7 / 1108.1 | 3 | 428 / 544 | 131.7 |
+| Arm | Send late | Recv late | Lost | kbps out / in | Energy (mJ per frame pair, powermetrics) |
+|---|---|---|---|---|---|
+| bstar | 0.35 % | 0.17 % | 0 | 120 / 120 | 110.9 |
+| s540a1 | 0.17 % | 0.00 % | 0 | 428 / 368 | 75.3 |
+| controller | 0.35 % | 0.86 % | 0 | 592 / 528 | 178.2 |
+| s720g_a2on | 0.23 % | 0.86 % | 0 | 428 / 656 | 131.5 |
+| s720g_a2off | 0.12 % | 12.95 % | 3 | 428 / 544 | 131.7 |
 
 ### What it shows
 
