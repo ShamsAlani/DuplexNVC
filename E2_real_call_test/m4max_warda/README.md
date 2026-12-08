@@ -1,6 +1,6 @@
 # E2 real-call test: M4 Max side (Warda), 2 Dec 2026
 
-Real call between Shams's MacBook Pro M4 Pro and Warda's MacBook Pro 16-inch M4 Max (Mac16,5, 64 GB, macOS 26.3) over ZeroTier, running R0 (the final controller). Design, arms and file layout: see the E2 README in `phase2/e2` (installed by `install_e2.sh`).
+Real call between Shams's MacBook Pro M4 Pro and Warda's MacBook Pro 16-inch M4 Max (Mac16,5, 64 GB, macOS 26.3) over ZeroTier, running R0 (the final controller). Design, arms and file layout: in the package's own README, installed on each laptop by `install_e2.sh`; [`../package/`](../package/) keeps the first version of the package.
 
 **This folder:** `E2_results_max_02Dec_0152.zip`, the M4 Max end of the run (start 1:12 am +04, end 1:52 am). The bitstreams (`outgoing.*`, `received.*`) are not in the zip; they stay on the M4 Max in `phase2/e2/calls`.
 

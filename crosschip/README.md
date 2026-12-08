@@ -9,6 +9,10 @@ The cross-chip study: the key baseline measurements repeated on other Apple Sili
 
 Each step folder has the baseline's layout: `scripts/`, `raw_data/` (run records and console logs, no video), `results/` (tables) and a README with the question, what was run, the files and the results.
 
+<p align="center"><img src="../figures/fig_NE_time_per_chip.png" width="520" alt="Time of one network on the NE on each chip: M3 Pro (MLVC paper), M4 Pro, M4 Max and M1"></p>
+
+*The time of one network on the NE (mean of encoder and decoder) on each chip. The M4 Pro and the M4 Max are equal at every setting, although the M4 Max has twice the bandwidth. The M1 ran B\*. From the final report (Fig. 14).*
+
 ## Status
 
 | Chip | Done | Headline |

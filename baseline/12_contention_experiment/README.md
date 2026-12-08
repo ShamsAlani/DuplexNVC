@@ -63,6 +63,10 @@ Cross-checks: the encoder alone at 0 % (5.86 ms) matches experiment 07 (5.85 ms)
 
 **Same test on the M1** (cross-chip study, 20 Nov, 4 threads, peak 58 GB/s): encoder alone 9.49 → 11.27 ms at 0 → 75 % (+18.8 %); B\* send call 17.55 → 11.34 ms at 25 % load, late frames 3.97 % → 0 %.
 
+![Contention test on three chips: (a) encoder slowdown under memory load, (b) the paced B* send call under load](../../figures/fig_contention_three_chips.png)
+
+*The same test on the M1, the M4 Pro and the M4 Max (the M1 and M4 Max runs are in [`../../crosschip/`](../../crosschip/)). (a) The load slows the encoder by about 4 % on the M4 chips and by 19 % on the M1. (b) It makes the paced call faster, because it keeps the clocks up between frames. From the final report (Fig. 7).*
+
 ## Conclusion
 
 1. **Memory bandwidth does not limit the NE on the M4 Pro.** With 217 GB/s of competing traffic (80 % of the chip's peak), the encoder alone slows by only **4.4 %** (network time 5.57 → 5.79 ms). On the M1 the same test slows it by 18.8 %: the older chip's smaller memory system matters more, but on both chips memory is at most a secondary limit. The near-serial sharing of the NE (S = 1.11) therefore comes from the NE running the two networks largely one after the other, not from memory. A faster NE, not more bandwidth, is what would let two networks overlap.

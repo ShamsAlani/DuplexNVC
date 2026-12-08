@@ -78,6 +78,10 @@ A change in the number of participants, or in the furthest participant's size gr
 
 ## 2. Controller behaviour
 
+<p align="center"><img src="../figures/fig_controller_decision.png" width="600" alt="How the DuplexNVC controller decides: peer agreement, read the content, seat rule, energy cap, content need, timing guard, apply"></p>
+
+*The order in which the final controller decides, as R0 runs it ([`R0_DuplexNVC_runtime/code/`](R0_DuplexNVC_runtime/code/)). From the final report (Fig. 8).*
+
 ### What the controller reads and decides
 
 | Reads | Decides |

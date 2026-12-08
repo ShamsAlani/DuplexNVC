@@ -92,6 +92,10 @@ Does A1 (−8 QP on I-frames) cost time or energy inside R0, and does R0 produce
 | | **offset2** | **0.0 / 0.0 %** | **22.4 / 22.4** | 111.1 | 119.4 |
 | | keepwarm | 0.1 / 0.0 % | 32.5 / 32.1 | 150.0 | 196.6 |
 
+![D6 NE-scheduling test: p99 time per frame of the slower direction under five schedules](../../figures/fig_D6_NE_schedule.png)
+
+*The p99 of the slower direction (the larger of send and receive) per schedule, from [`D6_NE_scheduling_test/results/summary.csv`](D6_NE_scheduling_test/results/summary.csv).*
+
 offset2 has no late frames on any setting, the lowest p99 on all three (5–12 ms below shared), and energy within ±0.6 mJ of shared (2.3 mJ lower on B\*). keepwarm costs 40–80 mJ more on every setting.
 
 ## D4 controller-priority test: the controller thread's priority ([`D4_controller_priority_test/`](D4_controller_priority_test/))

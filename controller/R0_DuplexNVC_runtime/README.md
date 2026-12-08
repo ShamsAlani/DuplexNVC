@@ -50,6 +50,10 @@ Log: [`raw_data/logs/out_r0_selftest.txt`](raw_data/logs/out_r0_selftest.txt).
 
 ## What runs
 
+![Two frames of a call as R0 runs them: send tasks S1–S6, receive tasks R1–R5 and controller tasks C1–C7](../../figures/fig_task_dependency_two_frames.png)
+
+*Two frames of a call as R0 runs them, with the reference chains, the data the controller reads and the switch at the next key frame. From the final report (Fig. 3).*
+
 | Part | Tasks | Notes |
 |---|---|---|
 | Send pipeline | S1 read the next camera frame of a recorded clip (in memory, or mapped from disk with `--input-mmap`), paced at 30 fps · S2 downscale to the current setting's size (vImage, Lanczos) or take the prescaled frame · S3 pre-process · S4 encoder network · S5 entropy coding · S6 send (UDP, or the local receive pipeline) | Frames the encoder cannot start on time are dropped, as in `duplex_bench` |

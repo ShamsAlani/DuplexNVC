@@ -88,6 +88,10 @@ All settings: worst frames 21–38 dB; means 46–52 dB (`results/drift.csv`).
 | MLVC-S 1080p | +5.60 | +17.55 | +5.46 | −0.14 | +9.47 | +12.14 | +4.86 | +3.69 |
 | Full MLVC 1080p | +7.50 | +19.63 | +6.37 | −0.56 | +9.30 | +14.28 | +5.17 | +6.39 |
 
+![Extra bits when a full MLVC stream encoded on the NE is decoded on the GPU or the CPU, per resolution](../../figures/fig_drift_cost_mismatched_pairs.png)
+
+*NE → GPU and NE → CPU for full MLVC at each resolution, from the table above (also in the final slides).*
+
 **No mismatched pair of any setting stays within the limit.** GPU → GPU stays within 0.6 points; CPU → CPU costs 2–6 % because the CPU encoder itself codes slightly less efficiently.
 
 **Multi-person clips** (11 clips, default structure; `results/multi_person/`): deterministic and without failures as on VCD, but drift is larger. Mean drift is 2–5 dB lower (worse) from frame 16 on, and the mismatched pairs cost about **twice the bitrate**:

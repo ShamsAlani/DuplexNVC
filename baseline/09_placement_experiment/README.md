@@ -76,6 +76,14 @@ Columns of `table_feasible.csv`: `t_enc_ms`, `t_dec_ms` alone on the unit; `T_tu
 
 **The 720p question.** Full MLVC at 720p needs 44.6 ms per pair when its networks take turns on the NE, so it would need a speedup of 44.6 / 33.3 ≈ 1.34 over taking turns; the best placement reaches 1.08 (NE–NE), and the splits only 0.97–0.99 because the GPU half is twice as slow. Full MLVC 720p is therefore 15 fps only. MLVC-S 720p meets 30 fps in three placements (NE–GPU, GPU–NE, GPU–GPU).
 
+<p align="center"><img src="../../figures/fig_energy_per_setting.png" width="520" alt="Energy of each setting on the M4 Pro: both networks on the NE against the encoder on the GPU"></p>
+
+*Energy per frame pair of every setting, paced. Purple: both networks on the NE (the first three with the half-period decoder offset of the D6 NE-scheduling test). Green: the encoder on the GPU, at 2.8–4.0× the energy. From the final report (Fig. 4).*
+
+<p align="center"><img src="../../figures/fig_speedup_predicted_vs_measured.png" width="520" alt="Predicted against measured speedup over taking turns on the NE, for every placement"></p>
+
+*The speedup over taking turns on the NE, predicted from the network times alone (the final report's Eqs. (1) and (2)), against the speedup measured here. Placements on two different processors lie on the diagonal or just below it. Placements on one unit lie above it, because that unit overlaps its two networks slightly. From the final report (Fig. 10).*
+
 ## Conclusion
 
 1. **Both networks on the NE is the cheapest placement wherever it keeps up** — 3–7× cheaper than any placement using the GPU — **but it is the first to fail as the load grows:** full MLVC 540p (6.0 % late) and MLVC-S 720p (3.3 % late) miss 30 fps although their unpaced time per pair (21.7 and 15.1 ms) is well under the frame time. Paced calls take about twice as long and the two directions queue on one unit.
