@@ -2,6 +2,8 @@
 
 **Question.** Does the whole pipeline work before any data is collected: no call fails, Core ML places both networks on the Neural Engine (NE), every run ends on its own, and paced runs keep 30 fps?
 
+**Answer.** Yes: both models run end to end with every network on the NE and no failed call. The runs also showed that the program must warm up before its clock starts, and exposed a bug (unpaced runs never ended) that was fixed before the baseline.
+
 **What was run.** Every mode of the measurement program (`alone-enc`, `alone-dec`, `turns`, `duplex`, unpaced and paced) once for 10 s:
 - MLVC-S at 540p, QP 22 (the Phase 1 configuration);
 - full MLVC at 360p, QP 26 (the baseline B\* configuration).

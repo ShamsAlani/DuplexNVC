@@ -1,11 +1,11 @@
 # Runtime tests with R0, the DuplexNVC runtime (1 and 3 Dec 2026)
 
-Seven experiments run with R0 ([`../R0_DuplexNVC_runtime/`](../R0_DuplexNVC_runtime/)) in one unattended batch on the MacBook Pro M4 Pro (macOS 26.6.2, on AC, quiet mode): 299 timed calls, **0 decode failures in every run**. They measure the choices the controller leaves open: how the encoder and decoder share the Neural Engine, the controller thread's priority, where and how often faces are detected, which models stay loaded, and the time each task takes on every placement that reaches 30 fps. Two more were run with the final R0 in the night of 3 Dec: the GPU-gap rerun and D8 (A1 inside the live runtime); D11, the end-to-end call of the same night, is in [`../D11_end_to_end_call_test/`](../D11_end_to_end_call_test/).
+Seven experiments run with R0 ([`../R0_DuplexNVC_runtime/`](../R0_DuplexNVC_runtime/)) in one unattended batch on the MacBook Pro M4 Pro (macOS 26.6.2, on AC, quiet mode): 299 timed calls, **0 decode failures in every run**. They measure the choices the controller leaves open: how the encoder and decoder share the Neural Engine, the controller thread's priority, where and how often faces are detected, which models stay loaded, and the time each task takes on every placement that reaches 30 fps. Two more were run with the final R0 in the night of 3 Dec: the GPU energy check rerun and D8 (A1 inside the live runtime); D11, the end-to-end call of the same night, is in [`../D11_end_to_end_call_test/`](../D11_end_to_end_call_test/).
 
 **Method (every timed run):** paced 30 fps duplex call of 60 s, then 60 s rest. 3 runs per arm (5 for D0), arms interleaved in rounds, first 64 frames of each direction discarded. Each experiment records its own 120 s idle. Energy is measured two ways at once, both above idle, per frame pair:
 
 - `pm_mJ`: the baseline's method (exp 06), powermetrics CPU + GPU + ANE over the steady window.
-- `chip_mJ`: E1's method, the chip's energy counters (CPU + GPU + ANE + DRAM) over the last 49 s. The GPU is counted once, from the `GPU Energy` channel (corrected 2 Dec 2026, see the GPU energy gap).
+- `chip_mJ`: E1's method, the chip's energy counters (CPU + GPU + ANE + DRAM) over the last 49 s. The GPU is counted once, from the `GPU Energy` channel (corrected 2 Dec 2026, see the GPU energy check below).
 
 All values below are medians over runs. Measured values only, no targets.
 
@@ -173,7 +173,7 @@ The 23 placements that reached 30 fps in exp 09, each with the encoder and decod
 
 The other 16 placements are in `placements.csv`.
 
-- **Energy:** NE and CPU placements match exp 09 within a few percent. Placements that use the GPU differ more from run to run, as the GPU gap above shows for powermetrics.
+- **Energy:** NE and CPU placements match exp 09 within a few percent. Placements that use the GPU differ more from run to run, as the GPU energy check above shows for powermetrics.
 - **S:** measured S ranges from 1.1 to 1.9. Here S is measured inside one paced call from per-task times, and exp 09 measured it differently. The NE–NE placements show 1.4–1.5, against exp 09's 1.1.
 
 ## Files
@@ -188,6 +188,6 @@ The other 16 placements are in `placements.csv`.
 | `scripts/n1_tables.py` | Every table here. It reads `phase2/<experiment>/`; gunzip the `.csv.gz` files first |
 | `logs/out_n1_runs.txt` | The console log of the whole batch |
 | `logs/thermal.csv` | Thermal state through the batch |
-| `scripts/night/` | The night of 3 Dec (GPU-gap rerun, D8, D11, D12) and the battery block: `night` (the runs), `night_tables.py` (the tables of the GPU-gap rerun, D8 and D11), `d11_call.py` (the scripted call), `night_bat.py` (battery logger), `d12_*.py` (D12). On the Mac they ran from one folder that also held `n1_tables.py` (`../n1_tables.py` here) and E1b's `e1b_decide.py` |
+| `scripts/night/` | The night of 3 Dec (GPU energy check rerun, D8, D11, D12) and the battery block: `night` (the runs), `night_tables.py` (the tables of the GPU energy check rerun, D8 and D11), `d11_call.py` (the scripted call), `night_bat.py` (battery logger), `d12_*.py` (D12). On the Mac they ran from one folder that also held `n1_tables.py` (`../n1_tables.py` here) and E1b's `e1b_decide.py` |
 | `logs/out_night.txt` | The console log of the night of 3 Dec (its check, then every run) and of the battery block that followed (3–4 Dec) |
-| `energy_traces/gpugap2_*`, `energy_traces/d8_*` | The traces of the GPU-gap rerun and D8 (inside: `gpugap2/raw_data/<run>/`, `d8/raw_data/<run>/`)  |
+| `energy_traces/gpugap2_*`, `energy_traces/d8_*` | The traces of the GPU energy check rerun and D8 (inside: `gpugap2/raw_data/<run>/`, `d8/raw_data/<run>/`)  |

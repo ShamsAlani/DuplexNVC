@@ -4,6 +4,8 @@
 
 How small a face the analyzer can find at the call resolution is the other half of Step 7, measured on the Step 8 clips in [`detection_recall/`](../../detection_recall/).
 
+**Answer.** Vision on its default processors, every 15 frames: 0.63 ms and +0.75 mJ (+1 %) per frame pair, with no late frames. Pinning it to the CPU is slower and dearer.
+
 ## What was run
 
 **24 Nov 2026, 8:59–10:01 pm (+04)**, MacBook Pro 14-inch M4 Pro, macOS 26.6.2 (25G83), AC power, quiet mode (Wi-Fi and Bluetooth off, screen at maximum brightness, no other apps), as the first block of the run of Step 6.

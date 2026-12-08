@@ -8,6 +8,8 @@
 - **Sharing against taking turns:** how much faster is sharing the NE (both networks at once) than taking turns, and why?
 - **B\*:** does a real 30 fps two-way call meet every deadline, and with how much margin?
 
+**Answer.** Each network takes about 5.9 ms alone on the NE, and our program matches libmlvc's own tool. Sharing the NE is only 1.11× faster than taking turns (ideal 1.99), because the NE runs the two networks almost one after the other. B\* meets 30 fps with no late frame, with about 4 ms of slack for its slowest frames.
+
 **What was run.** 5 interleaved rounds of the four unpaced modes (60 s each, 60 s rest); 5 paced duplex runs of 60 s (= B\*); 3 paced taking-turns runs for reference; 3 runs of `mlvc benchmark` with one encoder and one decoder stream.
 
 ## How to run
@@ -94,6 +96,8 @@ Each row is prefixed with `send_` (encoder) or `receive_` (decoder).
 - Running both networks at once gains only 11 % of a possible 99 %, because the NE runs them almost one after the other.
 - **Speedup therefore has to come from other processors, smaller models, or scheduling, not from parallelism on the NE.**
 
+![Measured speedup of sharing the NE against the ideal, for MLVC-S 540p and full MLVC 360p](results/fig2_speedup.png)
+
 ### Check against libmlvc's tool
 
 | | 3 runs (about 5,600 frames each) |
@@ -125,6 +129,8 @@ Each row is prefixed with `send_` (encoder) or `receive_` (decoder).
   - **Both streams are due at the same instant**, so one waits for the other (start delay up to 10 ms).
 - Taking turns also meets 30 fps, but its decoder always waits for the encoder, which pushes the receive p99 to 31.1 ms.
 - The two bitrates differ because the incoming clips have more motion and detail.
+
+![Mean call time and due-to-done p95 and p99 of B* and of taking turns, against the 33.3 ms deadline](results/fig3_paced_latency.png)
 
 ## Conclusion
 

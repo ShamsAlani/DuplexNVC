@@ -2,6 +2,8 @@
 
 **Question.** When the decoder runs on a different processor than the encoder (or on another laptop), its picture drifts away from the encoder's reconstruction, and the drift grows until the next I-frame ([`baseline/11`](../../baseline/11_correctness_drift_experiment/): worst frames 21–38 dB, +3–20 % in bitrate). Two ways to stop it sooner: (a) a shorter I-frame period (32 or 16 instead of 64), or (b) libmlvc's *LTR proactive recovery*, which predicts a frame from an older long-term reference (LTR) every 32 or 16 frames instead of from the previous frame. **Which bound limits the worst drift for the fewest bits, for each setting?** The answer is the per-placement drift bound of DuplexNVC's central contribution (drift-aware, peer-agreed placement): each sender uses the bound for the decoder it is talking to.
 
+**Answer.** LTR recovery every 32 frames. It lifts the worst frame about as high as an I-frame every 32 frames does (36–41 dB) at all seven settings, for about a quarter of the bits on MLVC-S (+8.7–9.7 % against +31–44 %) and about 70 % on full MLVC.
+
 ## What was run
 
 A2 ran inside baseline experiment 11 ([`baseline/11_correctness_drift_experiment`](../../baseline/11_correctness_drift_experiment/)), because it needs exactly the same 9 encoder → decoder pairs, on a MacBook Pro 14-inch M4 Pro, macOS 26.6.2, libmlvc `eb5d60a`, normal use (quality only):

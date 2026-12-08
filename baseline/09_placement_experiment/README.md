@@ -2,6 +2,8 @@
 
 **Question.** For each of the seven model/resolution settings, and each assignment of the encoder and the decoder to the NE, GPU and CPU: does a two-way call meet 30 fps (or at least 15 fps), with how much margin, and at what energy?
 
+**Answer.** 23 of 38 combinations meet 30 fps, 9 only 15 fps and 6 neither. Both networks on the NE is the cheapest placement wherever it keeps up (3–7× cheaper than any placement using the GPU). With the library's schedule, full MLVC 540p and MLVC-S 720p need the encoder on the GPU, at 3.1–3.6× the energy (with the half-period decoder offset found later, D6, they reach 30 fps on the NE alone). MLVC-S 540p NE–NE is the most efficient setting measured (45 mJ per frame pair).
+
 **What was run.** One resumable script, **584 runs in 21.4 hours** (1,283 minutes, 13 Nov 1:07 am – 10:31 pm), in quiet mode:
 
 | Part | Runs | What |
@@ -87,7 +89,7 @@ Columns of `table_feasible.csv`: `t_enc_ms`, `t_dec_ms` alone on the unit; `T_tu
 ## Conclusion
 
 1. **Both networks on the NE is the cheapest placement wherever it keeps up** — 3–7× cheaper than any placement using the GPU — **but it is the first to fail as the load grows:** full MLVC 540p (6.0 % late) and MLVC-S 720p (3.3 % late) miss 30 fps although their unpaced time per pair (21.7 and 15.1 ms) is well under the frame time. Paced calls take about twice as long and the two directions queue on one unit.
-2. **Moving the encoder to the GPU fixes both,** at 3.1–3.6× the energy of NE–NE. Keep the **decoder** on the NE: off the NE it drifts (`04_correctness_experiment`).
+2. **Moving the encoder to the GPU fixes both,** at 3.1–3.6× the energy of NE–NE. Keep the **decoder** on the NE: off the NE it drifts (`04_correctness_experiment`). Experiment 11 later showed that this split drifts as well: a GPU encoder with an NE decoder costs +4.0–4.4 % in bits.
 3. **NE + GPU really run in parallel** (S 1.34–1.67), unlike two networks on one unit (S 1.05–1.22). Both networks on the GPU is never the best choice.
 4. **At 30 fps every feasible setting keeps p99 within 24–31 ms:** higher quality is paid for in frame rate, energy or bitrate, not latency.
 5. **For full MLVC:** 360p NE–NE is the best placement but 360p is too low a resolution (`05_quality_experiment`); at 540p NE–NE is no longer the best and GPU–NE becomes best, at ≈ 10× the energy of B\*; above 540p full MLVC does not reach 30 fps on this laptop.

@@ -4,6 +4,8 @@
 - How many bits does full MLVC at 360p save against the hardware HEVC encoder in today's laptops (BD-rate)?
 - What quality does it reach at QP 16, 24, 32 and 40, measured at the coded size, at the size the viewer sees (upscaled to a 1080p screen), and on faces?
 
+**Answer.** Full MLVC at 360p needs 31 % fewer bits than hardware HEVC for the same luma PSNR (41 % on YUV). On the screen, upscaling 360p to 1080p costs 4–6 dB from QP 32 to QP 16, more than the coding itself, so resolution is the stronger lever.
+
 **What was run.**
 - **BD-rate set:** `mlvc validate` on `libmlvc`'s three 3 s VCD `s1` validation clips, against the bundled Intel hardware HEVC anchor.
 - **Evaluation set:** 40 VCD `s1` talking-head clips split at random (seed 694) into 20 calibration and 20 evaluation clips, the four timing clips forced into calibration; every evaluation clip encoded and decoded at QP 16/24/32/40 on the NE. Coded PSNR against the 360p input; display PSNR after Lanczos upscaling to 1920×1080 against the 1080p original; face PSNR and LPIPS (AlexNet) inside Apple Vision face boxes on every 10th frame.
@@ -63,9 +65,13 @@ The scripts were renamed from short names to descriptive ones after the runs; th
 
 **Reading.**
 - MLVC compresses far better than hardware HEVC.
-- At the size the viewer sees, the 360p resolution costs 4–6 dB, more than the coding does.
+- At the size the viewer sees, the 360p resolution costs 4–6 dB from QP 32 to QP 16 (coded against display PSNR-Y: 3.9, 5.4 and 6.4 dB; 2.6 dB at QP 40), more than the coding does.
 - Going from QP 24 to 32 at the display size costs only 1.7 dB, so extra bits buy little and resolution is the stronger lever.
 - Clips `1e8830` and `4d8ffe` stay at about 25 dB on the display at every QP, most likely because of fine texture that 360p cannot represent. `10_E6_rd_evaluation_per_clip.csv` has every clip, together with the number of faces scored and the face height.
+
+![PSNR at the coded size, on the display and on faces, and face LPIPS, against bitrate](results/fig6_rate_distortion.png)
+
+![Every evaluation clip at QP 24: coded, display and face PSNR-Y](results/fig7_per_clip_qp24.png)
 
 ## Conclusion
 

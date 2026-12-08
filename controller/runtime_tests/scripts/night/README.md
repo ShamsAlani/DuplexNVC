@@ -1,4 +1,4 @@
-# The night of 3 Dec (D8, D11, D12, GPU-gap rerun) and the afternoon battery block
+# The night of 3 Dec (D8, D11, D12, GPU energy check rerun) and the afternoon battery block
 
 Everything runs on the M4 Pro. Commands, from `~/Downloads/d/night`:
 

@@ -48,7 +48,7 @@ Run on 24 Nov 2026 on the same M1. 257 faces in 7 windows (masters 720p, so test
 
 - **Every face is found at the call resolution.** The one miss is at 720p: the person walking past in `rcwalk`, a 28 px face (at 360p) in one frame, found at 360p and 540p; a small face near the limit that comes and goes, as in the stock clips.
 - **Faces turned away are found at 360p.** In `rclook` she talks in profile; her face (67–126 px at 360p) is found in all 30 labelled frames at every resolution. So the "looking away is not a false alarm" result of Step 8 also holds on the small frame the analyzer gets.
-- **The person walking past is found at 360p too** (all 4 of her face boxes, 28–37 px). So the analyzer does see her, and the seat rule ([`../controller/`](../controller/)) is what keeps her from being counted.
+- **The person walking past is found at 360p too** (all 4 of her face boxes, 28–37 px). So the analyzer does see her, and Step 8's participant rule (a face counts if it is ≥ 30 % of the largest face, or in view for 2 s) is what keeps her from being counted.
 - **The large-face group** (≥ 128 px at 360p), empty in the stock clips, is now covered: 129 of 129 found.
 
 ## Results: stock clips

@@ -2,6 +2,8 @@
 
 **Question.** A1, A3 and A4 (and E3, recovery from packet loss) steer MLVC frame by frame through three controls of libmlvc's encoder: a **forced key frame** (`EncodeParams.forceIdr`), **external long-term references** (`LtrMode::EXTERNAL`, `MarkNextFrameAsLtr(slot)` to mark a frame, `EncodeParams.useLtrSlotIdx` to predict a frame from a marked one), and a **QP for each frame** (`EncodeParams.qp`). Before results are built on them: does each control do what is asked, on exactly the frames it is asked for, and does the decoder see the same stream structure as the encoder, on the NE and on the GPU?
 
+**Answer.** Yes: all three controls do exactly what is asked on every frame, and the decoder sees the same structure on the NE and the GPU. One rule to design around: recovering from an older LTR invalidates every newer one.
+
 ## What was run
 
 **25 Nov 2026, 4:17–4:21 am (+04)**, MacBook Pro 14-inch M4 Pro, macOS 26.6.2 (25G83), libmlvc `eb5d60a`, normal use (correctness only, nothing timed).

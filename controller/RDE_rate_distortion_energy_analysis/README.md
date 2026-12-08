@@ -88,6 +88,8 @@ B\*'s curve ends at 384 kbps, so it has no values at 400 kbps and above. `eqrate
 | MLVC-S 720p vs MLVC-S 540p | 137 kbps | 247 kbps | 109 kbps | MLVC-S 540p |
 | MLVC-S 720p NE–NE vs GPU–NE | none | none | none | NE–NE at every bitrate |
 
+![Quality at the displayed size against bitrate for every setting, display PSNR-Y, face PSNR-Y and face LPIPS](results/fig_rd_display.png)
+
 ## Answer by bitrate range and metric
 
 **Budget of about 45–65 mJ (B\* or MLVC-S 540p)**
@@ -102,7 +104,7 @@ B\*'s curve ends at 384 kbps, so it has no values at 400 kbps and above. `eqrate
 
 - It beats MLVC-S 540p above about 110 kbps on face LPIPS, above about 140 kbps on display PSNR-Y, and above about 250 kbps on face PSNR-Y. Below those points the cheaper MLVC-S 540p is as good or better.
 - **Cost:** 2.5× the energy of MLVC-S 540p for −14.8 % BD-rate on display PSNR-Y and −13.4 % on face LPIPS, but only −1.5 % on face PSNR-Y.
-- **Frame rate:** experiment 09 labels it "15 fps only" (3.3 % late). E1b measured it with A1 at 0.92 % late, under the 1 % limit.
+- **Frame rate:** experiment 09 labels it "15 fps only" (3.3 % late). E1b measured it with A1 at 0.92 % late, under the 1 % limit. With the half-period decoder offset (the D6 NE-scheduling test, [`../runtime_tests/`](../runtime_tests/)) it has no late frames at 30 fps.
 
 **Larger budgets**
 
@@ -112,7 +114,7 @@ B\*'s curve ends at 384 kbps, so it has no values at 400 kbps and above. `eqrate
 **Trade-offs**
 
 - **Face PSNR-Y favours B\*** up to about 230 kbps. It is the one metric where the larger network at lower resolution wins on BD-rate (+15.7 % for MLVC-S 540p). Display PSNR-Y and face LPIPS favour the higher resolution.
-- **Energy and frame rate.** The 30 fps quality–energy front is MLVC-S 540p at every bitrate it covers. Above that, the next 30 fps points are on the GPU (MLVC-S 720p GPU–NE, MLVC 540p GPU–NE) and cost 8–14× more energy.
+- **Energy and frame rate.** With the library's schedule (experiment 09), the 30 fps quality–energy front is MLVC-S 540p at every bitrate it covers, and the next 30 fps points are on the GPU (MLVC-S 720p GPU–NE, MLVC 540p GPU–NE), at 8–15× the energy. With the half-period decoder offset, MLVC-S 720p on the Neural Engine also reaches 30 fps and is the next step up.
 
 ## The controllers in the same picture
 
@@ -124,6 +126,8 @@ The controllers from E1 and E1b are scored on the 18 Step 8 windows with the sam
 | E1b controller, rule a | 65.6 | −4.2 % | +19.8 % | −21.5 % | −4.1 % | +3.2 % | −6.5 % |
 | E1b controller, rule b | 68.7 | −5.6 % | +19.0 % | −21.8 % | −5.8 % | +2.5 % | −6.6 % |
 | E1 controller, rule a (720p on GPU) | 120.1 | −0.3 % | +24.1 % | −17.8 % | −0.0 % | +7.2 % | −2.5 % |
+
+![The controllers on the 18 Step 8 windows: quality against bitrate, and BD-rate against B* against chip energy](results/fig_controllers.png)
 
 - **E1b.** With the 720p step on the Neural Engine, the controller uses 15 % less energy than B\* and needs 4–6 % fewer bits on display PSNR-Y and 22 % fewer on face LPIPS.
 - **E1.** With the 720p step on the GPU, the controller costs 1.6× B\*'s energy for no gain on display PSNR-Y (corrected 2 Dec 2026: E1's first tables counted the GPU twice and gave 199.9 mJ, 2.6×).

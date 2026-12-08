@@ -2,6 +2,8 @@
 
 E1 ([`../E1_offline_evaluation_720p_on_GPU/`](../E1_offline_evaluation_720p_on_GPU/)) used MLVC-S 720p with the encoder on the GPU (s720g) as the controller's 720p step. E1b replaces it with **MLVC-S 720p with both networks on the Neural Engine, with A1 (s720n)**, so the controller never uses the GPU. This folder holds E1b's energy measurement and its decisions and quality on E1's 18 Step 8 windows, with E1's method throughout.
 
+**Answer.** With the 720p step on the NE (114 mJ per frame pair instead of 367–369 with the encoder on the GPU), the controller uses 15 % (rule a) and 11 % (rule b) less chip energy than B\* on AC and on battery. It gets better display PSNR-Y and face LPIPS than B\* for fewer bits; face PSNR-Y needs 19–20 % more bits. On our call clips it never needed 720p.
+
 ## Energy (1 Dec 2026)
 
 **Method:** exactly E1's. Paced 30 fps duplex calls of 60 s with `duplex_bench` (camera stream `cam_720p`, the stored MLVC-S 720p incoming stream, `--enc-cu npu --dec-cu npu --qp-i-offset -8`). There were 5 runs per state, 60 s rest between runs, and a 120 s idle per state. The order was AC, then battery, then Low Power Mode on battery. Chip energy comes from the chip's own counters (CPU + GPU + ANE + DRAM, `ioe`), averaged over the last 49 s of each run, minus idle, per frame pair. Whole-laptop energy comes from the battery (on battery only). MacBook Pro M4 Pro, macOS 26.6.2, quiet mode.
@@ -82,9 +84,9 @@ Negative means fewer bits for the same quality; BD-quality is in brackets.
 |---|---|---|
 | Frames at 720p (AC, battery 720p allowed) | 21.4 % | 26.3 % |
 | Switches over the 18 windows | 10 | 11 |
-| Frames whose faces would need 1080p | 14.5 % | 14.5 % |
+| Frames whose faces need more than the highest setting allowed (1080p on AC) | 14.5 % | 14.5 % |
 
-With 540p only, the frames whose faces would need 1080p rise to 21.4 % and 26.3 %. Those are the frames that would otherwise get 720p.
+With 540p only, the frames whose faces need more than the highest setting allowed rise to 21.4 % and 26.3 %: exactly the frames that would otherwise get 720p.
 
 **Group scenes (≥ 3 participants):** face PSNR-Y against B\* at equal bitrate is −0.10 dB (rule a) and −0.03 dB (rule b).
 

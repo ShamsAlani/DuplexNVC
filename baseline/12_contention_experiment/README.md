@@ -6,6 +6,8 @@
 
 The test is the same as on the M1 laptop of the cross-chip study (`crosschip/m1_mohammed/04_m1_contention/`), with the same script, so the two chips compare directly.
 
+**Answer.** (1) No: 217 GB/s of competing traffic slows the encoder by only 4.4 % (18.8 % on the M1), so the NE itself limits sharing. (2) The clocks: a background memory load cuts the paced B\* send call from 12.64 to 7.37 ms per frame.
+
 ## What was run
 
 **21 Nov 2026, 9:46–10:40 pm (+04), quiet mode** (see [`../README.md`](../README.md#quiet-mode)), AC power, MacBook Pro 14-inch M4 Pro, 24 GB, macOS 26.6.2 (25G83).
@@ -69,6 +71,6 @@ Cross-checks: the encoder alone at 0 % (5.86 ms) matches experiment 07 (5.85 ms)
 
 ## Conclusion
 
-1. **Memory bandwidth does not limit the NE on the M4 Pro.** With 217 GB/s of competing traffic (80 % of the chip's peak), the encoder alone slows by only **4.4 %** (network time 5.57 → 5.79 ms). On the M1 the same test slows it by 18.8 %: the older chip's smaller memory system matters more, but on both chips memory is at most a secondary limit. The near-serial sharing of the NE (S = 1.11) therefore comes from the NE running the two networks largely one after the other, not from memory. A faster NE, not more bandwidth, is what would let two networks overlap.
+1. **Memory bandwidth does not limit the NE on the M4 Pro.** With 217 GB/s of competing traffic (80 % of the chip's peak), the encoder alone slows by only **4.4 %** (call time 5.86 → 6.12 ms). On the M1 the same test slows it by 18.8 %: the older chip's smaller memory system matters more, but on both chips memory is at most a secondary limit. The near-serial sharing of the NE (S = 1.11) therefore comes from the NE running the two networks largely one after the other, not from memory. An NE that runs two networks at once, not more bandwidth, is what would let them overlap.
 2. **A background memory load removes most of the pacing penalty.** At 25 % load the paced B\* send call drops from 12.64 to 8.25 ms, and at 75 % to 7.37 ms (−42 %), close to the unpaced 5.86 ms; the slowest 1 % of frames drop from 29.2 to 21 ms. The receive side behaves the same. The M1 shows the same effect. This is direct evidence for the explanation experiment 03 proposed: in the idle gaps of a paced call the chip lowers its clocks, and keeping the memory system busy keeps them up.
 3. **What this means for DuplexNVC.** Paced calls have about 40 % headroom that the chip's power management hides. Keeping the clocks up on purpose was measured later in the D6 NE-scheduling test: it costs 40–80 mJ more per frame pair, while starting the decoder half a frame period after the encoder removes the late frames at no energy cost ([`controller/runtime_tests/`](../../controller/runtime_tests/)).

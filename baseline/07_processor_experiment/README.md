@@ -4,6 +4,8 @@
 - Does Core ML really run the networks on the processor we ask for, or do some operations silently fall back to the CPU?
 - How fast is each network alone on the GPU and on the CPU, compared with the NE, unpaced and in a paced call? How much power does each draw?
 
+**Answer.** Nothing falls back to the CPU: every network runs on the processor asked for. Unpaced, the GPU is 2.1–2.3× and the CPU 3.4–4.3× slower than the NE; in a paced call the GPU is only about 1.2× slower, but it draws several times the power.
+
 **What was run.**
 - **Placement trace:** the Swift tool `mlplan.swift` loads each compiled model's Core ML `MLComputePlan` for `cpuAndNeuralEngine`, `cpuAndGPU` and `cpuOnly`, and counts on which device each operation runs and what share of the estimated cost it carries.
 - **72 runs:** each network alone, unpaced, on NE, GPU and CPU (full MLVC 360p in 5 interleaved rounds; MLVC-S 540p in 3 rounds; CPU runs 20 s, others 60 s; 60 s rest); and paced at 30 fps on the NE and the GPU, 3 × 60 s per network, with `powermetrics` on every paced run.
@@ -52,5 +54,5 @@ The per-run records of all 72 runs are in [`raw_data/exp07_per_run_records.zip`]
 ## Conclusion
 
 1. **Nothing falls back to the CPU:** the NE times of the baseline are real NE times.
-2. **The GPU is 2.2–2.3× slower than the NE unpaced, but only 1.2× slower in a paced call**, and draws several times the power. **The CPU is 3.4–4.3× slower** but still under the 33.3 ms frame time at these sizes, so both are real candidates for one of the two networks.
+2. **The GPU is 2.1–2.3× slower than the NE unpaced, but only 1.2× slower in a paced call**, and draws several times the power. **The CPU is 3.4–4.3× slower** but still under the 33.3 ms frame time at these sizes, so both are real candidates for one of the two networks.
 3. A single paced network on the NE takes 12.4 ms, the same as the B\* encoder in full duplex (12.44 ms): **the doubled call time in B\* comes from pacing, not from the two networks competing.**

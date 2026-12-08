@@ -2,6 +2,8 @@
 
 **Question.** Is decoding correct and repeatable, and does a decoder on the GPU or CPU give the same pictures as one on the NE? This decides whether the decoder can be moved off the NE.
 
+**Answer.** Decoding is correct on every processor and deterministic on the NE, but a decoder on the GPU or the CPU drifts from the NE picture until the next I-frame (worst frame 38.5 dB). The decoder cannot leave the NE without a drift bound.
+
 **What was run.** The outgoing stream of the first B\* run (1,802 frames, from `03_timing_experiment/raw_data/bl_bstar/T_duplex30_r1/`) was decoded with the `mlvc` tool twice on the NE and once each on the GPU and the CPU; the decodes were compared frame by frame (Y-PSNR), grouped by position after the last I-frame (every 64 frames).
 
 ## How to run
@@ -42,10 +44,12 @@ Drift is the Y-PSNR between the NE decode and a decode on another processor, as 
 | 48–63 | 47.80 / 38.46 | 46.07 / 39.51 |
 | All | 52.13 / 38.46 | 48.78 / 39.51 |
 
+![Drift of the GPU and CPU decodes from the NE decode, by position after the I-frame](results/fig5_drift.png)
+
 **Reading.**
 - Decoding on another processor is possible, but the error builds up until the next I-frame, down to 38.5 dB in the worst frame.
 - Moving the decoder to the GPU therefore needs a bound on drift, such as a shorter I-frame period.
 
 ## Conclusion
 
-Decoding is correct on every processor and bit-for-bit deterministic on the NE. A decoder on the GPU or CPU drifts away from the NE picture until the next I-frame, down to 38.5 dB in the worst frame. Moving the **decoder** off the NE therefore needs a drift bound (for example a shorter I-frame period); moving the **encoder** does not cause drift. This is why the best split placements in `09_placement_experiment` keep the decoder on the NE.
+Decoding is correct on every processor and bit-for-bit deterministic on the NE. A decoder on the GPU or CPU drifts away from the NE picture until the next I-frame, down to 38.5 dB in the worst frame. Moving the **decoder** off the NE therefore needs a drift bound (for example a shorter I-frame period). Experiment 11 later measured every encoder → decoder pair and found the same for the **encoder**: any encoder and decoder on different kinds of processor drift, a GPU encoder with an NE decoder included (+3.6 % bits for B\*). The best split placements in `09_placement_experiment` keep the decoder on the NE; the bit cost of their GPU encoder is measured in experiments 10 and 11.

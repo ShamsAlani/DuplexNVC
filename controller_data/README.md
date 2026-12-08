@@ -1,4 +1,4 @@
-# Step 8 — Controller data: multi-person clips, face labels and face-size groups
+# 08 — Controller data: multi-person clips, face labels and face-size groups (Step 8)
 
 ![Our recorded call clips, all playing at once: green = a face counted as a participant; "not a participant" = someone walking past, not counted](showcase/call_clips_wall.webp)
 
@@ -203,7 +203,7 @@ Body detection took a median of 7.4 ms per full-size frame on the M1 (the cost o
 | 1 s rule (as above) | 3 of 10 | 8 | 5 of 5 | 2 |
 | **1 s rule + participant rule** | 3 of 10 | 8 | **5 of 5** | **0** |
 
-The rule removes both false events in `rcwalk` and changes nothing else on either set. The 30 % and the 2 s were chosen by looking at these clips, which contain one passer-by. Size alone already removes the passer-by here; the 2 s condition is what keeps a small participant who stays. (Requiring every join to last 2 s instead also removes the passer-by, but loses real entries in the stock clips: 1 of 10 caught.)
+The rule removes both false events in `rcwalk` and changes nothing else on either set. The 30 % and the 2 s were chosen by looking at these clips, which contain one passer-by, so the rule has to be confirmed on new recordings (for example someone walking past closer to the camera). Size alone already removes the passer-by here; the 2 s condition is what keeps a small participant who stays. (Requiring every join to last 2 s instead also removes the passer-by, but loses real entries in the stock clips: 1 of 10 caught.)
 
 ### The seat rule replaces it
 

@@ -1,15 +1,19 @@
 # Mohammed's M1 steps, 18 November – 3 December
 
-This folder holds everything Mohammed Alawadhi ran on his **M1** Mac: the cross-chip study (setup, timing, decode drift, contention, energy, Days 1–5), the call between two laptops (E2: the loopback test of the first call program, and the M1's side of the real calls with R0) and the D10 runtime reproduction test. The scripts are the baseline's own scripts (`baseline/`) with two changes: they read their settings from `vm1` instead of `settings.sh`, and **every folder, run and file they write starts with `M1_`**, so nothing on the M1 can be mixed up with Shams's M4 Pro baseline.
+This folder holds everything Mohammed Alawadhi runs on his **M1** Mac for the plan *DuplexNVC: Plan to 3 December*: the cross-chip study (setup, timing, decode drift, contention, energy, Days 1–5) and the real call between two laptops (E2). The scripts are the baseline's own scripts (`baseline/`) with two changes: they read their settings from `vm1` instead of `settings.sh`, and **every folder, run and file they write starts with `M1_`**, so nothing on the M1 can be mixed up with Shams's M4 Pro baseline.
 
-| Day | Planned date | Step (Mohammed, his M1) | Question | Script |
+The one rule of the plan applies: whoever runs a step owns it: codes it, runs it, analyzes it and writes it up the same day.
+
+| Day | Date | Step (Mohammed, his M1) | Result the plan asks for | Script |
 |---|---|---|---|---|
 | 1 | Wed 18 Nov | Cross-chip setup | MLVC runs on the M1 | `m1_setup`, `m1_trace` |
 | 2 | Thu 19 Nov | Cross-chip timing (night, quiet) | M1 timing table | `m1_timing` → `m1_timing_sum` |
 | 3 | Fri 20 Nov | Decode Shams's bitstreams | Does an M4 → M1 call drift? | `m1_decode` |
 | 4 | Sat 21 Nov | Contention (evening, quiet) | M1 contention curve | `m1_contention` → `m1_contention_sum` |
 | 5 | Sun 22 Nov | Energy (night, quiet) | M1 energy per frame pair | `m1_energy` |
-| — | — | E2: the call program | Does a call work between two laptops? (Loopback on the M1; the real calls ran later with R0, in [`E2_real_call_test/`](../../E2_real_call_test/)) | `m1_call_build`, `m1_call loopback` |
+| — | — | E2: the call program | Call works between two laptops (loopback on the M1; the real calls ran on 2 Dec with R0, in [`E2_real_call_test/`](../../E2_real_call_test/)) | `m1_call_build`, `m1_call loopback` |
+
+If the plan falls behind, the drop order is A4, then **the M1 energy run (Day 5)**, then B2 (p = 0.75). Days 1–4 and E2 always run.
 
 ### Progress and headline results
 
@@ -21,7 +25,7 @@ This folder holds everything Mohammed Alawadhi ran on his **M1** Mac: the cross-
 | Day 4 · Contention | **done** Fri 20 Nov, about 8:18–9:12 pm | 46 GB/s of memory traffic slows the NE by only **19 %**: the NE itself, not memory, limits sharing. A light background load **removes the pacing penalty**: B\* send call 17.6 → 11.3 ms, late frames 4 % → **0 %** | [`04_m1_contention/README.md`](04_m1_contention/README.md) |
 | Day 5 · Energy | **done** Fri 20 Nov, evening | B\* costs **121.2 mJ per frame pair** on the M1 against 65.3 on the M4 Pro (**1.86×**), 99 % on the NE (3.6 W vs 1.9 W) | [`05_m1_energy/README.md`](05_m1_energy/README.md) |
 | E2 · Real call | **done** Wed 2 Dec, 6:00–6:40 pm | Loopback passed 22 Nov (all frames received, none lost, 2.9 ms round trip). 15 calls of 60 s with the M4 Pro over ZeroTier, with R0: all completed, every arm decoded on the M1, round trip 16–17.5 ms; B\* **0.35 % / 0.17 %** late (send / receive) | [`06_m1_e2_call/README.md`](06_m1_e2_call/README.md), [`E2_real_call_test/m1_mohammed/`](../../E2_real_call_test/m1_mohammed/) |
-| D10 · R0 on the M1 | **done** Tue 1 Dec, 10:37–10:52 pm | R0 reproduces the M1's B\*: **120.8 vs 121.2 mJ per frame pair (−0.3 %)**, bitstream **byte-identical** to `duplex_bench` and to the M4 Pro's D0; p99 4–6 ms lower. B\* stays borderline at 30 fps on the M1 (2 of 5 runs above 1 % late) | [`D10_runtime_reproduction_test/README.md`](D10_runtime_reproduction_test/README.md) |
+| D10 · R0 on the M1 (Task 14) | **done** Tue 1 Dec, 10:37–10:52 pm | R0 reproduces the M1's B\*: **120.8 vs 121.2 mJ per frame pair (−0.3 %)**, bitstream **byte-identical** to `duplex_bench` and to the M4 Pro's D0; p99 4–6 ms lower. B\* stays borderline at 30 fps on the M1 (2 of 5 runs above 1 % late) | [`D10_runtime_reproduction_test/README.md`](D10_runtime_reproduction_test/README.md) |
 
 Machine: MacBook Air (MacBookAir10,1, fanless), Apple M1, 4 performance + 4 efficiency cores, 8 GB, macOS 27.2.1 (26B131). Reference: Shams's MacBook Pro, M4 Pro, 24 GB, macOS 26.6.
 
@@ -140,7 +144,7 @@ cp output/model_bundles/dmc61sbr_reglu-psnr_v1-coreml-apple-v0.1.tar "$WORK/bund
 
 Either way, compare `shasum -a 256` of the bundle with Shams's line (`m1_setup` records yours in `runs/m1_setup/M1_bundle_sha256.txt`). The `.tar` holds file timestamps, so equal hashes prove identical files but different hashes do not prove different models; then compare the model files inside the archives.
 
-The 360p VCD archive (§2 Step 5 of [`baseline/REPRODUCE.md`](../../baseline/REPRODUCE.md)) is **not needed** for your steps: the four timing clips ship with libmlvc.
+The 360p VCD archive (Step 5 of the baseline) is **not needed** for your steps: the four timing clips ship with libmlvc.
 
 **Then run:**
 ```bash
@@ -237,7 +241,7 @@ cd ~/Downloads/dm1
 
 ---
 
-## 7. E2: the call program
+## 7. E2: a real call between two laptops
 
 Everything before this simulates the other side on one laptop. E2 runs the real thing: two laptops on the same Wi-Fi, each encoding its own clip and decoding the other's, bitstreams over UDP. `duplex_call.cpp` (in `06_m1_e2_call/scripts/`) is `duplex_bench.cpp` with the network added: same codec calls, same pacing and dropped-frame rule, same `frames.csv`, plus packet fragmentation, loss counting, and an in-band round-trip and clock-offset measurement so one-way delays can be corrected. It was written without a Mac, so **it starts with a build and a loopback test**.
 
@@ -253,7 +257,7 @@ Then the call test with Shams, Wi-Fi on (not quiet mode; energy is not compared 
 ./m1_call shams_m4_r1 <Shams's IP> 60          # on the M1; Shams runs her copy with the M1's IP
 ```
 
-By default the M1 sends the B\* *incoming* clips (6c9c96 + 9c02f6) so Shams's laptop receives exactly what it received in B\*, and her laptop sends the *camera* clips (0380a3 + 6587ae). The loopback test passed on 22 Nov ([`06_m1_e2_call/`](06_m1_e2_call/)). The real calls between two laptops were run later with the E2 package and R0 instead of this program: see [`E2_real_call_test/`](../../E2_real_call_test/).
+By default the M1 sends the B\* *incoming* clips (6c9c96 + 9c02f6) so Shams's laptop receives exactly what it received in B\*, and her laptop sends the *camera* clips (0380a3 + 6587ae). The real calls between two laptops were run on 2 Dec with the E2 package and R0 instead: see [`E2_real_call_test/`](../../E2_real_call_test/).
 
 **Results pointed to:** `runs/m1_call/M1_call_<label>/` with `frames.csv` (E rows = sent frames, D rows = received and decoded frames), `clock.csv` (round trip and clock offset over time), `received.mlvc` (what arrived, for an offline decode and drift check with the Day 3 method), `outgoing.mlvc`, `run.txt` and `summary.json` (frames sent, received, lost, incomplete, decode failures, round trip, end-to-end delay percentiles from the peer's send to decoded here, late frames, bitrate). Repository `06_m1_e2_call/results/M1_call_<label>_summary.json` and `raw_data/m1_call/`.
 
@@ -263,7 +267,7 @@ Shams needs the same program on her side: she copies `vm1` as `vm4` with `TAG=M4
 
 ## 8. After every step: write up, collect, commit
 
-Each step is written up the day it finishes. Put the numbers and the reading into that step's `README.md`, then:
+Each step is written up the day it finishes. Put the numbers and the reading into that step's `README.md` (every one has a *Results* section to fill), then:
 
 ```bash
 cd ~/Downloads/dm1 && ./m1_collect          # copies runs and tables into the repository (no video)
@@ -316,7 +320,7 @@ Commit on the branch you checked out in §1 (or your own `mohammed/m1-crosschip`
 | 3 | `m1_decode` | 15 min | any |
 | 4 | `m1_contention` | 55 min | quiet, evening |
 | 5 | `m1_energy` | 15 min | quiet, night, password |
-| — | `m1_call_build`, loopback | 30 min | any |
+| E2 | `m1_call_build`, loopback | 30 min | any |
 
 ---
 
@@ -342,4 +346,4 @@ Paths are inside the repository (`crosschip/m1_mohammed/`). On the Mac every one
 | before each | Read-only status check (git, power, radios, quiet mode, apps, thermal, memory) | `./m1_status` | `common/m1_status` | new | — |
 | after each | Copy results into the repository | `./m1_collect` | `common/m1_collect` | new | `rsync` |
 
-Each step folder also has a `README.md` with the question, the files it produces and its results.
+Each step folder also has a `README.md` with the question, the files it produces and a *Results* table to fill in the day the step finishes.

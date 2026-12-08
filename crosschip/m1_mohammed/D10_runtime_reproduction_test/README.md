@@ -1,8 +1,8 @@
-# D10 runtime reproduction test on the M1: does the runtime run the same on another chip?
+# D10 runtime reproduction test on the M1: does the runtime run the same on another chip? (Task 14)
 
 **Question.** Does R0, the live runtime, reproduce the M1's own B\* result from the cross-chip study, so that R0's results hold on other chips?
 
-**What is run.** This is the D0 runtime reproduction test exactly, on the M1. The only differences are this Mac's paths and its own baseline as the comparison.
+**What is run.** This is Task 6 (D0) exactly, on the M1. The only differences are this Mac's paths and its own baseline as the comparison.
 
 - **Build.** R0 is built from `controller/R0_DuplexNVC_runtime/code/`, against libmlvc at `eb5d60a`.
 - **Idle.** 120 s of idle is recorded first.

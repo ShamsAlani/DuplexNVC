@@ -4,7 +4,7 @@ The [`baseline/`](../baseline/) holds the twelve baseline experiments. This fold
 
 ## Measurements
 
-| Folder | Plan step | Question | Runs | Time |
+| Folder | Step | Question | Runs | Time |
 |---|---|---|---|---|
 | [`step6_battery_lowpower`](step6_battery_lowpower/) | Step 6 | Does a call cost the same on battery, at low charge and in Low Power Mode? Whole-laptop power, call time on a charge, 30- and 60-min calls | 80 + 3 long calls | 3.8 h + 1.6 h |
 | [`step7_scene_analyzer_cost`](step7_scene_analyzer_cost/) | Step 7 (cost) | Does face and body detection fit inside the B\* call (≤ 2 ms per frame pair, no late frames)? | 20 | 1 h |
@@ -29,7 +29,7 @@ After the baseline setup ([`baseline/REPRODUCE.md`](../baseline/REPRODUCE.md) §
 
 ```bash
 mkdir -p ~/Downloads/d/{hv,he,bt}
-cp <repo>/system_measurements/step9_hevc_anchor/scripts/{all,hv.py,hvana.py} ~/Downloads/d/hv/
+cp <repo>/system_measurements/step9_hevc_anchor/scripts/{hevc_quality_runs.sh,hv.py,hvana.py} ~/Downloads/d/hv/
 cp <repo>/system_measurements/step9_hevc_anchor/scripts/energy/* ~/Downloads/d/he/
 cp <repo>/system_measurements/step6_battery_lowpower/scripts/* <repo>/system_measurements/step7_scene_analyzer_cost/scripts/* ~/Downloads/d/bt/
 chmod +x ~/Downloads/d/{hv,he,bt}/*
@@ -41,7 +41,7 @@ chmod +x ~/Downloads/d/{hv,he,bt}/*
 | 2 | `./quiet_mode_on.sh` | `baseline/common` | Quiet mode on | 1 min | see [baseline quiet mode](../baseline/README.md#quiet-mode) |
 | 3 | `cd he && ./hevc_energy_runs.sh` | `step9_hevc_anchor` | Energy of hardware HEVC and MLVC calls from the chip's energy counters (25 runs) | 70 min | **quiet**; **resumable** |
 | 4 | `./quiet_mode_off.sh` | `baseline/common` | Quiet mode off | 1 min | — |
-| 5 | `./quiet_mode_on.sh`, then `cd bt && ./battery_lowpower_runs.sh` | `step6_battery_lowpower`, `step7_scene_analyzer_cost` | Battery blocks (unplug when asked; stops at 15 %, waits for the charger), then on AC: the analyzer variants, AC and AC + Low Power Mode blocks, the 30-min call; `btana.py`, then ``battery_side.py`` | ≈ 4 h + 2.6 h | **quiet**, password; start fully charged with Optimized Battery Charging off; **resumable** |
+| 5 | `./quiet_mode_on.sh`, then `cd bt && ./battery_lowpower_runs.sh` | `step6_battery_lowpower`, `step7_scene_analyzer_cost` | Battery blocks (unplug when asked; stops at 15 %, waits for the charger), then on AC: the analyzer variants, AC and AC + Low Power Mode blocks, the 30-min call; `btana.py`, then `battery_side.py` | ≈ 4 h + 2.6 h | **quiet**, password; start fully charged with Optimized Battery Charging off; **resumable** |
 | 6 | `./quiet_mode_off.sh` | `baseline/common` | Quiet mode off | 1 min | — |
 
 Every `*_runs.sh` here can be interrupted and run again; it continues where it stopped.

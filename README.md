@@ -203,7 +203,7 @@ The table of the best placement per setting is in [The baseline B\*](#the-baseli
 
 - **23 of 38** combinations meet 30 fps, 9 only 15 fps, 6 neither.
 - **No CPU fallback:** every operation of every network runs on the processor it is given.
-- **Keep both networks on the NE while they keep up** — it is 3–7× cheaper than any placement using the GPU. When they stop keeping up, move the **encoder** to the GPU and keep the **decoder** on the NE (a decoder off the NE drifts).
+- **Keep both networks on the NE while they keep up** — it is 3–7× cheaper than any placement using the GPU. When they stop keeping up, move the **encoder** to the GPU and keep the **decoder** on the NE (a decoder off the NE drifts; experiment 11 showed that a GPU encoder with an NE decoder drifts too, at +4.0–4.4 % in bits).
 - At 30 fps every feasible setting keeps its slowest frames within 24–31 ms: **higher quality is paid for in frame rate, energy or bitrate, not latency.**
 
 </details>
@@ -227,7 +227,7 @@ Energy at 287 kbps from experiment 10 (re-measured at five QPs; B\* 63 mJ, 3 % b
 
 - **Energy does not depend on the bitrate:** on the NE it changes by 1–2 % from QP 16 to QP 40, so each setting's energy is fixed by its model, size and placement.
 - **MLVC-S 540p beats B\*** at screen size from about 120 kbps up (+0.5 dB at B\*'s 170 kbps, +1.25 dB at 287 kbps; better face LPIPS) **with 32 % less energy**; below about 120 kbps B\* is better ([RDE analysis](controller/RDE_rate_distortion_energy_analysis/)).
-- **Full MLVC 540p is not worth its energy:** 14–15× MLVC-S 540p for +0.4–0.6 dB; MLVC-S 720p (encoder on the GPU) matches it at half the energy.
+- **Full MLVC 540p is not worth its energy:** 14–16× MLVC-S 540p for +0.4–0.6 dB; MLVC-S 720p (encoder on the GPU) matches it at half the energy.
 - The 30 fps energy–quality front is **MLVC-S 540p (NE–NE)** and **MLVC-S 720p (GPU–NE)**. Moving the encoder to the GPU costs about 4 % in bitrate (encoder–decoder drift).
 
 </details>

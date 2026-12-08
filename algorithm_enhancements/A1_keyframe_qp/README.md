@@ -4,6 +4,8 @@
 
 Two rounds: round 1 tested offsets on B\*; round 2 went further on B\*, repeated the test on MLVC-S (which, unlike B\*, marks LTR frames), and combined A1 with A2's drift bound (**E4**: does a key-frame offset win back part of the bound's cost?).
 
+**Answer.** −8 on the I-frame saves 1.2 % (B\*) to 2.6 % (MLVC-S 540p) of the bits on coded PSNR and about 6 % on face LPIPS; a lower QP on LTR frames never helps. Inside A2's drift bound (E4), the I-frame offset wins back about a fifth of the bound's cost (+9.7 % → +7.7 %).
+
 ## What was run (round 1)
 
 **22 Nov 2026, 8:14–9:01 pm (+04)**, MacBook Pro 14-inch M4 Pro, macOS 26.6.2 (25G83), normal use (quality only).

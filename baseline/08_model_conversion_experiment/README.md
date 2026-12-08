@@ -2,6 +2,8 @@
 
 **Question.** Can full MLVC and MLVC-S be converted for every resolution of the survey, do all their operations run on the NE, and what do their input streams look like?
 
+**Answer.** Yes: all seven settings convert and run 100 % of their estimated cost on the NE. At QP 26, bitrate rises about 2.7× from 540p to 1080p, and MLVC-S needs 4–7 % more bits than full MLVC for 0.5–0.9 dB lower PSNR.
+
 **What was run.**
 - **Conversion** with `mlvc-tools` (`convert.py bundle`, Core ML, fp16), with the public PSNR weights: full MLVC (`mlvc-psnr-v1.ckpt`) at 540p, 720p and 1080p; MLVC-S (`mlvc-s-psnr-v1.ckpt`, SHA-256 starting `1b86b757`) at 540p, 720p and 1080p; plus one full-MLVC bundle holding all four sizes, to test whether a multi-size bundle is as fast. Model inputs are padded to a multiple of 16 (960×544, 1280×720, 1920×1088). MLVC-S uses PSNR weights in every row so full MLVC and MLVC-S share one training objective.
 - **Placement trace** of every new network (as in `07_processor_experiment`).
@@ -49,4 +51,4 @@ Every new network runs 100.0 % of its estimated cost on the NE.
 
 ## Conclusion
 
-All seven settings of the survey are available and run entirely on the NE. Bitrate roughly doubles from 540p to 1080p for 2–3 dB more PSNR; MLVC-S needs 4–7 % more bits than full MLVC for 0.5–0.9 dB lower PSNR, the price of its smaller networks.
+All seven settings of the survey are available and run entirely on the NE. At QP 26, bitrate rises about 2.7× from 540p to 1080p for 2.4–2.8 dB more PSNR; MLVC-S needs 4–7 % more bits than full MLVC for 0.5–0.9 dB lower PSNR, the price of its smaller networks.

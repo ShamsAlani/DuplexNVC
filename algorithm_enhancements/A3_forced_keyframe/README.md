@@ -2,6 +2,8 @@
 
 **Question.** MLVC sends an I-frame every 64 frames, whatever happens in the picture. When people join or leave a call, the frames the encoder predicts from no longer match the scene until the next scheduled I-frame. Classical encoders insert a key frame at a scene change, and our proposal planned the same for DuplexNVC's controller (mechanism A3), triggered by the scene analyzer. **Does a key frame forced at a content change save bits or improve the picture, and does it matter which trigger fires it?** Like A1, this changes how MLVC codes the stream, with no retraining and no change to the decoder.
 
+**Answer.** No. A forced key frame costs 11–15 P-frames' worth of bits and the picture after the event is no better (+1.6–1.8 % with a perfect trigger, +27–29 % with a frame-difference trigger). Scene events should change the setting, not force key frames.
+
 ## What was run
 
 **24 Nov 2026, 4:14–4:43 pm (+04)**, MacBook Pro 14-inch M4 Pro, macOS 26.6.2 (25G83), normal use (quality only), 440 runs.

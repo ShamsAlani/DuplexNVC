@@ -2,7 +2,7 @@
 
 DuplexNVC against B\*, MLVC-S 540p fixed, energy-only, content-only and the Mac's hardware HEVC, on one scripted call, with the final controller in R0, the DuplexNVC runtime ([`../R0_DuplexNVC_runtime/`](../R0_DuplexNVC_runtime/)). MacBook Pro M4 Pro, macOS 26.6.2, quiet mode, run unattended: AC and Low Power Mode in the night of 3 Dec, battery in the night of 3–4 Dec (log: [`../runtime_tests/logs/out_night.txt`](../runtime_tests/logs/out_night.txt)). **0 decode failures and 0 dropped frames in all 46 R0 calls**, the 30-min call included; the 18 HEVC calls ran to the end. Measured values only, no targets.
 
-**Status:** AC, Low Power Mode and battery are here, with one 30-min DuplexNVC call on battery.
+**Measured:** on AC, in Low Power Mode and on battery, plus one 30-min DuplexNVC call on battery.
 
 ## The call
 
@@ -72,7 +72,7 @@ The decision delay (frame → decision) was 8.8–9.2 ms and detection 8.3–8.8
 - **Hardware HEVC** uses 1.7 and 2.9 mJ per frame pair on the media engines (3.1 and 5.2 J per minute of call), at 294 and 860 kbps.
 - **On battery DuplexNVC also stays at 540p** (0 switches) and uses 54.7 mJ per frame pair, 29 % less chip energy than B\* (77.5). For the whole laptop it uses 230 J per minute above idle against B\*'s 282 (18 % less) and content-only's 317 (27 % less).
 - **The controller's cost on battery:** DuplexNVC against energy-only (both 540p with A1, same bitrate) is +1.7 mJ per frame pair (+3.1 %) on the chip, as in Low Power Mode (+1.5 mJ, +2.9 %); for the whole laptop 230 against 226 J per minute, within the calls' spread.
-- **The whole laptop above idle uses more than the chip counters report:** 2.2–2.4× the chip's J per minute for the learned codecs, and about 100 J per minute for hardware HEVC, whose chip share is 4–6 J. These measurements do not say where the rest goes (the HEVC arms also read the raw call from disk and run ffmpeg).
+- **The whole laptop above idle uses more than the chip counters report:** 2.0–2.4× the chip's J per minute for the learned codecs, and about 100 J per minute for hardware HEVC, whose chip share is 4–6 J. These measurements do not say where the rest goes (the HEVC arms also read the raw call from disk and run ffmpeg).
 - **The 30-min call** gave the same chip energy as the 5-min calls (54.8 against 54.7 mJ per frame pair) with no late frames, no switches and nothing dropped over 54,002 frames each way.
 
 ## The live decisions differ from E1b's offline ones

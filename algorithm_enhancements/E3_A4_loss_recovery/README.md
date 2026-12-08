@@ -6,6 +6,8 @@
 
 Both use libmlvc's per-frame controls checked in [`A0_libmlvc_check`](../A0_libmlvc_check/) (forced I-frame, external LTR marking, recovery from a chosen LTR slot), so the streams play on any MLVC decoder.
 
+**Answers.** **E3:** recover from an LTR. It gives the quality of a forced I-frame (+3–5 dB over waiting at 1 % packet loss, +10–11 dB at 5 %) for 36–53 % of its extra bits. **A4:** no. Marking LTRs when the content settles changes the shown quality by less than 0.2 dB, so MLVC's schedule stays.
+
 ## What was run
 
 - **Where:** MacBook Pro 14-inch M4 Pro, macOS 26.6.2, libmlvc `eb5d60a`; encoder and decoder both on the NE, in one program, so there is no drift and every difference comes from the losses and the recovery. Normal use (quality only). 26 Nov 2026, 9:09 – 10:33 pm (+04), 1.4 h.

@@ -2,6 +2,8 @@
 
 **Question.** Every Mac has a hardware HEVC encoder and decoder (Apple VideoToolbox, in dedicated video blocks of the chip). A learned codec on the NE only makes sense for calls if it beats that at equal bitrate, or costs little enough energy to justify itself. Experiment 05 compared B\* with Intel's hardware HEVC encoder in an offline file mode; this experiment uses the real-time hardware encoder on the measurement laptop itself, at MLVC's own bitrates, with the same metrics as baseline experiment 10 and, in a second part, the energy of a two-way call measured over the same chip blocks.
 
+**Answer.** Only where bits matter far more than power. The Mac's real-time hardware HEVC needs +69 % more bits than B\* on coded PSNR-Y and cannot go below about 115 kbps at 360p, but it runs a two-way call for 1.6–2.6 mJ per frame pair; MLVC costs 33–138× that.
+
 ## What was run
 
 ### Part A — quality (22 Nov 2026, 9:01–9:06 pm (+04), normal use)
@@ -84,7 +86,7 @@ At B\*'s QP 26 rate (170 kbps target) HEVC delivers 204 kbps at 37.20 dB coded P
 | Hardware HEVC 720p, 847 kbps | **2.6** (2.6–2.8) | 0.5 | 0.0 | 0.0 | 1.3 | 0.8 | 0 (1800 of 1800 decoded) |
 | MLVC-S 720p (GPU–NE) | **365.9** (358.7–372.6) | 2.8 | 299.4 | 37.3 | 25.0 | 0.1 | ≤ 0.03 % |
 
-**Correction (2 Dec 2026).** The chip reports the GPU on two channels, `GPU Energy` and `GPU`; the first version of `heana.py` added both, so the GPU setting was counted twice. The tables now count `GPU Energy` only, which matches powermetrics' GPU power (see the GPU energy gap in `controller/runtime_tests/`). Counting the `GPU` channel instead gives about 20 % more for the GPU setting. NE and hardware-HEVC rows do not change. The first version showed 739.2 mJ (284×).
+**Correction (2 Dec 2026).** The chip reports the GPU on two channels, `GPU Energy` and `GPU`; the first version of `heana.py` added both, so the GPU setting was counted twice. The tables now count `GPU Energy` only, which matches powermetrics' GPU power (see the GPU energy check in `controller/runtime_tests/`). Counting the `GPU` channel instead gives about 20 % more for the GPU setting. NE and hardware-HEVC rows do not change. The first version showed 739.2 mJ (284×).
 
 - **B\* uses 48× the energy of hardware HEVC at 360p; MLVC-S 720p uses 138× hardware HEVC at 720p.** MLVC-S 540p, which beats B\* in quality (baseline experiment 10), uses 33× hardware HEVC at 360p.
 - The runs are very repeatable (every range within 1 % for MLVC, 0.3 mJ for HEVC).

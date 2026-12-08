@@ -2,6 +2,8 @@
 
 **Question.** A2 chose LTR recovery every 32 frames as the drift bound for a decoder on another processor, from the 20 VCD evaluation clips. **Does its cost and its effect on the worst frame hold over the whole VCD set, and how precisely do we know them?** VCD has 160 clips in four groups of 40: `th` (talking head), `th-bb` (blurred background), `th-ob` (other background) and `th-m` (filmed on a phone, portrait).
 
+**Answer.** Yes. Over all 160 clips the bound costs +9.0 % on MLVC-S 540p (per clip +9.2 ± 0.7 %) and +25.1 % on B\* (per clip +26.2 ± 1.7 %), and it holds for every kind of clip in the set.
+
 ## What was run
 
 - **Where:** MacBook Pro 14-inch M4 Pro, macOS 26.6.2, libmlvc `eb5d60a`, normal use (quality only). 26 Nov 2026, 10:33 pm – 27 Nov, 5:29 am (+04): **1,920 jobs in 6.9 h** (about 13 s each), the 120 landscape clips; the 40 portrait clips (640 jobs) on 28 Nov.

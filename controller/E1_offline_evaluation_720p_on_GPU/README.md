@@ -4,6 +4,8 @@
 
 This is the controller **offline**: it decides each window's settings first, each segment is then coded and measured. The controller running inside a call is R0 ([`../R0_DuplexNVC_runtime/`](../R0_DuplexNVC_runtime/)).
 
+**Answer.** MLVC-S 540p with A1 uses 32 % less chip energy than B\* on AC and on battery (52 against 77 mJ per frame pair) and needs 17 % fewer bits for the same face LPIPS; in Low Power Mode the controller uses 28 % less. The GPU encoder of the 720p step (≈ 367–369 mJ per frame pair) cancels the savings, so the next controller (E1b) keeps every network on the NE.
+
 ## What was run
 
 - **Where:** MacBook Pro 14-inch M4 Pro, macOS 26.6.2, libmlvc `eb5d60a`. 29 Nov 2026, 6:17 pm – 9:49 pm (+04): check 6:39 pm, energy on battery and in Low Power Mode 6:40–8:14 pm, energy on AC 8:35–9:22 pm, quality 9:22–9:49 pm.
@@ -35,7 +37,7 @@ On our call clips every face is large enough for 540p, so the controller stays o
 | Battery | 76.7 (76.3–77.0) | 52.4 (52.4–52.6) | 366.7 (351.1–380.8) |
 | Low Power Mode (battery) | 71.7 (71.7–71.8) | 51.9 (51.9–52.0) | 151.9 (150.2–158.4) |
 
-**Correction (2 Dec 2026).** The chip reports the GPU on two channels, `GPU Energy` and `GPU`, and the first version of `e1_tables.py` added both, so the GPU 720p setting was counted twice (741.4 / 738.9 / 366.8 mJ). The table now counts `GPU Energy` only, which matches powermetrics' GPU power (see the GPU energy gap in [`../runtime_tests/`](../runtime_tests/)). Counting the `GPU` channel instead gives 441.4 / 439.8 / 281.7 mJ. The NE settings and the whole-laptop (battery) values do not change.
+**Correction (2 Dec 2026).** The chip reports the GPU on two channels, `GPU Energy` and `GPU`, and the first version of `e1_tables.py` added both, so the GPU 720p setting was counted twice (741.4 / 738.9 / 366.8 mJ). The table now counts `GPU Energy` only, which matches powermetrics' GPU power (see the GPU energy check in [`../runtime_tests/`](../runtime_tests/)). Counting the `GPU` channel instead gives 441.4 / 439.8 / 281.7 mJ. The NE settings and the whole-laptop (battery) values do not change.
 
 Whole laptop on battery: B\* 137.4, MLVC-S 540p 92.8, MLVC-S 720p (GPU) 972.6 mJ per frame pair (Low Power Mode: 106.7, 73.8, 571.2). Late frames: 0.00 % for B\* and MLVC-S 540p in every state; 0.06 % for the GPU 720p setting (0.12 % sent in Low Power Mode).
 

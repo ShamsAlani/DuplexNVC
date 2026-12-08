@@ -43,7 +43,7 @@ cd ../a3 && ./a3_runs.sh                     # A3 (30 min; builds the program wi
 cd ../a1 && ./a1_round2_runs.sh              # A1 round 2 and E4 (75 min)
 # A2: baseline experiment 11's scripts with PHASE=a2 (cd ~/Downloads/d/5 && PHASE=a2 ./drift_runs.sh)
 #     ≈ 15 h for B*, full MLVC 540p and MLVC-S 540p and 720p; ≈ 43 h for full MLVC 720p and 1080p and MLVC-S 1080p
-cd ~/Downloads/d/e3 && ./e3a4_runs.sh          # E3 and A4 (1.5 h; needs A3's call clips)
+cd ~/Downloads/d/e3 && ./e3a4_runs.sh          # E3 and A4 (1.5 h; needs A3's multi-person clips)
 cd ../e6 && ./e6_download.sh && E6_PORTRAIT=rotate ./e6_runs.sh   # E6 (about 9 h)
 ```
 

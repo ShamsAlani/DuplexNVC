@@ -8,6 +8,8 @@
 
 Experiment 05 measured quality at 360p only; experiment 09 measured timing and energy of every setting at QP 26 only. This experiment adds quality for the other six settings (Part A) and energy at every QP (Part B), so that settings can be compared at **equal bitrate**. libmlvc has no target-bitrate mode, only a QP per frame, so equal bitrate is reached by interpolating quality and energy along each setting's QP curve.
 
+**Answer.** Energy is set by the setting and the placement, not by the bitrate (1–2 % from QP 16 to QP 40). MLVC-S 540p beats B\* on the screen at every comparison point here (170 kbps and up) with 32 % less energy. Full MLVC 540p is not worth its 14–16× energy. The 30 fps energy–quality front is MLVC-S 540p (NE–NE) and MLVC-S 720p (GPU–NE).
+
 ## What was run
 
 **Part A — quality (14 Nov 2026, 1:23–4:26 am, 900 runs, 0 failures, 3.0 h).** `scripts/quality_per_setting_runs.sh`, normal Mac use (quality does not depend on timing):
@@ -118,6 +120,10 @@ All five QPs are in `results/rd_mean.csv`. On the evaluation clips B\* at QP 26 
 
 **Face sizes.** Every face in the 20 clips is at least 96 px tall at 1080p (32 px at 360p); only 6 faces fall in 96–191 px. Face-size groups need multi-person content, which Step 8 adds ([`controller_data/`](../../controller_data/)).
 
+![Rate–distortion at the displayed size (1080p) of all seven settings, with each setting's energy and frame rate](../../figures/fig_rate_distortion_energy_seven_settings.png)
+
+*Display PSNR-Y, face PSNR-Y and face LPIPS against bitrate, from the final report (Fig. 15). The legend gives each setting's energy per frame pair and frame rate; solid lines reach 30 fps.*
+
 ### Energy at every QP (Part B)
 
 **Energy per frame pair** (mJ, median of 5 runs, idle subtracted):
@@ -155,8 +161,8 @@ All five QPs are in `results/rd_mean.csv`. On the evaluation clips B\* at QP 26 
 ## Conclusion
 
 1. **Energy is a property of the setting and placement, not of the bitrate.** On the NE it changes by 1–2 % from QP 16 to QP 40; with the encoder on the GPU it varies more between runs than between QPs. So the energy of experiment 09 holds at every bitrate, and the energy–quality comparison is decided by quality at equal bitrate.
-2. **MLVC-S 540p beats B\* at screen size at every comparison point here (170 kbps and up), with 32 % less energy** (43 vs 63 mJ per frame pair, 30 fps both). At B\*'s own operating point (170 kbps): +0.53 dB display PSNR-Y and face LPIPS 0.238 vs 0.254; at 287 kbps: +1.25 dB and 0.202 vs 0.233. BD-rate −4.3 % (display) and −11.8 % (LPIPS). Only face PSNR-Y is slightly worse below about 250 kbps (BD-rate +15.7 %). At these points **B\* is dominated** and is not on any Pareto front; below about 120 kbps B\* is better (the [RDE analysis](../../controller/RDE_rate_distortion_energy_analysis/)).
-3. **Full MLVC 540p is not worth its energy.** It costs 14–15× the energy of MLVC-S 540p (616–672 vs 43 mJ) for +0.4–0.6 dB display PSNR-Y and −0.009 to −0.016 face LPIPS at equal bitrate (170–600 kbps). It stays on the 30 fps front only up to about 300 kbps, by a margin of ≤ 0.011 LPIPS over MLVC-S 720p with the encoder on the GPU, which uses half the energy (329–339 mJ) and gives the same display PSNR-Y at 287 kbps (35.98 dB). From 400 kbps MLVC-S 720p is better in both quality metrics.
+2. **MLVC-S 540p beats B\* at screen size at every comparison point here (170 kbps and up), with 32 % less energy** (43 vs 63 mJ per frame pair, 30 fps both). At B\*'s own operating point (170 kbps): +0.53 dB display PSNR-Y and face LPIPS 0.238 vs 0.254; at 287 kbps: +1.25 dB and 0.202 vs 0.233. BD-rate −4.3 % (display) and −11.8 % (LPIPS). Only face PSNR-Y is worse, below about 230–250 kbps (BD-rate +15.7 %; the RDE analysis puts the crossing at 229 kbps). At these points **B\* is dominated** and is not on any Pareto front; below about 120 kbps B\* is better (the [RDE analysis](../../controller/RDE_rate_distortion_energy_analysis/)).
+3. **Full MLVC 540p is not worth its energy.** It costs 14–16× the energy of MLVC-S 540p (616–672 vs 43 mJ) for +0.4–0.6 dB display PSNR-Y and −0.009 to −0.016 face LPIPS at equal bitrate (170–600 kbps). It stays on the 30 fps front only up to about 300 kbps, by a margin of ≤ 0.011 LPIPS over MLVC-S 720p with the encoder on the GPU, which uses half the energy (329–339 mJ) and gives the same display PSNR-Y at 287 kbps (35.98 dB). From 400 kbps MLVC-S 720p is better in both quality metrics.
 4. **The 30 fps Pareto front at equal bitrate is MLVC-S 540p (NE–NE) and MLVC-S 720p (GPU–NE)**, the same two settings as at QP 26, with full MLVC 540p as a costly end point below ~300 kbps. Above them in quality are only settings that reach 15 fps (full MLVC 720p, MLVC-S 1080p).
 5. **Resolution matters more than model size, above the lowest bitrates.** At the same resolution MLVC-S needs 17–32 % more bits than full MLVC. MLVC-S one resolution step higher matches full MLVC at 287 kbps and beats it from about 400 kbps (MLVC-S 720p vs full MLVC 540p: 37.00 vs 36.76 dB at 400 kbps). Full MLVC 1080p beats 720p on display PSNR-Y only above about 350 kbps, and not on face LPIPS anywhere up to 1000 kbps (0.129 vs 0.126 at 1000 kbps).
 6. **Moving the encoder to the GPU has a quality price** (BD-rate +4 %, above the 1 BD-rate point below which a placement could ignore drift) as well as an energy price (3.1× NE–NE for MLVC-S 720p and 3.4× for full MLVC 540p at QP 26, experiment 09). This qualifies the rule of experiment 09 ("move the encoder to the GPU when NE–NE cannot keep up") and is followed up in experiment 11.
