@@ -1,7 +1,7 @@
 # Feedback from Dr. Ihab and Mr. Hannan: action items
 
 **Feedback from:** Dr. Ihab (17 November 2026) and Mr. Hannan, who collaborated with us on the research perspective of the project.
-**Status updated:** 8 December 2026 (final report v9).
+**Status updated:** 8 December 2026.
 
 For each point this page gives the feedback and what we did about it, with the results and the folder in this repository that holds them.
 
