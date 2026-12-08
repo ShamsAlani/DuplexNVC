@@ -1,5 +1,7 @@
 # demo/
 
+Two demos: `demo.mov`, described below, and the before/after demo in [`before_after/`](before_after/), where the same recorded calls are coded by the baseline B\* (full MLVC at 360p) on the left and by DuplexNVC on the right, with the number of participants the controller counts. The final slides use two of its videos.
+
 `demo.mov` (9 s) shows **MLVC-S**, the smaller MLVC model, compressing a talking-head video on the project laptop (MacBook Pro, Apple M4 Pro) and rebuilding it, with the original and the decoded video played side by side.
 
 ## What it shows

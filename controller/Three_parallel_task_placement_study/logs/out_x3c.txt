@@ -1,0 +1,371 @@
+
+== X3C (check)  Fri 04 Dec 05:21 AM
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+ -InternalBattery-0 (id=34668643)	79%; charging; 1:03 remaining present: true
+   free disk: 454 GB
+-- password (powermetrics), asked once:
+-- R0 (with an unpaced mode and the detector inline in the serial run)
+   R0 OK: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/x3c/r0build/r0
+-- every kind of run for a few seconds (not measured)
+   540p NE-NE, detector NE, serial:         T 10.72 ms per pair, frames 671/671, late 0.0/0.0 %, detections 74 (4.0 ms, unit ne)
+   540p NE-NE, detector NE, parallel:       T 8.62 ms per pair, frames 862/862, late 0.0/0.0 %, detections 93 (8.3 ms, unit ne)
+   540p NE-NE, detector GPU, parallel:      T 8.53 ms per pair, frames 872/873, late 0.0/0.0 %, detections 94 (17.2 ms, unit gpu)
+   540p NE-NE, detector CPU, 30 fps:        T 33.35 ms per pair, frames 177/177, late 0.0/0.0 %, detections 25 (50.7 ms, unit cpu)
+   720p GPU-NE, detector NE, serial:        T 27.79 ms per pair, frames 221/221, late 0.0/3.6 %, detections 29 (4.0 ms, unit ne)
+   720p GPU-GPU, detector CPU, parallel:    T 30.76 ms per pair, frames 211/194, late 2.8/3.1 %, detections 28 (16.5 ms, unit cpu)
+   360p B* NE-NE, detector GPU, 15 fps:     T 66.67 ms per pair, frames 57/57, late 0.0/0.0 %, detections 13 (23.9 ms, unit gpu)
+unpaced=1 det_inline=on 
+== CHECK OK (84 combinations to run). Quiet mode on (Wi-Fi and Bluetooth off, brightness max, other apps closed), charger in, then: ./x3c
+
+== X3C (run)  Fri 04 Dec 05:29 AM
+ProductName:		macOS ProductVersion:		26.6.2 BuildVersion:		25G83 
+ -InternalBattery-0 (id=34668643)	80%; AC attached; not charging present: true
+-- password (powermetrics), asked once:
+   84 combinations, REST=60 s, settings: mlvc_720p mlvc_540p mlvcs_720p mlvcs_1080p mlvc_360p mlvc_1080p mlvcs_540p
+
+== mlvc_720p  Fri 05:29 AM
+   05:29:55 idle 120 s
+-- [1/84] mlvc_720p  enc npu  dec npu  detector ne   05:32 AM (+2 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 46.03 ms, parallel 41.43 ms, S 1.11; detection 4.1 ms x 145 (ne); 30 fps late 100.0/100.0 % -> 15 fps only
+-- [2/84] mlvc_720p  enc npu  dec npu  detector gpu   06:09 AM (+39 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 47.15 ms, parallel 41.33 ms, S 1.14; detection 15.3 ms x 146 (gpu); 30 fps late 100.0/100.0 % -> 15 fps only
+-- [3/84] mlvc_720p  enc npu  dec npu  detector cpu   06:41 AM (+71 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 47.18 ms, parallel 41.41 ms, S 1.14; detection 16.1 ms x 145 (cpu); 30 fps late 100.0/100.0 % -> 15 fps only
+-- [4/84] mlvc_720p  enc npu  dec gpu  detector ne   07:13 AM (+103 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 67.67 ms, parallel 46.44 ms, S 1.46; detection 4.5 ms x 257 (ne); 30 fps late 0.0/100.0 % -> 15 fps only
+-- [5/84] mlvc_720p  enc npu  dec gpu  detector gpu   07:45 AM (+135 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 67.99 ms, parallel 46.87 ms, S 1.45; detection 15.7 ms x 255 (gpu); 30 fps late 0.0/100.0 % -> 15 fps only
+-- [6/84] mlvc_720p  enc npu  dec gpu  detector cpu   08:17 AM (+167 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 68.88 ms, parallel 46.92 ms, S 1.47; detection 17.5 ms x 254 (cpu); 30 fps late 0.0/100.0 % -> 15 fps only
+-- [7/84] mlvc_720p  enc gpu  dec npu  detector ne   08:49 AM (+199 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 66.97 ms, parallel 45.05 ms, S 1.49; detection 4.6 ms x 134 (ne); 30 fps late 100.0/0.0 % -> 15 fps only
+-- [8/84] mlvc_720p  enc gpu  dec npu  detector gpu   09:21 AM (+231 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 67.22 ms, parallel 45.16 ms, S 1.49; detection 17.9 ms x 133 (gpu); 30 fps late 100.0/0.0 % -> 15 fps only
+-- [9/84] mlvc_720p  enc gpu  dec npu  detector cpu   09:53 AM (+263 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 68.15 ms, parallel 45.08 ms, S 1.51; detection 17.4 ms x 134 (cpu); 30 fps late 100.0/0.0 % -> 15 fps only
+-- [10/84] mlvc_720p  enc gpu  dec gpu  detector ne   10:25 AM (+295 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 89.06 ms, parallel 80.81 ms, S 1.10; detection 4.2 ms x 75 (ne); 30 fps late 100.0/100.0 % -> infeasible
+-- [11/84] mlvc_720p  enc gpu  dec gpu  detector gpu   10:59 AM (+329 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 89.24 ms, parallel 81.05 ms, S 1.10; detection 41.7 ms x 75 (gpu); 30 fps late 100.0/100.0 % -> infeasible
+-- [12/84] mlvc_720p  enc gpu  dec gpu  detector cpu   11:33 AM (+364 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 90.13 ms, parallel 80.73 ms, S 1.12; detection 16.7 ms x 75 (cpu); 30 fps late 100.0/100.0 % -> infeasible
+
+== mlvc_540p  Fri 12:08 PM
+   12:08:02 idle 120 s
+-- [13/84] mlvc_540p  enc npu  dec npu  detector ne   12:10 PM (+400 min)
+   => T serial 24.80 ms, parallel 21.72 ms, S 1.14; detection 7.5 ms x 277 (ne); 30 fps late 0.0/0.0 % -> 30 fps
+-- [14/84] mlvc_540p  enc npu  dec npu  detector gpu   12:35 PM (+425 min)
+   => T serial 25.83 ms, parallel 21.63 ms, S 1.19; detection 19.3 ms x 278 (gpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [15/84] mlvc_540p  enc npu  dec npu  detector cpu   01:00 PM (+450 min)
+   => T serial 25.94 ms, parallel 21.72 ms, S 1.19; detection 31.6 ms x 277 (cpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [16/84] mlvc_540p  enc npu  dec gpu  detector ne   01:24 PM (+474 min)
+   => T serial 39.68 ms, parallel 29.71 ms, S 1.34; detection 6.2 ms x 448 (ne); 30 fps late 0.0/0.1 % -> 30 fps
+-- [17/84] mlvc_540p  enc npu  dec gpu  detector gpu   01:49 PM (+499 min)
+   => T serial 39.81 ms, parallel 29.84 ms, S 1.33; detection 14.1 ms x 451 (gpu); 30 fps late 0.0/0.2 % -> 30 fps
+-- [18/84] mlvc_540p  enc npu  dec gpu  detector cpu   02:13 PM (+523 min)
+   => T serial 40.79 ms, parallel 28.65 ms, S 1.42; detection 21.9 ms x 463 (cpu); 30 fps late 0.0/0.1 % -> 30 fps
+-- [19/84] mlvc_540p  enc gpu  dec npu  detector ne   02:38 PM (+548 min)
+   => T serial 39.22 ms, parallel 27.04 ms, S 1.45; detection 4.3 ms x 222 (ne); 30 fps late 0.1/0.0 % -> 30 fps
+-- [20/84] mlvc_540p  enc gpu  dec npu  detector gpu   03:02 PM (+572 min)
+   => T serial 39.47 ms, parallel 27.20 ms, S 1.45; detection 15.2 ms x 221 (gpu); 30 fps late 0.1/0.0 % -> 30 fps
+-- [21/84] mlvc_540p  enc gpu  dec npu  detector cpu   03:26 PM (+597 min)
+   => T serial 40.36 ms, parallel 27.58 ms, S 1.46; detection 23.1 ms x 218 (cpu); 30 fps late 0.1/0.0 % -> 30 fps
+-- [22/84] mlvc_540p  enc gpu  dec gpu  detector ne   03:51 PM (+621 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 53.06 ms, parallel 46.12 ms, S 1.15; detection 3.8 ms x 131 (ne); 30 fps late 100.0/100.0 % -> 15 fps only
+-- [23/84] mlvc_540p  enc gpu  dec gpu  detector gpu   04:23 PM (+653 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 53.22 ms, parallel 46.72 ms, S 1.14; detection 25.1 ms x 129 (gpu); 30 fps late 100.0/100.0 % -> 15 fps only
+-- [24/84] mlvc_540p  enc gpu  dec gpu  detector cpu   04:55 PM (+685 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 54.52 ms, parallel 46.20 ms, S 1.18; detection 16.3 ms x 130 (cpu); 30 fps late 100.0/100.0 % -> 15 fps only
+
+== mlvcs_720p  Fri 05:27 PM
+   05:27:14 idle 120 s
+-- [25/84] mlvcs_720p  enc npu  dec npu  detector ne   05:29 PM (+719 min)
+   => T serial 18.30 ms, parallel 15.18 ms, S 1.21; detection 7.9 ms x 396 (ne); 30 fps late 0.0/0.0 % -> 30 fps
+-- [26/84] mlvcs_720p  enc npu  dec npu  detector gpu   05:54 PM (+744 min)
+   => T serial 19.37 ms, parallel 15.09 ms, S 1.28; detection 17.9 ms x 398 (gpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [27/84] mlvcs_720p  enc npu  dec npu  detector cpu   06:19 PM (+769 min)
+   => T serial 19.44 ms, parallel 15.11 ms, S 1.29; detection 25.0 ms x 398 (cpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [28/84] mlvcs_720p  enc npu  dec gpu  detector ne   06:43 PM (+793 min)
+   => T serial 27.59 ms, parallel 20.64 ms, S 1.34; detection 5.5 ms x 669 (ne); 30 fps late 0.0/0.1 % -> 30 fps
+-- [29/84] mlvcs_720p  enc npu  dec gpu  detector gpu   07:08 PM (+818 min)
+   => T serial 27.84 ms, parallel 20.90 ms, S 1.33; detection 12.7 ms x 675 (gpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [30/84] mlvcs_720p  enc npu  dec gpu  detector cpu   07:32 PM (+842 min)
+   => T serial 28.81 ms, parallel 19.67 ms, S 1.47; detection 19.7 ms x 688 (cpu); 30 fps late 0.0/0.1 % -> 30 fps
+-- [31/84] mlvcs_720p  enc gpu  dec npu  detector ne   07:57 PM (+867 min)
+   => T serial 27.08 ms, parallel 17.85 ms, S 1.52; detection 5.6 ms x 337 (ne); 30 fps late 0.0/0.0 % -> 30 fps
+-- [32/84] mlvcs_720p  enc gpu  dec npu  detector gpu   08:21 PM (+891 min)
+   => T serial 27.33 ms, parallel 18.05 ms, S 1.51; detection 13.8 ms x 333 (gpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [33/84] mlvcs_720p  enc gpu  dec npu  detector cpu   08:46 PM (+916 min)
+   => T serial 28.25 ms, parallel 17.58 ms, S 1.61; detection 21.0 ms x 342 (cpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [34/84] mlvcs_720p  enc gpu  dec gpu  detector ne   09:10 PM (+940 min)
+   => T serial 35.84 ms, parallel 30.65 ms, S 1.17; detection 4.1 ms x 209 (ne); 30 fps late 0.2/0.3 % -> 30 fps
+-- [35/84] mlvcs_720p  enc gpu  dec gpu  detector gpu   09:35 PM (+965 min)
+   => T serial 36.09 ms, parallel 30.42 ms, S 1.19; detection 22.6 ms x 208 (gpu); 30 fps late 0.2/0.1 % -> 30 fps
+-- [36/84] mlvcs_720p  enc gpu  dec gpu  detector cpu   09:59 PM (+989 min)
+   => T serial 37.13 ms, parallel 30.72 ms, S 1.21; detection 16.4 ms x 209 (cpu); 30 fps late 0.2/0.2 % -> 30 fps
+
+== mlvcs_1080p  Fri 10:24 PM
+   10:24:17 idle 120 s
+-- [37/84] mlvcs_1080p  enc npu  dec npu  detector ne   10:26 PM (+1017 min)
+   => T serial 39.07 ms, parallel 32.97 ms, S 1.18; detection 7.0 ms x 182 (ne); 30 fps late 0.0/0.0 % -> 30 fps
+-- [38/84] mlvcs_1080p  enc npu  dec npu  detector gpu   10:55 PM (+1045 min)
+   => T serial 40.14 ms, parallel 32.88 ms, S 1.22; detection 18.4 ms x 183 (gpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [39/84] mlvcs_1080p  enc npu  dec npu  detector cpu   11:20 PM (+1070 min)
+   => T serial 40.22 ms, parallel 32.81 ms, S 1.23; detection 24.6 ms x 183 (cpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [40/84] mlvcs_1080p  enc npu  dec gpu  detector ne   11:44 PM (+1094 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 57.87 ms, parallel 42.36 ms, S 1.37; detection 6.4 ms x 307 (ne); 30 fps late 0.0/100.0 % -> 15 fps only
+-- [41/84] mlvcs_1080p  enc npu  dec gpu  detector gpu   12:16 AM (+1126 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 58.11 ms, parallel 42.79 ms, S 1.36; detection 16.3 ms x 305 (gpu); 30 fps late 0.0/100.0 % -> 15 fps only
+-- [42/84] mlvcs_1080p  enc npu  dec gpu  detector cpu   12:48 AM (+1158 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 59.06 ms, parallel 42.34 ms, S 1.40; detection 22.6 ms x 305 (cpu); 30 fps late 0.0/100.0 % -> 15 fps only
+-- [43/84] mlvcs_1080p  enc gpu  dec npu  detector ne   01:20 AM (+1190 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 56.16 ms, parallel 37.08 ms, S 1.51; detection 6.1 ms x 162 (ne); 30 fps late 100.0/0.0 % -> 15 fps only
+-- [44/84] mlvcs_1080p  enc gpu  dec npu  detector gpu   01:52 AM (+1222 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 56.42 ms, parallel 37.01 ms, S 1.52; detection 18.3 ms x 163 (gpu); 30 fps late 100.0/0.0 % -> 15 fps only
+-- [45/84] mlvcs_1080p  enc gpu  dec npu  detector cpu   02:24 AM (+1254 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 57.30 ms, parallel 36.78 ms, S 1.56; detection 21.3 ms x 164 (cpu); 30 fps late 100.0/0.0 % -> 15 fps only
+-- [46/84] mlvcs_1080p  enc gpu  dec gpu  detector ne   02:56 AM (+1286 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 74.58 ms, parallel 66.63 ms, S 1.12; detection 4.9 ms x 93 (ne); 30 fps late 100.0/100.0 % -> infeasible
+-- [47/84] mlvcs_1080p  enc gpu  dec gpu  detector gpu   03:29 AM (+1319 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 74.90 ms, parallel 67.36 ms, S 1.11; detection 47.2 ms x 91 (gpu); 30 fps late 100.0/100.0 % -> infeasible
+-- [48/84] mlvcs_1080p  enc gpu  dec gpu  detector cpu   04:02 AM (+1352 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 75.76 ms, parallel 68.15 ms, S 1.11; detection 17.4 ms x 92 (cpu); 30 fps late 100.0/100.0 % -> infeasible
+
+== mlvc_360p  Sat 04:35 AM
+   04:35:50 idle 120 s
+-- [49/84] mlvc_360p  enc npu  dec npu  detector ne   04:38 AM (+1388 min)
+   => T serial 12.40 ms, parallel 10.74 ms, S 1.15; detection 7.3 ms x 559 (ne); 30 fps late 0.0/0.0 % -> 30 fps
+-- [50/84] mlvc_360p  enc npu  dec npu  detector gpu   05:03 AM (+1413 min)
+   => T serial 13.35 ms, parallel 10.65 ms, S 1.25; detection 19.2 ms x 564 (gpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [51/84] mlvc_360p  enc npu  dec npu  detector cpu   05:27 AM (+1437 min)
+   => T serial 13.59 ms, parallel 10.72 ms, S 1.27; detection 23.7 ms x 560 (cpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [52/84] mlvc_360p  enc npu  dec gpu  detector ne   05:52 AM (+1462 min)
+   => T serial 20.20 ms, parallel 14.61 ms, S 1.38; detection 5.1 ms x 941 (ne); 30 fps late 0.0/0.0 % -> 30 fps
+-- [53/84] mlvc_360p  enc npu  dec gpu  detector gpu   06:17 AM (+1487 min)
+   => T serial 20.45 ms, parallel 14.79 ms, S 1.38; detection 10.4 ms x 954 (gpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [54/84] mlvc_360p  enc npu  dec gpu  detector cpu   06:41 AM (+1511 min)
+   => T serial 21.40 ms, parallel 13.72 ms, S 1.56; detection 17.6 ms x 981 (cpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [55/84] mlvc_360p  enc gpu  dec npu  detector ne   07:06 AM (+1536 min)
+   => T serial 20.42 ms, parallel 14.37 ms, S 1.42; detection 5.1 ms x 418 (ne); 30 fps late 0.0/0.0 % -> 30 fps
+-- [56/84] mlvc_360p  enc gpu  dec npu  detector gpu   07:30 AM (+1560 min)
+   => T serial 20.65 ms, parallel 14.54 ms, S 1.42; detection 12.2 ms x 413 (gpu); 30 fps late 0.1/0.0 % -> 30 fps
+-- [57/84] mlvc_360p  enc gpu  dec npu  detector cpu   07:55 AM (+1585 min)
+   => T serial 21.65 ms, parallel 13.66 ms, S 1.59; detection 20.2 ms x 440 (cpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [58/84] mlvc_360p  enc gpu  dec gpu  detector ne   08:19 AM (+1609 min)
+   => T serial 27.18 ms, parallel 21.73 ms, S 1.25; detection 3.5 ms x 277 (ne); 30 fps late 0.0/0.0 % -> 30 fps
+-- [59/84] mlvc_360p  enc gpu  dec gpu  detector gpu   08:44 AM (+1634 min)
+   => T serial 27.37 ms, parallel 21.87 ms, S 1.25; detection 13.6 ms x 275 (gpu); 30 fps late 0.1/0.0 % -> 30 fps
+-- [60/84] mlvc_360p  enc gpu  dec gpu  detector cpu   09:09 AM (+1659 min)
+   => T serial 28.36 ms, parallel 21.73 ms, S 1.31; detection 15.6 ms x 276 (cpu); 30 fps late 0.1/0.0 % -> 30 fps
+
+== mlvc_1080p  Sat 09:33 AM
+   09:33:33 idle 120 s
+-- [61/84] mlvc_1080p  enc npu  dec npu  detector ne   09:36 AM (+1686 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 96.35 ms, parallel 87.31 ms, S 1.10; detection 5.5 ms x 69 (ne); 30 fps late 100.0/100.0 % -> infeasible
+-- [62/84] mlvc_1080p  enc npu  dec npu  detector gpu   10:17 AM (+1727 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 97.48 ms, parallel 87.22 ms, S 1.12; detection 16.4 ms x 69 (gpu); 30 fps late 100.0/100.0 % -> infeasible
+-- [63/84] mlvc_1080p  enc npu  dec npu  detector cpu   10:51 AM (+1761 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 97.54 ms, parallel 87.27 ms, S 1.12; detection 17.3 ms x 69 (cpu); 30 fps late 100.0/100.0 % -> infeasible
+-- [64/84] mlvc_1080p  enc npu  dec gpu  detector ne   11:26 AM (+1796 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 157.49 ms, parallel 103.33 ms, S 1.52; detection 6.0 ms x 120 (ne); 30 fps late 100.0/100.0 % -> infeasible
+-- [65/84] mlvc_1080p  enc npu  dec gpu  detector gpu   12:07 PM (+1837 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 157.59 ms, parallel 103.72 ms, S 1.52; detection 20.8 ms x 120 (gpu); 30 fps late 100.0/100.0 % -> infeasible
+-- [66/84] mlvc_1080p  enc npu  dec gpu  detector cpu   12:48 PM (+1878 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 159.24 ms, parallel 103.48 ms, S 1.54; detection 19.1 ms x 120 (cpu); 30 fps late 100.0/100.0 % -> infeasible
+-- [67/84] mlvc_1080p  enc gpu  dec npu  detector ne   01:29 PM (+1919 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 155.06 ms, parallel 99.16 ms, S 1.56; detection 5.6 ms x 61 (ne); 30 fps late 100.0/100.0 % -> infeasible
+-- [68/84] mlvc_1080p  enc gpu  dec npu  detector gpu   02:02 PM (+1952 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 155.30 ms, parallel 99.26 ms, S 1.56; detection 22.2 ms x 61 (gpu); 30 fps late 100.0/100.0 % -> infeasible
+-- [69/84] mlvc_1080p  enc gpu  dec npu  detector cpu   02:35 PM (+1985 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 156.37 ms, parallel 99.53 ms, S 1.57; detection 19.4 ms x 61 (cpu); 30 fps late 100.0/100.0 % -> infeasible
+-- [70/84] mlvc_1080p  enc gpu  dec gpu  detector ne   03:08 PM (+2018 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 194.20 ms, parallel 182.91 ms, S 1.06; detection 5.0 ms x 34 (ne); 30 fps late 100.0/100.0 % -> infeasible
+-- [71/84] mlvc_1080p  enc gpu  dec gpu  detector gpu   03:52 PM (+2062 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 194.45 ms, parallel 183.06 ms, S 1.06; detection 63.6 ms x 34 (gpu); 30 fps late 100.0/100.0 % -> infeasible
+-- [72/84] mlvc_1080p  enc gpu  dec gpu  detector cpu   04:37 PM (+2107 min)
+   late or dropped >= 1 % at 30 fps -> 15 fps runs
+   => T serial 195.13 ms, parallel 181.67 ms, S 1.07; detection 18.0 ms x 34 (cpu); 30 fps late 100.0/100.0 % -> infeasible
+
+== mlvcs_540p  Sat 05:21 PM
+   05:21:22 idle 120 s
+-- [73/84] mlvcs_540p  enc npu  dec npu  detector ne   05:24 PM (+2154 min)
+   => T serial 10.67 ms, parallel 8.62 ms, S 1.24; detection 7.5 ms x 696 (ne); 30 fps late 0.0/0.0 % -> 30 fps
+-- [74/84] mlvcs_540p  enc npu  dec npu  detector gpu   05:48 PM (+2178 min)
+   => T serial 11.68 ms, parallel 8.53 ms, S 1.37; detection 19.3 ms x 703 (gpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [75/84] mlvcs_540p  enc npu  dec npu  detector cpu   06:13 PM (+2203 min)
+   => T serial 11.90 ms, parallel 8.60 ms, S 1.38; detection 20.5 ms x 698 (cpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [76/84] mlvcs_540p  enc npu  dec gpu  detector ne   06:37 PM (+2228 min)
+   => T serial 17.03 ms, parallel 12.65 ms, S 1.35; detection 4.9 ms x 1146 (ne); 30 fps late 0.0/0.0 % -> 30 fps
+-- [77/84] mlvcs_540p  enc npu  dec gpu  detector gpu   07:02 PM (+2252 min)
+   => T serial 17.30 ms, parallel 12.93 ms, S 1.34; detection 11.2 ms x 1157 (gpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [78/84] mlvcs_540p  enc npu  dec gpu  detector cpu   07:27 PM (+2277 min)
+   => T serial 18.17 ms, parallel 11.82 ms, S 1.54; detection 17.1 ms x 1194 (cpu); 30 fps late 0.0/0.1 % -> 30 fps
+-- [79/84] mlvcs_540p  enc gpu  dec npu  detector ne   07:51 PM (+2301 min)
+   => T serial 16.81 ms, parallel 10.97 ms, S 1.53; detection 5.0 ms x 547 (ne); 30 fps late 0.0/0.0 % -> 30 fps
+-- [80/84] mlvcs_540p  enc gpu  dec npu  detector gpu   08:16 PM (+2326 min)
+   => T serial 17.04 ms, parallel 11.02 ms, S 1.55; detection 11.2 ms x 545 (gpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [81/84] mlvcs_540p  enc gpu  dec npu  detector cpu   08:40 PM (+2351 min)
+   => T serial 17.92 ms, parallel 10.62 ms, S 1.69; detection 18.9 ms x 565 (cpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [82/84] mlvcs_540p  enc gpu  dec gpu  detector ne   09:05 PM (+2375 min)
+   => T serial 22.01 ms, parallel 17.52 ms, S 1.26; detection 3.6 ms x 345 (ne); 30 fps late 0.1/0.1 % -> 30 fps
+-- [83/84] mlvcs_540p  enc gpu  dec gpu  detector gpu   09:30 PM (+2400 min)
+   => T serial 22.18 ms, parallel 17.63 ms, S 1.26; detection 15.9 ms x 342 (gpu); 30 fps late 0.0/0.0 % -> 30 fps
+-- [84/84] mlvcs_540p  enc gpu  dec gpu  detector cpu   09:54 PM (+2424 min)
+   => T serial 23.15 ms, parallel 17.46 ms, S 1.33; detection 15.8 ms x 347 (cpu); 30 fps late 0.0/0.1 % -> 30 fps
+
+== Face detector on the NE (every 10 frames). T_serial / T_parallel (ms) and S = T_serial / T_parallel
+   encoder-decoder                mlvc_360p              mlvcs_540p              mlvcs_720p               mlvc_540p             mlvcs_1080p               mlvc_720p              mlvc_1080p
+   NE-NE                12.40 / 10.74  1.15      10.67 / 8.62  1.24     18.30 / 15.18  1.21     24.80 / 21.72  1.14     39.07 / 32.97  1.18     46.03 / 41.43  1.11     96.35 / 87.31  1.10
+   NE-GPU               20.20 / 14.61  1.38     17.03 / 12.65  1.35     27.59 / 20.64  1.34     39.68 / 29.71  1.34     57.87 / 42.36  1.37     67.67 / 46.44  1.46   157.49 / 103.33  1.52
+   GPU-NE               20.42 / 14.37  1.42     16.81 / 10.97  1.53     27.08 / 17.85  1.52     39.22 / 27.04  1.45     56.16 / 37.08  1.51     66.97 / 45.05  1.49    155.06 / 99.16  1.56
+   GPU-GPU              27.18 / 21.73  1.25     22.01 / 17.52  1.26     35.84 / 30.65  1.17     53.06 / 46.12  1.15     74.58 / 66.63  1.12     89.06 / 80.81  1.10   194.20 / 182.91  1.06
+
+== Face detector on the GPU (every 10 frames). T_serial / T_parallel (ms) and S = T_serial / T_parallel
+   encoder-decoder                mlvc_360p              mlvcs_540p              mlvcs_720p               mlvc_540p             mlvcs_1080p               mlvc_720p              mlvc_1080p
+   NE-NE                13.35 / 10.65  1.25      11.68 / 8.53  1.37     19.37 / 15.09  1.28     25.83 / 21.63  1.19     40.14 / 32.88  1.22     47.15 / 41.33  1.14     97.48 / 87.22  1.12
+   NE-GPU               20.45 / 14.79  1.38     17.30 / 12.93  1.34     27.84 / 20.90  1.33     39.81 / 29.84  1.33     58.11 / 42.79  1.36     67.99 / 46.87  1.45   157.59 / 103.72  1.52
+   GPU-NE               20.65 / 14.54  1.42     17.04 / 11.02  1.55     27.33 / 18.05  1.51     39.47 / 27.20  1.45     56.42 / 37.01  1.52     67.22 / 45.16  1.49    155.30 / 99.26  1.56
+   GPU-GPU              27.37 / 21.87  1.25     22.18 / 17.63  1.26     36.09 / 30.42  1.19     53.22 / 46.72  1.14     74.90 / 67.36  1.11     89.24 / 81.05  1.10   194.45 / 183.06  1.06
+
+== Face detector on the CPU (every 10 frames). T_serial / T_parallel (ms) and S = T_serial / T_parallel
+   encoder-decoder                mlvc_360p              mlvcs_540p              mlvcs_720p               mlvc_540p             mlvcs_1080p               mlvc_720p              mlvc_1080p
+   NE-NE                13.59 / 10.72  1.27      11.90 / 8.60  1.38     19.44 / 15.11  1.29     25.94 / 21.72  1.19     40.22 / 32.81  1.23     47.18 / 41.41  1.14     97.54 / 87.27  1.12
+   NE-GPU               21.40 / 13.72  1.56     18.17 / 11.82  1.54     28.81 / 19.67  1.47     40.79 / 28.65  1.42     59.06 / 42.34  1.40     68.88 / 46.92  1.47   159.24 / 103.48  1.54
+   GPU-NE               21.65 / 13.66  1.59     17.92 / 10.62  1.69     28.25 / 17.58  1.61     40.36 / 27.58  1.46     57.30 / 36.78  1.56     68.15 / 45.08  1.51    156.37 / 99.53  1.57
+   GPU-GPU              28.36 / 21.73  1.31     23.15 / 17.46  1.33     37.13 / 30.72  1.21     54.52 / 46.20  1.18     75.76 / 68.15  1.11     90.13 / 80.73  1.12   195.13 / 181.67  1.07
+
+== Without the detector, experiment 09 (duplex_bench, Nov 2026): T_turns / T_shared (ms) and S
+   encoder-decoder                mlvc_360p              mlvcs_540p              mlvcs_720p               mlvc_540p             mlvcs_1080p               mlvc_720p              mlvc_1080p
+   NE-NE                11.81 / 10.68  1.11       9.79 / 8.53  1.15     16.87 / 15.08  1.12     23.79 / 21.66  1.10     36.52 / 32.88  1.11     44.63 / 41.33  1.08     94.04 / 87.20  1.08
+   NE-GPU               19.65 / 14.44  1.36     16.09 / 11.98  1.34     26.26 / 19.47  1.35     38.65 / 28.03  1.38     55.41 / 39.18  1.41     66.32 / 45.86  1.45   147.13 / 100.28  1.47
+   GPU-NE               19.80 / 14.61  1.36     15.84 / 11.57  1.37     25.69 / 17.17  1.50     38.27 / 27.61  1.39     53.61 / 36.63  1.46     65.62 / 45.11  1.45    148.91 / 98.03  1.52
+   GPU-GPU              26.51 / 22.20  1.19     21.02 / 17.23  1.22     34.00 / 29.84  1.14     52.18 / 46.15  1.13     72.01 / 65.97  1.09     86.79 / 80.92  1.07   190.15 / 181.39  1.05
+
+== 30 fps calls (offset2): label, late send/receive %, chip mJ per frame pair; experiment 09's label (shared, no detector)
+   mlvc_360p    NE-NE   det NE   30 fps       late 0.0 / 0.0 %   chip 78.1  pm 65.4   det 7.3 ms (ne)   exp 09: 30 fps (B*, from 03_timing_experiment)
+   mlvc_360p    NE-NE   det GPU  30 fps       late 0.0 / 0.0 %   chip 79.3  pm 66.4   det 19.2 ms (gpu)   exp 09: 30 fps (B*, from 03_timing_experiment)
+   mlvc_360p    NE-NE   det CPU  30 fps       late 0.0 / 0.0 %   chip 83.7  pm 70.3   det 23.7 ms (cpu)   exp 09: 30 fps (B*, from 03_timing_experiment)
+   mlvc_360p    NE-GPU  det NE   30 fps       late 0.0 / 0.0 %   chip 273.6  pm 259.6   det 5.1 ms (ne)   exp 09: 30 fps
+   mlvc_360p    NE-GPU  det GPU  30 fps       late 0.0 / 0.0 %   chip 278.5  pm 266.4   det 10.4 ms (gpu)   exp 09: 30 fps
+   mlvc_360p    NE-GPU  det CPU  30 fps       late 0.0 / 0.0 %   chip 286.2  pm 273.5   det 17.6 ms (cpu)   exp 09: 30 fps
+   mlvc_360p    GPU-NE   det NE   30 fps       late 0.0 / 0.0 %   chip 220.4  pm 208.8   det 5.1 ms (ne)   exp 09: 30 fps
+   mlvc_360p    GPU-NE   det GPU  30 fps       late 0.1 / 0.0 %   chip 232.0  pm 219.8   det 12.2 ms (gpu)   exp 09: 30 fps
+   mlvc_360p    GPU-NE   det CPU  30 fps       late 0.0 / 0.0 %   chip 268.3  pm 255.6   det 20.2 ms (cpu)   exp 09: 30 fps
+   mlvc_360p    GPU-GPU  det NE   30 fps       late 0.0 / 0.0 %   chip 367.6  pm 355.3   det 3.5 ms (ne)   exp 09: 30 fps
+   mlvc_360p    GPU-GPU  det GPU  30 fps       late 0.1 / 0.0 %   chip 390.8  pm 378.3   det 13.6 ms (gpu)   exp 09: 30 fps
+   mlvc_360p    GPU-GPU  det CPU  30 fps       late 0.1 / 0.0 %   chip 401.3  pm 387.5   det 15.6 ms (cpu)   exp 09: 30 fps
+   mlvcs_540p   NE-NE   det NE   30 fps       late 0.0 / 0.0 %   chip 54.1  pm 46.5   det 7.5 ms (ne)   exp 09: 30 fps
+   mlvcs_540p   NE-NE   det GPU  30 fps       late 0.0 / 0.0 %   chip 55.4  pm 47.6   det 19.3 ms (gpu)   exp 09: 30 fps
+   mlvcs_540p   NE-NE   det CPU  30 fps       late 0.0 / 0.0 %   chip 61.1  pm 52.5   det 20.5 ms (cpu)   exp 09: 30 fps
+   mlvcs_540p   NE-GPU  det NE   30 fps       late 0.0 / 0.0 %   chip 177.9  pm 170.2   det 4.9 ms (ne)   exp 09: 30 fps
+   mlvcs_540p   NE-GPU  det GPU  30 fps       late 0.0 / 0.0 %   chip 133.5  pm 125.3   det 11.2 ms (gpu)   exp 09: 30 fps
+   mlvcs_540p   NE-GPU  det CPU  30 fps       late 0.0 / 0.1 %   chip 117.7  pm 108.9   det 17.1 ms (cpu)   exp 09: 30 fps
+   mlvcs_540p   GPU-NE   det NE   30 fps       late 0.0 / 0.0 %   chip 190.7  pm 180.5   det 5.0 ms (ne)   exp 09: 30 fps
+   mlvcs_540p   GPU-NE   det GPU  30 fps       late 0.0 / 0.0 %   chip 194.0  pm 179.8   det 11.2 ms (gpu)   exp 09: 30 fps
+   mlvcs_540p   GPU-NE   det CPU  30 fps       late 0.0 / 0.0 %   chip 198.3  pm 187.6   det 18.9 ms (cpu)   exp 09: 30 fps
+   mlvcs_540p   GPU-GPU  det NE   30 fps       late 0.1 / 0.1 %   chip 421.1  pm 410.4   det 3.6 ms (ne)   exp 09: 30 fps
+   mlvcs_540p   GPU-GPU  det GPU  30 fps       late 0.0 / 0.0 %   chip 401.4  pm 389.6   det 15.9 ms (gpu)   exp 09: 30 fps
+   mlvcs_540p   GPU-GPU  det CPU  30 fps       late 0.0 / 0.1 %   chip 443.8  pm 430.6   det 15.8 ms (cpu)   exp 09: 30 fps
+   mlvcs_720p   NE-NE   det NE   30 fps       late 0.0 / 0.0 %   chip 120.4  pm 112.2   det 7.9 ms (ne)   exp 09: 15 fps only
+   mlvcs_720p   NE-NE   det GPU  30 fps       late 0.0 / 0.0 %   chip 121.7  pm 113.2   det 17.9 ms (gpu)   exp 09: 15 fps only
+   mlvcs_720p   NE-NE   det CPU  30 fps       late 0.0 / 0.0 %   chip 126.4  pm 117.1   det 25.0 ms (cpu)   exp 09: 15 fps only
+   mlvcs_720p   NE-GPU  det NE   30 fps       late 0.0 / 0.1 %   chip 470.6  pm 440.6   det 5.5 ms (ne)   exp 09: 30 fps
+   mlvcs_720p   NE-GPU  det GPU  30 fps       late 0.0 / 0.0 %   chip 369.5  pm 344.2   det 12.7 ms (gpu)   exp 09: 30 fps
+   mlvcs_720p   NE-GPU  det CPU  30 fps       late 0.0 / 0.1 %   chip 398.5  pm 372.6   det 19.7 ms (cpu)   exp 09: 30 fps
+   mlvcs_720p   GPU-NE   det NE   30 fps       late 0.0 / 0.0 %   chip 354.8  pm 333.7   det 5.6 ms (ne)   exp 09: 30 fps
+   mlvcs_720p   GPU-NE   det GPU  30 fps       late 0.0 / 0.0 %   chip 415.4  pm 393.5   det 13.8 ms (gpu)   exp 09: 30 fps
+   mlvcs_720p   GPU-NE   det CPU  30 fps       late 0.0 / 0.0 %   chip 430.3  pm 408.6   det 21.0 ms (cpu)   exp 09: 30 fps
+   mlvcs_720p   GPU-GPU  det NE   30 fps       late 0.2 / 0.3 %   chip 874.7  pm 833.9   det 4.1 ms (ne)   exp 09: 30 fps
+   mlvcs_720p   GPU-GPU  det GPU  30 fps       late 0.2 / 0.1 %   chip 871.2  pm 831.9   det 22.6 ms (gpu)   exp 09: 30 fps
+   mlvcs_720p   GPU-GPU  det CPU  30 fps       late 0.2 / 0.2 %   chip 889.1  pm 847.3   det 16.4 ms (cpu)   exp 09: 30 fps
+   mlvc_540p    NE-NE   det NE   30 fps       late 0.0 / 0.0 %   chip 210.9  pm 187.7   det 7.5 ms (ne)   exp 09: 15 fps only
+   mlvc_540p    NE-NE   det GPU  30 fps       late 0.0 / 0.0 %   chip 212.4  pm 189.0   det 19.3 ms (gpu)   exp 09: 15 fps only
+   mlvc_540p    NE-NE   det CPU  30 fps       late 0.0 / 0.0 %   chip 216.9  pm 193.2   det 31.6 ms (cpu)   exp 09: 15 fps only
+   mlvc_540p    NE-GPU  det NE   30 fps       late 0.0 / 0.1 %   chip 723.1  pm 688.2   det 6.2 ms (ne)   exp 09: 30 fps
+   mlvc_540p    NE-GPU  det GPU  30 fps       late 0.0 / 0.2 %   chip 738.5  pm 703.5   det 14.1 ms (gpu)   exp 09: 30 fps
+   mlvc_540p    NE-GPU  det CPU  30 fps       late 0.0 / 0.1 %   chip 748.7  pm 713.7   det 21.9 ms (cpu)   exp 09: 30 fps
+   mlvc_540p    GPU-NE   det NE   30 fps       late 0.1 / 0.0 %   chip 694.4  pm 664.9   det 4.3 ms (ne)   exp 09: 30 fps
+   mlvc_540p    GPU-NE   det GPU  30 fps       late 0.1 / 0.0 %   chip 692.5  pm 662.6   det 15.2 ms (gpu)   exp 09: 30 fps
+   mlvc_540p    GPU-NE   det CPU  30 fps       late 0.1 / 0.0 %   chip 696.1  pm 665.4   det 23.1 ms (cpu)   exp 09: 30 fps
+   mlvc_540p    GPU-GPU  det NE   15 fps only  late 100.0 / 100.0 %   chip 1191.6  pm 1472.0   det 3.8 ms (ne)   exp 09: 15 fps only
+   mlvc_540p    GPU-GPU  det GPU  15 fps only  late 100.0 / 100.0 %   chip 1203.5  pm 1482.8   det 25.1 ms (gpu)   exp 09: 15 fps only
+   mlvc_540p    GPU-GPU  det CPU  15 fps only  late 100.0 / 100.0 %   chip 1197.2  pm 1471.7   det 16.3 ms (cpu)   exp 09: 15 fps only
+   mlvcs_1080p  NE-NE   det NE   30 fps       late 0.0 / 0.0 %   chip 325.6  pm 296.8   det 7.0 ms (ne)   exp 09: 15 fps only
+   mlvcs_1080p  NE-NE   det GPU  30 fps       late 0.0 / 0.0 %   chip 328.5  pm 299.3   det 18.4 ms (gpu)   exp 09: 15 fps only
+   mlvcs_1080p  NE-NE   det CPU  30 fps       late 0.0 / 0.0 %   chip 333.6  pm 304.3   det 24.6 ms (cpu)   exp 09: 15 fps only
+   mlvcs_1080p  NE-GPU  det NE   15 fps only  late 0.0 / 100.0 %   chip 1127.9  pm 1058.7   det 6.4 ms (ne)   exp 09: 15 fps only
+   mlvcs_1080p  NE-GPU  det GPU  15 fps only  late 0.0 / 100.0 %   chip 1146.5  pm 1073.0   det 16.3 ms (gpu)   exp 09: 15 fps only
+   mlvcs_1080p  NE-GPU  det CPU  15 fps only  late 0.0 / 100.0 %   chip 1145.9  pm 1063.8   det 22.6 ms (cpu)   exp 09: 15 fps only
+   mlvcs_1080p  GPU-NE   det NE   15 fps only  late 100.0 / 0.0 %   chip 1083.6  pm 993.3   det 6.1 ms (ne)   exp 09: 15 fps only
+   mlvcs_1080p  GPU-NE   det GPU  15 fps only  late 100.0 / 0.0 %   chip 1105.2  pm 1012.6   det 18.3 ms (gpu)   exp 09: 15 fps only
+   mlvcs_1080p  GPU-NE   det CPU  15 fps only  late 100.0 / 0.0 %   chip 1113.2  pm 1019.3   det 21.3 ms (cpu)   exp 09: 15 fps only
+   mlvcs_1080p  GPU-GPU  det NE   infeasible   late 100.0 / 100.0 %   chip 1802.9  pm 2805.7   det 4.9 ms (ne)   exp 09: infeasible
+   mlvcs_1080p  GPU-GPU  det GPU  infeasible   late 100.0 / 100.0 %   chip 1831.5  pm 2929.5   det 47.2 ms (gpu)   exp 09: infeasible
+   mlvcs_1080p  GPU-GPU  det CPU  infeasible   late 100.0 / 100.0 %   chip 1765.7  pm 2827.2   det 17.4 ms (cpu)   exp 09: infeasible
+   mlvc_720p    NE-NE   det NE   15 fps only  late 100.0 / 100.0 %   chip 390.5  pm 400.6   det 4.1 ms (ne)   exp 09: 15 fps only
+   mlvc_720p    NE-NE   det GPU  15 fps only  late 100.0 / 100.0 %   chip 392.8  pm 402.2   det 15.3 ms (gpu)   exp 09: 15 fps only
+   mlvc_720p    NE-NE   det CPU  15 fps only  late 100.0 / 100.0 %   chip 397.2  pm 407.6   det 16.1 ms (cpu)   exp 09: 15 fps only
+   mlvc_720p    NE-GPU  det NE   15 fps only  late 0.0 / 100.0 %   chip 1257.9  pm 1234.8   det 4.5 ms (ne)   exp 09: 15 fps only
+   mlvc_720p    NE-GPU  det GPU  15 fps only  late 0.0 / 100.0 %   chip 1232.5  pm 1228.8   det 15.7 ms (gpu)   exp 09: 15 fps only
+   mlvc_720p    NE-GPU  det CPU  15 fps only  late 0.0 / 100.0 %   chip 1231.9  pm 1224.8   det 17.5 ms (cpu)   exp 09: 15 fps only
+   mlvc_720p    GPU-NE   det NE   15 fps only  late 100.0 / 0.0 %   chip 1336.9  pm 1250.3   det 4.6 ms (ne)   exp 09: 15 fps only
+   mlvc_720p    GPU-NE   det GPU  15 fps only  late 100.0 / 0.0 %   chip 1344.4  pm 1257.3   det 17.9 ms (gpu)   exp 09: 15 fps only
+   mlvc_720p    GPU-NE   det CPU  15 fps only  late 100.0 / 0.0 %   chip 1343.0  pm 1255.1   det 17.4 ms (cpu)   exp 09: 15 fps only
+   mlvc_720p    GPU-GPU  det NE   infeasible   late 100.0 / 100.0 %   chip 1995.1  pm 3876.8   det 4.2 ms (ne)   exp 09: infeasible
+   mlvc_720p    GPU-GPU  det GPU  infeasible   late 100.0 / 100.0 %   chip 1963.0  pm 3820.1   det 41.7 ms (gpu)   exp 09: infeasible
+   mlvc_720p    GPU-GPU  det CPU  infeasible   late 100.0 / 100.0 %   chip 1941.8  pm 3809.2   det 16.7 ms (cpu)   exp 09: infeasible
+   mlvc_1080p   NE-NE   det NE   infeasible   late 100.0 / 100.0 %   chip 866.9  pm 1532.4   det 5.5 ms (ne)   exp 09: infeasible
+   mlvc_1080p   NE-NE   det GPU  infeasible   late 100.0 / 100.0 %   chip 871.7  pm 1550.3   det 16.4 ms (gpu)   exp 09: infeasible
+   mlvc_1080p   NE-NE   det CPU  infeasible   late 100.0 / 100.0 %   chip 871.0  pm 1558.6   det 17.3 ms (cpu)   exp 09: infeasible
+   mlvc_1080p   NE-GPU  det NE   infeasible   late 100.0 / 100.0 %   chip –  pm 4606.0   det 6.0 ms (ne)   exp 09: infeasible
+   mlvc_1080p   NE-GPU  det GPU  infeasible   late 100.0 / 100.0 %   chip –  pm 4585.3   det 20.8 ms (gpu)   exp 09: infeasible
+   mlvc_1080p   NE-GPU  det CPU  infeasible   late 100.0 / 100.0 %   chip –  pm 4539.3   det 19.1 ms (cpu)   exp 09: infeasible
+   mlvc_1080p   GPU-NE   det NE   infeasible   late 100.0 / 100.0 %   chip 1873.3  pm 3822.4   det 5.6 ms (ne)   exp 09: infeasible
+   mlvc_1080p   GPU-NE   det GPU  infeasible   late 100.0 / 100.0 %   chip 1850.9  pm 3822.1   det 22.2 ms (gpu)   exp 09: infeasible
+   mlvc_1080p   GPU-NE   det CPU  infeasible   late 100.0 / 100.0 %   chip 1880.5  pm 3829.2   det 19.4 ms (cpu)   exp 09: infeasible
+   mlvc_1080p   GPU-GPU  det NE   infeasible   late 100.0 / 100.0 %   chip –  pm 17337.9   det 5.0 ms (ne)   exp 09: infeasible
+   mlvc_1080p   GPU-GPU  det GPU  infeasible   late 100.0 / 100.0 %   chip –  pm 16773.0   det 63.6 ms (gpu)   exp 09: infeasible
+   mlvc_1080p   GPU-GPU  det CPU  infeasible   late 100.0 / 100.0 %   chip –  pm 17551.6   det 18.0 ms (cpu)   exp 09: infeasible
+
+   written: /Users/shamsalani/Downloads/duplexnvc-baseline/phase2/x3c/results/combos.csv, serial_times.csv, parallel_times.csv, summary.txt
+./x3c: line 32: 75301 Terminated: 15          ( while true; do
+    sudo -n -v 2> /dev/null; sleep 50;
+done )
+./x3c: line 32: 75304 Terminated: 15          "$TOOLS/thermal_log" >> "$O/thermal.csv"
+
+== X3C DONE  Sat 05 Dec 10:21 PM  (took 2451 min). Results: phase2/x3c/results

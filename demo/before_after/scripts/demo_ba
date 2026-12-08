@@ -1,0 +1,52 @@
+#!/bin/bash
+# Before/after demo video of the whole system: for each clip, R0 runs twice offline (every frame encoded and decoded):
+#   BEFORE  B*: full MLVC 360p, NE-NE, the whole clip (controller off, A1 off, as the baseline)
+#   AFTER   DuplexNVC: controller on (live Apple Vision every 10th frame, seat rule, decisions, switching) choosing
+#           MLVC-S 540p or 720p, NE-NE, A1 on, energy state AC (the R0 defaults)
+# then demo_ba_video.py scales every decoded frame to 1280x720 and puts the two side by side, labelled.
+#   bash demo/before_after/scripts/demo_ba                    (the three clips: rcjoin rcwalk px7ppl, about 10 min)
+#   CLIPS="rcjoin" bash demo/before_after/scripts/demo_ba     (one clip)
+# Needs: R0 built (controller/R0_DuplexNVC_runtime/scripts/r0_build), the MLVC / MLVC-S 540p / 720p bundles, the
+# Step 8 masters (<clip>_<W>x<H>_30.mp4, Drive "Step 8 master videos"), ffmpeg, charger in.
+# Output: ~/Downloads/demo_before_after/<clip>_before_after.mp4 and ~/Downloads/demo_before_after.zip
+D=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$D" && while [ ! -d baseline ] && [ "$PWD" != / ]; do cd ..; done; pwd)
+. "$REPO/baseline/common/scripts/settings.sh"
+eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null)"
+O="$WORK/demo_ba"; IN="$O/inputs"; OUT=~/Downloads/demo_before_after; mkdir -p "$IN" "$OUT"
+exec > >(tee -a "$O/out_demo_ba.txt") 2>&1
+CLIPS=${DEMO_CLIPS:-rcjoin rcwalk px7ppl}
+echo; echo "== BEFORE/AFTER DEMO START  $(date '+%a %d %b %I:%M %p')   $(sysctl -n machdep.cpu.brand_string)   clips: $CLIPS"
+R0=""; for c in "$WORK/phase2/r0/build/r0" "$WORK/d10/r0/build/r0"; do [ -x "$c" ] && { R0=$c; break; }; done
+P3=python3; [ -x "$PY" ] && P3=$PY
+bad=0
+[ -n "$R0" ] || { echo "MISSING R0: run controller/R0_DuplexNVC_runtime/scripts/r0_build first"; bad=1; }
+command -v ffmpeg >/dev/null || { echo "MISSING ffmpeg (brew install ffmpeg)"; bad=1; }
+for b in mlvc mlvcs_540p mlvcs_720p; do [ -e "$WORK/bundles/$b" ] || { echo "MISSING $WORK/bundles/$b"; bad=1; }; done
+master () { local f; f=$(ls "$WORK/phase2/e1/masters/$1_"*_30.mp4 2>/dev/null | head -1)
+  [ -n "$f" ] || f=$(find ~/Downloads ~/Desktop -maxdepth 6 -name "$1_*x*_30.mp4" 2>/dev/null | head -1); echo "$f"; }
+for c in $CLIPS; do [ -n "$(master $c)" ] || { echo "MISSING the Step 8 master of $c (${c}_<W>x<H>_30.mp4; Drive: Step 8 master videos, put it in ~/Downloads)"; bad=1; }; done
+[ $bad = 0 ] || { echo "== CHECKS FAILED: nothing was run"; exit 1; }
+echo "   R0: $R0"
+caffeinate -dims -w $$ &
+S0="bstar|$WORK/bundles/mlvc|640x360|npu|npu"
+S5="s540|$WORK/bundles/mlvcs_540p|960x540|npu|npu"; S7="s720|$WORK/bundles/mlvcs_720p|1280x720|npu|npu"
+for c in $CLIPS; do
+  echo; echo "== $c  $(date +%I:%M:%S)   master: $(basename "$(master $c)")"
+  SRC="$IN/${c}_1280x720.nv12"
+  [ -s "$SRC" ] || ffmpeg -v error -y -i "$(master $c)" -frames:v 300 -vf "scale=1280:720:flags=lanczos" -pix_fmt nv12 -f rawvideo "$SRC.part" \
+    && mv -f "$SRC.part" "$SRC" 2>/dev/null
+  rm -rf "$O/$c"; mkdir -p "$O/$c"
+  echo "   before: B*, full MLVC 360p"
+  "$R0" --mode offline --setting "$S0" --fixed bstar --source "$SRC" --source-size 1280x720 --qp 26 --iframe-period 64 \
+    --qp-i-offset 0 --a2 off --save-frames all --out-dir "$O/$c/before" > "$O/$c/before.log" 2>&1 || { echo "   FAILED: $(tail -2 "$O/$c/before.log")"; continue; }
+  echo "   after: DuplexNVC, controller on (MLVC-S 540p / 720p)"
+  "$R0" --mode offline --controller on --ctl-settings s540,s720 --setting "$S5" --setting "$S7" --source "$SRC" --source-size 1280x720 \
+    --faces vision --det-every 10 --energy-state ac --qp 26 --iframe-period 64 --a2 off --save-frames all \
+    --out-dir "$O/$c/after" > "$O/$c/after.log" 2>&1 || { echo "   FAILED: $(tail -2 "$O/$c/after.log")"; continue; }
+  "$P3" "$D/demo_ba_video.py" "$O/$c/before" "$O/$c/after" "$c" "$OUT/${c}_before_after.mp4" || { echo "   VIDEO FAILED"; continue; }
+  mkdir -p "$OUT/logs/$c"; cp "$O/$c/after/decisions.csv" "$O/$c/after/switches.csv" "$O/$c/after/run.txt" "$OUT/logs/$c/" 2>/dev/null
+  cp "$O/$c/before/decoded/index.csv" "$OUT/logs/$c/index_before.csv"; cp "$O/$c/after/decoded/index.csv" "$OUT/logs/$c/index_after.csv"
+done
+cp "$O/out_demo_ba.txt" "$OUT/logs/" 2>/dev/null
+( cd ~/Downloads && rm -f demo_before_after.zip && zip -qr demo_before_after.zip demo_before_after )
+echo; echo "== BEFORE/AFTER DEMO END  $(date '+%a %d %b %I:%M %p')  -> ~/Downloads/demo_before_after/ (videos) and ~/Downloads/demo_before_after.zip"

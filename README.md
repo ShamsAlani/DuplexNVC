@@ -6,7 +6,7 @@ In a video call, every laptop does two jobs at once: it **encodes** its own came
 
 **Team:** Shams Al-Ani, Warda Ul Hasan, Mohammed Alawadhi — American University of Sharjah.
 
-**Reports:** [Literature review](reports/DuplexNVC_Literature_Review.pdf) · [Survey](reports/DuplexNVC_Survey.pdf) · [Phase 2 baseline report](reports/DuplexNVC_Phase2_Baseline_Report.pdf) · [Demo video](demo/) · [How to reproduce](REPRODUCE.md)
+**Reports:** [Literature review](reports/DuplexNVC_Literature_Review.pdf) · [Survey](reports/DuplexNVC_Survey.pdf) · [Phase 2 baseline report](reports/DuplexNVC_Phase2_Baseline_Report.pdf) · [Video course submissions](video_course_submissions/) · [Parallel course submissions](parallel_course_submissions/) · [Demo videos](demo/) · [How to reproduce](REPRODUCE.md)
 
 ---
 
@@ -20,11 +20,13 @@ In a video call, every laptop does two jobs at once: it **encodes** its own came
 | [`lab_gpu_runs/`](lab_gpu_runs/) | **Lab GPU Runs: changes to the MLVC network**, fine-tuned on a lab GPU and tested on the Mac, in the first fine-tune on 4-frame clips (control, piecewise-linear memory B1, B1 + input gate, I-frame dropout B2, a second control), its Mac tests and diagnosis, a second fine-tune on 16-, 24- and 32-frame clips with a 64-frame check against released MLVC every 2 epochs, its Mac tests (quality and NE/GPU drift with an I-frame every 64 and every 32 frames), and a learning-rate check. Pipelines, complete training logs, cost, results and analysis, each folder with its own README; models in the release [`lab-gpu-models`](https://github.com/ShamsAlani/DuplexNVC/releases/tag/lab-gpu-models) |
 | [`controller_data/`](controller_data/) | **Step 8: controller data.** 11 stock multi-person clips (HEVC Class E, Pexels) and 6 video-call clips we recorded ourselves (people joining, leaving, stepping away, looking away, someone walking past), face labels and face-size groups, real events annotated manually, and a comparison of Apple Vision's face and body detectors (and their combinations) as scene-change triggers, on stock and call clips separately. Scripts, raw data, results, a video wall of the call clips and a README |
 | [`detection_recall/`](detection_recall/) | **Step 7: detection recall.** The smallest face the scene analyzer's face detector (Apple Vision) finds when it runs on the camera frame at the call resolution (360p, 540p, 720p) instead of the full-size original, by face size, on the Step 8 stock clips and our recorded call clips. Scripts, raw data, results, check images and a README |
-| [`controller/`](controller/) | **The participant rule and the controller's behaviour.** Which faces count as people in the call (the seat rule: a face counts once it has settled in one place, so someone walking past never does) and how resolution, model, placement and schedule follow the participants and the energy state, each rule with the measurement it comes from. The seat rule is tested on our call clips in [`controller_data/`](controller_data/). Then the controller itself: run offline (E1, and E1b with every network on the NE), rate, distortion and energy together (RDE), drift-aware placement (D9a), **R0, the final controller inside a live full-duplex runtime**, its runtime tests (D0–D8), the whole system on a scripted call (D11) and what each part adds (D12) |
+| [`controller/`](controller/) | **The participant rule and the controller's behaviour.** Which faces count as people in the call (the seat rule: a face counts once it has settled in one place, so someone walking past never does) and how resolution, model, placement and schedule follow the participants and the energy state, each rule with the measurement it comes from. The seat rule is tested on our call clips in [`controller_data/`](controller_data/). Then the controller itself: run offline (E1, and E1b with every network on the NE), rate, distortion and energy together (RDE), drift-aware placement (D9a), **R0, the final controller inside a live full-duplex runtime**, its runtime tests (D0–D8), experiment 09's placement study repeated with the controller running (the three parallel task placement study), the whole system on a scripted call (D11) and what each part adds (D12) |
 | [`crosschip/`](crosschip/) | **Cross-chip study (C3).** The baseline's key measurements repeated on other Apple Silicon chips and set beside the M4 Pro and the MLVC paper's M3 Pro: Mohammed's M1 (timing, decode drift, contention, energy, and the E2 call program) and Warda's M4 Max (timing, energy, each network on the NE, GPU and CPU at all 7 settings, GPU-encoder 30 fps calls, contention and decoding across chips). One folder and README per chip |
 | [`E2_real_call_test/`](E2_real_call_test/) | **E2 real-call test.** A real call between two laptops over the internet: the call package, and each laptop's side of the sessions |
+| [`video_course_submissions/`](video_course_submissions/) | **Video coding course submissions**: the survey, presentation 1 (PowerPoint), the final report and the final slides (PDF) |
+| [`parallel_course_submissions/`](parallel_course_submissions/) | **Parallel computing course submissions**: the survey, the final report and the final slides (PDF) |
 | [`reports/`](reports/) | Literature review, survey and Phase 2 baseline report (PDF) |
-| [`demo/`](demo/) | Demo video: MLVC-S encoding and decoding a talking-head clip, original and decoded side by side |
+| [`demo/`](demo/) | Demo videos: MLVC-S encoding and decoding a talking-head clip, original and decoded side by side; and the before/after demo, the baseline B\* against DuplexNVC on two recorded calls ([`demo/before_after/`](demo/before_after/)) |
 | [`REPRODUCE.md`](REPRODUCE.md) | How to rerun everything and rebuild every result |
 
 The baseline took about **74 hours** of measurement (≈ 5.3 h for the core baseline B\*, ≈ 24 h for the processor, model conversion and placement experiments, including one run of 21.4 hours, ≈ 10.7 h for quality and energy at every setting and QP, ≈ 33 h for correctness and drift of every encoder/decoder pair together with the A2 drift bounds, and ≈ 1 h for contention), every timed run in the same fixed **quiet mode** (below). The system measurements after it took about 6.6 hours, the other Algorithm Enhancements about 3 hours; runs that were set aside and repeated are described in each experiment's README.
@@ -87,7 +89,7 @@ Energy at 287 kbps from experiment 10 (re-measured at five QPs; B\* 63 mJ, 3 % b
 ### Contention: memory load against the Neural Engine (B\*, 0–75 % memory load; experiment 12)
 
 - **Memory bandwidth does not limit the NE:** with 217 GB/s of competing traffic the encoder slows by only 4.4 % (the same test on an M1: 18.8 %; on an M4 Max, 4.1 % at 337 GB/s).
-- **A background memory load makes paced calls faster:** 12.6 → 7.4 ms per frame. In the idle gaps of a paced call the chip lowers its clocks; keeping memory busy keeps them up (energy cost not yet measured).
+- **A background memory load makes paced calls faster:** 12.6 → 7.4 ms per frame. In the idle gaps of a paced call the chip lowers its clocks; keeping memory busy keeps them up. Keeping the NE busy on purpose costs 40–80 mJ more per frame pair; starting the decoder half a frame period after the encoder removes the late frames at no energy cost (D6 NE-scheduling test, [`controller/runtime_tests/`](controller/runtime_tests/)).
 
 ### On-device HEVC anchor (Step 9, [`system_measurements/`](system_measurements/))
 
@@ -128,6 +130,14 @@ Energy at 287 kbps from experiment 10 (re-measured at five QPs; B\* 63 mJ, 3 % b
 - **GPU energy check: the GPU was counted twice in the chip-counter tables** (two channels for the same GPU); corrected on 2 Dec, the GPU-encoder 720p step costs ≈ 367–369 mJ per frame pair, not 741. With 5 runs per arm (3 Dec), its GPU energy varies from 235 to 371 mJ between runs at the same clock and active time, so the effect of A1 and A2 on it is not resolved.
 - **D8 A1-in-the-runtime test:** +0.1 mJ per frame pair and +0.5 ms send p99, no late frames, and the same bitstream as the offline A1 experiment.
 
+### Three parallel task placement study: the placement study with the controller running ([`controller/Three_parallel_task_placement_study/`](controller/Three_parallel_task_placement_study/))
+
+Experiment 09's protocol repeated in R0 with the face detector running beside the encoder and decoder: 7 settings × 4 encoder–decoder placements × the detector on the NE, GPU or CPU (84 combinations, 40.9 h).
+
+- **Experiment 09's characterization holds:** with the detector on the NE, the parallel time on NE–NE is within 0.11 ms of experiment 09's at every setting, the detector changes no feasibility label, and the fastest serial program is still both networks and the detector on the NE (the detector adds 0.6–2.6 ms to it).
+- **The half-period NE schedule brings three more settings to 30 fps on NE–NE:** MLVC-S 720p, full MLVC 540p and MLVC-S 1080p, which experiment 09's schedule left at 15 fps.
+- **The NE is also the cheapest detector unit:** on NE–NE at 30 fps the GPU detector costs 1.2–2.9 mJ more per frame pair and the CPU detector 5.6–8.0 mJ more.
+
 ### D11 end-to-end call test: the whole system on a scripted call ([`controller/D11_end_to_end_call_test/`](controller/D11_end_to_end_call_test/))
 
 A 5-min scripted call (E1's 18 windows: people joining, leaving, walking past), 3 calls per arm, chip energy per frame pair over the call:
@@ -143,7 +153,7 @@ A 5-min scripted call (E1's 18 windows: people joining, leaving, walking past), 
 - **The live decisions use 720p more than E1b's offline ones** (34.0 % against 21.4 % of frames, 22 against 10 switches per pass): in the joined call, windows start with the previous window's 720p, and live Vision chose 720p in two stock windows where the Step 8 labels did not.
 - **In the calls that switch, the late frames are received 720p frames only:** 4.4–6.8 % of them on AC with the input in memory (11.0–12.8 % in Low Power Mode); no 540p frame was late (the fixed settings: at most 0.1 % late).
 - **On battery DuplexNVC stays at 540p:** 29 % less chip energy than B\*, and 18 % less for the whole laptop (230 against 282 J per minute above idle; content-only 317). A 30-min call on battery gave the same energy (54.8 mJ per frame pair) with no late frames over 54,002 frames each way.
-- The face quality of the live decisions is being added.
+- The face quality of the live decisions is estimated from E1b's offline replay of the same rule ([`controller/E1b_offline_controller_evaluation/`](controller/E1b_offline_controller_evaluation/)).
 
 ### D12 ablation: what each part of the controller adds ([`controller/D12_ablation/`](controller/D12_ablation/))
 
@@ -302,6 +312,7 @@ DuplexNVC/
 │   │   ├── D8_A1_in_the_runtime_test/                D8 A1-in-the-runtime test
 │   │   ├── GPU_energy_check/          GPU energy check: the GPU counted twice, explained
 │   │   └── GPU_energy_check_rerun/    GPU energy check, rerun with 5 runs per arm
+│   ├── Three_parallel_task_placement_study/ Three parallel task placement study: experiment 09's placement study with the face detector running (84 combinations)
 │   ├── D11_end_to_end_call_test/           D11 end-to-end call test: the whole system on a scripted 5-min call (AC, Low Power Mode, battery)
 │   └── D12_ablation/                  D12 ablation: without A1, without the seat rule, with Vision's own unit
 ├── detection_recall/                  Step 7: smallest face the scene analyzer detects, by face size and call resolution
@@ -317,8 +328,12 @@ DuplexNVC/
 │   ├── package/                       the call package (programs, scripts) and its README
 │   ├── m4max_warda/                   the M4 Max side of the first sessions (2 Dec)
 │   └── m1_mohammed/                   the M1 side of the first sessions (2 Dec)
+├── video_course_submissions/          video coding course: survey, presentation 1, final report, final slides (PDF)
+├── parallel_course_submissions/       parallel computing course: survey, final report, final slides (PDF)
 ├── reports/                           literature review, survey and Phase 2 baseline report (PDF)
-└── demo/                              demo video: MLVC-S encoding and decoding on the M4 Pro
+└── demo/                              demo videos
+    ├── demo.mov                       MLVC-S encoding and decoding on the M4 Pro
+    └── before_after/                  B* against DuplexNVC on two recorded calls: scripts, videos, the controller's decisions
 ```
 
 Each experiment folder holds `scripts/`, `raw_data/`, `results/` and a README. The scripts have descriptive names (for example `quiet_mode_on.sh`, `placement_runs.sh`); during the runs they had short names (`p`, `all`), which the console logs in `raw_data/` still carry. Every folder's README has its old → new table, and the full list is in [`baseline/common/scripts/README.md`](baseline/common/scripts/README.md#old-and-new-script-names).
@@ -343,14 +358,8 @@ Each experiment folder holds `scripts/`, `raw_data/`, `results/` and a README. T
 
 Full guide: [`baseline/REPRODUCE.md`](baseline/REPRODUCE.md) (summary in [`REPRODUCE.md`](REPRODUCE.md)). Setup takes a few hours of downloads and builds; the twelve baseline experiments take about 74 hours, the longest being the resumable 21.4-hour placement experiment. Without a Mac, every table and figure can be rebuilt from the raw data with the three scripts in [`baseline/common/analysis/`](baseline/common/analysis/). Lab GPU Runs (Windows PC with an NVIDIA GPU) and their analysis: [`lab_gpu_runs/REPRODUCE.md`](lab_gpu_runs/REPRODUCE.md).
 
-## Next steps
+## What was done
 
-The baseline is complete (twelve experiments). After it, energy on battery and in Low Power Mode (Step 6), the scene analyzer's cost (Step 7) and the HEVC anchor's quality and energy (Step 9) are measured ([`system_measurements/`](system_measurements/)), and of our Algorithm Enhancements, A0 (libmlvc's per-frame controls checked), A1 with E4, A2, A3, E3 with A4, and E6 on all 160 VCD clips ([`algorithm_enhancements/`](algorithm_enhancements/)). The cross-chip study is done on the M1 and the M4 Max ([`crosschip/`](crosschip/)): the NE generation sets MLVC's speed, a bigger chip of the same generation changes only what the GPU can do, and calls between chips do not drift on the NE. The Lab GPU Runs are done ([`lab_gpu_runs/`](lab_gpu_runs/)): a bounded memory (B1) keeps a fine-tuned MLVC stable but does not reduce drift between processors. Multi-person data is done (Step 8, [`controller_data/`](controller_data/)), and so is the detector's recall at the call resolution (Step 7, [`detection_recall/`](detection_recall/)).
+The baseline is complete (twelve experiments). After it, energy on battery and in Low Power Mode (Step 6), the scene analyzer's cost (Step 7) and the HEVC anchor's quality and energy (Step 9) were measured ([`system_measurements/`](system_measurements/)), and of our Algorithm Enhancements, A0 (libmlvc's per-frame controls checked), A1 with E4, A2, A3, E3 with A4, and E6 on all 160 VCD clips ([`algorithm_enhancements/`](algorithm_enhancements/)). The cross-chip study ran on the M1 and the M4 Max ([`crosschip/`](crosschip/)): the NE generation sets MLVC's speed, a bigger chip of the same generation changes only what the GPU can do, and calls between chips do not drift on the NE. The Lab GPU Runs ([`lab_gpu_runs/`](lab_gpu_runs/)) showed that a bounded memory (B1) keeps a fine-tuned MLVC stable but does not reduce drift between processors. The multi-person data (Step 8, [`controller_data/`](controller_data/)) and the detector's recall at the call resolution (Step 7, [`detection_recall/`](detection_recall/)) were collected and measured.
 
-DuplexNVC's controller is built and measured ([`controller/`](controller/)): offline (E1, E1b), with rate, distortion and energy together (RDE) and drift-aware placement (D9a), as the final controller in a live full-duplex runtime (R0) with its runtime tests (D0–D8), on a scripted call on AC, in Low Power Mode and on battery against B\*, MLVC-S 540p, energy-only, content-only and hardware HEVC (D11), and part by part (D12).
-
-Still to be measured:
-
-- **E2 real-call test, the real call between two laptops,** repeated with the clocks synchronised (the first sessions' delays were affected by a clock offset of 80–258 ms), with the M4 Max and with the M1: every arm on AC, a test of the timing guard, two arms where the other laptop decodes on its GPU (D9(b), with and without A2), and a block on battery.
-- **The face quality of D11's live decisions.**
-- **Drift in the E2 calls** where the two laptops decode on different processors.
+DuplexNVC's controller was built and measured ([`controller/`](controller/)): offline (E1, E1b), with rate, distortion and energy together (RDE) and drift-aware placement (D9a), as the final controller in a live full-duplex runtime (R0) with its runtime tests (D0–D8), in experiment 09's placement study with the controller running (the three parallel task placement study), on a scripted call on AC, in Low Power Mode and on battery against B\*, MLVC-S 540p, energy-only, content-only and hardware HEVC (D11), and part by part (D12).

@@ -116,14 +116,15 @@ A change in the number of participants, or in the furthest participant's size gr
 
 ---
 
-## 3. Still to do
+## 3. Built and measured
 
-1. ~~Implement the seat rule and run it on the call clips.~~ Done (28 Nov): `controller_data/scripts/participant_rule.py`; on our call clips it catches 5 of 5 joins and leaves with no false event ([results](../controller_data/README.md#the-seat-rule-replaces-it)).
-2. ~~Build the controller with these rules and measure it against B\* with the baseline's protocol.~~ Built and measured:
+1. **The seat rule,** implemented and run on the call clips (28 Nov): `controller_data/scripts/participant_rule.py`; on our call clips it catches 5 of 5 joins and leaves with no false event ([results](../controller_data/README.md#the-seat-rule-replaces-it)).
+2. **The controller,** built with these rules and measured against B\* with the baseline's protocol:
    - [`E1_offline_evaluation_720p_on_GPU/`](E1_offline_evaluation_720p_on_GPU/), E1 offline evaluation, 720p on GPU: the controller run offline on the 18 Step 8 windows (decisions, quality, energy).
    - [`E1b_offline_controller_evaluation/`](E1b_offline_controller_evaluation/), E1b offline controller evaluation: the 720p step moved from the GPU to the Neural Engine (energy and quality): 15 % less energy than B\* with better display PSNR-Y and face LPIPS, and 45 % less chip energy than E1's controller (120.1 vs 65.6 mJ per frame pair, after the GPU double-count correction of 2 Dec).
    - [`R0_DuplexNVC_runtime/`](R0_DuplexNVC_runtime/), R0 DuplexNVC runtime: the controller as code inside a live full-duplex runtime, with its self-test; now the final controller, with the settings chosen on 1 Dec as defaults (offset2 NE schedule, user-interactive priority, faces on the NE every 10 frames, all models loaded, 540p on battery and in Low Power Mode) and a timing guard that drops a setting the chip cannot sustain.
    - [`runtime_tests/`](runtime_tests/), the runtime tests: R0 reproduces B\* exactly (D0 runtime reproduction test); the GPU energy gap explained (GPU energy check); NE scheduling (D6 NE-scheduling test), controller priority (D4 controller-priority test), face detection unit and interval (D5 face-detection placement test), switching and preload (D1 + D7 switching and preloading test), time per task on the 23 placements (D2 per-task timing).
    - [`runtime_tests/`](runtime_tests/) (3 Dec): the GPU energy check rerun (5 runs per arm in duplex_bench and R0: the GPU-encoder setting's spread is in the GPU at a fixed clock, so A1/A2's effect on it is not resolved) and D8 (A1 in the live runtime: no measurable time or energy cost, the same bitstream as offline).
+   - [`Three_parallel_task_placement_study/`](Three_parallel_task_placement_study/), three parallel task placement study: experiment 09's placement study repeated with the face detector running (84 combinations): the characterization and the placement rule hold, and the half-period NE schedule brings MLVC-S 720p, MLVC 540p and MLVC-S 1080p to 30 fps on the NE alone.
    - [`D11_end_to_end_call_test/`](D11_end_to_end_call_test/), D11 end-to-end call test: the whole system on a scripted 5-min call, on AC, in Low Power Mode and on battery (with a 30-min call), against B\*, MLVC-S 540p, energy-only, content-only and hardware HEVC.
    - [`D12_ablation/`](D12_ablation/), D12 ablation: the controller without A1 and without the seat rule (offline quality), and with Vision choosing its own unit (from D11).

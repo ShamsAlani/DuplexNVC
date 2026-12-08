@@ -79,7 +79,7 @@ What we saw, why, how we tested it, and the crossover points.
   - Switching cost: taking turns costs 11.81 ms against 11.80 ms for the two networks run alone, so switching is free.
   - Memory bandwidth: +4.4 % under 217 GB/s of competing traffic (experiment 12), and the M4 Max with twice the bandwidth gives the same S = 1.11.
   - Interleaving: two equal networks taking turns predict a slowdown of about 2 per network (measured 1.8) and an S that does not move with the size of the work; S stays at 1.08–1.15 while the work grows 9.6-fold. **The NE serves the two networks almost one after the other.**
-- **The fix that follows from the mechanism (D6, X3C):** starting the decoder half a frame period after the encoder removes every late frame and lowers the slowest frames by 5–12 ms at no energy cost, and brings three more settings to 30 fps on the NE alone, also with the controller's face detection running.
+- **The fix that follows from the mechanism (D6 and the three parallel task placement study):** starting the decoder half a frame period after the encoder removes every late frame and lowers the slowest frames by 5–12 ms at no energy cost, and brings three more settings to 30 fps on the NE alone, also with the controller's face detection running.
 - **Crossover points** (final report, Discussion, with a decision table):
   - Keep both networks on the NE, staggered by half a period, while they keep up (3–7× cheaper than any GPU placement); beyond that, move the **encoder** to the GPU and keep the decoder on the NE.
   - Bitrate: below about 120 kbps full MLVC at 360p (B\*) is best; above it MLVC-S 540p; 720p overtakes 540p from about 140 kbps.

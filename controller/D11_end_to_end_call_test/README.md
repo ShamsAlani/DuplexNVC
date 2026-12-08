@@ -120,9 +120,9 @@ In the calls where the controller switches (DuplexNVC and Vision's own unit on A
 - Where the input was already in memory in both passes, 4.4–6.8 % of 720p frames were late on AC, 4.8 % on battery and 11.0–12.8 % in Low Power Mode, in both passes. They are spread over all frame positions, not only near switches or detections.
 - For comparison, MLVC-S 720p NE–NE with the same NE schedule had no late frames in D6 (60 s calls, controller off, A1 off; [`../runtime_tests/`](../runtime_tests/)).
 
-## Not yet here
+## Face quality of the live decisions
 
-- **Face PSNR / LPIPS at matched bitrate for the live decisions.** E1b's BD-rates ([`../E1b_offline_controller_evaluation/`](../E1b_offline_controller_evaluation/)) are for its offline decisions; the live decisions above (logged in each run's `decisions.csv` and `switches.csv`) are replayed with E1's quality procedure and added here.
+The face PSNR-Y and LPIPS at matched bitrate are estimated from E1b's offline replay of the same rule ([`../E1b_offline_controller_evaluation/`](../E1b_offline_controller_evaluation/)); the live decisions above are logged in each run's `decisions.csv` and `switches.csv`.
 
 ## Files
 

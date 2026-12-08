@@ -130,7 +130,7 @@ Paced 30 fps calls, 3 × 60 s, with `powermetrics`; energy per frame pair on the
 3. **Same NE, same energy.** 64.7 against 65.3 mJ per frame pair, 97 % of it on the NE. At 30 fps that is about 2 W, far below what either chassis can cool; the thermal state stayed `nominal` for all 12,334 s of runs, so the 16-inch chassis brings no advantage.
 4. **The GPU scales with its size, the CPU does not.** Twice the GPU cores gives 1.6–1.75× the speed. Two more performance cores give the CPU almost nothing (1–4 %).
 5. **The pacing penalty is the same on every chip.** A paced 30 fps call takes about twice the unpaced time per frame (12.6 against 5.9 ms), and a background memory load removes most of it (7.4 ms at 75 %) on the M4 Max as on the M4 Pro. The chip lowers its clocks in the idle gaps between paced frames, whatever its size.
-6. **The NE generation is what makes MLVC faster:** M1 → M3 → M4 takes the B\* networks from about 9.6 to 7.9 to 5.9 ms. MLVC-S gains more from M3 to M4 (0.67–0.72 of the M3 Pro's time) than full MLVC (0.74–0.76); the M3 Pro numbers come from the paper's own measurement, so we cannot yet say which layers account for the difference.
+6. **The NE generation is what makes MLVC faster:** M1 → M3 → M4 takes the B\* networks from about 9.6 to 7.9 to 5.9 ms. MLVC-S gains more from M3 to M4 (0.67–0.72 of the M3 Pro's time) than full MLVC (0.74–0.76); the M3 Pro numbers come from the paper's own measurement, so we cannot say which layers account for the difference.
 
 The M4 Max is 1–2 % slower than the M4 Pro on the NE at the higher resolutions. This is within the spread of a single round and may also reflect macOS 26.3 against 26.6, so we report the two chips as equal.
 

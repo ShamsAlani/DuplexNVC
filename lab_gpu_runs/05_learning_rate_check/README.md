@@ -53,7 +53,7 @@ Training loss, bits per pixel and PSNR on the training clips per epoch: [`result
 - **This changes how to fine-tune MLVC, not the answer about drift.** Part 4's drift result was measured against controls that were stable over their chain (the 32-frame control with an I-frame every 32 frames), and there B1 did not drift less. A control that stays stable because of a low learning rate is the same situation: B1's advantage is stability, and a low learning rate is another way to get it.
 - **B1's stability advantage was measured at 5·10⁻⁶ and above.** At 5·10⁻⁷ the control may not need B1 at all.
 
-**Limits:** 2 epochs only. Part 3's control was already broken at its first check (epoch 2), so 2 epochs are enough to see the difference, but whether 5·10⁻⁷ stays stable over 20 epochs, and what it does to quality on VCD and to drift on the Mac, was not tested: the lab time ended here. One seed, 4 sequences, one QP. A full 20-epoch fine-tune at 5·10⁻⁷ on 16-frame clips (about 5 h on the lab PC), with part 4's Mac tests, is the next step if this work continues.
+**Limits:** 2 epochs only. Part 3's control was already broken at its first check (epoch 2), so 2 epochs are enough to see the difference, but whether 5·10⁻⁷ stays stable over 20 epochs, and what it does to quality on VCD and to drift on the Mac, was not tested: the lab time ended here. One seed, 4 sequences, one QP.
 
 ## Folder contents
 

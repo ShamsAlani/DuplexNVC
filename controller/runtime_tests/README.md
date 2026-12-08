@@ -72,7 +72,7 @@ Does A1 (−8 QP on I-frames) cost time or energy inside R0, and does R0 produce
 
 ## D6 NE-scheduling test: how the encoder and decoder share the Neural Engine ([`D6_NE_scheduling_test/`](D6_NE_scheduling_test/))
 
-`--ne-sched`: shared (both whenever ready), turns (one at a time), offset4 / offset2 (decoder starts 4 / 2 ms into each frame period), keepwarm (dummy work to keep the NE clocked). 3 settings × 5 schedules × 3 runs, NE–NE, A1 off.
+`--ne-sched`: shared (both whenever ready), turns (one at a time), offset4 / offset2 (the receiving side starts a quarter / half of a frame period after the sending side: 8.3 / 16.7 ms at 30 fps), keepwarm (dummy work to keep the NE clocked). 3 settings × 5 schedules × 3 runs, NE–NE, A1 off.
 
 | Setting | Schedule | Late send / receive | p99 send / receive | `pm_mJ` | `chip_mJ` |
 |---|---|---|---|---|---|

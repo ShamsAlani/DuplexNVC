@@ -63,7 +63,7 @@ S3–S5 and R2–R4 are libmlvc's own stage timers (pre-process, inference, scal
 
 **Decision (C5), the E1b table:** the setting with the lowest resolution at or above what the furthest participant needs (rule a: the face at least 64 px tall at the coded resolution; rule b: one step per face-size group), among the controller's settings that are allowed in the energy state (`--battery-max`, `--lpm-max`, highest resolution allowed). Nobody in view: the default setting. A change counts when it holds for 3 labelled frames (1 s), as the seat rule.
 
-## Options for the later tasks
+## Options used by the runtime tests
 
 | Task | Option |
 |---|---|

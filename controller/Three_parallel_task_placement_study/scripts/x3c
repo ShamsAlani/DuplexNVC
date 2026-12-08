@@ -1,0 +1,174 @@
+#!/bin/bash
+# Placement with the controller running: experiment 09's protocol (X3) with DuplexNVC's face detector (Apple Vision)
+# running alongside the encoder and decoder. Everything runs on the M4 Pro, in R0 (the DuplexNVC runtime).
+#   ./x3c check   about 15 min, with you there: builds R0 (this version adds an unpaced mode and a serial mode with the
+#                 detector inline), checks the inputs of the 7 settings, and runs each kind of run for a few seconds
+#   ./x3c         about 40 h, quiet mode, charger in, do not touch the Mac. RESUMABLE: Ctrl-C, then ./x3c again
+#                 continues where it stopped (finished runs are skipped). Only some settings: SETS="mlvcs_540p" ./x3c
+# Combinations: 7 settings x encoder-decoder NE-NE, NE-GPU, GPU-NE, GPU-GPU x face detector on NE, GPU or CPU,
+# every 10th frame (84). Per combination, as experiment 09 (in R0, A1 off, QP 26, I-frame every 64, the stored incoming
+# stream of the setting, 64 warm-up frames):
+#   unpaced   3 rounds of: serial (one thread: encode, the detector on every 10th frame, decode) and parallel (encoder,
+#             decoder and detector in their own threads at once), 60 s each
+#   30 fps    5 x 60 s paced calls (the receiver half a frame after the sender: offset2, DuplexNVC's schedule) with
+#             powermetrics and the chip's counters; if late or dropped >= 1 % in a direction: 3 x 60 s at 15 fps
+#   60 s rest after every run (REST=30 ./x3c for 30 s); a 120 s idle before each setting
+# Output: phase2/x3c/raw_data/<setting>/<enc>-<dec>_det<unit>/{U_serial_r*,U_parallel_r*,P30_r*,P15_r*}, results/.
+# Log: out_x3c.txt
+D=$(cd "$(dirname "$0")" && pwd); P=$(dirname "$D"); . "$P/settings.sh"; . "$P/settings_phase2.sh"
+MODE=${1:-run}
+exec > >(tee -a "$D/out_x3c.txt") 2>&1
+eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null)"
+P2="$WORK/phase2"; O="$P2/x3c"; XB="$O/r0build"; R0="$XB/r0"; RAW="$O/raw_data"
+REST=${REST:-60}
+SETS=${SETS:-"mlvc_720p mlvc_540p mlvcs_720p mlvcs_1080p mlvc_360p mlvc_1080p mlvcs_540p"}   # experiment 09's batch order
+PLACES=${PLACES:-"npu-npu npu-gpu gpu-npu gpu-gpu"}
+DETS=${DETS:-"ne gpu cpu"}
+now () { "$PY" -c 'import time; print(f"{time.time():.3f}")'; }
+onac () { pmset -g batt | head -1 | grep -q "AC Power"; }
+pct () { pmset -g batt | grep -oE '[0-9]+%' | head -1 | tr -d %; }
+lpm_on () { pmset -g | grep -qiE "^ *(low)?powermode +1( |$)"; }
+srcsha () { shasum -a 256 "$D"/src/*.cpp "$D"/src/*.mm "$D"/src/*.h | sed "s#$D/src/##"; }
+T () { "$PY" "$D/x3c_tables.py" "$@"; }
+mkdir -p "$O"
+echo; echo "== X3C ($MODE)  $(date '+%a %d %b %I:%M %p')"; sw_vers | tr '\n' ' '; echo; pmset -g batt | head -2 | tail -1
+
+# ---------------------------------------------------------------- one run
+r0x () {  # out dir, setting, enc, dec, detector unit, serial|parallel|paced, fps, seconds
+  local R=$1 s=$2 ec=$3 dc=$4 det=$5 m=$6 fps=$7 sec=$8 x
+  cfg $s
+  case $m in
+    serial)   x=(--fps 0 --ne-sched turns --det-inline on);;
+    parallel) x=(--fps 0 --ne-sched shared);;
+    paced)    x=(--fps "$fps" --ne-sched offset2);;
+  esac
+  "$R0" --mode loopback --loop-source file --incoming "$(incf $s)" --setting "x|$(bund $s)|$VSIZE|$ec|$dc|$(camf $s)" \
+    --controller on --ctl-settings x --energy-state ac --faces vision --det-unit "$det" --det-every 10 --guard off \
+    --qp 26 --iframe-period 64 --qp-i-offset 0 --a2 off --input-mmap off --warmup-frames 64 --save-frames none \
+    --seconds "$sec" "${x[@]}" --out-dir "$R"
+}
+done_run () { [ -s "$1/run.txt" ] && [ -s "$1/bench_frames.csv" ] && grep -q "^t_end=" "$1/t.txt" 2>/dev/null; }
+links () { mkdir -p "$1/bench"; [ -f "$1/bench_frames.csv" ] && ln -sf ../bench_frames.csv "$1/bench/frames.csv" && ln -sf ../run.txt "$1/bench/run.txt"; }
+unpaced () {  # out dir, setting, enc, dec, det, serial|parallel
+  local R=$1; rm -rf "$R"; mkdir -p "$R"
+  echo "t_start=$(now)" > "$R/t.txt"
+  r0x "$R" "$2" "$3" "$4" "$5" "$6" 0 60 > "$R/console.log" 2>&1; local rc=$?
+  { echo "t_end=$(now)"; echo "rc=$rc"; } >> "$R/t.txt"; links "$R"
+  [ $rc = 0 ] || echo "      (exit $rc: $(tail -2 "$R/console.log" | tr '\n' ' '))"
+  sleep "$REST"
+}
+paced () {  # out dir, setting, enc, dec, det, fps, model load seconds: powermetrics + chip counters around the call
+  local R=$1 S=60 L=${7:-10}; rm -rf "$R"; mkdir -p "$R"
+  local n=$(( (S + L + 8) * 10 ))   # the call starts after 5 s and its model load; the logs end ~7 s after it
+  sudo -n powermetrics --samplers cpu_power,gpu_power -i 100 -n $n -o "$R/power.txt" >/dev/null 2>&1 & local PM=$!
+  "$TOOLS/ioe" 100 $n "$R/ioe.csv" & local IO=$!
+  sleep 5
+  { echo "t_start=$(now)"; echo "power=$(onac && echo ac || echo battery) $(pct)"; echo "lpm=$(lpm_on && echo 1 || echo 0)"; } > "$R/t.txt"
+  r0x "$R" "$2" "$3" "$4" "$5" paced "$6" $S > "$R/console.log" 2>&1; local rc=$?
+  { echo "t_end=$(now)"; echo "rc=$rc"; } >> "$R/t.txt"
+  wait $PM $IO 2>/dev/null; links "$R"
+  [ $rc = 0 ] || echo "      (exit $rc: $(tail -2 "$R/console.log" | tr '\n' ' '))"
+  sleep "$REST"
+}
+idle () {  # dir: 120 s of nothing, both methods
+  [ -s "$1/power.txt" ] && grep -q t_end "$1/t.txt" 2>/dev/null && return; mkdir -p "$1"; echo "   $(date +%I:%M:%S) idle 120 s"
+  { echo "t_start=$(now)"; echo "power=$(onac && echo ac || echo battery) $(pct)"; } > "$1/t.txt"
+  sudo -n powermetrics --samplers cpu_power,gpu_power -i 100 -n 1200 -o "$1/power.txt" >/dev/null 2>&1 & local PM=$!
+  "$TOOLS/ioe" 100 1200 "$1/ioe.csv"; wait $PM
+  echo "t_end=$(now)" >> "$1/t.txt"; sleep 10
+}
+loadsec () {  # the longest model load of a combination's unpaced runs, whole seconds + 5 (sizes the power logs)
+  local l m=-1 f
+  for f in "$1"/U_*_r*/run.txt; do
+    l=$(grep -E "^load_ms=" "$f" 2>/dev/null | head -1 | cut -d= -f2 | cut -d. -f1); [ -n "$l" ] && [ "$l" -gt "$m" ] && m=$l
+  done
+  [ "$m" -lt 0 ] && m=10000
+  echo $(( m / 1000 + 5 ))
+}
+
+# ---------------------------------------------------------------- check
+preflight_files () {
+  local bad=0 s
+  for f in "$TOOLS/ioe" "$TOOLS/analyze_run.py" "$TOOLS/thermal_log" "$WORK/libmlvc" "$D/n1_tables.py"; do
+    [ -e "$f" ] || { echo "   MISSING $f"; bad=1; }; done
+  for s in $SETS; do
+    [ -d "$(bund $s)" ] || { echo "   MISSING bundles of $s: $(bund $s)"; bad=1; }
+    [ -s "$(camf $s)" ] || { echo "   MISSING camera clip of $s: $(camf $s)"; bad=1; }
+    [ -s "$(incf $s)" ] || { echo "   MISSING incoming stream of $s: $(incf $s)"; bad=1; }
+  done
+  for t in cmake ninja; do command -v $t >/dev/null || { echo "   MISSING $t (brew install $t)"; bad=1; }; done
+  return $bad
+}
+if [ "$MODE" = check ]; then
+  bad=0; preflight_files || bad=1
+  free=$(df -g "$WORK" | tail -1 | awk '{print $4}'); echo "   free disk: ${free} GB"; [ "$free" -ge 20 ] || { echo "   need 20 GB free"; bad=1; }
+  [ $bad = 0 ] || { echo "== CHECK FAILED: fix the above and run ./x3c check again"; exit 1; }
+  echo "-- password (powermetrics), asked once:"; sudo -v || exit 1
+  echo "-- R0 (with an unpaced mode and the detector inline in the serial run)"
+  if [ "$(srcsha)" != "$(cat "$O/build_sources.sha256" 2>/dev/null)" ] || [ ! -x "$R0" ]; then
+    ( cmake -S "$D/src" -B "$XB" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DBUILD_SHARED_LIBS=OFF \
+        -DFETCHCONTENT_SOURCE_DIR_LIBMLVC="$WORK/libmlvc" > "$O/build.log" 2>&1 && cmake --build "$XB" >> "$O/build.log" 2>&1 ) \
+      || { echo "== BUILD FAILED (log: $O/build.log)"; grep -E "error" "$O/build.log" | head -20; exit 1; }
+    srcsha > "$O/build_sources.sha256"
+  fi
+  "$R0" --help 2>&1 | grep -q -- "--det-inline" && echo "   R0 OK: $R0" || { echo "== R0 does not run"; exit 1; }
+  echo "-- every kind of run for a few seconds (not measured)"
+  C="$O/check"; rm -rf "${C:?}"; mkdir -p "$C"
+  one () {  # name, setting, enc, dec, det, mode, fps
+    local R="$C/$1"; mkdir -p "$R"; r0x "$R" "$2" "$3" "$4" "$5" "$6" "$7" 8 > "$R/console.log" 2>&1; links "$R"
+    printf "   %-40s " "$1:"; T quick "$R" || { echo "      FAILED: $(tail -2 "$R/console.log" | tr '\n' ' ')"; bad=1; }
+  }
+  one "540p NE-NE, detector NE, serial"        mlvcs_540p npu npu ne  serial 0
+  one "540p NE-NE, detector NE, parallel"      mlvcs_540p npu npu ne  parallel 0
+  one "540p NE-NE, detector GPU, parallel"     mlvcs_540p npu npu gpu parallel 0
+  one "540p NE-NE, detector CPU, 30 fps"       mlvcs_540p npu npu cpu paced 30
+  one "720p GPU-NE, detector NE, serial"       mlvcs_720p gpu npu ne  serial 0
+  one "720p GPU-GPU, detector CPU, parallel"   mlvcs_720p gpu gpu cpu parallel 0
+  one "360p B* NE-NE, detector GPU, 15 fps"    mlvc_360p  npu npu gpu paced 15
+  grep -h "^unpaced=\|^det_inline=" "$C/540p NE-NE, detector NE, serial/run.txt" | tr '\n' ' '; echo
+  n=$(( $(echo $SETS | wc -w) * $(echo $PLACES | wc -w) * $(echo $DETS | wc -w) ))
+  [ $bad = 0 ] && echo "== CHECK OK ($n combinations to run). Quiet mode on (Wi-Fi and Bluetooth off, brightness max, other apps closed), charger in, then: ./x3c" \
+              || echo "== CHECK FAILED: see above"
+  exit $bad
+fi
+
+# ---------------------------------------------------------------- the runs: pre-flight
+bad=0; preflight_files || bad=1
+[ "$(srcsha)" = "$(cat "$O/build_sources.sha256" 2>/dev/null)" ] && [ -x "$R0" ] || { echo "   run ./x3c check first (R0)"; bad=1; }
+pgrep -f "e2_calls|night battery|n1_runs" >/dev/null && { echo "   another measurement is running"; bad=1; }
+onac || { echo "   the charger is not connected"; bad=1; }
+lpm_on && { echo "   Low Power Mode is on: turn it off"; bad=1; }
+networksetup -getairportpower en0 2>/dev/null | grep -q " On" && echo "   WARNING: Wi-Fi is on (quiet mode wants it off)"
+[ $bad = 0 ] || { echo "== PRE-FLIGHT FAILED: nothing was run"; exit 1; }
+echo "-- password (powermetrics), asked once:"; sudo -v || exit 1
+( while true; do sudo -n -v 2>/dev/null; sleep 50; done ) & KEEP=$!
+caffeinate -dims -w $$ &
+"$TOOLS/thermal_log" >> "$O/thermal.csv" & THERM=$!
+trap 'kill $KEEP $THERM 2>/dev/null; sudo -n pkill -f "powermetrics.*phase2/x3c" 2>/dev/null; echo "== stopped $(date) - run ./x3c again to continue"; exit 1' INT TERM
+
+START=$(date +%s); NC=$(( $(echo $SETS | wc -w) * $(echo $PLACES | wc -w) * $(echo $DETS | wc -w) )); c=0
+echo "   $NC combinations, REST=$REST s, settings: $SETS"
+for s in $SETS; do
+  echo; echo "== $s  $(date '+%a %I:%M %p')"
+  idle "$RAW/$s/idle"
+  for p in $PLACES; do ec=${p%-*}; dc=${p#*-}
+    for det in $DETS; do
+      c=$((c + 1)); Pd="$RAW/$s/${p}_det$det"; mkdir -p "$Pd"
+      el=$(( ($(date +%s) - START) / 60 ))
+      echo "-- [$c/$NC] $s  enc $ec  dec $dc  detector $det   $(date +%I:%M\ %p) (+${el} min)"
+      for r in 1 2 3; do for m in serial parallel; do
+        R="$Pd/U_${m}_r$r"; done_run "$R" || unpaced "$R" $s $ec $dc $det $m
+      done; done
+      L=$(loadsec "$Pd")
+      for r in 1 2 3 4 5; do R="$Pd/P30_r$r"; done_run "$R" || paced "$R" $s $ec $dc $det 30 "$L"; done
+      if T late "$Pd"; then
+        echo "   late or dropped >= 1 % at 30 fps -> 15 fps runs"
+        for r in 1 2 3; do R="$Pd/P15_r$r"; done_run "$R" || paced "$R" $s $ec $dc $det 15 "$L"; done
+      fi
+      T combo "$Pd"
+    done
+  done
+done
+kill $KEEP $THERM 2>/dev/null; trap - INT TERM
+T all "$O"
+echo; echo "== X3C DONE  $(date '+%a %d %b %I:%M %p')  (took $(( ($(date +%s) - START) / 60 )) min). Results: phase2/x3c/results"
