@@ -2,7 +2,7 @@
 
 **Question.** In a real call between two different chips, the M4 Pro and the M1, over the internet: what are the end-to-end delay and the late and lost frames, does the controller's switching work inside the call, and do the offline results hold?
 
-**Status (30 Nov 2026):** the package is built and tested end to end with a stand-in codec on one machine (both laptops simulated: setup, the package for the M1, loopback, all calls, tables, zip). Not yet run with the real codec and network. The arms are being updated to the task list of 30 Nov (NE-only controller, peer agreement on and off); this page is updated with the run.
+**Status:** this is the first version of the package (30 Nov 2026), tested end to end with a stand-in codec on one machine (both laptops simulated: setup, the package for the M1, loopback, all calls, tables, zip). The real calls of 2 Dec 2026 ran later versions of it, with R0 (the final controller) in place of the separate call program; their results, and the version each laptop ran, are in the two session folders next to this one.
 
 ## How the call works
 

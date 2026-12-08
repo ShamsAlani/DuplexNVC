@@ -2,7 +2,7 @@
 
 Real call between Shams's MacBook Pro M4 Pro and Warda's MacBook Pro 16-inch M4 Max (Mac16,5, 64 GB, macOS 26.3) over ZeroTier, running R0 (the final controller). Design, arms and file layout: see the E2 README in `phase2/e2` (installed by `install_e2.sh`).
 
-**This folder:** `E2_results_max_02Dec_0152.zip`, the M4 Max end of the run (start 01:12 +04, end 01:52). The bitstreams (`outgoing.*`, `received.*`) are not in the zip; they stay on the M4 Max in `phase2/e2/calls` for the drift analysis (Task 13).
+**This folder:** `E2_results_max_02Dec_0152.zip`, the M4 Max end of the run (start 01:12 +04, end 01:52). The bitstreams (`outgoing.*`, `received.*`) are not in the zip; they stay on the M4 Max in `phase2/e2/calls`.
 
 Unzipped: `e2/results/e2_calls.csv` (one row per call), `e2/results/e2_by_arm.csv` (median of 3 calls), `e2/pre_checks.txt`, `e2/out_e2_calls.txt`, and `e2/calls/<call>/` with per-frame, per-task, controller, clock and power logs.
 

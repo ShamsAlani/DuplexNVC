@@ -8,7 +8,7 @@ This is a real call between the MacBook Pro M4 Pro and the MacBook Air M1 over Z
 
 **This folder** holds `E2_results_m1_20261202_1800.zip`, the M1's end of the run (start 18:00 +04, end 18:40).
 
-- **Bitstreams:** `outgoing.*` and `received.*` are not in the zip. They stay on the M1 in `phase2/e2/sessions/20261202_1800/calls`, for the drift analysis (Task 13).
+- **Bitstreams:** `outgoing.*` and `received.*` are not in the zip. They stay on the M1 in `phase2/e2/sessions/20261202_1800/calls`.
 - **Unzipped:**
   - `results/e2_calls.csv`: one row per call;
   - `results/e2_by_arm.csv`: the median of the 3 calls per arm;
@@ -73,7 +73,7 @@ This is a real call between the MacBook Pro M4 Pro and the MacBook Air M1 over Z
     | c07 | s720g_a2off | 13.0 % | 1108 ms |
     | c13 | s720g_a2off | 15.4 % | 1281 ms |
   - The same arms in other rounds were clean.
-  - The round trip stayed at 16–17.5 ms throughout, so the cause is not established from the M1's logs alone. The M4 Pro's results zip is needed.
-  - Two of the three spikes are in the A2-off arm. This is worth checking in Task 13, together with the drift.
+  - The round trip stayed at 16–17.5 ms throughout, so the cause is not established from the M1's logs alone.
+  - Two of the three spikes are in the A2-off arm.
 - **The chip energy counters are not valid on the M1.** The second energy method (`chip_mJ`, from the chip counters) gives negative values here (−4 to −10 mJ per frame pair). Only the powermetrics column is used.
 - **The console title says "M4 Max".** The tables script prints "M4 Max" for every role other than the M4 Pro. The data are the M1's.

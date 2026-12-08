@@ -2,7 +2,7 @@
 
 DuplexNVC against B\*, MLVC-S 540p fixed, energy-only, content-only and the Mac's hardware HEVC, on one scripted call, with the final controller in R0, the DuplexNVC runtime ([`../R0_DuplexNVC_runtime/`](../R0_DuplexNVC_runtime/)). MacBook Pro M4 Pro, macOS 26.6.2, quiet mode, run unattended: AC and Low Power Mode in the night of 3 Dec, battery in the night of 3–4 Dec (log: [`../runtime_tests/logs/out_night.txt`](../runtime_tests/logs/out_night.txt)). **0 decode failures and 0 dropped frames in all 46 R0 calls**, the 30-min call included; the 18 HEVC calls ran to the end. Measured values only, no targets.
 
-**Status:** AC, Low Power Mode and battery are here, with one 30-min DuplexNVC call on battery. The face quality of the live decisions is added when measured.
+**Status:** AC, Low Power Mode and battery are here, with one 30-min DuplexNVC call on battery.
 
 ## The call
 

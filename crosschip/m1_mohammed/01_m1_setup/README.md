@@ -46,8 +46,4 @@
 | B\* paced 30 fps: due-to-done p99 ms, send / receive | 31.16 / 28.18 | 29.27 / 28.93 | slack 2.2 ms vs 4.1 ms |
 | MLVC-S 540p QP 22 paced 30 fps: late or dropped | 0.37 % / 0.37 % | 0 % / 0 % | borderline on the M1 |
 
-**Reading.** The M1 is about 1.6× slower than the M4 Pro for each network alone and for the pair, and its NE shares the two networks just as poorly (S 1.13 against 1.11 of a possible 1.98): the baseline's finding that the NE runs the two networks almost one after the other holds across the generation. B\* still meets 30 fps on the M1 with no late frame, but the slowest 1 % of frames keep only about 2 ms of slack instead of 4. MLVC-S 540p, the most efficient setting on the M4 Pro, already shows 0.37 % late frames on the M1 in a 10 s smoke run; the Day 2 run (quiet, 60 s, repeated) decides whether it stays feasible there.
-
-## Conclusion
-
-*(one or two sentences: MLVC runs / does not run on the M1 as on the M4 Pro, and what differs)*
+**Reading.** The M1 is about 1.6× slower than the M4 Pro for each network alone and for the pair, and its NE shares the two networks just as poorly (S 1.13 against 1.11 of a possible 1.98): the baseline's finding that the NE runs the two networks almost one after the other holds across the generation. B\* still meets 30 fps on the M1 with no late frame, but the slowest 1 % of frames keep only about 2 ms of slack instead of 4. MLVC-S 540p, the most efficient setting on the M4 Pro, already shows 0.37 % late frames on the M1 in a 10 s smoke run (the quiet, repeated 60 s runs are in [`../02_m1_timing/`](../02_m1_timing/)).
