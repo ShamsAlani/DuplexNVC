@@ -5,9 +5,9 @@
 #           MLVC-S 540p or 720p, NE-NE, A1 on, energy state AC (the R0 defaults)
 # then demo_ba_video.py scales every decoded frame to 1280x720 and puts the two side by side, labelled.
 #   bash demo/before_after/scripts/demo_ba                    (the three clips: rcjoin rcwalk px7ppl, about 10 min)
-#   CLIPS="rcjoin" bash demo/before_after/scripts/demo_ba     (one clip)
+#   DEMO_CLIPS="rcjoin" bash demo/before_after/scripts/demo_ba (one clip)
 # Needs: R0 built (controller/R0_DuplexNVC_runtime/scripts/r0_build), the MLVC / MLVC-S 540p / 720p bundles, the
-# Step 8 masters (<clip>_<W>x<H>_30.mp4, Drive "Step 8 master videos"), ffmpeg, charger in.
+# Step 8 masters (<clip>_<W>x<H>_30.mp4, Drive "Step 8 master videos"), ffmpeg-full first on PATH (see the README), charger in.
 # Output: ~/Downloads/demo_before_after/<clip>_before_after.mp4 and ~/Downloads/demo_before_after.zip
 D=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$D" && while [ ! -d baseline ] && [ "$PWD" != / ]; do cd ..; done; pwd)
 . "$REPO/baseline/common/scripts/settings.sh"

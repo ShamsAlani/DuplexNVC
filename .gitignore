@@ -13,3 +13,5 @@ __pycache__/
 *.log.bak
 *.out
 *.synctex.gz
+# the before/after demo videos are kept in the repository
+!demo/before_after/results/*.mp4
